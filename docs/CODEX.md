@@ -155,9 +155,12 @@ and model lock, once created, govern exact identities and revisions.
   unverified at runtime and its dependency set is unaudited; the remaining gates
   are listed in Q-18 and Q-50. D-96 records the owner's November 15 approval of
   one V3-only built-in-voice trial (`docs/proposals/2026-11-15-v3-offline-trial.*`,
-  SPEC §4.4 amended; Q-52 closed). Its runner is in preparation under
-  `scripts/spikes/kaggle_v3_trial/`; it is one run only and must pass review
-  and preflight before submission. Model
+  SPEC §4.4 amended; Q-52 closed). Its runner is prepared and main-agent reviewed under
+  `scripts/spikes/kaggle_v3_trial/` (adapted from the D-95 runner; Turkish
+  fixture hash pinned in the profile; 267 local stdlib spike tests pass; a
+  packaging dry run outside the repo succeeded). It has NOT been submitted:
+  one run only, after remote identity/quota reconciliation and the owner's
+  go-ahead to push. Model
   benchmarks follow the environment audit and remaining inference/input gates;
   the candidate JSON does not itself authorize a model launch.
 - Other open questions cover the audio-event tagger and singing (Q-17/Q-24),

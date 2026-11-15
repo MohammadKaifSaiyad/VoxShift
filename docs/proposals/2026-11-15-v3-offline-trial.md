@@ -91,8 +91,8 @@ the pinned upstream value `e169f02f…861889`; the overlay must hash to
 **Fixture.** Built-in voice (`conds.pt`) only: no cloning, no reference
 recording, no film or consent-bearing media. English uses the existing
 self-authored D-91/D-95 sentences with seeds 1001–1003. Turkish uses three new
-self-authored sentences, seeds 2001–2003, written and hashed during runner
-preparation. One warmup, seed 1000. Text is never logged; only hashes, token
+self-authored sentences, seeds 2001–2003, written on 2026-11-15; their set hash
+is pinned in the JSON profile. One warmup, seed 1000. Text is never logged; only hashes, token
 counts and token-ID sequence hashes are returned.
 
 ## Trial order and stop conditions

@@ -143,8 +143,8 @@
       ]
     },
     "turkish": {
-      "text_set_sha256": null,
-      "origin": "Three new self-authored sentences, to be written and hashed during runner preparation before submission",
+      "text_set_sha256": "3bbaae835ba086d154f65d23a2dea029cfe21606ab97b32b3c4dfb7f8ab511f9",
+      "origin": "Three self-authored sentences written by the main agent on 2026-11-15; hash is sha256 of the newline-joined UTF-8 NFC lines, as for the English set",
       "measured_seeds": [
         2001,
         2002,
