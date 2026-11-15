@@ -13,6 +13,23 @@ These are the terms that apply when VoxShift processes rights-cleared footage an
   - YouTube Terms of Service: 15 Dec 2023, US English.
 - Save dated copies before relying on them; terms change.
 
+## Follow-up check — 2026-10-31
+
+The owner asked to skip local ML and assess Kaggle for testing and the personal
+working project (D-90). The live [Terms](https://www.kaggle.com/terms) and
+[AUP](https://www.kaggle.com/aup) were reread in a rendered browser; both show
+2025-06-22 as the active effective date. Terms §3 still restricts use to personal,
+internal, non-commercial purposes without third-party benefit. The AUP still
+prohibits resource abuse, including server farming and unrelated workloads.
+
+Current [notebook documentation](https://www.kaggle.com/docs/notebooks) states
+12-hour CPU/GPU runs, 20 GB saved output, temporary scratch space, and possible
+GPU queues. Live quota was subsequently checked for D-91/D-92; dated readings
+are recorded with the experiments in `docs/spikes.md`. This supports the
+bounded ML batch proposal in `docs/KAGGLE_WORKFLOW.md`; it does not establish
+suitability for commercial/public serving. The existing data and consent
+decisions below remain applicable.
+
 ## Kaggle
 
 | Topic | What the terms say | Source | V/R | Consequence for VoxShift |

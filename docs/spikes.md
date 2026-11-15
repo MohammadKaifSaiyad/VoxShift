@@ -2,6 +2,262 @@
 
 Measured results from Phase 0 spikes. Desk research lives in `docs/feasibility.md`. Defaults are not chosen yet; that needs S2 and S3.
 
+## D-95 eager Nano without Triton (run 2026-11-11; verified 2026-11-15)
+
+**Passed for the approved short built-in-voice English trial.** The private
+one-visible-T4 run passed fixed-environment collection and a model-free
+import/CUDA/SDPA probe before downloading the nine pinned model files. Nano
+produced **7.08 s audio in 2.4141 s** after warmup (**RTF 0.34098**). All three
+real Perth rounded results matched the earlier 1.0 baseline; local WAV hashes,
+format and non-silence checks passed. Setup/probe/inference recorded zero hidden
+network attempts and zero compiler attempts. Both workers recorded two benign
+Triton absence checks. [Full result and pins](audits/2026-11-15-d95-eager-trial.md).
+
+Remote elapsed was **258.537 s**, excluding queue/launch and result transfers.
+Downloads totaled **5,006,742,623 bytes**, within 6 GiB. Verified 93 original
+artifacts, 95 installed distributions, 25,459 RECORD entries, 319 native files,
+186 delivered notice entries and six supplemental source notices. No excluded
+packages or unexpected dependency conflicts were present; `pip check` correctly
+reported the four approved omissions. Returned evidence/audio: 179 files,
+12,666,216 bytes. Scratch and source cleanup were reported successful. Driver
+580.178.04, Python 3.11.16, CUDA 12.4; two T4s were allocated, one visible/used.
+
+Results were retrieved after a chat interruption; the November 11–15 gap is
+not compute or queue time. Raw rounded Perth values are not confidence scores;
+audio bytes differ from the older smoke, with no perceptual parity claimed.
+The later local extraction-resource callback was not in the remote snapshot;
+151 local stdlib tests pass. D-95’s one trial is complete and Q-51’s bounded
+qualification is closed. Production selection/audit, V3/Qwen qualification,
+consented/eligible footage, end-to-end speed/quality and Phase 0 exit remain.
+
+## Q-51 static OpenMP provenance comparison (2026-11-07)
+
+**Passed for the inspected sections; no model inference.** The private CPU-only
+Kaggle audit verified the complete pinned Torch wheel and CentOS RPM, then
+compared their OpenMP libraries as data. ELF identity, GNU build ID, all four
+executable sections and `.rodata` match. Only `.dynamic`, `.dynstr` and `.dynsym`
+have changed section contents; full library bytes differ. This supports the
+recorded packaging-repair origin without claiming a reproduced build or RPM
+signature check. [Full result and evidence](audits/2026-11-07-q51-static-comparison.md).
+
+The audit downloaded 766,877,808 bytes in remote scratch and took 9.679 seconds,
+excluding queue/launch/transfers. GPU/TPU were disabled; no package or inspected
+binary was installed, loaded or executed. Only two JSON reports and one log
+returned (33,169 bytes). Remote/source scratch cleanup was reported successful;
+local verification matched the uploaded source, modules, pinned artifacts and
+returned-file hashes. The host standard Python was used; this is not a provider
+performance test or a Mac model result. All 112 stdlib spike tests pass.
+
+The [exact Q-51 proposal](proposals/2026-11-07-eager-tts-trial.md), reviewed on
+November 10, now requests four named GCC runtime components and one bounded
+Nano trial without Triton. Its 93 retained runtime artifacts and nine model files
+are pinned. Owner approval and runner/preflight qualification remain; no new
+inference, spec amendment, model selection or Phase 0 completion is recorded.
+
+## D-94 private environment audit (2026-11-04–06)
+
+**Collection and local verification passed; full runtime clearance remains open
+under Q-51.** The [November 6 report](audits/2026-11-06-tts-environment.md) records
+version 2's 154.068 s execution, 94 original artifact SHA256 matches, 96 installed
+distributions, 25,785 verified RECORD entries, 329 native files and 186 locally
+verified notice entries. All 14 D-94 artifacts and 17 prior notice hashes match.
+Returned JSON/text totals 12,411,905 bytes. There were no installed-file errors,
+unrecorded native files, excluded packages, ML imports or inference. Two T4s were
+allocated; only GPU 0 was visible to children. Driver 580.178.04, Python 3.11.16;
+scratch cleanup was reported successful. Rounded GPU quota fell from 29.87 h to
+29.82 h. These timings exclude queue/launch and local transfers.
+
+The audit found additional GCC components in SciPy/scikit-learn, an unmapped
+Torch OpenMP library and separately bundled NVIDIA tools/libraries in Triton.
+Four missing top-level source notices were recovered at pinned commits, without
+claiming that they clear every compiled dependency. Q-51 pauses new inference in
+this environment pending component/provenance review and any necessary scoped
+owner decision. Static qualification may continue. No production model was chosen.
+
+The owner approved Q-49's narrow exception on 2026-11-03. D-94 was recorded
+before applying the exact proposed SPEC §4.4 text. The policy covers the
+recorded thirteen NVIDIA wheels and NumPy's exception-covered GCC runtime for
+private remote use; full artifact and installed-environment review is still
+required. No redistribution, driver installation or production selection follows.
+
+The next experiment is in `scripts/spikes/kaggle_env_audit/PLAN.md`. It installs
+and inventories the existing TTS dependency profile in private Kaggle scratch,
+without standalone model weights, media or inference. Only bounded JSON and
+license text may leave scratch. Local checks use stdlib and synthetic package
+fixtures. Before submission, the live account reported **29.87 GPU hours**
+remaining; all eight earlier VoxShift notebooks were terminal, and the new audit
+notebook was absent from the owner's inventory. This is preparation, not a new
+model benchmark or completed runtime clearance.
+
+Version 1 on 2026-11-04 stopped at `gpu_inventory`: `nvidia-smi` returned 12
+after 0.201 s; the complete audit runner lasted 0.204 s. NVIDIA documents this
+as an NVML shared-library lookup/load failure in its
+[nvidia-smi reference](https://docs.nvidia.com/deploy/nvidia-smi/index.html).
+The runner had dropped the host's `LD_LIBRARY_PATH`. Version 2, prepared on
+2026-11-06, preserves that operational variable while still excluding secrets,
+`LD_PRELOAD` and `PYTHONPATH`; no driver was installed or changed. A regression
+failed before the fix and the full local stdlib suite passed **95 tests** after
+it. Version 2 passed GPU preflight with the host library path preserved.
+
+Version 1 downloaded zero package bytes, loaded no model and reported successful
+environment/source scratch cleanup. Its returned identity hashes match the
+independently pulled private notebook source. Evidence is under
+`scripts/spikes/kaggle_env_audit/out/run1/`; version 2 has a separate submission
+receipt and output directory. The pre-retry quota still showed 29.87 GPU hours.
+
+## Runtime terms review — license text only (2026-11-02)
+
+The [Q-49 review](audits/2026-11-02-runtime-terms.md) and evidence JSON cover all
+13 NVIDIA wheels required by the current Torch 2.6.0 Linux pin and the NumPy
+1.26.4 CPython 3.11/Linux wheel. Bounded HTTP range reads retrieved 287,248 bytes
+of ZIP metadata/header and license-entry data, yielding 17 notice texts. Notice
+SHA256s were computed; publisher full-wheel SHA256s remain unverified. No model,
+executable/library payload, package installation, ML import or Kaggle run.
+
+The exact notices distinguish NVIDIA component terms and web/metadata
+discrepancies, GCC-exception-covered `libgfortran` and LGPL `libquadmath`. A
+[concrete private-execution policy amendment](proposals/2026-11-02-runtime-license-policy.md)
+was prepared for the owner; D-94 approved it on 2026-11-03 and amended SPEC §4.4.
+Q-49 is closed. The amendment does not authorize redistribution or waive the
+remaining environment audit. Existing
+performance and watermark measurements are unaffected.
+
+## TTS audit handoff — metadata only (2026-11-01)
+
+[Audit and next experiment gates](audits/2026-11-01-tts.md), with accompanying
+candidate/dependency JSON, verify the exact source/model pins for Chatterbox V3,
+English, Turbo, Nano and Qwen3-TTS Base 0.6B/1.7B. This is source/license research,
+not a new benchmark: no weights, package installs, ML imports or inference on
+either host. Existing D-91/D-92 timing and watermark results are unchanged.
+
+Findings: V3 needs an explicit selector and still uses `s3gen.pt`; its tokenizer
+attempts an unpinned Cangjie lookup even on tr/en. Nano/Turbo ignore CFG and
+exaggeration. Qwen needs qualified offline loading, minimal dependencies and
+Perth integration. Model-card MIT/Apache-2.0 declarations do not clear complete
+runtime environments. Q-49 records proprietary CUDA packages outside the current
+runtime allowlist and pauses new GPU benchmarks pending a policy decision;
+Q-50 records Qwen qualification. Full dependency/notice review and production
+selection remain open. No model lock or SPEC amendment was made.
+
+## Kaggle saved-checkpoint resume — Nano (2026-10-31)
+
+**Outcome: passed for a controlled pause and fresh-notebook resume.** D-92
+continued the successful smoke test with twelve self-authored English lines and
+one built-in voice. Private notebooks
+[voxshift-batch-start](https://www.kaggle.com/code/mohammadkaifsaiyad/voxshift-batch-start)
+and [voxshift-batch-resume](https://www.kaggle.com/code/mohammadkaifsaiyad/voxshift-batch-resume),
+both version 1, each had a 1,200-second limit. The start notebook had no inputs;
+the resume notebook attached only the start notebook's synthetic output. Remote
+privacy, attached sources and uploaded code checksums were verified for both.
+
+| Measure | First session | Fresh resume session |
+| --- | --- | --- |
+| Result | Paused after six items | Completed all twelve items |
+| Newly generated / reused | 6 / 0 | 6 / 6 |
+| New audio | 15.96 s | 18.20 s |
+| New generation time, after warm-up | 4.6778 s | 5.1252 s |
+| Generation RTF | 0.29310 | 0.28161 |
+| Environment/model setup | 78.15 s | 70.42 s |
+| Model load | 7.41 s | 7.24 s |
+| Warm-up, excluded from generation RTF | 13.51 s | 13.28 s |
+| Script elapsed, including setup | 125.14 s | 117.42 s |
+| Peak allocated CUDA bytes | 1,976,668,672 | 1,980,051,968 |
+| Exported checkpoint | 610,200 bytes | 1,305,966 bytes |
+| Inference network attempts | 0 | 0 |
+
+Both sessions received two Tesla T4s (15,360 MiB each, driver 580.178.04), with
+only GPU 0 visible to the worker. They used the same source pin
+`5de7a54aa4e5e2baadb0182dde554908b48b85c2`, Nano model revision
+`71ccd1d0081b430592cea481f4307e764e07bc64`, nine model-file hashes and recorded
+package versions as the smoke test below. Fresh model loading restored the
+same built-in `conds.pt` hash; a fixed seed is derived from job/speaker identity.
+All three excluded optional modules remained blocked. Model weights stayed in
+remote scratch; no film, reference recording or secret was attached.
+
+The checkpoint binds to job hash
+`b5df48ad02d50ab0924c763d4b6cc2c5d26d746a11a1f4d507e01eb7b36a13e9`.
+The second submission required the independently verified first ZIP hash
+`6ac545d320985a36756a1a9e8d62ba82804f82fa3230dcb194bf1c0f44dc8327`.
+The final ZIP hash is
+`ca390a3bb01c9fb9b6ff9f121077bfebaa995694312cfaaaedc6fe9aafde8f3b`.
+Local stdlib validation checked complete archive/schema boundaries, hashes,
+mono 24 kHz PCM16 format, non-silence and measured durations. All six original
+result rows and WAV hashes are unchanged; only IDs `line_006`–`line_011` were
+generated in the new session. All twelve raw Perth scores are 1.0.
+
+Total generated audio is **34.16 s**, with **9.803 s** of measured generation.
+The two scripts used **242.56 s** combined; these script timings exclude Kaggle
+queue/launch time and local transfers. The resume notebook was observed queued
+before running. This is not an end-to-end speed result. Live GPU quota moved
+from 29.94 h before the experiment to 29.90 h after the first run and **29.87 h**
+after the second; displayed readings are rounded.
+
+Code and reproduction steps: `scripts/spikes/kaggle_batch/`. Evidence:
+`out/run1-start/audit.json`, `out/run1-resume/audit.json`, their `voxshift-batch/`
+reports, and `out/*-submission.json` under that directory. Main-agent review
+verified the implementation, remote metadata and returned artifacts. All
+**56 stdlib spike tests** pass (26 new checkpoint/runner/package checks).
+
+**Limits:** deliberate saved-output pause, not a `kill -9` or lost-session test.
+Unsaved Kaggle outputs may be lost. This verifies exact conditioning identity
+and reuse, not perceptual voice consistency, multi-actor state, restored drift
+centroids, cast/translation review or full dubbing. The experimental snapshot
+rejects the whole checkpoint after any input change; it is not the future
+DB-backed selective invalidation engine. Nano remains a candidate, the release
+architecture/reference remains Q-43, and Phase 0's license/defaults/footage
+exit files remain unfinished.
+
+## Kaggle execution smoke test — Nano (2026-10-31)
+
+**Outcome: passed for short GPU inference and artifact transfer.** Authorized
+by D-91 after the owner chose to skip local model execution (D-90). The private
+notebook [voxshift-smoke](https://www.kaggle.com/code/mohammadkaifsaiyad/voxshift-smoke),
+version 1, ran `scripts/spikes/kaggle_smoke/run_smoke.py` with a 1,200-second
+limit. Pulling remote metadata verified private visibility, empty data-source
+lists, and an exact source checksum match. No film, contributor reference, or
+secret was attached. The pre-run account quota reported 30 GPU hours available;
+the post-run counter reported 0.06 h used and 29.94 h remaining.
+
+| Measure | Result |
+| --- | --- |
+| Allocated hardware | 2 × Tesla T4, 15,360 MiB each; only visible GPU 0 used |
+| GPU driver | 580.178.04 |
+| Source pin | `5de7a54aa4e5e2baadb0182dde554908b48b85c2` |
+| Model | `ResembleAI/chatterbox-nano`, `71ccd1d0081b430592cea481f4307e764e07bc64` |
+| Model download | Nine checked files, 1,942,099,748 bytes; weights stayed in Kaggle scratch |
+| Voice/input | Built-in voice; three self-authored English sentences; no cloning |
+| Setup | 164.77 s |
+| Model load | 7.30 s |
+| Warm-up, excluded | 13.22 s generation for 2.72 s audio |
+| Timed generation | 2.1289532 s for 7.08 s audio |
+| Aggregate RTF | 0.3006996, about 3.33× realtime generation |
+| Peak CUDA allocation | 1,967,828,992 bytes (1.83 GiB) |
+| Whole smoke-test elapsed | 209.12 s |
+| Raw Perth scores | 1.0 on all three outputs |
+| Inference network attempts | 0 |
+| Excluded modules | `pykakasi`, `gradio`, `spacy_pkuseg` all blocked |
+
+Evidence: `scripts/spikes/kaggle_smoke/out/run1/voxshift-smoke/results.json`,
+`worker.json`, and `model-manifest.json`. The worker records source-file hashes,
+exact installed versions, every downloaded artifact hash/size and upstream ETag,
+and synchronized per-line timings. Warm-up, load, setup, detector work, and export
+are excluded from the generation RTF; the whole-run elapsed includes them.
+
+The returned 267,471-byte bundle passed manifest/checksum validation. Its result
+JSON matches the separately fetched result. WAVs were independently checked on
+the Mac using only stdlib: mono 24 kHz PCM16, non-silent, with durations
+2.60 / 2.44 / 2.04 s matching the report. Both main-agent and independent
+subagent recomputations agree. Thirty model-free spike checks pass, including
+twelve new smoke-test checks. No ML ran on the Mac.
+
+**Limits:** one short built-in-voice experiment. It establishes a working
+Kaggle GPU/dependency/offline-inference/result-transfer path. Voice similarity,
+Turkish-reference accent, intelligibility/WER, cast review across notebook runs,
+full fitting/mixing/rendering, long-job checkpoints/recovery, watermark survival
+after processing, and end-to-end ≤ 3× acceptance remain unmeasured. Do not use
+the warm short-clip RTF as a 90-minute pipeline result or silently adopt Nano as
+the production TTS default. Q-43 and the Phase 0 exit files remain open.
+
 ## Reference machine (2026-10-07)
 
 The owner's Mac (SPEC §18.1), checked after `brew install ffmpeg`. FFmpeg checks cover SPEC §19 item 11 and Q-08. Test media were synthetic (`testsrc`) and lived in a `mktemp -d` dir that was deleted afterwards.
@@ -51,6 +307,13 @@ Method: a 3 s `testsrc` 320×240 clip encoded to MKV (WebM for VP9), then `ffmpe
 **Deferred:** MPS availability needs torch → spike S4. (S4a shows MPS is available and works with torch 2.6.0.)
 
 ## S4a — Chatterbox TTS on the Mac (2026-10-07)
+
+**Model identity clarified on 2026-10-31:** this experiment used multilingual
+**V2**, not V3. `out/s4a/fetch.json` records
+`t3_mtl23ls_v2.safetensors` at revision
+`5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18`, and the installed loader explicitly
+loads that filename. The measurements below remain valid for that recorded V2
+baseline; they do not measure the spec's V3 candidate. See Q-18 and S4b below.
 
 - **Scope:** only Chatterbox Multilingual (D-66). No other model was downloaded.
 - **Code:** `scripts/spikes/mac_s4/run_s4a.py`. Results: `scripts/spikes/mac_s4/out/s4a/run1/results.json`. Logs hold indices and character counts only. Audio is git-ignored.
@@ -198,6 +461,79 @@ No load wait was needed (load was below 4 at both starts). The "after" loads inc
   - the Mac went to DarkWake, not sleep, and the process clock lost no time;
   - line 09's RTF (5.50) and token rate (5.7/s) match its neighbours.
 - **CPU caffeinate check:** the script's live caffeinate check recorded nothing on the CPU run (it matched the wrong PID). It was fixed before the MPS run, and `pmset -g log` confirms the CPU run's assertions were held from 09:58:53 to 10:04:32.
+
+## S4b — faster local TTS preparation (2026-10-31; not benchmarked)
+
+**Direction:** D-89. The owner chose to investigate faster TTS on the Mac after
+the clean S4a rerun. The Mac reference, 3× whole-pipeline target, production
+defaults, and consent/license/watermark rules are unchanged.
+
+**Existing evidence reviewed:** recomputing S4a run 2 from its recorded totals
+gives CPU RTF `237.98 / 43.64 = 5.4533` and MPS RTF
+`322.37 / 49.84 = 6.4681`. The earlier assumption of 55 min speech × 1.3 projects
+389.9 min CPU / 462.5 min MPS for TTS, against 270 min for the whole pipeline.
+These are estimates from a short experiment, not measured 90-minute jobs.
+
+**First candidate:** official Chatterbox Nano, English output. Its
+[model card](https://huggingface.co/ResembleAI/chatterbox-nano) declares MIT and
+advertises CPU inference; its speed claim is not an M1 Pro measurement. The
+[model metadata](https://huggingface.co/api/models/ResembleAI/chatterbox-nano)
+reports an ungated model at revision
+`71ccd1d0081b430592cea481f4307e764e07bc64`.
+
+The three required weight files total **1,940,470,024 bytes (1.81 GiB)**:
+
+| File | Bytes | SHA256 |
+| --- | ---: | --- |
+| `t3_nano_v1.safetensors` | 869,899,204 | `72b110185087d945dbdf54dee4e333848e1811bdd5fd6cb16ceb8da50006f0c9` |
+| `s3gen_meanflow.safetensors` | 1,064,875,036 | `d65cb687a2ed581ee6cc297e919ffefa63386944f42364ae13b78a594945514f` |
+| `ve.safetensors` | 5,695,784 | `f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c` |
+
+Sources: upstream LFS pointers for
+[T3](https://huggingface.co/ResembleAI/chatterbox-nano/raw/main/t3_nano_v1.safetensors),
+[MeanFlow](https://huggingface.co/ResembleAI/chatterbox-nano/raw/main/s3gen_meanflow.safetensors),
+and [voice encoder](https://huggingface.co/ResembleAI/chatterbox-nano/raw/main/ve.safetensors),
+checked alongside the model revision above. Required built-in conditioning and
+tokenizer files add roughly 2 MB. Fetch explicit files at the pinned revision;
+the generic upstream downloader also matches an unused additional vocoder of
+about 1.06 GB. Complete independently checked tokenizer/conditioning hashes are
+still needed before a run.
+
+**Source compatibility:** the installed `chatterbox-tts` 0.1.7 lacks Nano support.
+Upstream source commit `5de7a54aa4e5e2baadb0182dde554908b48b85c2` provides
+`ChatterboxTurboTTS.from_local(path, device="cpu", nano=True)` but also reports
+version 0.1.7. Pin source identity, not the version string alone. Its
+[loader](https://raw.githubusercontent.com/resemble-ai/chatterbox/5de7a54aa4e5e2baadb0182dde554908b48b85c2/src/chatterbox/tts_turbo.py)
+loads `conds.pt` and applies Perth. Nano/Turbo ignore the multilingual CFG and
+exaggeration controls. The pinned source has an
+[MIT code license](https://raw.githubusercontent.com/resemble-ai/chatterbox/5de7a54aa4e5e2baadb0182dde554908b48b85c2/LICENSE);
+the full provider/dependency license audit remains unfinished.
+
+The installed official S3Gen constructor embeds the S3Tokenizer architecture
+directly; inspection of `s3tokenizer` 0.3.0's `S3TokenizerV2.__init__` found no
+download call in that path. This static check does not replace the real offline
+load. Other MLX/Flash implementations still need their watermark and tokenizer
+license paths verified before they satisfy the current project requirements.
+
+**Prepared:** `scripts/spikes/mac_s4b/run_s4b.py` and its README. The runner uses
+local, pinned, hash-checked snapshots; a built-in voice; twelve self-authored
+English sentences; CPU first; no reference audio or downloader. It rejects
+unsupported Nano loaders, hidden network attempts, missing hashes/conditioning,
+and reused output directories. It excludes warm-up, export, cleanup, and detector
+work from synchronized generation timing, and records memory, package/source
+identity, per-line durations/RTF, and raw watermark scores. The 18 stdlib checks
+in `tests/spikes/test_mac_s4b.py` pass; no application/provider implementation is
+introduced.
+
+**Blocked before download/run:** the initial Mac check found about 17.5 GiB free,
+below the plan's 25 GiB download threshold. Free space is volatile and must be
+rechecked immediately before a fetch. No new weights/source were downloaded,
+packages installed, or TTS models run for this preparation. Resolve storage (or
+obtain a concrete, narrower owner-approved exception), prepare a complete
+manifest and compatible isolated source environment, then run CPU under
+`caffeinate` and review timing, memory, and watermark results. Turkish-reference
+accent/identity/intelligibility testing still requires consented voices later;
+a built-in-voice speed pass alone cannot approve a production substitution.
 
 ## S1 — model families on Kaggle (run v4, 2026-10-05)
 

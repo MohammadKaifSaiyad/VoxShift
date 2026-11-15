@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "missing": [
+    {
+      "package": "torch",
+      "dependency": "triton"
+    },
+    {
+      "package": "chatterbox-tts",
+      "dependency": "spacy-pkuseg"
+    },
+    {
+      "package": "chatterbox-tts",
+      "dependency": "pykakasi"
+    },
+    {
+      "package": "chatterbox-tts",
+      "dependency": "gradio"
+    }
+  ],
+  "conflicts": [],
+  "invalid": [],
+  "direct_url_requirements": [
+    {
+      "package": "chatterbox-tts",
+      "dependency": "resemble-perth",
+      "requirement_sha256": "e302f0a5dd7dafe2160d9ec6cd6878d7f4649406c98e0a54d7d229414f4ad3cb"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "kind": "proposed-phase0-v3-offline-tokenizer-trial",
+  "prepared_on": "2026-11-15",
+  "status": "owner-approved-awaiting-runner-and-runtime-qualification",
+  "owner_approved": true,
+  "runtime_qualified": false,
+  "production_cleared": false,
+  "evidence_inputs": [
+    {
+      "path": "docs/proposals/2026-11-07-eager-tts-trial.json",
+      "sha256": "b2d4ffdd0cecff1df339c2d25c60370f080ec082b5faee6a9e861f0f9b7b496d",
+      "role": "Source of the exact 93 runtime artifacts, three bootstrap artifacts, Chatterbox source archive, four GCC component identities, interpreter gate and failure policy; reused unchanged."
+    },
+    {
+      "path": "docs/audits/2026-11-15-d95-eager-trial.md",
+      "sha256": "ab2b84d296047a46e5ef63c738337f23b0172abec55610ad3b69c48172f1309e",
+      "role": "Result of the one D-95 trial using that runtime."
+    },
+    {
+      "path": "docs/audits/2026-11-01-tts-candidates.json",
+      "sha256": "742ed39c1523524e4a67ece863492608c11d427006f06f7ebbd6a31c8193042c",
+      "role": "V3 model repository revision and file identities (upstream-claimed, not downloaded)."
+    },
+    {
+      "path": "scripts/spikes/tts_qualification/v3_overlay.py",
+      "sha256": "03057bf175a3331abe214522462f34691b9403f96c13ee56a452a9959e32445b",
+      "role": "Generator of the tr/en tokenizer overlay."
+    },
+    {
+      "path": "scripts/spikes/tts_qualification/upstream/chatterbox/manifest.json",
+      "sha256": "328d62f005affa44eada8fddd8b03fcacd3fc7167f354dbf854a3b89b727eaff",
+      "role": "Pinned upstream tokenizer/loader/LICENSE hashes."
+    }
+  ],
+  "policy": {
+    "new_runtime_components": [],
+    "source_modification": "One Chatterbox source file (models/tokenizers/tokenizer.py, MIT) is replaced by the generated tr/en overlay; header states the modification; LICENSE retained.",
+    "not_requested": [
+      "Qwen run or Qwen dependency set",
+      "voice cloning or any reference recording",
+      "film or consent-bearing media upload",
+      "production model selection",
+      "redistribution",
+      "driver changes",
+      "repeat runs"
+    ],
+    "requested_decision": "Approved under D-96: re-extend D-95's exact four GCC components and Triton 3.2.0 omission, unchanged, to one further bounded private trial; no new runtime artifact or component."
+  },
+  "runtime": {
+    "reuse": "Identical to runtime in docs/proposals/2026-11-07-eager-tts-trial.json",
+    "artifact_count": 93,
+    "artifact_bytes": 3030480462,
+    "python_version": "3.11.16",
+    "chatterbox_source": {
+      "url": "https://codeload.github.com/resemble-ai/chatterbox/tar.gz/5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+      "revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+      "bytes": 1432683,
+      "sha256": "003f8c85dcfeb2d91b3a6f97f43b74703d15131e987dfabb7f3d9aee7c0da2cf",
+      "sha256_origin": "Computed during the verified November 6 audit; not a publisher checksum.",
+      "build": "Offline --no-deps --no-build-isolation; record resulting wheel and installed source hashes."
+    },
+    "omitted_artifact": {
+      "name": "triton",
+      "version": "3.2.0",
+      "kind": "wheel",
+      "filename": "triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/2e/757d2280d4fefe7d33af7615124e7e298ae7b8e3bc4446cdb8e88b0f9bab/triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 253157636,
+      "sha256": "8009a1fb093ee8546495e96731336a33fb8856a38e45bb4ab6affd6dbc3ba220"
+    },
+    "excluded_distributions": [
+      "triton",
+      "pykakasi",
+      "gradio",
+      "spacy-pkuseg"
+    ],
+    "tokenizer_overlay": {
+      "installed_target": "chatterbox/models/tokenizers/tokenizer.py",
+      "required_installed_sha256_before_replacement": "e169f02f14b008e8e7a4f29df66ecafaa29972ff4a38724b51545b8563861889",
+      "overlay_sha256": "e58b75739d9e11474688944f2d182dd2d3e061835d76185df7e314fc392394c2",
+      "languages": [
+        "tr",
+        "en"
+      ]
+    }
+  },
+  "model": {
+    "model_id": "ResembleAI/chatterbox",
+    "revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+    "loader": "ChatterboxMultilingualTTS.from_local(path, device=\"cuda\", t3_model=\"v3\")",
+    "files": [
+      {
+        "path": "conds.pt",
+        "bytes": 107374,
+        "git_blob_sha1": "e13b43d1ce809473454627428ff413ebfc7e8660",
+        "upstream_lfs_sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+      },
+      {
+        "path": "grapheme_mtl_merged_expanded_v1.json",
+        "bytes": 69989,
+        "git_blob_sha1": "d27fb3f2fd38ca39b7bbfbf83a13b3c617e551df",
+        "upstream_lfs_sha256": null
+      },
+      {
+        "path": "s3gen.pt",
+        "bytes": 1057165844,
+        "git_blob_sha1": "d4ef76740efef1aeb5eb1415214083288cf2cfde",
+        "upstream_lfs_sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3"
+      },
+      {
+        "path": "t3_mtl23ls_v3.safetensors",
+        "bytes": 2143989928,
+        "git_blob_sha1": "1c209b87ad60fc1d4924b0ae2aee5c830c2a4a91",
+        "upstream_lfs_sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953"
+      },
+      {
+        "path": "ve.pt",
+        "bytes": 5698626,
+        "git_blob_sha1": "adae22451d455ceb0592efc42464cadb21978b2a",
+        "upstream_lfs_sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+      }
+    ],
+    "model_bytes": 3207031761,
+    "excluded_files": [
+      "Cangjie5_TC.json",
+      "s3gen_v3.*",
+      "all other repository files"
+    ],
+    "hash_gate": "LFS files: full SHA256 equals upstream_lfs_sha256. Non-LFS vocabulary: byte size and git blob SHA-1 equal the pinned identity; record its computed SHA256."
+  },
+  "fixture": {
+    "voice": "built-in conds.pt",
+    "cloning": false,
+    "external_media": false,
+    "english": {
+      "text_set_sha256": "1a3aa095426500ffd73960b97df5bf286bb7cfe625e9b2ff1c98a22d95196a31",
+      "origin": "Existing self-authored D-91/D-95 fixture",
+      "measured_seeds": [
+        1001,
+        1002,
+        1003
+      ]
+    },
+    "turkish": {
+      "text_set_sha256": null,
+      "origin": "Three new self-authored sentences, to be written and hashed during runner preparation before submission",
+      "measured_seeds": [
+        2001,
+        2002,
+        2003
+      ]
+    },
+    "warmup_seed": 1000,
+    "labels": [
+      "AI-generated TTS test"
+    ],
+    "generation": "Pinned source defaults; record effective settings.",
+    "watermark_baseline": null
+  },
+  "limits": {
+    "private": true,
+    "personal_use_only": true,
+    "visible_gpu_count": 1,
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "0",
+    "outer_session_seconds": 1200,
+    "explicit_download_limit_bytes": 8589934592,
+    "known_unique_artifact_and_model_bytes": 6260874094,
+    "model_bytes": 3207031761,
+    "minimum_initial_free_scratch_bytes": 17179869184,
+    "minimum_remaining_free_scratch_bytes": 2147483648,
+    "maximum_returned_bytes": 33554432,
+    "local_model_download_or_execution": false,
+    "driver_installation": false,
+    "interpreter_download_limit_bytes": 536870912,
+    "download_limit_scope": "All explicit runtime, model, bootstrap, source, metadata and interpreter downloads count within 8 GiB; interpreter sub-budget 512 MiB."
+  },
+  "ordered_gates": [
+    "Owner decision recorded; runner adapted from the D-95 runner with test-first model-free checks; main-agent code/diff/spec review complete; Turkish fixture authored and hashed.",
+    "Reconcile private notebook identity, live quota and one-visible-T4 allocation; enforce time/download/scratch/output limits before remote setup.",
+    "Download only the exact 93 artifacts, verify all hashes, install offline without resolution, inventory RECORD/native/notice files; assert excluded packages absent.",
+    "Verify the installed tokenizer file equals the pinned upstream hash, replace it with the generated overlay and verify the overlay hash; record both.",
+    "In an isolated subprocess with hidden networking and compiler/Triton execution blocked: model-free Torch/Chatterbox import, CUDA tensor and attention probe, and overlay tokenizer import. Any failure stops before model download.",
+    "Fetch and verify the five pinned V3 files; load offline with the explicit v3 selector; confirm the loaded T3 file is t3_mtl23ls_v3.safetensors and no Cangjie/pkuseg/hub call occurred.",
+    "Generate warmup plus three English and three Turkish sentences with the built-in voice and fixed seeds; record token-ID sequence hashes and counts only, never text.",
+    "Require finite non-silent audio and a finite real-Perth detector score per measured clip; no threshold is invented; any score other than 1.0 leaves watermark acceptance open for review.",
+    "Return only bounded JSON/text notices and the six synthetic WAVs; validate hashes, identities, WAV structure and labels locally.",
+    "Remove source/runtime/model scratch and report observed cleanup; record setup, queue, model fetch, per-language inference and transfer timing separately."
+  ],
+  "failure_policy": {
+    "attempted_triton_or_compiler_use": "Fail and record fixed non-content error; no automatic dependency install or backend substitution. Absence checks must be distinguished from actual execution in reviewed runner.",
+    "hidden_network_attempt": "Fail, record counts only; never log secrets or dialogue.",
+    "unexpected_hash_or_component": "Fail before inference.",
+    "incomplete_cleanup": "Mark incomplete/failure; do not claim erasure or success.",
+    "unsupported_language_or_tokenizer_guard": "Fail; no fallback to the unpatched tokenizer.",
+    "model_selector_mismatch": "Fail before inference if the loaded T3 weights are not the pinned V3 file."
+  },
+  "limitations": [
+    "Built-in voice only: no cloning, cross-language voice quality or voice consistency evidence.",
+    "Six short sentences: not a Q-19 whole-pipeline or long-form timing result.",
+    "Listening quality of Turkish output is judged by the owner afterwards; no automatic quality gate.",
+    "V3 uses s3gen.pt; the separately published s3gen_v3 files are not exercised.",
+    "Does not qualify Qwen, select a production model, clear production runtime or finish Phase 0."
+  ],
+  "owner_decision": "D-96",
+  "approved_on": "2026-11-15"
+}

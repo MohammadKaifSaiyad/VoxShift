@@ -1,0 +1,21 @@
+{
+  "notebook": "mohammadkaifsaiyad/voxshift-env-audit",
+  "source_sha256": "d111f3f250added99d917ed754e37400558f2e486d831f195f97c58ab34c9cfd",
+  "modules": {
+    "run_audit.py": "efb0d14f8ca61577a2c98d499a795ead956a59aeba8e6bab2e4eb254038cd77d",
+    "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf",
+    "d94-evidence.json": "14250e2c8480c22dbbd0fde908d170b4b4b0f34bff881f282e373d5827a12364"
+  },
+  "client_date": "2026-11-06",
+  "submitted_at_utc": "2026-11-06T05:46:24.126868+00:00",
+  "session_timeout_seconds": 1200,
+  "accelerator": "NvidiaTeslaT4",
+  "quota_before_gpu_hours_remaining": 29.87,
+  "prior_run_terminal": true,
+  "tests_passed": 95,
+  "push_exit_code": 0,
+  "remote_privacy_verified": true,
+  "remote_sources_empty": true,
+  "remote_source_verified": true,
+  "notebook_version": 2
+}

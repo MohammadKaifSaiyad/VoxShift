@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "kind": "declared-package-metadata-not-resolved-environment-audit",
+  "checked_on": "2026-11-01",
+  "notes": [
+    "No dependencies installed, resolved or imported.",
+    "Extras omitted from the displayed requirement subset; environment markers retained, not evaluated.",
+    "PyPI classifiers and project license fields do not clear bundled binaries or transitive dependencies.",
+    "CUDA proprietary binaries and GPL runtime exceptions need explicit policy review (Q-49).",
+    "The actual saved Kaggle environments have not been exported in full."
+  ],
+  "packages": [
+    {
+      "name": "setuptools",
+      "version": "80.10.2",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.9",
+      "metadata_url": "https://pypi.org/pypi/setuptools/80.10.2/json",
+      "metadata_sha256": "9a92e88b5a4493c35c35caa9728b44b2fc82fe2f34798f53841fae00fb75fe0d",
+      "project_urls": {
+        "Changelog": "https://setuptools.pypa.io/en/stable/history.html",
+        "Documentation": "https://setuptools.pypa.io/",
+        "Source": "https://github.com/pypa/setuptools"
+      },
+      "license_field": null,
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "numpy",
+      "version": "1.26.4",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_python": ">=3.9",
+      "metadata_url": "https://pypi.org/pypi/numpy/1.26.4/json",
+      "metadata_sha256": "6c21b66b5bee58d30d9a317e2a7be61c873d5c62ce0bbca553e2fb31228ad3bf",
+      "project_urls": {
+        "Documentation": "https://numpy.org/doc/",
+        "Download": "https://pypi.org/project/numpy/#files",
+        "Homepage": "https://numpy.org",
+        "Release notes": "https://numpy.org/doc/stable/release",
+        "Source": "https://github.com/numpy/numpy",
+        "Tracker": "https://github.com/numpy/numpy/issues"
+      },
+      "license_field": null,
+      "long_license_field_sha256": "9b6b27274d08efb5e6d8579c3049e30272ed26b7ec021bd3012495ca06bc471c",
+      "runtime_requirements_without_extras": [],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "torch",
+      "version": "2.6.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_python": ">=3.9.0",
+      "metadata_url": "https://pypi.org/pypi/torch/2.6.0/json",
+      "metadata_sha256": "15411a18b24d5b60c926503b3e193f6670a825bd8f92b18e62725da440949d4d",
+      "project_urls": {
+        "Download": "https://github.com/pytorch/pytorch/tags",
+        "Homepage": "https://pytorch.org/"
+      },
+      "license_field": "BSD-3-Clause",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "filelock",
+        "typing-extensions>=4.10.0",
+        "networkx",
+        "jinja2",
+        "fsspec",
+        "nvidia-cuda-nvrtc-cu12==12.4.127; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cuda-runtime-cu12==12.4.127; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cuda-cupti-cu12==12.4.127; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cudnn-cu12==9.1.0.70; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cublas-cu12==12.4.5.8; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cufft-cu12==11.2.1.3; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-curand-cu12==10.3.5.147; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cusolver-cu12==11.6.1.9; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cusparse-cu12==12.3.1.170; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-cusparselt-cu12==0.6.2; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-nccl-cu12==2.21.5; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-nvtx-cu12==12.4.127; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "nvidia-nvjitlink-cu12==12.4.127; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "triton==3.2.0; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+        "setuptools; python_version >= \"3.12\"",
+        "sympy==1.13.1; python_version >= \"3.9\""
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.6.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_python": null,
+      "metadata_url": "https://pypi.org/pypi/torchaudio/2.6.0/json",
+      "metadata_sha256": "9a4648f88f7a81b540227670739acd52bdc2f0e07d34b4b7f363f097956ad6c9",
+      "project_urls": {
+        "Homepage": "https://github.com/pytorch/audio"
+      },
+      "license_field": null,
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "torch==2.6.0"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "librosa",
+      "version": "0.11.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: ISC License (ISCL)"
+      ],
+      "requires_python": ">=3.8",
+      "metadata_url": "https://pypi.org/pypi/librosa/0.11.0/json",
+      "metadata_sha256": "a184f73a041c056c336bd588c87c9b2380289b795618c613fc4a136c462e6837",
+      "project_urls": {
+        "Discussion forum": "https://groups.google.com/g/librosa",
+        "Documentation": "https://librosa.org/doc",
+        "Download": "https://github.com/librosa/librosa/releases",
+        "Homepage": "https://librosa.org",
+        "Source": "https://github.com/librosa/librosa",
+        "Tracker": "https://github.com/librosa/librosa/issues"
+      },
+      "license_field": "ISC",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "audioread>=2.1.9",
+        "numba>=0.51.0",
+        "numpy>=1.22.3",
+        "scipy>=1.6.0",
+        "scikit-learn>=1.1.0",
+        "joblib>=1.0",
+        "decorator>=4.3.0",
+        "soundfile>=0.12.1",
+        "pooch>=1.1",
+        "soxr>=0.3.2",
+        "typing_extensions>=4.1.1",
+        "lazy_loader>=0.1",
+        "msgpack>=1.0",
+        "standard-aifc; python_version >= \"3.13\"",
+        "standard-sunau; python_version >= \"3.13\""
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "s3tokenizer",
+      "version": "0.3.0",
+      "license_expression": null,
+      "license_classifiers": [],
+      "requires_python": ">=3.8",
+      "metadata_url": "https://pypi.org/pypi/s3tokenizer/0.3.0/json",
+      "metadata_sha256": "ba3d6fa47fca40835d11191b9d265ebc346fe46768f70fe334e26efac7fc82bd",
+      "project_urls": {
+        "Homepage": "https://github.com/xingchensong/S3Tokenizer"
+      },
+      "license_field": "Apache2.0",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "pre-commit",
+        "numpy",
+        "torch",
+        "onnx",
+        "tqdm",
+        "torchaudio",
+        "einops"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "transformers",
+      "version": "5.2.0",
+      "license_expression": null,
+      "license_classifiers": [],
+      "requires_python": ">=3.10.0",
+      "metadata_url": "https://pypi.org/pypi/transformers/5.2.0/json",
+      "metadata_sha256": "39a42e259f92efbbc498dc19e7ce06a84e18430c5dbfc32cbba3fec1087339bf",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/transformers"
+      },
+      "license_field": "Apache 2.0 License",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "huggingface-hub<2.0,>=1.3.0",
+        "numpy>=1.17",
+        "packaging>=20.0",
+        "pyyaml>=5.1",
+        "regex!=2019.12.17",
+        "tokenizers<=0.23.0,>=0.22.0",
+        "typer-slim",
+        "safetensors>=0.4.3",
+        "tqdm>=4.27"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "diffusers",
+      "version": "0.29.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "requires_python": ">=3.8.0",
+      "metadata_url": "https://pypi.org/pypi/diffusers/0.29.0/json",
+      "metadata_sha256": "93dbee684ca5920bf9e1b09e1375d6c46b1b1ae52ca829e79e622bb5fe5a0fe6",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/diffusers"
+      },
+      "license_field": "Apache 2.0 License",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "importlib-metadata",
+        "filelock",
+        "huggingface-hub>=0.23.2",
+        "numpy",
+        "regex!=2019.12.17",
+        "requests",
+        "safetensors>=0.3.1",
+        "Pillow"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "resemble-perth",
+      "version": "1.0.1",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "requires_python": ">=3.8",
+      "metadata_url": "https://pypi.org/pypi/resemble-perth/1.0.1/json",
+      "metadata_sha256": "115a372b8e492a12b567447298b5baba23020064bcf57a9975ff61e84c77eb4e",
+      "project_urls": {
+        "Bug Reports": "https://github.com/resemble-ai/Perth/issues",
+        "Documentation": "https://github.com/resemble-ai/Perth/blob/main/README.md",
+        "Homepage": "https://github.com/resemble-ai/Perth",
+        "Source": "https://github.com/resemble-ai/Perth"
+      },
+      "license_field": null,
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "conformer",
+      "version": "0.3.2",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "requires_python": "",
+      "metadata_url": "https://pypi.org/pypi/conformer/0.3.2/json",
+      "metadata_sha256": "95d4dc852bfd5773d2d98d36db33c35620e213521290934b84d79a4ad47d63e7",
+      "project_urls": {
+        "Homepage": "https://github.com/lucidrains/conformer"
+      },
+      "license_field": "MIT",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "einops (>=0.6.1)",
+        "torch"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "safetensors",
+      "version": "0.5.3",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "requires_python": ">=3.7",
+      "metadata_url": "https://pypi.org/pypi/safetensors/0.5.3/json",
+      "metadata_sha256": "af2209e595c75b0c016bd76ca6e42f377a61d8c95bb3cd4b523186be07102cd9",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/safetensors",
+        "Source": "https://github.com/huggingface/safetensors"
+      },
+      "license_field": null,
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "pyloudnorm",
+      "version": "0.2.0",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.9",
+      "metadata_url": "https://pypi.org/pypi/pyloudnorm/0.2.0/json",
+      "metadata_sha256": "84eedb2f88f13e0a6cd2367ad668a3a2091845b9e0174dd21bd58b981419c311",
+      "project_urls": {
+        "Homepage": "https://github.com/csteinmetz1/pyloudnorm",
+        "Repository": "https://github.com/csteinmetz1/pyloudnorm"
+      },
+      "license_field": null,
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "scipy>=1.0.1",
+        "numpy>=1.14.2"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "omegaconf",
+      "version": "2.3.1",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_python": ">=3.6",
+      "metadata_url": "https://pypi.org/pypi/omegaconf/2.3.1/json",
+      "metadata_sha256": "2703f92128d19d69f98b94aadef8c2439afea8ce678c1cbb7c0c2212fa4a5fc7",
+      "project_urls": {
+        "Homepage": "https://github.com/omry/omegaconf"
+      },
+      "license_field": null,
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "antlr4-python3-runtime==4.9.*",
+        "PyYAML>=5.1.0",
+        "dataclasses; python_version == \"3.6\""
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "soundfile",
+      "version": "0.14.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_python": ">=3.10",
+      "metadata_url": "https://pypi.org/pypi/soundfile/0.14.0/json",
+      "metadata_sha256": "c2376b7605f96c42cbb2b4acfe2634528e4d942c9b05fec400993f14c5f50cc5",
+      "project_urls": {
+        "Homepage": "https://github.com/bastibe/python-soundfile"
+      },
+      "license_field": "BSD 3-Clause License",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "cffi>=1.0",
+        "numpy",
+        "typing-extensions"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "license_expression": null,
+      "license_classifiers": [],
+      "requires_python": ">=3.6",
+      "metadata_url": "https://pypi.org/pypi/psutil/7.2.2/json",
+      "metadata_sha256": "84f9d2597c3c15fe19d1ce069bfdbf25951dc423dc51d67c3979468c029b6415",
+      "project_urls": {
+        "Homepage": "https://github.com/giampaolo/psutil"
+      },
+      "license_field": "BSD-3-Clause",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "1.33.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "requires_python": ">=3.10.0",
+      "metadata_url": "https://pypi.org/pypi/huggingface-hub/1.33.0/json",
+      "metadata_sha256": "cbb5c8feeaa6e5bb95c5dd4c95cb8e0277c7279892476bde6c3dad53e1beefca",
+      "project_urls": {
+        "Homepage": "https://github.com/huggingface/huggingface_hub"
+      },
+      "license_field": "Apache-2.0",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "click<9.0.0,>=8.4.2",
+        "filelock>=3.10.0",
+        "fsspec>=2023.5.0",
+        "hf-xet<2.0.0,>=1.6.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\"",
+        "httpx<1,>=0.23.0",
+        "packaging>=20.9",
+        "pyyaml>=5.1",
+        "tomli>=1.1.0; python_version < \"3.11\"",
+        "tqdm>=4.42.1",
+        "typing-extensions>=4.1.0"
+      ],
+      "scope": "explicit_smoke_pin",
+      "production_cleared": false
+    },
+    {
+      "name": "pykakasi",
+      "version": "2.3.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"
+      ],
+      "requires_python": ">=3.8",
+      "metadata_url": "https://pypi.org/pypi/pykakasi/2.3.0/json",
+      "metadata_sha256": "d3c352fcb1b68e42f38b15dcca1b2d5524814ea006ca6aa3dead49aac6ebf2f0",
+      "project_urls": {
+        "Source": "https://codeberg.org/miurahr/pykakasi"
+      },
+      "license_field": "GPL-3.0-or-later",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "jaconv",
+        "deprecated",
+        "importlib-resources; python_version < \"3.9\""
+      ],
+      "scope": "excluded_upstream_requirement",
+      "production_cleared": false
+    },
+    {
+      "name": "gradio",
+      "version": "6.8.0",
+      "license_expression": "Apache-2.0",
+      "license_classifiers": [],
+      "requires_python": ">=3.10",
+      "metadata_url": "https://pypi.org/pypi/gradio/6.8.0/json",
+      "metadata_sha256": "010212e07831336bb82944d6d9e9bb4c61c5152c9be7da4294f82b16ba4182e2",
+      "project_urls": {
+        "Homepage": "https://github.com/gradio-app/gradio"
+      },
+      "license_field": null,
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "aiofiles<25.0,>=22.0",
+        "anyio<5.0,>=3.0",
+        "audioop-lts<1.0; python_version >= \"3.13\"",
+        "brotli>=1.1.0",
+        "fastapi<1.0,>=0.115.2",
+        "ffmpy",
+        "gradio-client==2.2.0",
+        "groovy~=0.1",
+        "httpx<1.0,>=0.24.1",
+        "huggingface-hub<2.0,>=0.33.5",
+        "jinja2<4.0",
+        "markupsafe<4.0,>=2.0",
+        "numpy<3.0,>=1.0",
+        "orjson~=3.0",
+        "packaging",
+        "pandas<4.0,>=1.0",
+        "pillow<13.0,>=8.0",
+        "pydantic<=3.0,>=2.0",
+        "pydub",
+        "python-multipart>=0.0.18",
+        "pytz>=2017.2",
+        "pyyaml<7.0,>=5.0",
+        "safehttpx<0.2.0,>=0.1.7",
+        "semantic-version~=2.0",
+        "starlette<1.0,>=0.40.0",
+        "tomlkit<0.14.0,>=0.12.0",
+        "typer<1.0,>=0.12",
+        "typing-extensions~=4.0",
+        "uvicorn>=0.14.0"
+      ],
+      "scope": "excluded_upstream_requirement",
+      "production_cleared": false
+    },
+    {
+      "name": "qwen-tts",
+      "version": "0.1.1",
+      "license_expression": null,
+      "license_classifiers": [],
+      "requires_python": ">=3.9",
+      "metadata_url": "https://pypi.org/pypi/qwen-tts/0.1.1/json",
+      "metadata_sha256": "93515c7c07ab26c4b82c1d250eddda099cb244a04f4a4274cf9ce5992192f959",
+      "project_urls": {
+        "Homepage": "https://github.com/Qwen/Qwen3-TTS",
+        "Repository": "https://github.com/Qwen/Qwen3-TTS"
+      },
+      "license_field": "Apache-2.0",
+      "long_license_field_sha256": null,
+      "runtime_requirements_without_extras": [
+        "transformers==4.57.3",
+        "accelerate==1.12.0",
+        "gradio",
+        "librosa",
+        "torchaudio",
+        "soundfile",
+        "sox",
+        "onnxruntime",
+        "einops"
+      ],
+      "scope": "qwen_candidate",
+      "production_cleared": false
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "version": "12.4.127",
+      "license_field": "NVIDIA Proprietary Software",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cuda-runtime-cu12/12.4.127/json",
+      "metadata_sha256": "654aff4bc6655e035d973cc320d484e085cd7af8205ac5016a91932652e3a740",
+      "scope": "torch_linux_dependency_policy_conflict_Q49",
+      "production_cleared": false
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "version": "12.4.5.8",
+      "license_field": "NVIDIA Proprietary Software",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cublas-cu12/12.4.5.8/json",
+      "metadata_sha256": "f6ede528be91742346bb448a8dbb8d78a2ba657eaa3580eaf2680b1a32cdd346",
+      "scope": "torch_linux_dependency_policy_conflict_Q49",
+      "production_cleared": false
+    }
+  ]
+}

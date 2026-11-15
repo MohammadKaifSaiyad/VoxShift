@@ -1,0 +1,34 @@
+[{"stream_name":"stdout","time":1.271122024,"data":"{\"stage\": \"gpu_inventory\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":1.473097207,"data":"{\"stage\": \"gpu_inventory\", \"seconds\": 0.201, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":4.427995587,"data":"{\"stage\": \"create_environment\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":4.829272446,"data":"{\"stage\": \"create_environment\", \"seconds\": 0.401, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":4.8293593900000005,"data":"{\"stage\": \"check_python\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":5.030495429,"data":"{\"stage\": \"check_python\", \"seconds\": 0.201, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":5.262307769,"data":"{\"stage\": \"bootstrap_pip\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":7.666149261,"data":"{\"stage\": \"bootstrap_pip\", \"seconds\": 2.404, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":43.040709862,"data":"{\"stage\": \"build_antlr\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":46.244780399,"data":"{\"stage\": \"build_antlr\", \"seconds\": 3.204, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":52.038939456,"data":"{\"stage\": \"install_runtime\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":124.52153564299999,"data":"{\"stage\": \"install_runtime\", \"seconds\": 72.482, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":124.80327058,"data":"{\"stage\": \"build_chatterbox\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":128.408347374,"data":"{\"stage\": \"build_chatterbox\", \"seconds\": 3.605, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":128.40903814,"data":"{\"stage\": \"install_chatterbox\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":130.011399846,"data":"{\"stage\": \"install_chatterbox\", \"seconds\": 1.602, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":130.01156878,"data":"{\"stage\": \"collect_environment\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":151.837212937,"data":"{\"stage\": \"collect_environment\", \"seconds\": 21.825, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":152.09008618,"data":"{\"stage\": \"dependency_audit\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":152.891851864,"data":"{\"stage\": \"dependency_audit\", \"seconds\": 0.802, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":152.892065148,"data":"{\"stage\": \"pip_check\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":154.094724924,"data":"{\"stage\": \"pip_check\", \"seconds\": 1.202, \"exit_code\": 1, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":154.094887439,"data":"{\"stage\": \"model_free_probe\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":177.521956661,"data":"{\"stage\": \"model_free_probe\", \"seconds\": 23.427, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":202.796071861,"data":"{\"stage\": \"nano_inference\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":258.459598186,"data":"{\"stage\": \"nano_inference\", \"seconds\": 55.663, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":259.928606368,"data":"{\"status\": \"completed\", \"error\": null, \"seconds\": 258.537}\n"}
+,{"stream_name":"stderr","time":262.406245446,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":262.406280605,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":262.71698471,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":262.717011073,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":264.36399312,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":266.182777996,"data":"[NbConvertApp] Writing 779041 bytes to __results__.html\n"}
+]

@@ -1,0 +1,47 @@
+{
+  "artifacts": [],
+  "bootstrap_artifacts": [],
+  "cleanup_completed": true,
+  "collector_sha256": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf",
+  "error": "gpu_inventory_failed",
+  "explicit_dependencies": [
+    "setuptools==80.10.2",
+    "numpy==1.26.4",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "librosa==0.11.0",
+    "s3tokenizer==0.3.0",
+    "transformers==5.2.0",
+    "diffusers==0.29.0",
+    "resemble-perth==1.0.1",
+    "conformer==0.3.2",
+    "safetensors==0.5.3",
+    "pyloudnorm==0.2.0",
+    "omegaconf==2.3.1",
+    "soundfile==0.14.0",
+    "psutil==7.2.2",
+    "huggingface-hub==1.33.0"
+  ],
+  "explicit_download_bytes": 0,
+  "inference_run": false,
+  "kind": "voxshift-environment-audit-run",
+  "limitations": [
+    "License declarations/notices require human review; this is not clearance.",
+    "No inference, quality, offline-loader, performance or managed interpreter provenance proof.",
+    "pip resolution and uv-managed Python traffic are not part of the explicit artifact download byte count."
+  ],
+  "policy_sha256": "14250e2c8480c22dbbd0fde908d170b4b4b0f34bff881f282e373d5827a12364",
+  "production_cleared": false,
+  "schema_version": 1,
+  "source_revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+  "stages": [
+    {
+      "exit_code": 12,
+      "seconds": 0.201,
+      "stage": "gpu_inventory"
+    }
+  ],
+  "standalone_model_downloads": false,
+  "status": "failed",
+  "total_seconds": 0.204
+}

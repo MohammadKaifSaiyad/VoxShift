@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "kind": "phase0-tts-candidate-audit-not-a-runtime-lock",
+  "checked_on": "2026-11-01",
+  "scope": "Public source, license text and repository metadata only. No model weights downloaded or executed.",
+  "hash_semantics": {
+    "upstream_lfs_sha256": "Claimed by pinned upstream metadata; not a hash of bytes downloaded during this audit.",
+    "git_blob_sha1": "Git blob identity, not a SHA256; for LFS files this identifies the pointer.",
+    "model_card_sha256": "Computed from the fetched pinned README bytes.",
+    "missing_sha256": "Small non-LFS artifacts still need SHA256 verification on the remote execution host before a production lock."
+  },
+  "sources": {
+    "chatterbox": {
+      "repository": "resemble-ai/chatterbox",
+      "revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+      "reported_version": "0.1.7",
+      "license": "MIT with additional Apache-2.0 source headers; full vendored notice audit pending",
+      "license_url": "https://github.com/resemble-ai/chatterbox/blob/5de7a54aa4e5e2baadb0182dde554908b48b85c2/LICENSE"
+    },
+    "qwen3_tts": {
+      "repository": "QwenLM/Qwen3-TTS",
+      "revision": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "reported_version": "0.1.1",
+      "license": "Apache-2.0; full dependency audit pending",
+      "license_url": "https://github.com/QwenLM/Qwen3-TTS/blob/022e286b98fbec7e1e916cb940cdf532cd9f488e/LICENSE"
+    }
+  },
+  "repositories": {
+    "ResembleAI/chatterbox": {
+      "revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "gated_observed": false,
+      "declared_license": "mit",
+      "metadata_url": "https://huggingface.co/api/models/ResembleAI/chatterbox/revision/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18?blobs=true",
+      "model_card_url": "https://huggingface.co/ResembleAI/chatterbox/blob/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/README.md",
+      "model_card_sha256": "6ac86d5ec7e85a9cf6566a34c6aae60ac1d50a6fceccade4c2aa57cfa6f590b4",
+      "standalone_license_file_present": false,
+      "files": [
+        {
+          "path": "Cangjie5_TC.json",
+          "bytes": 1920163,
+          "git_blob_sha1": "d77891f84ca1db0d6f7058a4ee081d4bb0bfe88e",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "conds.pt",
+          "bytes": 107374,
+          "git_blob_sha1": "e13b43d1ce809473454627428ff413ebfc7e8660",
+          "upstream_lfs_sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+        },
+        {
+          "path": "grapheme_mtl_merged_expanded_v1.json",
+          "bytes": 69989,
+          "git_blob_sha1": "d27fb3f2fd38ca39b7bbfbf83a13b3c617e551df",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "mtl_tokenizer.json",
+          "bytes": 68125,
+          "git_blob_sha1": "54c8910a05341d2131a30256705f4fdb703f8ffa",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "s3gen.pt",
+          "bytes": 1057165844,
+          "git_blob_sha1": "d4ef76740efef1aeb5eb1415214083288cf2cfde",
+          "upstream_lfs_sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3"
+        },
+        {
+          "path": "s3gen.safetensors",
+          "bytes": 1056484620,
+          "git_blob_sha1": "b752a028b2a1c2843b76e0df9582d8d81d10669d",
+          "upstream_lfs_sha256": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "bytes": 1056903694,
+          "git_blob_sha1": "c622050c65325d203922c7aff5aee362f26141c5",
+          "upstream_lfs_sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "s3gen_v3.safetensors",
+          "bytes": 1056381804,
+          "git_blob_sha1": "da4e499e980f32d2cf87615a8b71711dcca1cc68",
+          "upstream_lfs_sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "path": "t3_23lang.safetensors",
+          "bytes": 2143154168,
+          "git_blob_sha1": "b4c4f161254c45b959e6eb154b8352f3810dde5f",
+          "upstream_lfs_sha256": "5b2194350053f9fc01544e614d923f1e5c8cd785ba596acc142d3d1d8614908c"
+        },
+        {
+          "path": "t3_cfg.pt",
+          "bytes": 1064892246,
+          "git_blob_sha1": "bc5e765e1f29c03db68cf31eb09bad8f00c7d0bf",
+          "upstream_lfs_sha256": "0b2dd5439fe7e94f379561419847a45bf2c79d0e8ea751c6bbe947ce337789cc"
+        },
+        {
+          "path": "t3_cfg.safetensors",
+          "bytes": 2129653744,
+          "git_blob_sha1": "2dd9884f4acb611912740cf3d9c8b33711a694ce",
+          "upstream_lfs_sha256": "914cb1696f47527fe8852ca8f1fe1fa63cb34f76f9c715e84e067b744dd0da81"
+        },
+        {
+          "path": "t3_mtl23ls_v2.safetensors",
+          "bytes": 2143989752,
+          "git_blob_sha1": "482ccdb7195ef1a44cafee78c72020bdb89c7e86",
+          "upstream_lfs_sha256": "b1237586127ce98e7800a68e49938eb5092846862aabcb6e17b2fda7889a6c75"
+        },
+        {
+          "path": "t3_mtl23ls_v3.safetensors",
+          "bytes": 2143989928,
+          "git_blob_sha1": "1c209b87ad60fc1d4924b0ae2aee5c830c2a4a91",
+          "upstream_lfs_sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 25470,
+          "git_blob_sha1": "abd07c710243ba89bf1b21780e7c37ddde92334e",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "ve.pt",
+          "bytes": 5698626,
+          "git_blob_sha1": "adae22451d455ceb0592efc42464cadb21978b2a",
+          "upstream_lfs_sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+        },
+        {
+          "path": "ve.safetensors",
+          "bytes": 5695784,
+          "git_blob_sha1": "0713f1587e627f23d93121e154a7de490d549dfb",
+          "upstream_lfs_sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+        }
+      ]
+    },
+    "ResembleAI/chatterbox-turbo": {
+      "revision": "749d1c1a46eb10492095d68fbcf55691ccf137cd",
+      "gated_observed": false,
+      "declared_license": "mit",
+      "metadata_url": "https://huggingface.co/api/models/ResembleAI/chatterbox-turbo/revision/749d1c1a46eb10492095d68fbcf55691ccf137cd?blobs=true",
+      "model_card_url": "https://huggingface.co/ResembleAI/chatterbox-turbo/blob/749d1c1a46eb10492095d68fbcf55691ccf137cd/README.md",
+      "model_card_sha256": "d007d8c2ed2093530d95eee9d623f8977c321f6f361c19dafa07c000375808d7",
+      "standalone_license_file_present": false,
+      "files": [
+        {
+          "path": "added_tokens.json",
+          "bytes": 418,
+          "git_blob_sha1": "fd85325cdfafc690469b6f0e8aeb5cf4649c1450",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "conds.pt",
+          "bytes": 169454,
+          "git_blob_sha1": "a7f5dfc71c3a2cb450ef4fbda5a0a52c8d6102fe",
+          "upstream_lfs_sha256": "b1852099306fd6a7814eb9d0bd10186caba7249596cc23868f78a0eefbfa5033"
+        },
+        {
+          "path": "merges.txt",
+          "bytes": 456318,
+          "git_blob_sha1": "226b0752cac7789c48f0cb3ec53eda48b7be36cc",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "s3gen.safetensors",
+          "bytes": 1056484620,
+          "git_blob_sha1": "b752a028b2a1c2843b76e0df9582d8d81d10669d",
+          "upstream_lfs_sha256": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e"
+        },
+        {
+          "path": "s3gen_meanflow.safetensors",
+          "bytes": 1064875036,
+          "git_blob_sha1": "f6cfa2a96f3ac1f6c65f371c42b856c16409fe12",
+          "upstream_lfs_sha256": "d65cb687a2ed581ee6cc297e919ffefa63386944f42364ae13b78a594945514f"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 470,
+          "git_blob_sha1": "b2d2dbc845800c78fe98656af927d831ab4ff7b7",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "t3_turbo_v1.safetensors",
+          "bytes": 1915480052,
+          "git_blob_sha1": "d25802c72273ca6e1f776a85b7cd7b042e1c3247",
+          "upstream_lfs_sha256": "fcf1f8c1d651bb7e3acd69ee5be269b4ac10c02980b7708213d598bc9f7cdf87"
+        },
+        {
+          "path": "t3_turbo_v1.yaml",
+          "bytes": 8457,
+          "git_blob_sha1": "ff62b05c534a082aa5c5399c98986b8450205cc8",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 3878,
+          "git_blob_sha1": "58bc759ea7dab3dd5442f0500e493f170eeba67f",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "ve.safetensors",
+          "bytes": 5695784,
+          "git_blob_sha1": "0713f1587e627f23d93121e154a7de490d549dfb",
+          "upstream_lfs_sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 999186,
+          "git_blob_sha1": "a15dd0028acd1dd2c1c2394c80e1de8f3f12a0e4",
+          "upstream_lfs_sha256": null
+        }
+      ]
+    },
+    "ResembleAI/chatterbox-nano": {
+      "revision": "71ccd1d0081b430592cea481f4307e764e07bc64",
+      "gated_observed": false,
+      "declared_license": "mit",
+      "metadata_url": "https://huggingface.co/api/models/ResembleAI/chatterbox-nano/revision/71ccd1d0081b430592cea481f4307e764e07bc64?blobs=true",
+      "model_card_url": "https://huggingface.co/ResembleAI/chatterbox-nano/blob/71ccd1d0081b430592cea481f4307e764e07bc64/README.md",
+      "model_card_sha256": "5956fccde9b5438b42e66a59a0a06a7ea1daf22d781ad87bc20ff7ac340562bc",
+      "standalone_license_file_present": false,
+      "files": [
+        {
+          "path": "added_tokens.json",
+          "bytes": 418,
+          "git_blob_sha1": "fd85325cdfafc690469b6f0e8aeb5cf4649c1450",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "conds.pt",
+          "bytes": 169454,
+          "git_blob_sha1": "a7f5dfc71c3a2cb450ef4fbda5a0a52c8d6102fe",
+          "upstream_lfs_sha256": "b1852099306fd6a7814eb9d0bd10186caba7249596cc23868f78a0eefbfa5033"
+        },
+        {
+          "path": "merges.txt",
+          "bytes": 456318,
+          "git_blob_sha1": "226b0752cac7789c48f0cb3ec53eda48b7be36cc",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "s3gen.safetensors",
+          "bytes": 1056484620,
+          "git_blob_sha1": "b752a028b2a1c2843b76e0df9582d8d81d10669d",
+          "upstream_lfs_sha256": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e"
+        },
+        {
+          "path": "s3gen_meanflow.safetensors",
+          "bytes": 1064875036,
+          "git_blob_sha1": "f6cfa2a96f3ac1f6c65f371c42b856c16409fe12",
+          "upstream_lfs_sha256": "d65cb687a2ed581ee6cc297e919ffefa63386944f42364ae13b78a594945514f"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 470,
+          "git_blob_sha1": "b2d2dbc845800c78fe98656af927d831ab4ff7b7",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "t3_nano_v1.safetensors",
+          "bytes": 869899204,
+          "git_blob_sha1": "0aa6bda24f6d331c100686e506d6a640fb5d5fdc",
+          "upstream_lfs_sha256": "72b110185087d945dbdf54dee4e333848e1811bdd5fd6cb16ceb8da50006f0c9"
+        },
+        {
+          "path": "t3_nano_v1.yaml",
+          "bytes": 8488,
+          "git_blob_sha1": "1a1c3c937c231ee4090fe8624d5e8c09a9cc14c1",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 3878,
+          "git_blob_sha1": "58bc759ea7dab3dd5442f0500e493f170eeba67f",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "ve.safetensors",
+          "bytes": 5695784,
+          "git_blob_sha1": "0713f1587e627f23d93121e154a7de490d549dfb",
+          "upstream_lfs_sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 999186,
+          "git_blob_sha1": "a15dd0028acd1dd2c1c2394c80e1de8f3f12a0e4",
+          "upstream_lfs_sha256": null
+        }
+      ]
+    },
+    "Qwen/Qwen3-TTS-12Hz-0.6B-Base": {
+      "revision": "5d83992436eae1d760afd27aff78a71d676296fc",
+      "gated_observed": false,
+      "declared_license": "apache-2.0",
+      "metadata_url": "https://huggingface.co/api/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base/revision/5d83992436eae1d760afd27aff78a71d676296fc?blobs=true",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/blob/5d83992436eae1d760afd27aff78a71d676296fc/README.md",
+      "model_card_sha256": "181187b6057906bd960bc7f938d0b7a16652509776a0d52c4885b4ae5ccda0ea",
+      "standalone_license_file_present": false,
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 4494,
+          "git_blob_sha1": "4e923f500f5c3eeb78d44072e7049b28817c2e04",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "generation_config.json",
+          "bytes": 245,
+          "git_blob_sha1": "1872b16d4535564abf2db5d6debe6cddd82b7f2e",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "merges.txt",
+          "bytes": 1671839,
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 1829344272,
+          "git_blob_sha1": "401a365c4572f09f44d48bb336fdbf94cd1e3ad2",
+          "upstream_lfs_sha256": "180b3b10eb1c9f1b4db7806d5475bae3071c0243c299d49926bab1da3b6946f6"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "bytes": 127,
+          "git_blob_sha1": "0525dd953bb9241912f7147666f0d535165d5d4f",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "bytes": 2336,
+          "git_blob_sha1": "06cc8dc4c5ec8a1929086b71b98c313020d9268b",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "speech_tokenizer/configuration.json",
+          "bytes": 76,
+          "git_blob_sha1": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "bytes": 682293092,
+          "git_blob_sha1": "026d66bfb5d730dcfd56450c5e9e51b3ef4e0712",
+          "upstream_lfs_sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "bytes": 234,
+          "git_blob_sha1": "ba40914f4f49ab98a8ca545d4892ef7291a39592",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 7344,
+          "git_blob_sha1": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 2776833,
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "upstream_lfs_sha256": null
+        }
+      ]
+    },
+    "Qwen/Qwen3-TTS-12Hz-1.7B-Base": {
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "gated_observed": false,
+      "declared_license": "apache-2.0",
+      "metadata_url": "https://huggingface.co/api/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base/revision/fd4b254389122332181a7c3db7f27e918eec64e3?blobs=true",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/blob/fd4b254389122332181a7c3db7f27e918eec64e3/README.md",
+      "model_card_sha256": "621b7e88f1867bc03d817176fc1f7f55f4b5a70654b2a07fdcda1e169efb024b",
+      "standalone_license_file_present": false,
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 4494,
+          "git_blob_sha1": "81b57e8e790c07e8fa7f82d8bdfd7574d485c396",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "generation_config.json",
+          "bytes": 245,
+          "git_blob_sha1": "1872b16d4535564abf2db5d6debe6cddd82b7f2e",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "merges.txt",
+          "bytes": 1671839,
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 3857413744,
+          "git_blob_sha1": "ddd8a08fb25fddc128a33dd3f7352c778acce927",
+          "upstream_lfs_sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "bytes": 127,
+          "git_blob_sha1": "0525dd953bb9241912f7147666f0d535165d5d4f",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "bytes": 2336,
+          "git_blob_sha1": "06cc8dc4c5ec8a1929086b71b98c313020d9268b",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "speech_tokenizer/configuration.json",
+          "bytes": 76,
+          "git_blob_sha1": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "bytes": 682293092,
+          "git_blob_sha1": "026d66bfb5d730dcfd56450c5e9e51b3ef4e0712",
+          "upstream_lfs_sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "bytes": 234,
+          "git_blob_sha1": "ba40914f4f49ab98a8ca545d4892ef7291a39592",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 7344,
+          "git_blob_sha1": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 2776833,
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "upstream_lfs_sha256": null
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "id": "chatterbox_mtl_v3",
+      "repository": "ResembleAI/chatterbox",
+      "source_id": "chatterbox",
+      "loader": "ChatterboxMultilingualTTS.from_local(path, device, t3_model=\"v3\")",
+      "enabled": false,
+      "production_cleared": false,
+      "files_for_candidate": [
+        "ve.pt",
+        "t3_mtl23ls_v3.safetensors",
+        "s3gen.pt",
+        "grapheme_mtl_merged_expanded_v1.json",
+        "conds.pt",
+        "Cangjie5_TC.json"
+      ],
+      "candidate_bytes": 3208951924,
+      "notes": [
+        "Explicit V3 selector required; omitted selector loads V2.",
+        "Pinned loader uses s3gen.pt, not the separately published s3gen_v3 files.",
+        "Cangjie file is listed conservatively; its loader still attempts an unpinned Hub lookup even for tr/en. Needs tested local-only handling."
+      ]
+    },
+    {
+      "id": "chatterbox_english",
+      "repository": "ResembleAI/chatterbox",
+      "source_id": "chatterbox",
+      "loader": "ChatterboxTTS.from_local(path, device)",
+      "enabled": false,
+      "production_cleared": false,
+      "files_for_candidate": [
+        "ve.safetensors",
+        "t3_cfg.safetensors",
+        "s3gen.safetensors",
+        "tokenizer.json",
+        "conds.pt"
+      ],
+      "candidate_bytes": 3191966992,
+      "notes": [
+        "English output candidate; no new inference or quality evidence in this audit."
+      ]
+    },
+    {
+      "id": "chatterbox_turbo",
+      "repository": "ResembleAI/chatterbox-turbo",
+      "source_id": "chatterbox",
+      "loader": "ChatterboxTurboTTS.from_local(path, device, nano=False)",
+      "enabled": false,
+      "production_cleared": false,
+      "files_for_candidate": [
+        "t3_turbo_v1.safetensors",
+        "ve.safetensors",
+        "s3gen_meanflow.safetensors",
+        "conds.pt",
+        "added_tokens.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
+      "candidate_bytes": 2987680596,
+      "notes": [
+        "English output; CFG, min_p and exaggeration are ignored.",
+        "Unused s3gen.safetensors is excluded from this candidate file set.",
+        "Built-in conds.pt is an experiment fixture, not clearance of a redistributable actor voice bank."
+      ]
+    },
+    {
+      "id": "chatterbox_nano",
+      "repository": "ResembleAI/chatterbox-nano",
+      "source_id": "chatterbox",
+      "loader": "ChatterboxTurboTTS.from_local(path, device, nano=True)",
+      "enabled": false,
+      "production_cleared": false,
+      "files_for_candidate": [
+        "t3_nano_v1.safetensors",
+        "ve.safetensors",
+        "s3gen_meanflow.safetensors",
+        "conds.pt",
+        "added_tokens.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
+      "candidate_bytes": 1942099748,
+      "notes": [
+        "English output; CFG, min_p and exaggeration are ignored.",
+        "Unused s3gen.safetensors is excluded from this candidate file set.",
+        "Built-in conds.pt is an experiment fixture, not clearance of a redistributable actor voice bank."
+      ]
+    },
+    {
+      "id": "qwen3_tts_0_6b_base",
+      "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "source_id": "qwen3_tts",
+      "loader": "Qwen3TTSModel.from_pretrained(pinned_local_directory, ...)",
+      "enabled": false,
+      "production_cleared": false,
+      "files_for_candidate": [
+        "config.json",
+        "generation_config.json",
+        "merges.txt",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "speech_tokenizer/config.json",
+        "speech_tokenizer/configuration.json",
+        "speech_tokenizer/model.safetensors",
+        "speech_tokenizer/preprocessor_config.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
+      "candidate_bytes": 2516100892,
+      "notes": [
+        "Base is the reference-cloning variant; CustomVoice and VoiceDesign are not substitutes.",
+        "Contains speech tokenizer weights; no separate tokenizer repository download needed for this path.",
+        "No Turkish output documented; Turkish-reference to English quality unverified.",
+        "Offline loader, minimal dependencies, T4 settings and watermark integration remain unqualified."
+      ]
+    },
+    {
+      "id": "qwen3_tts_1_7b_base",
+      "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "source_id": "qwen3_tts",
+      "loader": "Qwen3TTSModel.from_pretrained(pinned_local_directory, ...)",
+      "enabled": false,
+      "production_cleared": false,
+      "files_for_candidate": [
+        "config.json",
+        "generation_config.json",
+        "merges.txt",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "speech_tokenizer/config.json",
+        "speech_tokenizer/configuration.json",
+        "speech_tokenizer/model.safetensors",
+        "speech_tokenizer/preprocessor_config.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ],
+      "candidate_bytes": 4544170364,
+      "notes": [
+        "Base is the reference-cloning variant; CustomVoice and VoiceDesign are not substitutes.",
+        "Contains speech tokenizer weights; no separate tokenizer repository download needed for this path.",
+        "No Turkish output documented; Turkish-reference to English quality unverified.",
+        "Offline loader, minimal dependencies, T4 settings and watermark integration remain unqualified."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "notebook_version": 1,
+  "result": "failed_before_downloads",
+  "error": "gpu_inventory_failed",
+  "remote_source_and_privacy_verified": true,
+  "returned_identity_verified": true,
+  "runtime_clearance": false,
+  "downloaded_package_bytes": 0,
+  "scratch_cleanup_reported": true,
+  "files": {
+    "launcher.json": {
+      "bytes": 493,
+      "sha256": "61501ef2fe3942c30e4037c8e267ed9cdfc1e9b91a57fea943457c7cef7d4d1e"
+    },
+    "run.json": {
+      "bytes": 1455,
+      "sha256": "2c091a75150ea9ae3506fb661842425713a8da40b71c3ffc0608f5b7390bba4f"
+    }
+  }
+}

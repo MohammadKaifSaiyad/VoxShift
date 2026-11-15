@@ -1,0 +1,108 @@
+{
+  "mode": "resume",
+  "status": "verified",
+  "checkpoint_sha256": "ca390a3bb01c9fb9b6ff9f121077bfebaa995694312cfaaaedc6fe9aafde8f3b",
+  "job_hash": "b5df48ad02d50ab0924c763d4b6cc2c5d26d746a11a1f4d507e01eb7b36a13e9",
+  "clip_count": 12,
+  "new_audio_s": 18.2,
+  "new_generation_s": 5.12524436999999,
+  "new_rtf": 0.28160683351648297,
+  "total_audio_s": 34.16,
+  "setup_s": 70.415640257,
+  "elapsed_s": 117.415673483,
+  "load_s": 7.238369526000014,
+  "cuda_peak_bytes": 1980051968,
+  "gpu": "Tesla T4",
+  "reused_ids": [
+    "line_000",
+    "line_001",
+    "line_002",
+    "line_003",
+    "line_004",
+    "line_005"
+  ],
+  "generated_ids": [
+    "line_006",
+    "line_007",
+    "line_008",
+    "line_009",
+    "line_010",
+    "line_011"
+  ],
+  "clips": [
+    {
+      "id": "line_000",
+      "sha256": "452bc46be53ec8a575816ce64c4f3eee103a012036e2263b101c2aee3b8209d1",
+      "audio_s": 2.64,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_001",
+      "sha256": "d7d384dbb22d74aa5001e51187ae46d5c82a6c17696f76b515b137a920e6b0a8",
+      "audio_s": 2.36,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_002",
+      "sha256": "a8918aab2bb898c4acf62d067b910ec2482a36a5a6187f604e180e0588e26998",
+      "audio_s": 1.96,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_003",
+      "sha256": "8561b2b4171c0f2f802ab2148091cf892acf9d291c188704db653fee244d63c0",
+      "audio_s": 2.84,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_004",
+      "sha256": "29932bdb189df68de0034e2cce33607ad23cf037c5d2de0a6a0611cf729c94e3",
+      "audio_s": 3.2,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_005",
+      "sha256": "ec67c5e86678db5ddb761e1ccb4a031e3962606d0430c69c7ba211332aeb942f",
+      "audio_s": 2.96,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_006",
+      "sha256": "0017db22e9bd5115e9237c8b2858d744011e8bce056880b3bee50f9aaaa9d30b",
+      "audio_s": 2.84,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_007",
+      "sha256": "71a627d3f741f1389732df01d3118b4bf31728a1eb31b2ecd7fa87ee18fe3d4b",
+      "audio_s": 3.32,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_008",
+      "sha256": "c42697e479cf0422898e690235cc501da1ea2e6a75eb52162bca235cd3d866eb",
+      "audio_s": 3.24,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_009",
+      "sha256": "34b7c29ffc6d2ef966c4e3357e5ddbc9b54e8c2badc8f7d1f6323707443ecf1d",
+      "audio_s": 2.76,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_010",
+      "sha256": "689e3205925a2330e6ac39b3a21f45ce812d927c9182be93b99a07266f44be1c",
+      "audio_s": 3.16,
+      "watermark_score": 1.0
+    },
+    {
+      "id": "line_011",
+      "sha256": "0a6836124d972c2db4620d952bd11032c49c6b72da84f0865a80dd6b5d97631e",
+      "audio_s": 2.88,
+      "watermark_score": 1.0
+    }
+  ],
+  "privacy_source_and_model_checks": "passed",
+  "previous_rows_unchanged": true
+}

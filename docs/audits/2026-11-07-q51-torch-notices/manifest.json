@@ -1,0 +1,59 @@
+{
+  "checked_on": "2026-11-07",
+  "torch_source_commit": "1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340",
+  "gcc_source_commit": "2da13f5a051c8a28a85311fea990355b4797c179",
+  "scope_approved": false,
+  "sources": [
+    {
+      "id": "nightly",
+      "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/.github/workflows/generated-linux-binary-manywheel-nightly.yml",
+      "filename": null,
+      "bytes": 169720,
+      "sha256": "24e293d256acf45b66eb82a741fc123b5ad7d4eea3ff50f4d5e5b7222cdf471d"
+    },
+    {
+      "id": "cuda",
+      "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/.ci/manywheel/build_cuda.sh",
+      "filename": null,
+      "bytes": 11311,
+      "sha256": "a092e276fcf426e06d719beb500f0c503b8d7a73906d842f937f04ba7c017008"
+    },
+    {
+      "id": "common",
+      "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/.ci/manywheel/build_common.sh",
+      "filename": null,
+      "bytes": 17209,
+      "sha256": "be2071efbd722597cc3c0abbd07846f841cc3d5b6a3251124c21af5611ad4d1a"
+    },
+    {
+      "id": "dockerfile",
+      "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/.ci/docker/manywheel/Dockerfile",
+      "filename": null,
+      "bytes": 8972,
+      "sha256": "71ef84caef1b20c384da7e96149ea17c66e531b2311430f324b8f26500ac213f"
+    },
+    {
+      "id": "pinned-COPYING.RUNTIME",
+      "url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/COPYING.RUNTIME",
+      "filename": "COPYING.RUNTIME.txt",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "id": "pinned-COPYING3",
+      "url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/COPYING3",
+      "filename": "COPYING3.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "id": "pinned-libgomp/libgomp.h",
+      "url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/libgomp/libgomp.h",
+      "filename": "libgomp-source-notice.txt",
+      "bytes": 1094,
+      "sha256": "f9eb0be732b0f5d4fc1055296cad42397bb3206e14471b13237245006e692080",
+      "full_source_sha256": "38672edb01af2f05001f88ef6eff3f1d086a1ec6afb5ab58a96c0469fc7508b5",
+      "method": "First complete copyright/license comment extracted from pinned libgomp.h; not a binary notice recovered from the RPM."
+    }
+  ]
+}

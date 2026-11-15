@@ -1,0 +1,32 @@
+{
+  "checked_on": "2026-11-10",
+  "uv_tag": "0.12.10",
+  "uv_commit": "3c979abda4530fe9bf3d92e9bcf5c5575e3b3126",
+  "metadata_entry": {
+    "name": "cpython",
+    "arch": {
+      "family": "x86_64",
+      "variant": null
+    },
+    "os": "linux",
+    "libc": "gnu",
+    "major": 3,
+    "minor": 11,
+    "patch": 16,
+    "prerelease": "",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260901/cpython-3.11.16%2B20260901-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "64427febea27864d136db46c8efe968eb6fa5ca2813ce1dca4bb95aec31cb2e4",
+    "variant": null,
+    "build": "20260901"
+  },
+  "release_tag": "20260901",
+  "release_id": 380696527,
+  "asset": {
+    "id": 539915682,
+    "name": "cpython-3.11.16+20260901-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "bytes": 30778779,
+    "digest": "sha256:64427febea27864d136db46c8efe968eb6fa5ca2813ce1dca4bb95aec31cb2e4",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260901/cpython-3.11.16%2B20260901-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+  },
+  "no_binary_downloaded_to_mac": true
+}

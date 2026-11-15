@@ -1,0 +1,97 @@
+{
+  "kind": "rpm-header-only-provenance-evidence",
+  "checked_on": "2026-11-07",
+  "url": "https://vault.centos.org/7.9.2009/os/x86_64/Packages/libgomp-4.8.5-44.el7.x86_64.rpm",
+  "package_name": "libgomp",
+  "version": "4.8.5",
+  "release": "44.el7",
+  "license": "GPLv3+ and GPLv3+ with exceptions and GPLv2+ with exceptions and LGPLv2+ and BSD",
+  "source_rpm": "gcc-4.8.5-44.el7.src.rpm",
+  "file_digest_algorithm": [
+    8
+  ],
+  "files": [
+    {
+      "path": "/usr/lib64/libgomp.so.1",
+      "digest": ""
+    },
+    {
+      "path": "/usr/lib64/libgomp.so.1.0.0",
+      "digest": "a34b323345bf3adaaf328c7b59be88cd8b197718c318847ed4be7e7b473747d0"
+    },
+    {
+      "path": "/usr/share/doc/libgomp-4.8.5",
+      "digest": ""
+    },
+    {
+      "path": "/usr/share/doc/libgomp-4.8.5/ChangeLog.bz2",
+      "digest": "a0b61f4e014131680a85d16da7fd44539f4f679ae394ff2f87bfb374bc3f9250"
+    },
+    {
+      "path": "/usr/share/doc/libgomp-4.8.5/ChangeLog.graphite.bz2",
+      "digest": "d5809c6fc2e0e6c0b88e820f70ded3daa84aa99361eb5db8924dbd02caa9d5ff"
+    },
+    {
+      "path": "/usr/share/info/libgomp.info.gz",
+      "digest": "0c66b7472acaafd76952b725195e75c06e695673b717f5e4047e998eafd6d42f"
+    }
+  ],
+  "byte_ranges": [
+    {
+      "offset": 0,
+      "bytes": 96,
+      "sha256": "6659e4e13c4f5782a922d62724394b0791962e01ab30834f95cfe3b616602bb2"
+    },
+    {
+      "offset": 96,
+      "bytes": 16,
+      "sha256": "50ecba89a4401ba4f9a7adb7a61bb95b073bb8cfb63a198d5c6f68cb82c086e7"
+    },
+    {
+      "offset": 112,
+      "bytes": 1268,
+      "sha256": "997c85a0d427dc136812fe3260b25b88c2f42da729f78356d9faf9ff4b34e164"
+    },
+    {
+      "offset": 1384,
+      "bytes": 16,
+      "sha256": "62ee1ba7f87f4b7790455d4c93bb42922c5c01a1ef7605c96f1606e86dcee718"
+    },
+    {
+      "offset": 1400,
+      "bytes": 45188,
+      "sha256": "12e6370c50a7c417372a3b6b42ab59fd7cc34231617b3d6e612c77e5d1124571"
+    }
+  ],
+  "total_header_bytes": 46584,
+  "payload_offset": 46588,
+  "payload_downloaded": false,
+  "full_rpm_hash_verified": false,
+  "rpm_signature_verified": false,
+  "repository_metadata": {
+    "repo_url": "https://vault.centos.org/7.9.2009/os/x86_64/",
+    "repomd_sha256": "8b45b07b03813d3248c4fe4f407c4d9e4ebe91ca63591cc9e13243ec719c69e8",
+    "primary_url": "https://vault.centos.org/7.9.2009/os/x86_64/repodata/2b479c0f3efa73f75b7fb76c82687744275fff78e4a138b5b3efba95f91e099e-primary.xml.gz",
+    "primary_compressed_bytes": 2994847,
+    "primary_uncompressed_bytes": 28033731,
+    "primary_publisher_checksum_verified": true,
+    "primary_checksum_algorithm": "sha256",
+    "primary_checksum": "2b479c0f3efa73f75b7fb76c82687744275fff78e4a138b5b3efba95f91e099e",
+    "packages": [
+      {
+        "name": "libgomp",
+        "arch": "x86_64",
+        "version": {
+          "epoch": "0",
+          "ver": "4.8.5",
+          "rel": "44.el7"
+        },
+        "location": "Packages/libgomp-4.8.5-44.el7.x86_64.rpm",
+        "checksum_algorithm": "sha256",
+        "checksum": "ff6bf383a58e6a53b3ad221d5a41bb71ce18345c17b38ff05775b11df298b76c",
+        "bytes": 162384
+      }
+    ],
+    "limits": "Repository metadata only; not an RPM payload download or GPG signature verification."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/resemble-ai/chatterbox",
+  "revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa",
+      "bytes": 1067
+    },
+    "tokenizer.py.txt": {
+      "upstream_path": "src/chatterbox/models/tokenizers/tokenizer.py",
+      "sha256": "e169f02f14b008e8e7a4f29df66ecafaa29972ff4a38724b51545b8563861889",
+      "bytes": 10202
+    },
+    "mtl_tts.py.txt": {
+      "upstream_path": "src/chatterbox/mtl_tts.py",
+      "sha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+      "bytes": 11721
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# VoxShift project configuration. Loaded for trusted projects.
+# https://learn.chatgpt.com/docs/config-file/config-reference
+# Use current upstream documentation for model revisions and license research.
+web_search = "live"
+
+# Model, reasoning effort, approvals, sandbox, credentials, and MCP connections
+# intentionally inherit the user's or managed environment's settings.

@@ -1,0 +1,18 @@
+{
+  "notebook": "mohammadkaifsaiyad/voxshift-batch-start",
+  "version": 1,
+  "is_private": true,
+  "kernel_sources": [],
+  "dataset_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "uploaded_source_verified": true,
+  "source_sha256": "33b33f1240eb1335e807f0728346c4fa6453d133d4ecf4e3969493226b8f28f7",
+  "modules": {
+    "smoke.py": "5c4412da989c34d2ae8c2ce054f16208bf7b33c6ab2c94ac04308750a72b367e",
+    "batch_protocol.py": "e38e2e7828ebe9557c8f30f5eb930a1ddc0f577567eec8129e2440544a485579",
+    "run_batch.py": "f1482d391845425dbdcefae50157397ed143e1f532ac737a5ae6c8a7b7adcdb0"
+  },
+  "timeout_seconds": 1200,
+  "accelerator_requested": "NvidiaTeslaT4"
+}

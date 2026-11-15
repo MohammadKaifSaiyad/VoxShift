@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "voxshift-eager-trial-launcher",
+  "decision": "D-95",
+  "modules": {
+    "worker.py": "708dba3ddd3c88358b4ff7a32313d87b64ad07879a17138cf52c0a3f7778f0d2",
+    "supplemental-notices.json": "a0319e16953da8173bbe334313dec5ebdd03c824ec609b1e262fb2f4a35e4cae",
+    "interpreter.json": "466b4ba852023f97885403a694c580c9e49c853943c531b4586003810c482b40",
+    "source-manifest.json": "e6c1cfc9e3bdb205f3f8b3fa178ceab7add594eb35d1f713408e3edb7d546cd2",
+    "run_trial.py": "5544b108e022a29b08b94b8e20c3810d0a638d4155829251f225d5a71adc045f",
+    "profile.json": "b2d4ffdd0cecff1df339c2d25c60370f080ec082b5faee6a9e861f0f9b7b496d",
+    "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf"
+  },
+  "source_sha256": "27e2e639b95cce707ef24cba89e1578b44730f12ba2a0458cfb52a318f518615",
+  "returncode": 0,
+  "source_scratch_removed": true
+}

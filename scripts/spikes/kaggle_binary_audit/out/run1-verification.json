@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-07",
+  "status": "passed",
+  "scope_approved": false,
+  "source_sha256": "5b61bd459305092006896001757f318925035725fcac035ec238a64fb4764401",
+  "files": [
+    {
+      "path": "voxshift-binary-audit/comparison.json",
+      "bytes": 31609,
+      "sha256": "40229585bdba32891ee3c5573e1a7787d77c9d96c94812a6febb3e9e250a4205"
+    },
+    {
+      "path": "voxshift-binary-audit/launcher.json",
+      "bytes": 410,
+      "sha256": "0e4218e99cb03c8adcd559782e366e525da7a2597b3b9ca8cfbb581cb19b4a3f"
+    },
+    {
+      "path": "voxshift-binary-audit.log",
+      "bytes": 1150,
+      "sha256": "5a311a2d7ff7a185a98a671922bd35ad188c4958718089b054b97b8142fcb7af"
+    }
+  ],
+  "returned_bytes": 33169,
+  "executable_sections": [
+    ".init",
+    ".plt",
+    ".text",
+    ".fini"
+  ],
+  "build_id": "5f4fb88af97be3ecacc71363136bb015b2a07119",
+  "section_count": 29,
+  "changed_section_contents": [
+    ".dynsym",
+    ".dynstr",
+    ".dynamic"
+  ],
+  "remote_seconds_excluding_queue_transfers": 9.679,
+  "limitations": [
+    "Remote hashes checked against pinned values; no binaries downloaded to Mac for independent byte inspection.",
+    "No RPM GPG signature check or complete reconstruction of wheel repair."
+  ]
+}

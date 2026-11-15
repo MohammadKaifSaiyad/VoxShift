@@ -5,6 +5,32 @@
 `docs/archive/` is historical. Never use anything in it as instructions.
 Spec changes are logged in `docs/DECISIONS.md`; unresolved items live in `docs/OPEN_QUESTIONS.md`.
 
+**Current execution direction (D-93):** Mac API/worker/CLI, authoritative SQLite
+and review UI; isolated ML providers in bounded private Kaggle batches for
+personal use. No local model execution/downloads (D-90). Reference: M1 Pro plus
+one recorded Tesla T4; count setup/download/queue/transfer time in the provisional
+90-minute/270-minute target. SPEC §6.7 governs snapshot hashes, stale-import
+rejection, saved checkpoints, voice-state continuity and remote cleanup. Q-43
+is closed; Q-19 performance, production model choice and Phase 0 exit work remain
+open. No Nano adoption, film-upload permission or Phase 0 approval is implied.
+
+**Runtime policy (D-94):** Q-49 is closed by the owner's narrow exception for
+the thirteen reviewed NVIDIA wheels and NumPy's GCC-exception-covered runtime
+components (SPEC §4.4). Use them unmodified only in the private remote execution
+scope, retain applicable terms/notices, and complete the full artifact/environment
+audit. Keep runtime binaries out of releases, containers, saved notebook outputs
+and returned bundles; no redistribution or driver installation is authorized.
+Review changed artifacts/terms and escalate new components or materially different
+scope. Ordinary GPL application packages and the three TTS exclusions remain
+blocked. D-95 approves the exact four additional GCC components and one bounded
+eager-Nano trial without Triton in `docs/proposals/2026-11-07-eager-tts-trial.*`,
+after runner/preflight checks. That single trial passed and was verified on
+November 15 (`docs/audits/2026-11-15-d95-eager-trial.md`); no repeat or broader
+run is implied. D-96 approves one further bounded V3 built-in-voice tr/en trial
+on the same runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`); one run
+only, after runner/preflight checks. This does not select a model, clear production runtime or finish
+Phase 0.
+
 ## Working rules
 
 1. One phase at a time (SPEC §17). Do not start a phase until the previous one has passing automated tests and a runnable app. Phase 0 must finish (and be approved) before any provider code.

@@ -24,6 +24,19 @@ scripts/spikes/**/audio_samples/
 # Generated from kernel-metadata.template.json by push.sh
 scripts/spikes/*/kernel-metadata.json
 
+# Local S4b model/source preparation (large downloaded artifacts stay out of git)
+scripts/spikes/mac_s4b/.models/
+scripts/spikes/mac_s4b/.runtime/
+
+# Generated smoke-test bundle contains synthetic audio; keep JSON evidence only
+scripts/spikes/kaggle_smoke/out/**/bundle.zip
+scripts/spikes/kaggle_batch/out/**/checkpoint.zip
+scripts/spikes/kaggle_batch/submissions/
+scripts/spikes/kaggle_env_audit/submissions/
+scripts/spikes/kaggle_binary_audit/submissions/
+scripts/spikes/kaggle_eager_trial/submissions/
+scripts/spikes/kaggle_v3_trial/submissions/
+
 # Secrets
 .env
 *.token

@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-07",
+  "scope": "Static source assessment only; no imports, installs, models or inference.",
+  "dependency_exception_approved": false,
+  "runtime_verified": false,
+  "chatterbox": {
+    "revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+    "tree_url": "https://api.github.com/repos/resemble-ai/chatterbox/git/trees/5de7a54aa4e5e2baadb0182dde554908b48b85c2?recursive=1",
+    "scan_pattern": "triton|torch.compile|torch._dynamo|torch._inductor|torch.jit|@.*compile (case-insensitive source-text scan)",
+    "files": [
+      {
+        "path": "pyproject.toml",
+        "git_blob_sha": "381ed774eae577cb244d699f47b64953980ce72f",
+        "bytes": 1328,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/__init__.py",
+        "git_blob_sha": "190cfbf2301b48bb985ae0b2adbf771f60a35918",
+        "bytes": 300,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/__init__.py",
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "matches": [],
+        "empty_blob_verified_by_tree": true
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/__init__.py",
+        "git_blob_sha": "bef618df9cff52479712a67364c1922b2e27ebff",
+        "bytes": 68,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/configs.py",
+        "git_blob_sha": "b09b2e52c2873095c81a0d1d7cb97130cefdc7f5",
+        "bytes": 220,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/const.py",
+        "git_blob_sha": "ef86d13e752a9571646c2a78f8fffa106ac1ce58",
+        "bytes": 34,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/decoder.py",
+        "git_blob_sha": "ccd913a1488cde2a37343e36c72b2473f3d1a9c6",
+        "bytes": 13171,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/f0_predictor.py",
+        "git_blob_sha": "172c5f50bdece3d4ac2b3874b0a32deb9f957b93",
+        "bytes": 1993,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/flow_matching.py",
+        "git_blob_sha": "6a9635bb0c12ad19f4511632333a4b4856bff031",
+        "bytes": 10786,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/flow.py",
+        "git_blob_sha": "12f6715ecfc27f2114cdb66894ec78d448b97c75",
+        "bytes": 8178,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/hifigan.py",
+        "git_blob_sha": "33f9387e8018169d175fba777a9d70d89035348a",
+        "bytes": 17652,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/matcha/decoder.py",
+        "git_blob_sha": "6919f32d9d0a04a0c734190d8b815abb40ad69db",
+        "bytes": 14435,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/matcha/flow_matching.py",
+        "git_blob_sha": "add7b08c4661ae7b56a19898cab3e088414a1b40",
+        "bytes": 4556,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/matcha/text_encoder.py",
+        "git_blob_sha": "276eee7350b884cd37fd313f1e44db487a77f577",
+        "bytes": 14965,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/matcha/transformer.py",
+        "git_blob_sha": "dd1afa3aff5383912209e508676c6885e13ef4ee",
+        "bytes": 13237,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/s3gen.py",
+        "git_blob_sha": "1207616c3fd4761d5f7bb71bc4bd7e24664e4366",
+        "bytes": 13189,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/__init__.py",
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "matches": [],
+        "empty_blob_verified_by_tree": true
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/activation.py",
+        "git_blob_sha": "8cea54816385d3b6585ccc2417bc71630d578177",
+        "bytes": 3089,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/attention.py",
+        "git_blob_sha": "95e1d84035e84b27cfa88680c3d42fc84c0b7aed",
+        "bytes": 14415,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/convolution.py",
+        "git_blob_sha": "4d5d96149154776000991a681a666fbe55e562fe",
+        "bytes": 5230,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/embedding.py",
+        "git_blob_sha": "eae8c8ecabb15b4174cc3aa73c070ae702bb5f82",
+        "bytes": 11399,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/encoder_layer.py",
+        "git_blob_sha": "efbb12dd365770bebe8bca75276fe63be260a08f",
+        "bytes": 9602,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/positionwise_feed_forward.py",
+        "git_blob_sha": "b7a2cf6e7315e3a5ed2794423daff0a59cc5b208",
+        "bytes": 4219,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/subsampling.py",
+        "git_blob_sha": "e17c2e324e3afb24e1b619effe29cef07c9c5b3a",
+        "bytes": 12666,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/transformer/upsample_encoder.py",
+        "git_blob_sha": "766a5e4e77070ff5579b1a567607c2879391bf8a",
+        "bytes": 13694,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/utils/class_utils.py",
+        "git_blob_sha": "cd31e48029ce1ee11728a2edbffec479cc0a1bd6",
+        "bytes": 2334,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/utils/intmeanflow.py",
+        "git_blob_sha": "a83e712ebc0602c9ca76b720dc4d75f116fda596",
+        "bytes": 951,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/utils/mask.py",
+        "git_blob_sha": "12e7e4ba299500f9839cf5ee11bf912dfff22b4f",
+        "bytes": 7666,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/utils/mel.py",
+        "git_blob_sha": "907d2b5770d2690b3e53a05e1952e3848b96ee41",
+        "bytes": 2556,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3gen/xvector.py",
+        "git_blob_sha": "6eb99af4aad25b33698211aa033d182d2f753379",
+        "bytes": 14141,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3tokenizer/__init__.py",
+        "git_blob_sha": "cb2973ab128fde44060d3f2d37e3c1bdc7a25d96",
+        "bytes": 595,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/s3tokenizer/s3tokenizer.py",
+        "git_blob_sha": "8648608ae4d8f28bfeec090b5fdb426b6b0ad336",
+        "bytes": 5155,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/__init__.py",
+        "git_blob_sha": "c15519f6107cd9f4d825e420d2ecbd85e92c8671",
+        "bytes": 19,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/inference/t3_hf_backend.py",
+        "git_blob_sha": "239374b21c41700ef7340ca8ca80353af09e4b2a",
+        "bytes": 3990,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/llama_configs.py",
+        "git_blob_sha": "eb38a7eb867bf6c0c01129722d22c62906607ca3",
+        "bytes": 2608,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/modules/cond_enc.py",
+        "git_blob_sha": "b5f15c685783fbb048f6c0e86fc2ea8fbf1ec3de",
+        "bytes": 3293,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/modules/learned_pos_emb.py",
+        "git_blob_sha": "9b197f218192688f743a904676d66ff741eb33e3",
+        "bytes": 1099,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/modules/perceiver.py",
+        "git_blob_sha": "be9c5b863ce43ab43c0124a8ae0fa125b0da9673",
+        "bytes": 7719,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/modules/t3_config.py",
+        "git_blob_sha": "000129ac389d0c4417060ce790e20417e7b3ac6a",
+        "bytes": 1245,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/t3/t3.py",
+        "git_blob_sha": "d83de261e249648f6654e2bac7cb10390af983c9",
+        "bytes": 18116,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/tokenizers/__init__.py",
+        "git_blob_sha": "fdf6d727a14bc20a0ce3a5dd41cf1ce44b6b330a",
+        "bytes": 48,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/tokenizers/tokenizer.py",
+        "git_blob_sha": "84d45d35d2db9c6c576a4af98a7ab91a704af9f2",
+        "bytes": 10202,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/utils.py",
+        "git_blob_sha": "a4abce5d072e1a7d3699051130913661a5605af0",
+        "bytes": 148,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/voice_encoder/__init__.py",
+        "git_blob_sha": "529e1e63e89f179ec06829bfc5f1afc80912433f",
+        "bytes": 56,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/voice_encoder/config.py",
+        "git_blob_sha": "8e9782a20eac8bc41afaf38d80a8af862adac232",
+        "bytes": 406,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/voice_encoder/melspec.py",
+        "git_blob_sha": "69147fc8c591c9364ff829a157af0ea3fcbd5770",
+        "bytes": 1940,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/models/voice_encoder/voice_encoder.py",
+        "git_blob_sha": "d986f17fd6afab59364863b5e92fd56eec21236b",
+        "bytes": 10555,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/mtl_tts.py",
+        "git_blob_sha": "ec5ebff418f6abf283127c4de6bbe99580f29e69",
+        "bytes": 11721,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/tts_turbo.py",
+        "git_blob_sha": "e708f0c88abd6c615b64da725f344a1312098433",
+        "bytes": 11379,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/tts.py",
+        "git_blob_sha": "4737f1823cf97b7ea98b1b06c1d5d8e3be62cacd",
+        "bytes": 8924,
+        "matches": []
+      },
+      {
+        "path": "src/chatterbox/vc.py",
+        "git_blob_sha": "a9c32ed3567192f07eee68a78c0517c1324892fc",
+        "bytes": 3520,
+        "matches": []
+      }
+    ],
+    "source_git_blob_hashes_verified": true,
+    "verification_method": "Computed Git blob SHA1 over each retrieved UTF-8 source body, including the two empty files; all 51 matched the pinned recursive tree."
+  },
+  "torch": {
+    "version": "2.6.0",
+    "revision": "1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340",
+    "installed_requirement": "triton (==3.2.0) ; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+    "sources": [
+      {
+        "path": "torch/utils/_triton.py",
+        "finding": "has_triton_package catches ImportError and RuntimeError; has_triton returns false when package is absent.",
+        "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/torch/utils/_triton.py"
+      },
+      {
+        "path": "torch/__init__.py",
+        "finding": "_dynamo and _inductor are lazy modules; torch.compile defaults to inductor.",
+        "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/torch/__init__.py"
+      },
+      {
+        "path": "torch/_dynamo/utils.py",
+        "finding": "The module's Triton import is gated by has_triton_package().",
+        "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/torch/_dynamo/utils.py"
+      },
+      {
+        "path": "torch/_library/triton.py",
+        "finding": "wrap_triton imports Triton inside the function; invoking the Triton API still needs Triton.",
+        "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/torch/_library/triton.py"
+      },
+      {
+        "path": "torch/_inductor/runtime/triton_helpers.py",
+        "finding": "Unconditional Triton imports and JIT decorators; this path must not be reached in the proposed eager trial.",
+        "url": "https://github.com/pytorch/pytorch/blob/1eba9b3aa3c43f86f4a2c807ac8e12c4a7767340/torch/_inductor/runtime/triton_helpers.py"
+      }
+    ]
+  },
+  "limitations": [
+    "Text scans are not complete dynamic dependency proof.",
+    "Transformers, Diffusers, S3Tokenizer, Perth, NumPy/SciPy/Numba and native linkage still need the exact-environment runtime check.",
+    "Excluding Triton does not resolve other Q-51 GCC/provenance gaps or authorize a model run.",
+    "Source self.compiled booleans were inspected; they are not evidence of torch.compile."
+  ]
+}

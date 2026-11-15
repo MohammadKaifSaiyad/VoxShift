@@ -4,9 +4,9 @@
 
 **Goal:** Finish Phase 0 (SPEC §17): every §19 item is measured, decided or moved to `docs/OPEN_QUESTIONS.md`, and the exit files exist, so the owner can approve Phase 1.
 
-**Architecture:** No application code. Measurements are throwaway spike scripts in `scripts/spikes/`: Kaggle T4 for heavy comparisons, the Mac for reference-machine numbers. Results go to `docs/spikes.md`; decisions go to `docs/DECISIONS.md` and `docs/SPEC.md`; licensing goes to `models.lock.json` and the license files.
+**Architecture (D-93):** No application code in Phase 0. The adopted execution split is Mac coordination, authoritative SQLite, review and local artifacts, plus bounded private Kaggle batches for personal ML work. Measurements remain throwaway spikes under `scripts/spikes/`; the reference is M1 Pro coordination plus one recorded Tesla T4. Model weights and isolated Python 3.11 environments stay on the remote host. D-81/D-84/D-85/D-86 still govern every input. Results go to `docs/spikes.md`; decisions go to `docs/DECISIONS.md` and `docs/SPEC.md`; licensing goes to `models.lock.json` and the license files.
 
-**Tech Stack:** uv (Python 3.11 per provider venv), Kaggle CLI ≥ 1.8 via `uvx --python 3.12`, Ollama, Hugging Face Hub API, FFmpeg (Homebrew).
+**Tech Stack:** uv and Python 3.11 per isolated provider environment on Kaggle, existing Kaggle CLI for submission/status/transfer, remote Ollama for translation/rewrite stages, Hugging Face Hub API, local FFmpeg (Homebrew) for CPU media preparation/review. No local ML installs or model downloads under D-90.
 
 **Spec:** `docs/SPEC.md` §17 (Phase 0), §19 (verify list), §4 (licensing), §5 (stack), §6.5 (config). Open items: `docs/OPEN_QUESTIONS.md`.
 
@@ -28,36 +28,40 @@ Subagents must not decide on their own:
 
 They report these to the main agent, which takes them to the owner.
 
-## Status (2026-10-07)
+## Status (reviewed 2026-11-15)
 
 - **Done:** Task 1 (commit `6495eda`) and Task 2 (D-69 to D-80).
-- **Decided:** Q-01 to Q-37 (D-66 to D-81). Kaggle terms are recorded in `docs/platform_terms.md`.
-- **Open:** Q-17, Q-18, Q-19, Q-24, Q-43 and Q-45 to Q-47. Q-38 to Q-44 were decided as D-82 to D-88.
+- **Open:** Q-17, Q-18, Q-19, Q-24, Q-45 to Q-48 and Q-50. D-93 closes Q-43 by adopting the Mac review/private Kaggle batch design. Q-19 now needs a measured/projection-based assessment of the combined reference against 270 minutes for a 90-minute video, including setup, downloads, queues and transfers; only human review in `PAUSED` is excluded. D-94 closes Q-49's policy question. The November 6 environment collection verified all 14 approved artifacts; D-95’s bounded eager-Nano trial passed and closes Q-51’s experimental qualification; broader production audit/selection remains under Q-18, while Q-50 tracks Qwen qualification. TTS selection and quality gates remain open. Kaggle terms are recorded in `docs/platform_terms.md`.
 - **Effects of D-83 to D-85 on this plan:**
-  - Task 6 runs on the Mac, not Kaggle, for CC film footage (D-85).
+  - CC film footage remains ineligible for Kaggle without film-specific upload-rights verification (D-85). Under D-90, local ML is also skipped: affected Task 6 model measurements wait for eligible inputs; local clipping, playback and human annotation can proceed.
   - Golden-clip dubbing waits for Q-45 (actor consent, D-84).
-  - The S4a rerun must not clone a film actor (D-84; Q-43).
+  - The completed clean S4a rerun used a built-in voice. D-84 continues to prohibit cloning a film actor without consent.
   - Task 12's Kaggle clean-up waits for Q-46.
   - The "sanctioned routes only" line below is superseded by D-83.
-- **Task 3:** S4a is done (commit `2ac1ed4`). Chatterbox on the Mac runs at RTF 6.7–7.2, so TTS alone projects to about 8 h for a 90-min film. Per D-66 the reference machine is revisited (Q-43). The rest of Task 3 and any further downloads wait for the owner's answer to Q-43.
+- **Task 3:** S4a run 1 (`2ac1ed4`) and the D-87 clean rerun (`74814d4`, 2026-10-08) are done. Run 2 measured RTF 5.45 CPU / 6.47 MPS; CPU projects about 390 min of TTS alone for a 90-min film, against a 270 min whole-pipeline budget. The recorded multilingual weights are V2, not V3. Task 3 remains partial.
+- **Next work (D-93/D-94/D-95):** prepare V3/Qwen offline/dependency qualification and the next concrete comparison scope. The [one approved eager-Nano trial](../../audits/2026-11-15-d95-eager-trial.md) completed November 11 and was locally verified November 15: RTF 0.34098, remote elapsed 258.537 s, no hidden network/compiler attempts, three baseline Perth results. Q-51 bounded qualification is closed; D-95 is not blanket authorization for further model runs. Q-18 production audit/selection, Q-19 whole-pipeline performance, eligible footage/consent, selected-model locks and Phase 0 exit remain. All 151 local spike tests pass; the submitted snapshot had 150, with the later extraction-resource patch explicitly not claimed as remotely tested. On November 15 the model-free V3 tokenizer and Qwen 12Hz offline overlays were prepared and reviewed (`scripts/spikes/tts_qualification/`; 192 local spike tests pass), including a fail-closed real-Perth wrapper for Qwen tested against doubles only. They are source preparation only: Qwen's runtime watermark verification and dependency audit, and every runtime claim for both, remain open under Q-18/Q-50. D-96 approves one V3-only built-in-voice trial (Q-52 closed); its runner is being prepared and nothing is submitted yet.
+- **Kaggle smoke (D-91):** private version 1 passed on Tesla T4, with three built-in-voice clips, zero inference network attempts, measured watermarks, and a verified result bundle. Generation RTF 0.3007; whole run 209.1 s. See `docs/spikes.md`. This proves the first remote compute/transfer boundary; the architecture/reference is now adopted by D-93, while implementation and Phase 0 acceptance remain open.
+- **Kaggle saved-session resume (D-92):** passed in two private version-1 notebooks. Six clips were preserved unchanged and six missing items generated after fresh-session import; 34.16 s total audio, zero inference network attempts, all twelve raw watermark scores 1.0. Fifty-six stdlib checks pass. This establishes controlled saved-output reuse, not crash recovery, voice drift, full dubbing or Phase 0 completion. D-93 adopts the Q-43 amendment in `docs/KAGGLE_WORKFLOW.md`; the measured limitations still apply.
 - **Golden shortlist:** recorded in `docs/footage.md` (commit `084873b`) and waiting for owner approval.
 - **Changes caused by Task 2:**
   - Task 4's QC-embedder row now checks that WeSpeaker ONNX (D-72) separates speakers; it no longer compares embedders.
   - Task 10, Step 2's blacklist rule is already in SPEC §8.5.
   - Task 5's outcome feeds §19 item 8 and D-71.
-- **Footage (Q-39):** new golden clips come only through sanctioned routes (Commons, Vimeo downloads, creator-provided files) until the owner decides otherwise.
+- **Footage:** D-83 permits the documented CC-BY YouTube route on the owner's Mac; D-84 still requires actor consent for cloning, and D-85 keeps CC film footage off Kaggle unless the film-specific upload rights are verified.
 
 ## Global Constraints
 
 - Phase 0 must finish, and be approved by the owner, before any provider code (SPEC §0.1, `CLAUDE.md` rule 1). Spike scripts live in `scripts/spikes/` and are throwaway.
 - Allowed model licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, Unlicense, CC0-1.0, CC-BY-4.0 (attribution in `NOTICE`). Custom terms (for example the Gemma Terms of Use) are allowed only if listed in `config/license_allowlist.yaml` with a note. Blocked: non-commercial, research-only, NC share-alike, or unknown (§4.1).
 - Lock fields per model: `id`, `role`, `source` (`hf | ollama | url | package`), `ref`, `revision`, `files` with `sha256` of the main weights, `license_spdx`, `commercial_ok`, `gated`, `attribution`, `notes` (§4.2).
-- Runtime packages: permissive, MPL-2.0, or LGPL (unmodified, dynamically used). GPL only in dev-only tooling, never imported by the shipped runtime (§4.4).
+- Runtime packages: permissive, MPL-2.0, or LGPL (unmodified, dynamically used), plus D-94's exact scoped unmodified NVIDIA/GCC-runtime exceptions for private remote execution (§4.4). Complete the full artifact/environment audit and retain applicable terms/notices; no binary redistribution or driver installation is authorized. Ordinary GPL application packages remain dev-only, never imported by the shipped runtime. Review changed artifacts/terms and escalate new components or materially different scope.
 - Never use copyrighted TV footage. Test clips are for private evaluation only. Media and dubbed outputs are never committed or published (`docs/footage.md`).
 - Never commit or log tokens. The HF token lives only in the Kaggle secret `HF_TOKEN` or a local environment variable.
-- Kaggle free tier only, no billing. Start gated runs from the editor (**Save & Run All**), then stop the interactive session. About 7 of the 30 weekly GPU hours have been used since 2026-10-05.
-- One model process at a time; Ollama `keep_alive=0` (§5, §6.1).
-- Installs and downloads on the Mac need the owner's go-ahead first.
+- Kaggle free tier only, no billing. Start gated runs from the editor (**Save & Run All**), then stop the interactive session. Recheck the live quota before a run; the 2026-10-05 usage record is historical.
+- One visible reference GPU and one model process at a time in the remote execution host; isolated environments per provider. Remote Ollama runs only for its stage and releases models with `keep_alive=0` before any other model process (§5, §6.1).
+- No local model execution/downloads under D-90/D-93. Other Mac installs/downloads still need the owner's go-ahead; reuse existing tooling and session authorization.
+- Use versioned input/result bundles with full job/model/config/voice/override hashes, reject stale imports after local edits, and preserve per-actor conditioning, seeds and accepted embeddings. Saved-session reuse does not establish process-kill or lost-session recovery.
+- Keep a remote-copy inventory per job (datasets, notebooks and versions). Verify small outputs locally before cleanup, and report remote cleanup separately from local purge without claiming immediate platform erasure.
 
 ## Review Focus
 
@@ -65,7 +69,7 @@ These are the failure modes most likely to bite that no task's "done when" check
 
 1. **Turkish casefolding.** Python's `"İ".lower()` returns `"i̇"` (two code points), so the S3d blacklist could never match "İzlediğiniz için teşekkür ederim", Whisper's most common Turkish phantom line. In S3d that line was removed only by the stricter pass-2 scores. Matching must map `İ→i` and `I→ı` first. Pinned in Task 10, Step 2.
 2. **Lock drift.** Ollama tags (`translategemma:4b`) and Hugging Face `main` branches move, so a model benchmarked today may not be the one locked next week. Record the revision or digest at measurement time, and lock the same value. Pinned in Task 3, Step 1 and Task 7.
-3. **Mac disk.** 52 GB is free, and S4 needs about 20–25 GB. Check free space before each download and clean up afterwards. Pinned in Task 3, Steps 2 and 6.
+3. **Disk and session budget.** D-90/D-93 prohibit the earlier local model download; S4b stays unrun even if disk is later freed. Before remote setup, check scratch/output capacity, live quota and a bounded runtime; before local transfers, check room for the manifest and required artifacts (Task 3, Step 2). The old 25 GiB Mac model-download gate is historical, not a reason to resume local ML. Cleanup is separately scoped; do not delete existing caches or media without authorization.
 4. **Transitive GPL.** `chatterbox-tts` 0.1.7 requires `pykakasi==2.3.0` (GPL-3.0-or-later) and `gradio==6.8.0`. Pinned in Task 3 (import check) and Task 9, Step 3 (Q-33).
 5. **Spike outputs on GitHub.** `origin/main` already holds the S3 `review_*.md` files, which contain the Turkish and English lines of the CC-BY films. Pinned in Task 12, Step 2 (Q-34).
 
@@ -77,33 +81,33 @@ These are the failure modes most likely to bite that no task's "done when" check
 
 | # | Item | Status | Evidence / gap |
 | --- | --- | --- | --- |
-| 1 | Hardware recorded | Partial | M1 Pro, 16 GB, macOS 27.0.1, 52 GB free (read 2026-10-07). MPS not checked. Not yet in `spikes.md`. |
-| 2 | Benchmarks | Partial | All 9 model families on Kaggle T4 (S1). Nothing on the Mac. Not run: mlx-whisper, CPU vs MPS, Bandit v2, Chatterbox English / Nano, Qwen3-TTS, hybrid-MLX. |
+| 1 | Hardware recorded | Done | M1 Pro, 16 GB and local FFmpeg checks recorded; D-91/D-92 record T4 hardware for the remote half of D-93's reference. Recheck live capacity, driver/runtime and quota for each new run. S4a MPS numbers are historical evidence. |
+| 2 | Benchmarks | Partial | S1 measured families on Kaggle T4; D-91/D-92 add short Nano inference and saved-session reuse. D-93 requires current CUDA/CPU provider measurements on the remote reference with setup/transfer/queue costs. S4a is the historical V2 CPU/MPS baseline; other native Mac comparisons are deferred, not required. Bandit/TIGER are retired by D-75. |
 | 3 | TTS bake-off | Partial | `cfg_weight` decided (D-63). Consistency measured on the CC-BY actors (S3–S3d). Not run: seed variance, exaggeration band, reference length 5–15 s vs 10–30 s, VC lock, consented voices. |
 | 4 | Threshold calibration | Not started | No golden set. Only spike values exist (hallucination filters, short lines, pass-2 filters). |
 | 5 | Footage | Partial | 3 CC-BY shorts (`docs/footage.md`), each with only 31–55 s of speech. The golden set needs ≥ 5 clips of 1–5 min, one clip ≥ 60 min, and `golden/manifest.json`. |
 | 6 | License files | Not started | `models.lock.json`, `MODEL_LICENSES.md`, `NOTICE`, `THIRD_PARTY_LICENSES.md` |
-| 7 | Output | Partial | `spikes.md` has the T4 numbers and a 1.6× projection for 90 min. Missing: chosen defaults, a Mac projection, `config/defaults.yaml`. |
+| 7 | Output | Partial | `spikes.md` has T4 stage numbers and historical Mac V2 TTS projections. Missing: a combined Mac-coordination/private-T4 whole-pipeline projection including setup, downloads, queues and transfers, final defaults, and `config/defaults.yaml`. |
 
 ### SPEC §19, verify list
 
 | # | Item | Status | Evidence / gap |
 | --- | --- | --- | --- |
-| 1 | Licenses | Partial | Turkish aligner confirmed as WhisperX's default (`mpoyraz/wav2vec2-xls-r-300m-cv7-turkish`, CC-BY-4.0 reported). AST tagger BSD-3 reported. TIGER-DnR: Apache-2.0, with a non-commercial training-data caveat. Bandit v2 weights: unknown. Not chosen yet: QC embedder, `chatterbox-mlx`, fixture voices, voice bank. Every model card must be re-read at lock time. |
-| 2 | Model names | Partial | TranslateGemma 4B and 12B pulled from Ollama; Turbo loaded. Multilingual V3 unconfirmed (Q-18). Nano is gated and was not loaded. Qwen3-TTS not tried. |
-| 3 | pyannote | Partial | Exposes per-speaker 256-d embeddings and exclusive diarization. MPS and CPU-vs-MPS parity untested (Mac only). |
-| 4 | ASR fields | Partial | faster-whisper exposes all of them. mlx-whisper untested (Mac only). |
-| 5 | WhisperX on mlx-whisper | Not started | Works on faster-whisper output (S1). |
-| 6 | Chatterbox | Partial | CUDA memory 3.7 GB; effect of `cfg_weight` measured (D-63). Not measured: CPU / MPS / MLX memory, maximum reference length, `TTS_MAX_CHARS`, saving and loading conditioning, voice-state carry-over, VC. |
+| 1 | Licenses | Partial | Turkish aligner and AST licenses are reported, not locked. D-72 selects WeSpeaker ONNX; exact artifact/license checks remain. D-75 removes TIGER/Bandit. Voice-bank candidates and fixture sources are decided by D-76, pending their license gate. Every selected model card must be re-read at lock time. |
+| 2 | Model names | Partial | S4a fetched multilingual V2 explicitly, not V3. Current upstream exposes an explicit V3 selector and official Nano (MIT, currently ungated). Nano/V3 production revisions and hashes remain to be selected/locked; Qwen3-TTS remains untried. See Q-18 and the S4b preparation record. |
+| 3 | pyannote | Partial | Exposes per-speaker 256-d embeddings and exclusive diarization. Verify the pinned CUDA path and any remote CPU fallback on eligible fixtures; native Mac/MPS parity is deferred by D-93. |
+| 4 | ASR fields | Partial | faster-whisper exposed the required fields in S1. Recheck the pinned CUDA path and remote CPU fallback chosen for D-93; mlx-whisper/Metal comparison is deferred. |
+| 5 | WhisperX adapter | Partial | Works on faster-whisper output in S1; verify the pinned remote ASR/alignment pair. mlx-whisper compatibility is deferred with native Mac ML. |
+| 6 | Chatterbox | Partial | V2 CPU/MPS baseline measured in S4a; `cfg_weight` chosen by D-63. D-91/D-92 measure Nano CUDA and built-in conditioning identity/reuse, not production choice, multi-actor voice carry-over or drift. Reference/input limits, consented quality and VC remain open. S4b/MLX are deferred. |
 | 7 | Perth watermark | Partial | Survives `atempo` and AAC. Mixing and `loudnorm` untested. |
-| 8 | TranslateGemma | Partial | The Ollama pull needs no HF gate (the Gemma terms still apply). 4B matches 12B on T4. The budget was met 52% of the time. Translates meaning better than Qwen3 (S3d). Untested: context, glossary and keyed JSON, because the spikes used its own one-line prompt (Q-12, Q-27); Mac memory. Done: rewrite LLM with thinking off (Qwen3-4B-Instruct-2507). |
+| 8 | TranslateGemma | Partial | The Ollama pull needs no HF gate (the Gemma terms still apply). 4B matches 12B on T4. The budget was met 52% of the time. Translates meaning better than Qwen3 (S3d). Untested: context, glossary and keyed JSON, because the spikes used its own one-line prompt (Q-12, Q-27); pinned remote memory/setup and prompt variants. Done: rewrite LLM with thinking off (Qwen3-4B-Instruct-2507). |
 | 9 | transformers v5 / opus-mt | **Done** | `MarianMTModel` loads directly under transformers 5.18.0 (S1, chrF 73.3). `pipeline("translation")` is not needed. |
-| 10 | `keep_alive=0` | Partial | Frees GPU memory on CUDA (S1). Mac unified memory untested. |
-| 11 | FFmpeg | Not started | FFmpeg is not installed on the Mac. |
+| 10 | `keep_alive=0` | Partial | Frees GPU memory on CUDA (S1). Reverify in the pinned remote environment before the next model family starts; native Mac unified-memory measurement is deferred. |
+| 11 | FFmpeg | Done | Task 1 recorded required filters, native AAC, and synthetic MP4 stream-copy checks for h264/hevc/vp9/av1 in `spikes.md`; D-80 adds the HEVC `hvc1` tag. Real HDR/profile compatibility is not established by those synthetic checks. |
 | 12 | Thresholds | Partial | Spike values only; most need golden clips. |
 | 13 | `ASR_INPUT` / `DIARIZATION_INPUT` | Open | The dialogue stem yields 11–75% more ASR words, but these are unverified. Diarization over-splits on both inputs. Needs human transcripts. |
 | 14 | Reference denoise | Not started | The D-58 default (none) stands. |
-| 15 | Speed | Partial | T4: ≈ 2.4 h for a 90-min video (1.6×). Mac: not measured (Q-19). |
+| 15 | Speed | Partial | Historical T4 stage projection ≈ 2.4 h and Mac V2 TTS ≈ 6.5 h are not D-93 acceptance. Q-19 needs the combined reference measurement/projection, counting setup/downloads/queues/transfers and excluding only human review. |
 
 ## Decisions needed from the owner
 
@@ -111,29 +115,24 @@ The full wording is in `docs/OPEN_QUESTIONS.md`. Rows are ordered by how much wo
 
 | Q | Decision | Recommendation | Blocks |
 | --- | --- | --- | --- |
-| Q-23 | Which machine is the §2 reference: the Mac or Kaggle? | The Mac, because it runs the local app. Measure only the chosen defaults on it (S4, ≈ 20–25 GB download). Keep Kaggle for the heavy comparisons. | Task 3 |
-| Q-30 | Who provides consented Turkish voices for S2? | The owner records their own voice, plus 1–2 consenting people if possible, 2–3 min each. Without them, S2 reuses the CC-BY actors privately, which gives weaker evidence. | Task 4 |
-| Q-20 | Golden set: where does more footage come from, and who labels it? | Find 2 or more owner-uploaded CC-BY shorts with dense dialogue. The owner corrects the transcripts and speaker labels (about 30–60 min per clip). Build the long clip by concatenation (Q-15). | Task 6 |
-| Q-29 | Adopt the S3–S3d mechanisms into the spec (11 items, Task 2)? | Approve them as one batch. | Task 2 |
-| Q-25 | Timing gap: add a "ripple" rule to §9? | Yes. A line that still does not fit may push the next line up to 0.25 s later, only when that line has slack. Build and test it in Phase 6. Keep the SC4 target (15%) until Phase 11. | Task 2 |
-| Q-27 / Q-12 | TranslateGemma prompt: its native one-line format, or §8.14's context + glossary + keyed JSON? | Run Task 5. Keep the native format unless keyed JSON gives ≥ 95% valid output. | Task 5 |
-| Q-28 | Which QC embedder runs inside the TTS venv? | Chatterbox's own voice encoder, if S2 shows it separates speakers as well as WeSpeaker. Otherwise WeSpeaker via ONNX Runtime. | Task 4 |
-| Q-26 | Which rewrite model? | Qwen3-4B-Instruct-2507 (Apache-2.0, already measured). Try a larger instruct model only if S4 shows it fits in 16 GB. | Task 7 |
-| Q-33 | `chatterbox-tts` pulls in `pykakasi` (GPL-3.0) and `gradio` | Install without them if the tr/en path never imports them (checked in S4). Otherwise the owner decides. | Task 9 |
-| Q-31 | Lock the fallback separators (TIGER-DnR, Bandit v2)? | No. Lock only Demucs; the ducked original is the fallback. | Task 7 |
-| Q-32 | Sources for bank voices and fixture voices | Bank: synthetic English voices from Kokoro-82M (Apache-2.0; voice license to verify). Fixture: Chatterbox Turkish. Generate them in Phases 1 and 3. | Task 7 |
-| Q-16 | Loudness target | Match the original track's loudness, clamped to −24…−14 LUFS, so switching tracks is not jarring. | Task 10 |
-| Q-34 | The S3 transcripts are already on GitHub | Confirm the repository is private, and stop committing `review_*.md`. | Task 12 |
-| Q-01–Q-15 | Provisional choices | Confirm as written, except Q-08 (checked in Task 1) and Q-12 (decided by Task 5). | Task 2 |
+| Q-51 | How are additional bundled components and provenance gaps resolved? | Complete Torch/Triton build/terms mapping and prepare a scoped proposal for new components; retain recovered notices. | New TTS inference/runtime clearance |
+| Q-50 | How does Qwen meet watermark, dependency and offline requirements? | Qualify minimal 12Hz imports, real Perth watermarking, pinned local snapshots and T4 settings; do not waive requirements or silently drop the comparison. | Qwen inference comparison and selection |
+| Q-19 | Does the adopted combined reference meet the ≤ 270-minute target? | Measure private one-T4 batches plus Mac coordination, including setup/download/queue/transfer costs; retain the target until evidence warrants a new owner decision. Q-43 is closed by D-93. | Task 3, final defaults and speed acceptance |
+| Q-18 | Which exact multilingual V3/Nano artifacts are verified and locked? | Preserve S4a as a V2 baseline; pin each new source and weight revision explicitly. | Tasks 3, 4, 7 |
+| Q-17 / Q-24 | Which tagger and singing policy pass validation? | Verify AST's artifact/license and test whether songs survive the selected mix. | Tasks 6–7 |
+| Q-45 | How are golden actors without cloning consent dubbed? | Owner decides consented actors, bank voices, or both; D-84 forbids private-evaluation cloning without actor consent. | Golden-clip dubbing/calibration |
+| Q-48 | Which golden inputs may be uploaded under D-85/D-86? | Verify film-specific Kaggle upload rights or obtain suitable owned/consented footage. No local ML fallback under D-90. | Task 6 remote calibration and golden acceptance |
+| Q-46 | Delete earlier film/cloned-voice material? | Obtain explicit approval for an exact inventory before irreversible local/Kaggle deletion. | Task 12 |
+| Q-47 | Is contributor-specific legal review needed? | Owner resolves alongside the D-86 consent checklist. | Consented-reference collection/use |
 
 ---
 
 ## Tasks
 
 **Order:**
-- Task 1 can start now.
-- Task 2 needs the owner's answers.
-- Tasks 3–6 are measurements: 3 and 5 run on the Mac, 4 and 6 on Kaggle.
+- Tasks 1–2 are complete.
+- Task 3 continues on the private remote reference under D-93/D-94 after the full runtime audit; Qwen also needs Q-50's qualification. Q-49's policy exception is approved, not a completed environment clearance. S4a is complete historical evidence; S4b stays unrun under D-90. D-92's synthetic saved-checkpoint experiment is complete.
+- Tasks 3–6 use eligible synthetic/owned/consented inputs on Kaggle. Task 4 requires D-74/D-86 consent. Task 6's model measurements wait if film-specific upload rights or Q-45 are unresolved; local media preparation and human review do not require local ML.
 - Tasks 7–10 write the exit files from the measured defaults.
 - Tasks 11–12 close Phase 0.
 
@@ -213,63 +212,66 @@ git commit -m "Phase 0: owner decisions after S3d"
 
 **Done when:** no answered question is left in `docs/OPEN_QUESTIONS.md`, and each answered one has a D-entry and matching spec text.
 
-### Task 3: Spike S4, benchmarks on the Mac (§17.2, §19.3–6, §19.8, §19.10, §19.15; Q-19, Q-23, Q-26, Q-33)
+### Task 3: Remote reference benchmarks (§17.2, §19.3–6, §19.8, §19.10, §19.15; Q-19)
 
-**Depends on:**
-- Q-23 answered "the Mac";
-- the owner's OK for ≈ 20–25 GB of downloads;
-- Task 1.
+**Depends on:** D-93's adopted reference, Task 1's local CPU/media checks, verified
+input eligibility under D-81/D-84/D-85/D-86, and pinned source/weight identities
+for each bounded experiment. No local model setup is required or authorized.
 
 **Files:**
-- Create: `scripts/spikes/mac_s4/run_s4.py` and `scripts/spikes/mac_s4/README.md`. Same pattern as `kaggle_s1/run_s1.py`: one uv venv per family, one process at a time, results written to JSON.
-- Output: `scripts/spikes/mac_s4/out/` with `results.json` and `summary.md`. Audio is git-ignored.
+- Create: `scripts/spikes/kaggle_reference/` with per-family runners, private submission metadata and a README. Use the isolation, offline enforcement and small-result transfer demonstrated by `kaggle_smoke/` and `kaggle_batch/`.
+- Output: `scripts/spikes/kaggle_reference/out/` with aggregate `results.json` and `summary.md`. Media, text-bearing review files, job inputs and bundles stay out of git.
+- Preserve `scripts/spikes/mac_s4/` and its S4a results as historical evidence; `mac_s4b/` remains prepared but unrun.
 
-**Input:** ISLIK (`media/QJH3CCrjda4.m4a`, CC-BY, private), cut to 60 s and 5 min.
+**Input:** 60-second and 5-minute synthetic/owned fixtures or recordings whose
+Kaggle-processing rights and any cloning consent are verified. Use built-in
+voices and self-authored text for initial TTS speed measurements. The old ISLIK
+and S3d film inputs are not automatically eligible. Golden WER/diarization
+quality still requires Task 6's verified footage and human ground truth.
 
-**Staging (D-66):**
-1. **S4a** runs first: only the TTS row below (Chatterbox Multilingual, CPU vs MPS), about 3–4 GB of downloads, after the owner's OK.
-2. The other rows run only after S4a's result, and only if the owner agrees.
-3. If S4a projects the Mac pipeline to be clearly over 3×, the reference machine is revisited before anything else is downloaded.
+**Staging:**
+1. D-91's short GPU smoke and D-92's saved-checkpoint resume are complete. They establish transport and short Nano inference only; they do not select the production TTS or pass the speed/quality criteria.
+2. Prepare and review each remaining family as a bounded task. Check live quota, scratch/output/local-transfer capacity and an explicit run limit before submission. Use one visible Tesla T4; remote CPU measurements use the same recorded host where relevant.
+3. Fetch explicit pinned files in remote scratch, verify hashes, then run inference offline in an isolated Python 3.11 subprocess. Run families sequentially; remote Ollama is isolated to its stage, bound only to the notebook host, and unloaded before the next family.
+4. Native Mac CPU/MPS/MLX comparisons are deferred under D-90/D-93. If the adopted reference still misses the target, record the result in Q-19; do not silently change the model or acceptance criterion.
 
 | Family | Variants | Measures | Answers |
 | --- | --- | --- | --- |
-| ASR | mlx-whisper large-v3-turbo vs large-v3; faster-whisper large-v3 CPU int8 | RTF, peak memory, and whether `avg_logprob`, `no_speech_prob`, `compression_ratio`, word timestamps and the language probability are exposed | §19.4, ASR size |
-| Alignment | WhisperX `align()` on mlx-whisper output, CPU vs MPS | RTF, share of words timed | §19.5 |
-| Diarization | community-1 with `num_speakers=3`, CPU vs MPS | RTF, memory, parity (same speaker count and ≥ 95% frame agreement after label mapping) | §19.3 |
-| Separation | Demucs htdemucs, CPU vs MPS | RTF on 5 min | 90-min projection |
-| VAD, tagger | Silero (CPU); AST, CPU vs MPS | RTF | 90-min projection |
-| TTS | Chatterbox Multilingual 0.1.7, CPU vs MPS (`PYTORCH_ENABLE_MPS_FALLBACK=1`, log the ops that fall back), 20 English lines cloned from a 12 s ISLIK reference | RTF, peak memory, and whether `pykakasi` or `gradio` gets imported (`python -X importtime -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS" 2>&1 \| grep -E "pykakasi\|gradio"`) | §19.6 memory, Q-19, Q-33 |
-| LLM | Ollama `translategemma:4b` and `qwen3:4b-instruct-2507-q4_K_M` on the 68 S3d lines; optionally a larger instruct model for rewrites | Tokens/s, seconds per line, memory while loaded and after `keep_alive=0` (`ollama ps`, `memory_pressure`) | §19.8, §19.10, Q-26 |
-| Perth | Run the detector after TTS → `atempo` 1.2 → mix with background → two-pass `loudnorm` → AAC | Watermark detected or not | §19.7, SC6 |
+| ASR | Existing faster-whisper CUDA path, large-v3-turbo vs large-v3; remote CPU int8 fallback | RTF, peak memory, `avg_logprob`, `no_speech_prob`, `compression_ratio`, word timestamps and language probability; quality on eligible ground truth | §19.4, ASR size |
+| Alignment | WhisperX `align()` on the selected faster-whisper output, CUDA and remote CPU fallback where supported | RTF, share of words timed and adapter compatibility | §19.5 |
+| Diarization | community-1 on CUDA; remote CPU fallback, with known speaker count on a synthetic/consented fixture | RTF, memory, exposed embeddings/exclusive output and parity (same speaker count and ≥ 95% frame agreement after label mapping) | §19.3 |
+| Separation | Demucs htdemucs on CUDA, remote CPU fallback if needed | RTF on 5 min, memory and separation quality | 90-minute projection |
+| VAD, tagger | Silero on remote CPU; AST on CUDA/remote CPU | RTF, memory and selected tag outputs | 90-minute projection |
+| TTS | Chatterbox Multilingual V3, English, Turbo/Nano and Qwen3-TTS on applicable remote CUDA/CPU backends, staged from the measured Nano candidate and explicit V3 baseline. Any unmeasurable/deferred candidate must be recorded in `docs/OPEN_QUESTIONS.md` under the Phase 0 exit process; do not silently omit it. | RTF, synchronized timing, peak memory, source/weight identity, offline enforcement, watermark measurements; consented cross-language quality is Task 4 | §17 Phase 0 item 2, §19.6, Q-18/Q-19 |
+| LLM | Remote Ollama TranslateGemma 4B vs 12B and the D-70 rewrite model; Task 5's eligible self-authored text | Tokens/s, seconds per line, load/setup time, peak memory and release after `keep_alive=0`; no Mac Ollama/model installation | §19.8, §19.10 |
+| Perth | Detector after TTS → `atempo` 1.2 → synthetic background mix → two-pass `loudnorm` → native AAC | Watermark detected or not at each step | §19.7, SC6 |
 
-**Not planned unless S4 misses the 3× target:**
-- benchmarks of the alternatives: Chatterbox English, Turbo, Nano and Flash, Qwen3-TTS, the hybrid-MLX `chatterbox-mlx` backend, Bandit v2, and TranslateGemma 12B on the Mac;
-- §19.2 asks only whether these exist under their names, and Task 7, Step 1 checks that with `model_info`.
+The candidate table does not adopt a replacement model. Q-18 and Tasks 4/7/8
+still determine exact production identities, quality and licensing. Bandit/TIGER
+remain excluded by D-75; Flash and any other unverified candidate require their
+own compatibility/license review before execution or selection.
 
-If S4 misses the target, Turbo and `chatterbox-mlx` are the first alternatives to try.
-
-- [ ] **Step 1:** Write `run_s4.py` (throwaway). Record each model's revision or Ollama digest in `results.json` (Review Focus 2).
-- [ ] **Step 2:** Before every download, run `df -h ~` and stop if less than 25 GB is free (Review Focus 3).
-- [ ] **Step 3:** Run the families one at a time. Take peak memory from `/usr/bin/time -l`, plus `torch.mps.driver_allocated_memory()` on MPS.
-- [ ] **Step 4:** Project the 90-minute wall-clock time from the per-stage RTFs, using S1's assumptions (55 min of English speech × 1.3).
-- [ ] **Step 5:** Add an "S4" section to `docs/spikes.md` with:
-  - the CPU vs MPS table;
-  - the chosen backend per role;
-  - the projection against §2 criterion 7 (≤ 3×);
-  - the parity result and the Perth result.
-- [ ] **Step 6:** Delete the venvs and model caches, unless the owner wants to keep them for Phase 1.
-- [ ] **Step 7:** Commit:
+- [ ] **Step 1:** Write the throwaway per-family runners and model-free boundary tests first. Record source commits, package versions, model revisions/hashes, Ollama digests and configuration in each result (Review Focus 2).
+- [ ] **Step 2:** Check the account's current quota and requested accelerator, remote scratch/saved-output budgets, a run deadline and local capacity for returning artifacts (Review Focus 3). Keep model caches/environment files in remote scratch; do not attach user data to an unreviewed notebook.
+- [ ] **Step 3:** Run one family at a time. Record actual GPU/CPU/RAM, driver/runtime, synchronized generation/inference time, process RSS and CUDA allocated/reserved peaks. Record setup/download/queue/upload/download intervals separately; a missing interval is a measurement gap, not zero.
+- [ ] **Step 4:** Project the combined 90-minute wall-clock from measured per-stage work, local coordination/media work, setup/model downloads, queues and transfers. S1's 55 min of English speech × 1.3 is an explicitly labeled assumption, not acceptance evidence. Exclude only genuine human review in `PAUSED`; keep the ≤ 270-minute target.
+- [ ] **Step 5:** Add a remote-reference section to `docs/spikes.md` with per-role measurements and chosen backend candidates, the combined projection and assumptions, output/transfer volume, quota observations, parity and Perth results. Keep any unresolved decision in Q-19/Q-18 or its existing quality question.
+- [ ] **Step 6:** Verify and save allowed evidence locally. Inventory the run's remote datasets, notebooks and versions, follow the authorized cleanup scope, and report remote deletion/retention separately from local files. Preserve existing unrelated environments/media; do not claim immediate platform erasure.
+- [ ] **Step 7:** Main-agent review and commit when this task is complete:
 
 ```bash
-git add scripts/spikes/mac_s4 docs/spikes.md
-git commit -m "Phase 0: S4 Mac benchmarks"
+git add scripts/spikes/kaggle_reference docs/spikes.md
+git commit -m "Phase 0: remote reference benchmarks"
 ```
 
-**Done when:** every role has a measured backend on the Mac, and Q-19 has a number.
+**Done when:** each required role has a measured backend on the adopted remote
+reference, the combined projection includes all required costs, and Q-19 has a
+recorded assessment. This task's projection does not replace Phase 12's actual
+90-minute acceptance run.
 
 ### Task 4: Spike S2, Chatterbox voice settings (§17.3, §19.6; Q-18, Q-28, Q-30)
 
-**Depends on:** Q-30 (the voices). Runs on a Kaggle T4, started from the editor.
+**Depends on:** D-74/D-86's 2–3 consented Turkish speakers with at least 2 min each, and contributor-specific handling under Q-47. Runs on a Kaggle T4 only within that documented consent, started from the editor. Film actors without explicit cloning consent are not substitutes (D-84).
 
 **Files:**
 - Create: `scripts/spikes/kaggle_s2/` with `run_s2.py`, `push.sh`, `fetch.sh`, `kernel-metadata.template.json` and `README.md`, following the pattern of `kaggle_s3d/`.
@@ -282,17 +284,18 @@ git commit -m "Phase 0: S4 Mac benchmarks"
 | Exaggeration | 0.3 / 0.5 / 0.7 | Band and default (§3.2.6) |
 | VC lock | Chatterbox VC on vs off | `TTS_VC_LOCK` (§3.2.8) |
 | Text length | 50 / 100 / 200 / 300 / 400 characters | `TTS_MAX_CHARS` (rate of babble or cut-off output) |
-| Conditioning cache | `prepare_conditionals` → save → load in a fresh process. Does the same seed give the same audio? | §19.6, save and load |
+| Conditioning cache | `prepare_conditionals` → save → load in a fresh process and saved-output notebook session; verify the conditioning hash and compare outputs with fixed seeds | §19.6, save and load; D-93 |
+| Resume voice state | Restore the same per-actor conditioning, seeds and accepted-output embeddings; rebuild the drift centroid and verify stale voice/override snapshots are rejected | D-93 voice continuity across batches; this is experimental evidence, not Phase 9 crash acceptance |
 | Voice carry-over | Synthesize A, B, then A again without resetting the conditioning | The §3.2.6 rule |
-| QC embedder | Chatterbox's voice encoder vs WeSpeaker on the same clips, comparing how well each separates speakers (between- vs within-speaker cosine) | Q-28 |
+| QC embedder | Validate the selected WeSpeaker ONNX artifact on the same consented clips, comparing between- vs within-speaker cosine and auditing its license/lock entry | D-72, initial thresholds |
 | Drift threshold | Regeneration rate at `DRIFT_MIN_COS` = 0.55 / 0.60 / 0.65 | Initial `DRIFT_MIN_COS` and its speed cost |
 | Model identity | Record the `ResembleAI/chatterbox` revision and whether the multilingual weights are V3 | Q-18 |
-| Reference denoise | No denoise vs DeepFilterNet (MIT/Apache-2.0) on the 2–6 s short-film references | §19.14, D-58 |
+| Reference denoise | No denoise vs DeepFilterNet (MIT/Apache-2.0) on 2–6 s excerpts of the approved consented recordings | §19.14, D-58 |
 
 - [ ] **Step 1:** Write the scripts and push them. Then **Save & Run All** from the editor and stop the interactive session.
 - [ ] **Step 2:** The owner listens to the exaggeration and VC samples.
 - [ ] **Step 3:** Add an "S2" section with the chosen values to `docs/spikes.md`.
-- [ ] **Step 4:** Delete the Kaggle dataset and the run's audio output.
+- [ ] **Step 4:** After locally verifying the permitted measurements and review outputs, apply the consent/retention cleanup scope to the experiment's datasets, notebooks and every version. Record the remote-copy inventory and deletion results separately from local cleanup; do not claim immediate platform erasure.
 - [ ] **Step 5:** Commit:
 
 ```bash
@@ -302,24 +305,24 @@ git commit -m "Phase 0: S2 voice settings"
 
 **Done when:**
 - the reference length, exaggeration, `TTS_VC_LOCK`, `TTS_MAX_CHARS`, initial `DRIFT_MIN_COS` and reference-denoise setting are chosen;
-- Q-18 and Q-28 are answered.
+- the exact selected model identity is recorded (Q-18), and the D-72 embedder's artifact/license and separation behavior are verified.
 
 ### Task 5: TranslateGemma prompt format (§19.8; Q-12, Q-27)
 
-**Depends on:** S4's Ollama models (on the Mac), or a small Kaggle run.
+**Depends on:** the pinned remote Ollama setup from Task 3 and input eligibility. Run in a bounded private Kaggle session with one model loaded at a time; unload with `keep_alive=0`. D-90 still excludes local model execution.
 
 **Files:**
-- Create: `scripts/spikes/mac_s4/translate_format.py`.
-- Output: `out/translate_format.json`. The side-by-side `.md` stays git-ignored because it contains lines from the films.
+- Create: `scripts/spikes/kaggle_reference/translate_format.py`.
+- Output: aggregate `out/translate_format.json`. Text-bearing side-by-side review files stay git-ignored and are reviewed locally; notebook logs never contain dialogue.
 
-**Input:** the 68 Turkish lines from S3d.
+**Input:** a self-authored Turkish dialogue set covering context, names and short timing budgets, or another set explicitly cleared for Kaggle processing. The old 68 S3d film lines are historical baseline evidence, not implicit upload permission. Keep a private human-reviewed meaning reference for the new set.
 
 | Variant | Prompt |
 | --- | --- |
 | a | TranslateGemma's native one-line prompt with a budget (the S3d baseline) |
 | b | (a) plus the previous 3 and next 1 source lines, marked as context |
 | c | Keyed JSON for each utterance group (≤ 6 segments) |
-| d | (b) plus a glossary of 2–3 names per film |
+| d | (b) plus a glossary of 2–3 names per dialogue set |
 
 - [ ] **Step 1:** For each variant, measure:
   - the JSON parse rate and whether all ids are present;
@@ -327,26 +330,26 @@ git commit -m "Phase 0: S2 voice settings"
   - rejects under Task 2's item g;
   - seconds per line.
 - [ ] **Step 2:** The owner reads 20 lines side by side and judges the meaning.
-- [ ] **Step 3:** Keep (a) unless (c) or (d) is ≥ 95% valid and reads at least as well. Record the result in `docs/spikes.md` and the answer to Q-12 and Q-27.
+- [ ] **Step 3:** Follow D-71: TranslateGemma uses its native per-segment adapter; choose whether context/glossary prompting helps without reducing validity or meaning. Keyed-JSON comparison is diagnostic only; it does not reopen Q-12/Q-27 or replace D-71 automatically. Record the result in `docs/spikes.md`.
 - [ ] **Step 4:** Commit:
 
 ```bash
-git add scripts/spikes/mac_s4/translate_format.py scripts/spikes/mac_s4/out/translate_format.json docs/spikes.md
+git add scripts/spikes/kaggle_reference/translate_format.py scripts/spikes/kaggle_reference/out/translate_format.json docs/spikes.md
 git commit -m "Phase 0: translation prompt format"
 ```
 
 ### Task 6: Calibration set and initial thresholds (§17.4–5, §19.12–13; Q-15, Q-20, Q-24)
 
-**Depends on:** Q-20.
+**Depends on:** D-67's footage/annotation requirements, Q-45 for dubbing actors without cloning consent, and documented rights to process each input on Kaggle. CC film footage cannot be uploaded without D-85's film-specific rights verification. D-90/D-93 do not authorize local ML as a workaround: affected model calibration waits for eligible inputs. Local CPU clipping/playback and human annotation may proceed.
 
 **Files:**
 - Modify: `docs/footage.md` (new clips)
 - Create: `golden/manifest.json` (name, sha256, source)
-- Create: `scripts/spikes/kaggle_cal/` (calibration notebook; use CPU where possible, which costs no GPU quota)
+- Create: `scripts/spikes/kaggle_cal/` for bounded remote model calibration on eligible inputs; local CPU preparation/review remains separate.
 
-- [ ] **Step 1:** Find 2 or more owner-uploaded CC-BY Turkish shorts with dense multi-speaker dialogue. As before, reject re-uploads and TV footage.
+- [ ] **Step 1:** Find D-67-compliant dense multi-speaker Turkish footage and record source rights, Kaggle upload eligibility and actor-cloning consent separately. Candidate CC-BY shorts still need film-specific upload-rights verification; owner-created/consented footage must also meet the golden-set requirements. Reject re-uploads and TV footage. If no eligible set exists, keep the affected calibration blocked and bring the footage choice to the owner.
 - [ ] **Step 2:** Cut 5 or more excerpts of 1–5 min into `golden/<clip_id>/clip.<ext>`, and write `golden/manifest.json`. Files and fields are listed in SPEC §16.4 (D-67).
-- [ ] **Step 3:** Prepare the draft `reference_turns.rttm` and `reference_transcript.json` from ASR and diarization output (on Kaggle, if Q-35 allows it). A human then corrects every speaker label by listening to and watching the clip. Freeze the files by recording their sha256 in the manifest.
+- [ ] **Step 3:** On eligible inputs only, prepare draft `reference_turns.rttm` and `reference_transcript.json` in a private remote ASR/diarization batch. Validate the returned bundle locally; a human corrects every transcript and speaker label by listening to and watching the clip. Freeze the files by recording their sha256 in the manifest. Keep transcripts and media out of git; do not log them on Kaggle.
 - [ ] **Step 4:** Compare `ASR_INPUT` and `DIARIZATION_INPUT` (dialogue stem vs original) by WER and by error in speaker count (§19.13).
 - [ ] **Step 5:** Compute the calibration statistics:
   - Source-side embedding statistics (within vs between speakers, outliers). These set `MERGE_COS`, `SPLIT_COS`, `OUTLIER_COS`, `OUTLIER_MARGIN` and the `speaker_confidence` formula.
@@ -374,19 +377,27 @@ git commit -m "Phase 0: calibration set and initial thresholds"
 
 ### Task 7: `models.lock.json` (§4.2)
 
-**Depends on:** Tasks 3–5 (final defaults), Q-31, Q-32.
+**Depends on:** Tasks 3–5 (selected defaults), D-75 (Demucs only), D-76 (voice sources behind the license gate), and D-93's remote execution profile.
+
+**2026-11-01 progress:** `docs/audits/2026-11-01-tts.md` and its candidate JSON
+record exact source/model pins and upstream hashes for six TTS candidates.
+This completes a metadata research slice, not Task 7: small-file SHA256s,
+resolved runtime/notice clearance, measured selection and production locking
+remain open. Q-49 initially paused new GPU benchmarks on the CUDA/runtime-license
+conflict; D-94 resolves the policy question on 2026-11-03, with full runtime audit
+still pending. Q-50 records Qwen's required qualification rather than silently
+dropping it.
 
 **Files:**
 - Create: `models.lock.json` (repository root)
 
-These are the models that ship enabled. The list is final after S4 and S2.
+These are candidate lock entries for the enabled remote profile. The final list follows Tasks 3/4 and the license gate; D-91/D-92 do not select Nano. Native Mac/MLX artifacts are deferred and are not required downloads for this profile.
 
 | id | role | source | ref | License to verify on the card | Gated |
 | --- | --- | --- | --- | --- | --- |
 | `silero_vad` | vad | package | `silero-vad` (pinned version; weights inside the package) | MIT | no |
 | `ast_audioset` | audio_events | hf | `MIT/ast-finetuned-audioset-10-10-0.4593` | BSD-3-Clause | no |
-| `whisper_mlx` | asr | hf | `mlx-community/whisper-large-v3[-turbo]` (size from S4) | MIT | no |
-| `whisper_ct2` | asr (CPU fallback) | hf | faster-whisper conversion of the same size | MIT | no |
+| `whisper_ct2` | asr (CUDA; remote CPU fallback) | hf | faster-whisper conversion of Whisper large-v3 or large-v3-turbo, size from Task 3 | MIT | no |
 | `align_tr` | alignment | hf | `mpoyraz/wav2vec2-xls-r-300m-cv7-turkish` | CC-BY-4.0 | no |
 | `diar_community1` | diarization | hf | `pyannote/speaker-diarization-community-1` | CC-BY-4.0 | yes |
 | `embed_wespeaker` | identity embeddings | hf | `pyannote/wespeaker-voxceleb-resnet34-LM` | CC-BY-4.0 (VoxCeleb data note) | check |
@@ -396,9 +407,9 @@ These are the models that ship enabled. The list is final after S4 and S2.
 | `opus_mt_tr_en` | translation fallback | hf | `Helsinki-NLP/opus-mt-tr-en` | The SPEC says Apache-2.0. Check the card, because OPUS-MT also publishes under CC-BY-4.0. | no |
 | `chatterbox_mtl` | tts, vc | hf | `ResembleAI/chatterbox` (revision) | MIT | no |
 | `perth` | watermark | package | `resemble-perth` (pinned) | MIT | no |
-| QC embedder | qc | per Q-28 | — | — | — |
+| QC embedder | qc | hf or url, exact ONNX artifact pending | D-72 WeSpeaker ONNX selection, checked in Task 4 | verify | check |
 
-- [ ] **Step 1:** Get Hugging Face revisions and weight hashes. Gated repositories need `HF_TOKEN` in the environment. If metadata is refused, run this step in a Kaggle CPU session with the secret.
+- [ ] **Step 1:** Get Hugging Face revisions and weight hashes without downloading models on the Mac. Use existing metadata tooling or a bounded private Kaggle CPU session; run the example below remotely if its dependencies are not already available locally. Gated repositories need the authorized `HF_TOKEN` secret and accepted terms. Never print it.
 
 ```bash
 uv run --no-project --with huggingface_hub python - <<'EOF'
@@ -412,7 +423,7 @@ REPOS = [
     "pyannote/wespeaker-voxceleb-resnet34-LM",
     "Helsinki-NLP/opus-mt-tr-en",
     "ResembleAI/chatterbox",
-    # plus the Whisper repos chosen in S4
+    # plus the Whisper repos chosen in remote Task 3
     # §19.2 existence check only (not locked): "ResembleAI/chatterbox-nano", "ResembleAI/chatterbox-flash"
 ]
 for repo in REPOS:
@@ -424,8 +435,8 @@ for repo in REPOS:
 EOF
 ```
 
-- [ ] **Step 2:** Get the Ollama digests: after the S4 pull, run `ollama show <tag> --modelfile`; the `FROM` line holds the blob's sha256.
-- [ ] **Step 3:** For weights that come from a package or URL, pin the version and record the sha256 of the weight file.
+- [ ] **Step 2:** Get the Ollama digests in the remote Task 3 environment: after its pull, run `ollama show <tag> --modelfile`; the `FROM` line holds the blob's sha256. Do not pull Ollama models onto the Mac.
+- [ ] **Step 3:** For weights that come from a package or URL, pin the version and record the sha256 of the remote weight file. Record the selected provider/backend and source-package pin alongside the measured artifact provenance; CUDA/CPU variants must not silently use different unverified weights.
 - [ ] **Step 4:** Re-read every model card at the pinned revision. Fill `license_spdx`, `commercial_ok`, `gated`, `attribution` and `notes` (training-data caveats).
 - [ ] **Step 5:** Write the file. Each entry has this shape:
 
@@ -501,17 +512,38 @@ git commit -m "Phase 0: model licenses and NOTICE"
 
 ### Task 9: `THIRD_PARTY_LICENSES.md`, first version (§4.4; Q-33)
 
+**2026-11-03 progress:** D-94 records the owner's approved narrow exception and
+SPEC §4.4 now contains its exact scope. Q-49's policy question is closed. The
+next authorized step is the bounded remote environment/license report under
+`scripts/spikes/kaggle_env_audit/PLAN.md`; full artifact hashes, installed/native
+identity, bundled/transitive notices and exclusions still need verification.
+
+**2026-11-02 progress:** exact license-entry bytes were read from all 13 pinned
+NVIDIA wheels and the NumPy Linux wheel without installing or reading library
+payloads. The runtime terms review records notice hashes and important
+delivered/web differences. Q-49's concrete policy proposal awaited the owner at
+that date and was approved as D-94 on 2026-11-03; full wheel verification and
+resolved-environment coverage are still pending.
+
+**2026-11-01 progress:** the TTS audit's dependency JSON records declarations
+for the explicit smoke pins, not a complete resolved environment. Apply D-94's
+scoped exception and finish the full audit before claiming SPEC §4.4 clearance
+or launching another model comparison. Preserve
+vendored Apache-2.0 source notices alongside Chatterbox's root MIT license.
+
 **Files:**
 - Create: `THIRD_PARTY_LICENSES.md`
 
 - [ ] **Step 1:** List the direct dependencies the spec names, with licenses taken from PyPI metadata:
   - **Core:** FastAPI, pydantic-settings, numpy, soundfile (bundles libsndfile, LGPL), librosa, inflect, yt-dlp.
-  - **Providers:** torch, torchaudio, transformers, mlx, mlx-whisper, faster-whisper, ctranslate2, whisperx, pyannote.audio, silero-vad, demucs, chatterbox-tts, resemble-perth, sentencepiece.
+  - **Enabled remote providers:** torch, torchaudio, transformers, faster-whisper, ctranslate2, whisperx, pyannote.audio, silero-vad, demucs, chatterbox-tts, resemble-perth, sentencepiece, and the selected ONNX Runtime/embedding dependencies. Native Mac `mlx`/`mlx-whisper` are deferred; audit them separately only if that profile is later enabled.
   - **Frontend:** react, vite, typescript.
-- [ ] **Step 2:** Audit the transitive dependencies of the S4 venvs. For each venv, run `uv pip list --format json` and read each package's license metadata. Flag GPL, AGPL and unknown licenses.
+- [ ] **Step 2:** Audit the actual remote per-provider environments from Task 3, not an unrelated Mac cache. Export `uv pip list --format json`, package/source pins and license metadata for each environment, plus the Ollama runtime dependencies where applicable. Audit the local core/frontend separately. Flag GPL, AGPL and unknown licenses; keep runtime and dev-only packages distinct.
 - [ ] **Step 3:** Record the known flags and Q-33's outcome:
   - `pykakasi` (GPL-3.0-or-later), required by chatterbox-tts 0.1.7;
-  - `gradio` (heavy and unused).
+  - `gradio` (heavy and unused);
+  - `spacy-pkuseg` (hidden Chinese segmentation download; D-88).
+  - All three are excluded by D-77/D-88. S4a verifies the blocked tr/en path; a clean explicit-dependency/no-deps install is still required when building the provider environment.
 - [ ] **Step 4:** Commit:
 
 ```bash
@@ -521,7 +553,7 @@ git commit -m "Phase 0: first third-party license audit"
 
 ### Task 10: `config/defaults.yaml` and the Turkish blacklist
 
-**Depends on:** Tasks 3–6, Q-16.
+**Depends on:** Tasks 3–6. Loudness is already decided by D-68/D-79.
 
 **Files:**
 - Create: `config/defaults.yaml`, `config/hallucination_blacklist.tr.txt`
@@ -538,12 +570,12 @@ bir sonraki videoda
 m.k.
 ```
 
-- [ ] **Step 2:** Write the matching rule into SPEC §8.5 for Phase 2 (Review Focus 1):
+- [ ] **Step 2:** Verify the blacklist against the rule already in SPEC §8.5 (D-73(f)); carry it into Phase 2 implementation/tests (Review Focus 1):
   - Normalize both the text and the phrases: map `İ→i` and `I→ı`, then apply `str.lower()`, then strip punctuation.
   - Match a phrase as a whole word sequence.
   - Bare "altyazı" ("subtitle") matches only in segments of ≤ 4 words, so real dialogue about subtitles survives.
   - Phase 2 tests: "İzlediğiniz için teşekkür ederim." is flagged; "Altyazıyı aç." is not.
-- [ ] **Step 3:** Write `config/defaults.yaml`. List every §6.5 key with its value and a comment naming its source (`# D-63`, `# S4`, `# provisional: Task 6`).
+- [ ] **Step 3:** Write `config/defaults.yaml`. List every §6.5 key with its value and a comment naming its source (`# D-63`, `# D-93`, `# remote Task 3`, `# provisional: Task 6`). Bind execution/device defaults to the remote profile; do not make Mac MPS or a local model cache a requirement.
   - **Already decided:**
     - separation `demucs_htdemucs`;
     - `cfg_weight` 0.5, with 0.3 as the per-voice fallback;
@@ -552,12 +584,12 @@ m.k.
     - hallucination 0.6 / −1.0 / 2.4; pass 2 −0.8 / 0.5;
     - `keep_alive` 0; `num_predict` 160 / 100;
     - `MAX_VIDEO_MINUTES` 120; `TRUE_PEAK_TARGET_DBTP` −2.0.
-  - **From S4, S2 and Task 6:**
+    - loudness: match original integrated loudness clamped to −24…−14 LUFS; −16 LUFS fallback when unmeasurable or below `QUIET_LUFS` (−40 LUFS), with warning (D-68/D-79).
+  - **From remote Task 3, S2 and Task 6:**
     - ASR size and backend; TTS backend;
     - `ASR_INPUT`, `DIARIZATION_INPUT`;
     - `TTS_MAX_CHARS`, exaggeration, `TTS_VC_LOCK`, reference length;
-    - all identity, drift and separation thresholds;
-    - the loudness target (Q-16).
+    - all identity, drift and separation thresholds.
 - [ ] **Step 4:** Validate: `uv run --no-project --with pyyaml python -c "import yaml; yaml.safe_load(open('config/defaults.yaml'))"`
 - [ ] **Step 5:** Commit:
 
@@ -573,7 +605,7 @@ git commit -m "Phase 0: defaults and Turkish blacklist"
 
 - [ ] **Step 1:** Add a "Phase 0 summary" at the top of `docs/spikes.md`:
   - the chosen default per role (model, size, backend);
-  - the 90-minute projection on the Mac and on the T4, against §2 criterion 7;
+  - the combined Mac-coordination/private-one-T4 90-minute projection against §2 criterion 7, including local work, setup/model downloads, queues and transfers; exclude only human review in `PAUSED`, and label estimates and unmeasured intervals explicitly;
   - each §19 item with its outcome.
 - [ ] **Step 2:** Mark the verdicts in §0 of `docs/feasibility.md` as superseded by `docs/spikes.md`.
 - [ ] **Step 3:** Each item left in `docs/OPEN_QUESTIONS.md` names the phase that will answer it, with the owner's sign-off.
@@ -586,7 +618,7 @@ git commit -m "Phase 0: summary"
 
 ### Task 12: Cleanup and approval
 
-- [ ] **Step 1:** On Kaggle, delete the `voxshift-s3-clips` dataset and the notebook outputs that contain cloned voices, once calibration no longer needs them (use limits in `docs/footage.md`).
+- [ ] **Step 1:** Prepare the exact local/Kaggle material inventory for Q-46, then obtain explicit owner authorization before irreversible deletion. CC-film calibration cannot justify further Kaggle use contrary to D-85. Preserve permitted aggregate numbers and reports; follow `docs/footage.md` for use limits.
 - [ ] **Step 2:** For GitHub (Q-34):
   - add `scripts/spikes/**/review_*.md` to `.gitignore`;
   - untrack the existing files with `git rm --cached`;

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "voxshift-audit-launcher",
+  "modules": {
+    "run_audit.py": "efb0d14f8ca61577a2c98d499a795ead956a59aeba8e6bab2e4eb254038cd77d",
+    "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf",
+    "d94-evidence.json": "14250e2c8480c22dbbd0fde908d170b4b4b0f34bff881f282e373d5827a12364"
+  },
+  "source_sha256": "d111f3f250added99d917ed754e37400558f2e486d831f195f97c58ab34c9cfd",
+  "returncode": 0,
+  "source_scratch_removed": true
+}

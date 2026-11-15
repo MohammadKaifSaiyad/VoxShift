@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "kind": "runtime-license-artifact-evidence-not-an-environment-lock",
+  "checked_on": "2026-11-02",
+  "scope": "Exact Linux x86_64 NVIDIA requirements from torch2.6.0 PyPI metadata plus NumPy1.26.4 CPython3.11 wheel",
+  "method": "Read public PyPI JSON and bounded HTTP byte ranges of wheel ZIP directories, headers and license entries. Decompressed license text only; ZIP CRC checked and notice SHA256 computed. No binary payload downloads, installs, imports or inference.",
+  "total_wheel_range_bytes": 287248,
+  "hash_semantics": {
+    "upstream_sha256": "Publisher checksum from PyPI; full wheel not downloaded or independently verified.",
+    "notices.sha256": "Computed from exact extracted license entry bytes.",
+    "metadata_sha256": "Computed from fetched release JSON, which can change independently of an immutable wheel."
+  },
+  "limitations": [
+    "Does not audit all transitive dependencies or actual installed environments.",
+    "D-94 approves scoped policy eligibility only; this evidence does not authorize binary redistribution or establish full runtime clearance.",
+    "NCCL delivered notice, metadata and archived binary SLA differ; see accompanying report.",
+    "cuDNN delivered text predates archived release web text; do not substitute either for the recorded artifact notice."
+  ],
+  "packages": [
+    {
+      "name": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.4.127",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cuda-nvrtc-cu12/12.4.127/json",
+      "metadata_sha256": "b8952f00cef20e56cf659aab84db3cd488bad19889bb5302f8477dc581efbc63",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 15306,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/2c/14/91ae57cd4db3f9ef7aa99f4019cfa8d54cb4caa7e00975df6467e9725a9f/nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 24640306,
+        "upstream_sha256": "a178759ebb095827bd30ef56598ec182b85547f1508941a3d560eb7ea1fbf338",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cuda_nvrtc_cu12-12.4.127.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "version": "12.4.127",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cuda-runtime-cu12/12.4.127/json",
+      "metadata_sha256": "654aff4bc6655e035d973cc320d484e085cd7af8205ac5016a91932652e3a740",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 23819,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/ea/27/1795d86fe88ef397885f2e580ac37628ed058a92ed2c39dc8eac3adf0619/nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 883737,
+        "upstream_sha256": "64403288fa2136ee8e467cdc9c9427e0434110899d07c779f25b5c068934faa5",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cuda_runtime_cu12-12.4.127.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cuda-cupti-cu12",
+      "version": "12.4.127",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cuda-cupti-cu12/12.4.127/json",
+      "metadata_sha256": "9dbf33afffecd2f0d482f8e6136a6b7431035e8987cb1b97eaed72049470e37a",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 18595,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/67/42/f4f60238e8194a3106d06a058d494b18e006c10bb2b915655bd9f6ea4cb1/nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 13813957,
+        "upstream_sha256": "9dec60f5ac126f7bb551c055072b69d85392b13311fcc1bcda2202d172df30fb",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cuda_cupti_cu12-12.4.127.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "version": "9.1.0.70",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cudnn-cu12/9.1.0.70/json",
+      "metadata_sha256": "704dd093e7ff77614dfa1c4127a7d96237fd69545e57042de0378dc91aad9443",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": [
+        "nvidia-cublas-cu12"
+      ],
+      "partial_bytes_read": 9545,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cudnn-delivered-2020",
+      "wheel": {
+        "filename": "nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/9f/fd/713452cd72343f682b1c7b9321e23829f00b842ceaedcda96e742ea0b0b3/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 664752741,
+        "upstream_sha256": "165764f44ef8c61fcdfdfdbe769d687e06374059fbb388b6c89ecb0e28793a6f",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cudnn_cu12-9.1.0.70.dist-info/License.txt",
+          "bytes": 18174,
+          "sha256": "49cf79bdb35734b52fe6203013b3bd759f81e998cd32aa2c65c51db9a88c61d2"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "version": "12.4.5.8",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cublas-cu12/12.4.5.8/json",
+      "metadata_sha256": "f6ede528be91742346bb448a8dbb8d78a2ba657eaa3580eaf2680b1a32cdd346",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 15722,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/ae/71/1c91302526c45ab494c23f61c7a84aa568b8c1f9d196efa5993957faf906/nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 363438805,
+        "upstream_sha256": "2fc8da60df463fdefa81e323eef2e36489e1c94335b5358bcb38360adf75ac9b",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cublas_cu12-12.4.5.8.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cufft-cu12",
+      "version": "11.2.1.3",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cufft-cu12/11.2.1.3/json",
+      "metadata_sha256": "abce0dcbbfbf12fe167d937161f687e5e168f9d817fbb6770ed7c9fb56a60838",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 15465,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/27/94/3266821f65b92b3138631e9c8e7fe1fb513804ac934485a8d05776e1dd43/nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 211459117,
+        "upstream_sha256": "f083fc24912aa410be21fa16d157fed2055dab1cc4b6934a0e03cba69eb242b9",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cufft_cu12-11.2.1.3.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-curand-cu12",
+      "version": "10.3.5.147",
+      "metadata_url": "https://pypi.org/pypi/nvidia-curand-cu12/10.3.5.147/json",
+      "metadata_sha256": "501370d3f664f56460f03fb9120e5b7b56e211f2051c79e21d8a1de1e2576a39",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 16560,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/8a/6d/44ad094874c6f1b9c654f8ed939590bdc408349f137f9b98a3a23ccec411/nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 56305206,
+        "upstream_sha256": "a88f583d4e0bb643c49743469964103aa59f7f708d862c3ddb0fc07f851e3b8b",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_curand_cu12-10.3.5.147.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cusolver-cu12",
+      "version": "11.6.1.9",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cusolver-cu12/11.6.1.9/json",
+      "metadata_sha256": "2964a2bc97055a7730e477434770f95df89c6f34c5b18fa6f4ef630b74cd53e6",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": [
+        "nvidia-cublas-cu12",
+        "nvidia-nvjitlink-cu12",
+        "nvidia-cusparse-cu12"
+      ],
+      "partial_bytes_read": 15716,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/3a/e1/5b9089a4b2a4790dfdea8b3a006052cfecff58139d5a4e34cb1a51df8d6f/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 127936057,
+        "upstream_sha256": "19e33fa442bcfd085b3086c4ebf7e8debc07cfe01e11513cc6d332fd918ac260",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cusolver_cu12-11.6.1.9.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cusparse-cu12",
+      "version": "12.3.1.170",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cusparse-cu12/12.3.1.170/json",
+      "metadata_sha256": "a3e353c9bec608de2fc12d071795da0cbb146065c34ca5759fed152925e94648",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": [
+        "nvidia-nvjitlink-cu12"
+      ],
+      "partial_bytes_read": 15292,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/db/f7/97a9ea26ed4bbbfc2d470994b8b4f338ef663be97b8f677519ac195e113d/nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 207454763,
+        "upstream_sha256": "ea4f11a2904e2a8dc4b1833cc1b5181cde564edd0d5cd33e3c168eff2d1863f1",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_cusparse_cu12-12.3.1.170.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-cusparselt-cu12",
+      "version": "0.6.2",
+      "metadata_url": "https://pypi.org/pypi/nvidia-cusparselt-cu12/0.6.2/json",
+      "metadata_sha256": "0a40bc59ad2d077160f4d80cadfa896fac2fca24a69d0d130e25653e21e8966f",
+      "license_expression": null,
+      "license_classifiers": [],
+      "requires_dist": null,
+      "partial_bytes_read": 7426,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cusparselt-delivered-2020",
+      "wheel": {
+        "filename": "nvidia_cusparselt_cu12-0.6.2-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/78/a8/bcbb63b53a4b1234feeafb65544ee55495e1bb37ec31b999b963cbccfd1d/nvidia_cusparselt_cu12-0.6.2-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 150057751,
+        "upstream_sha256": "df2c24502fd76ebafe7457dbc4716b2fec071aabaed4fb7691a201cde03704d9",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "cusparselt/LICENSE.txt",
+          "bytes": 17948,
+          "sha256": "e8d158885a681b95ec7a6fc06dd8d4a52989f374cb1380c8a4c8fb27fd3d5d5e"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-nccl-cu12",
+      "version": "2.21.5",
+      "metadata_url": "https://pypi.org/pypi/nvidia-nccl-cu12/2.21.5/json",
+      "metadata_sha256": "a2911cc77d5d69bce2e6fc719b259c34a85d6cb9a732c9bf1a5597da91579eee",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 1953,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "nccl-delivered-bsd-with-metadata-sla-discrepancy",
+      "wheel": {
+        "filename": "nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/df/99/12cd266d6233f47d00daf3a72739872bdc10267d0383508b0b9c84a18bb6/nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 188654414,
+        "upstream_sha256": "8579076d30a8c24988834445f8d633c697d42397e92ffc3f63fa26766d25e0a0",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_nccl_cu12-2.21.5.dist-info/License.txt",
+          "bytes": 1735,
+          "sha256": "f769fa2d363213f599366da46e2a8d650c86eaae845aec4d44b2f5fd01d4ec59"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-nvtx-cu12",
+      "version": "12.4.127",
+      "metadata_url": "https://pypi.org/pypi/nvidia-nvtx-cu12/12.4.127/json",
+      "metadata_sha256": "3db27d4213552de938a53d79d0cc38c3963286aaa68c98b27c657f346584a183",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 17001,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/87/20/199b8713428322a2f22b722c62b8cc278cc53dffa9705d744484b5035ee9/nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 99144,
+        "upstream_sha256": "781e950d9b9f60d8241ccea575b32f5105a5baf4c2351cab5256a24869f12a1a",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_nvtx_cu12-12.4.127.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "nvidia-nvjitlink-cu12",
+      "version": "12.4.127",
+      "metadata_url": "https://pypi.org/pypi/nvidia-nvjitlink-cu12/12.4.127/json",
+      "metadata_sha256": "6d4ea33249047bada4618e2c8ea42eb40ec3c5508d37480bb0ca591ecac1cf70",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: Other/Proprietary License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 15210,
+      "license_field": "NVIDIA Proprietary Software",
+      "license_field_note": null,
+      "review_family": "cuda-12.4-update1",
+      "wheel": {
+        "filename": "nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/ff/ff/847841bacfbefc97a00036e0fce5a0f086b640756dc38caea5e1bb002655/nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 21066810,
+        "upstream_sha256": "06b3b9b25bf3f8af351d664978ca26a16d2c5127dbd53c0497e28d1fb9611d57",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "nvidia_nvjitlink_cu12-12.4.127.dist-info/License.txt",
+          "bytes": 59262,
+          "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Recorded wheel, unmodified private remote execution under applicable terms; full audit remains required."
+    },
+    {
+      "name": "numpy",
+      "version": "1.26.4",
+      "metadata_url": "https://pypi.org/pypi/numpy/1.26.4/json",
+      "metadata_sha256": "6c21b66b5bee58d30d9a317e2a7be61c873d5c62ce0bbca553e2fb31228ad3bf",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_dist": null,
+      "partial_bytes_read": 99638,
+      "license_field": null,
+      "license_field_note": "Generic release field contains macOS paths; use extracted Linux wheel notices.",
+      "review_family": "numpy-linux-bundled-runtime-notices",
+      "wheel": {
+        "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 18252005,
+        "upstream_sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+        "full_hash_verified": false
+      },
+      "notices": [
+        {
+          "archive_path": "numpy/random/LICENSE.md",
+          "bytes": 3511,
+          "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+        },
+        {
+          "archive_path": "numpy/core/include/numpy/random/LICENSE.txt",
+          "bytes": 1018,
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+        },
+        {
+          "archive_path": "numpy/ma/LICENSE",
+          "bytes": 1593,
+          "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
+        },
+        {
+          "archive_path": "numpy-1.26.4.dist-info/LICENSE.txt",
+          "bytes": 47721,
+          "sha256": "1107b0c831e918d4f1dbc28a33190c77215ef278d4a4c4009572088770d4334a"
+        }
+      ],
+      "policy_exception_approved": true,
+      "installed_environment_verified": false,
+      "policy_decision": "D-94",
+      "policy_exception_scope": "Only the GCC-exception-covered libgfortran components in this recorded wheel; libquadmath stays under the existing LGPL rule. Not a blanket NumPy dependency clearance."
+    }
+  ],
+  "policy_resolution": {
+    "decision": "D-94",
+    "approved_on": "2026-11-03",
+    "scope": "Private remote execution of the thirteen recorded unmodified NVIDIA wheels and exception-covered libgfortran components in the recorded NumPy wheel; no binary redistribution, driver installation or full runtime clearance."
+  }
+}

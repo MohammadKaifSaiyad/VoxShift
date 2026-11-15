@@ -1,0 +1,56 @@
+{
+  "checked_on": "2026-11-06",
+  "production_cleared": false,
+  "notices": [
+    {
+      "name": "antlr4",
+      "file": "antlr4-4.9.3-LICENSE.txt",
+      "repo": "antlr/antlr4",
+      "revision": "e4c1a74c66bd5290364ea2b36c97cd724b247357",
+      "path": "LICENSE.txt",
+      "url": "https://github.com/antlr/antlr4/blob/e4c1a74c66bd5290364ea2b36c97cd724b247357/LICENSE.txt",
+      "bytes": 2699,
+      "sha256": "b1b379fcaf3219593a4c433feb1b35c780bed23fafaae440b1ae2771a9521e3a",
+      "comparison": "exact-upstream-text-match",
+      "scope": "Top-level source license only; not bundled binary clearance."
+    },
+    {
+      "name": "tokenizers",
+      "file": "tokenizers-0.22.2-LICENSE.txt",
+      "repo": "huggingface/tokenizers",
+      "revision": "f383101a26663708484cac0727792aad74f78234",
+      "path": "LICENSE",
+      "url": "https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "comparison": "exact-upstream-text-match",
+      "scope": "Top-level source license only; not bundled binary clearance."
+    },
+    {
+      "name": "triton",
+      "file": "triton-3.2.0-LICENSE.txt",
+      "repo": "triton-lang/triton",
+      "revision": "9641643da6c52000c807b5eeed05edaec4402a67",
+      "path": "LICENSE",
+      "url": "https://github.com/triton-lang/triton/blob/9641643da6c52000c807b5eeed05edaec4402a67/LICENSE",
+      "bytes": 1132,
+      "sha256": "92640fb97222fd0a698ff28ce0c3782c172623f8d6c609b557636a80f28fb946",
+      "comparison": "exact-upstream-text-match",
+      "scope": "Top-level source license only; not bundled binary clearance."
+    },
+    {
+      "name": "safetensors",
+      "file": "safetensors-0.5.3-LICENSE.txt",
+      "repo": "huggingface/safetensors",
+      "revision": "066773fe638fa62e79c704e25772520a00ea35e7",
+      "tag": "v0.5.3",
+      "tag_resolution": "git ls-remote",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/huggingface/safetensors/066773fe638fa62e79c704e25772520a00ea35e7/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "comparison": "exact-upstream-text-match",
+      "scope": "Top-level source license only; not bundled Rust dependency clearance."
+    }
+  ]
+}

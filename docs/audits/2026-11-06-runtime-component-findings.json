@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-06",
+  "kind": "additional-runtime-component-findings-not-approval",
+  "environment_audit": "../../scripts/spikes/kaggle_env_audit/out/run2/audit.json",
+  "source_evidence": {
+    "setup": {
+      "url": "https://github.com/triton-lang/triton/blob/9641643da6c52000c807b5eeed05edaec4402a67/python/setup.py",
+      "sha256": "53f7fea75c0d4fdfad64a97e0279e833d84c4c2a49ec6a32355f791a5497698a"
+    },
+    "toolchain": {
+      "url": "https://github.com/triton-lang/triton/blob/9641643da6c52000c807b5eeed05edaec4402a67/cmake/nvidia-toolchain-version.json",
+      "sha256": "78c251eab6bbacf82b374bb0cbb1afa4cd09ff3e232c6a47eb882fce85ee18f8",
+      "versions": {
+        "ptxas": "12.4.99",
+        "cuobjdump": "12.4.99",
+        "nvdisasm": "12.4.99",
+        "cudacrt": "12.4.99",
+        "cudart": "12.4.99",
+        "cupti": "12.4.99"
+      }
+    }
+  },
+  "triton_cupti_hash_matches_d94_components": false,
+  "packages": [
+    {
+      "name": "scipy",
+      "artifact": {
+        "bytes": 35349300,
+        "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "full_hash_verified": true,
+        "kind": "wheel",
+        "name": "scipy",
+        "policy_exception": null,
+        "sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+        "sha256_computed": true,
+        "url": "https://files.pythonhosted.org/packages/09/7d/af933f0f6e0767995b4e2d705a0665e454d1c19402aa7e895de3951ebb04/scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "version": "1.17.1"
+      },
+      "selected_native_components": [
+        {
+          "bytes": 2833617,
+          "path": "lib/python3.11/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+          "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+        },
+        {
+          "bytes": 2714697,
+          "path": "lib/python3.11/site-packages/scipy.libs/libgfortran-8f1e9814.so.5.0.0",
+          "sha256": "a95cc4ac4afad889f2d83088f46b5e6fa6cd5efd729db887e1e639147ec55b73"
+        }
+      ],
+      "selected_tool_components": [],
+      "installed_notices": [
+        {
+          "bytes": 1514,
+          "installed_path": "lib/python3.11/site-packages/scipy/_lib/_uarray/LICENSE",
+          "output_path": "licenses/scipy-f119877d78f4/c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4.txt",
+          "sha256": "c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4"
+        },
+        {
+          "bytes": 1498,
+          "installed_path": "lib/python3.11/site-packages/scipy/fft/_pocketfft/LICENSE.md",
+          "output_path": "licenses/scipy-f119877d78f4/c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789.txt",
+          "sha256": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789"
+        },
+        {
+          "bytes": 3572,
+          "installed_path": "lib/python3.11/site-packages/scipy/integrate/LICENSE_DOP",
+          "output_path": "licenses/scipy-f119877d78f4/ed9bf58c6d74d3fad9d92d1d67d9bff8141d8ab60de784516b0711364fd43357.txt",
+          "sha256": "ed9bf58c6d74d3fad9d92d1d67d9bff8141d8ab60de784516b0711364fd43357"
+        },
+        {
+          "bytes": 1720,
+          "installed_path": "lib/python3.11/site-packages/scipy/spatial/qhull_src/COPYING_QHULL.txt",
+          "output_path": "licenses/scipy-f119877d78f4/106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d.txt",
+          "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d"
+        },
+        {
+          "bytes": 46838,
+          "installed_path": "lib/python3.11/site-packages/scipy-1.17.1.dist-info/LICENSE.txt",
+          "output_path": "licenses/scipy-f119877d78f4/4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a.txt",
+          "sha256": "4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a"
+        }
+      ],
+      "scope_exception_approved": false,
+      "runtime_cleared": false
+    },
+    {
+      "name": "scikit-learn",
+      "artifact": {
+        "bytes": 9315422,
+        "filename": "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "full_hash_verified": true,
+        "kind": "wheel",
+        "name": "scikit-learn",
+        "policy_exception": null,
+        "sha256": "52a0703bbc07ad27f560fa63fa68e4c54dd735bfbbf65b4dd3c225dc7547b6df",
+        "sha256_computed": true,
+        "url": "https://files.pythonhosted.org/packages/69/46/f8b95a7a16fd13b458401d5e85a63d88ecb3679f3649812d5fdbea4c8357/scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "version": "1.9.1"
+      },
+      "selected_native_components": [
+        {
+          "bytes": 253289,
+          "path": "lib/python3.11/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "sha256": "a43904e4fa297301d4640dc1bb3c8a3480b406f99e498eba9b1914b68aab604a"
+        }
+      ],
+      "selected_tool_components": [],
+      "installed_notices": [
+        {
+          "bytes": 5078,
+          "installed_path": "lib/python3.11/site-packages/scikit_learn-1.9.1.dist-info/licenses/COPYING",
+          "output_path": "licenses/scikit-learn-852e15d905f7/8752dfe82d4a768e76ee309b202e7b33906d1ea9004d68cc61564391cc6b1a96.txt",
+          "sha256": "8752dfe82d4a768e76ee309b202e7b33906d1ea9004d68cc61564391cc6b1a96"
+        },
+        {
+          "bytes": 1097,
+          "installed_path": "lib/python3.11/site-packages/sklearn/externals/array_api_compat/LICENSE",
+          "output_path": "licenses/scikit-learn-852e15d905f7/4ffd978e3fa18d058d98c66771cfea7ed634aaf7023cf9612b8b55eee9a8f0fe.txt",
+          "sha256": "4ffd978e3fa18d058d98c66771cfea7ed634aaf7023cf9612b8b55eee9a8f0fe"
+        },
+        {
+          "bytes": 1097,
+          "installed_path": "lib/python3.11/site-packages/sklearn/externals/array_api_extra/LICENSE",
+          "output_path": "licenses/scikit-learn-852e15d905f7/58494398fe147fdce76a68b2decd4c08ce3a1ea237b6d6785001c15f822c6ed6.txt",
+          "sha256": "58494398fe147fdce76a68b2decd4c08ce3a1ea237b6d6785001c15f822c6ed6"
+        }
+      ],
+      "scope_exception_approved": false,
+      "runtime_cleared": false
+    },
+    {
+      "name": "torch",
+      "artifact": {
+        "bytes": 766715424,
+        "filename": "torch-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+        "full_hash_verified": true,
+        "kind": "wheel",
+        "name": "torch",
+        "policy_exception": null,
+        "sha256": "7979834102cd5b7a43cc64e87f2f3b14bd0e1458f06e9f88ffa386d07c7446e1",
+        "sha256_computed": true,
+        "url": "https://files.pythonhosted.org/packages/78/a9/97cbbc97002fff0de394a2da2cdfa859481fdca36996d7bd845d50aa9d8d/torch-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+        "version": "2.6.0"
+      },
+      "selected_native_components": [
+        {
+          "bytes": 169113,
+          "path": "lib/python3.11/site-packages/torch/lib/libgomp-a34b3233.so.1",
+          "sha256": "aa9c09dd9d3b8f42b355048284f2894f1b4023f676843a69084276e754914206"
+        }
+      ],
+      "selected_tool_components": [],
+      "installed_notices": [
+        {
+          "bytes": 486384,
+          "installed_path": "lib/python3.11/site-packages/torch-2.6.0.dist-info/LICENSE",
+          "output_path": "licenses/torch-a3847137e6b9/6ecc267746f8c2b9c1faa1facc857c6f0d26db9bd00e6f43017da06f06120313.txt",
+          "sha256": "6ecc267746f8c2b9c1faa1facc857c6f0d26db9bd00e6f43017da06f06120313"
+        },
+        {
+          "bytes": 23632,
+          "installed_path": "lib/python3.11/site-packages/torch-2.6.0.dist-info/NOTICE",
+          "output_path": "licenses/torch-a3847137e6b9/c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0.txt",
+          "sha256": "c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0"
+        }
+      ],
+      "scope_exception_approved": false,
+      "runtime_cleared": false
+    },
+    {
+      "name": "triton",
+      "artifact": {
+        "bytes": 253157636,
+        "filename": "triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "full_hash_verified": true,
+        "kind": "wheel",
+        "name": "triton",
+        "policy_exception": null,
+        "sha256": "8009a1fb093ee8546495e96731336a33fb8856a38e45bb4ab6affd6dbc3ba220",
+        "sha256_computed": true,
+        "url": "https://files.pythonhosted.org/packages/a7/2e/757d2280d4fefe7d33af7615124e7e298ae7b8e3bc4446cdb8e88b0f9bab/triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "version": "3.2.0"
+      },
+      "selected_native_components": [
+        {
+          "bytes": 1507009,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/cupti/libcheckpoint.so",
+          "sha256": "106b26d4fa49a2bcdb3d147512258de2bfe2b53f608203fe85615fefebcd73fe"
+        },
+        {
+          "bytes": 7756057,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/cupti/libcupti.so",
+          "sha256": "99cfbd3eeaed24899b2e3a73bc4ac3253d3805a25c40c05ee8c2c87f5ec78164"
+        },
+        {
+          "bytes": 7756057,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/cupti/libcupti.so.12",
+          "sha256": "99cfbd3eeaed24899b2e3a73bc4ac3253d3805a25c40c05ee8c2c87f5ec78164"
+        },
+        {
+          "bytes": 7756057,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/cupti/libcupti.so.2024.1.0",
+          "sha256": "99cfbd3eeaed24899b2e3a73bc4ac3253d3805a25c40c05ee8c2c87f5ec78164"
+        },
+        {
+          "bytes": 28159049,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/cupti/libnvperf_host.so",
+          "sha256": "85dfd1313d43ee0e81deaf5abb032a827d39ca5900bc87f7e4c9a90d51bd846a"
+        },
+        {
+          "bytes": 5609441,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/cupti/libnvperf_target.so",
+          "sha256": "a7df901eb65f0f43d58915d2a8be16c4436880085e47dff810b4bed4d491fba9"
+        },
+        {
+          "bytes": 916321,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/cupti/libpcsamplingutil.so",
+          "sha256": "d9ac83f929ecdb2d8571bf99c16bbcff9d30089bca75dbe21c112a9b88400872"
+        }
+      ],
+      "selected_tool_components": [
+        {
+          "bytes": 663040,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/bin/cuobjdump",
+          "record_algorithm": "sha256",
+          "record_digest": "FLKFErTLe_YgWmaukj-B8lkDrW6il4BbWWX2S0X_b1s",
+          "sha256": "14b28512b4cb7bf6205a66ae923f81f25903ad6ea297805b5965f64b45ff6f5b",
+          "status": "verified"
+        },
+        {
+          "bytes": 50683112,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/bin/nvdisasm",
+          "record_algorithm": "sha256",
+          "record_digest": "rwo7W-VxMOzwUKMQdn01SkxzCzCjvzuIwQDcPJvL6-o",
+          "sha256": "af0a3b5be57130ecf050a310767d354a4c730b30a3bf3b88c100dc3c9bcbebea",
+          "status": "verified"
+        },
+        {
+          "bytes": 30314080,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/bin/ptxas",
+          "record_algorithm": "sha256",
+          "record_digest": "lN2lShZzlA1W0wcsZO96rLEloeZDlFhuEPd6el_w_4c",
+          "sha256": "94dda54a1673940d56d3072c64ef7aacb125a1e64394586e10f77a7a5ff0ff87",
+          "status": "verified"
+        },
+        {
+          "bytes": 473728,
+          "path": "lib/python3.11/site-packages/triton/backends/nvidia/lib/libdevice.10.bc",
+          "record_algorithm": "sha256",
+          "record_digest": "XC-uN8huaMOjhgWpX1EtfRLV89uYYxC-R_VzBKpype4",
+          "sha256": "5c2fae37c86e68c3a38605a95f512d7d12d5f3db986310be47f57304aa72a5ee",
+          "status": "verified"
+        }
+      ],
+      "installed_notices": [],
+      "scope_exception_approved": false,
+      "runtime_cleared": false
+    }
+  ],
+  "limitations": [
+    "Component inventory and notices do not prove every linked or statically bundled dependency or release build provenance.",
+    "SciPy/scikit-learn notices explicitly associate their GCC runtimes with the exception; Torch libgomp provenance/notice mapping remains unresolved.",
+    "Triton top-level MIT source license does not clear its separately licensed NVIDIA compiler/profiler payloads."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "notebook": "mohammadkaifsaiyad/voxshift-binary-audit",
+  "source_sha256": "5b61bd459305092006896001757f318925035725fcac035ec238a64fb4764401",
+  "modules": {
+    "run_comparison.py": "63d04fe956f9d63d2849f1f0adb733ee95d40691a5363abf387c7a671a682975",
+    "compare_elf.py": "cb2aaaf2721ecafae16797cefbbf2cd98ebce7453ebb86cfa5696f5a573e0971"
+  },
+  "metadata": {
+    "id": "mohammadkaifsaiyad/voxshift-binary-audit",
+    "title": "voxshift-binary-audit",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "model_sources": [],
+    "kernel_sources": []
+  },
+  "remote_source_verified": true,
+  "remote_privacy_verified": true,
+  "remote_inputs_empty": true,
+  "remote_gpu_disabled": true,
+  "version": 1
+}

@@ -1,0 +1,66 @@
+{
+  "repository": "QwenLM/Qwen3-TTS",
+  "revision": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+  "files": {
+    "qwen_tts/__init__.py": {
+      "sha256": "ea52de59d070fde366467a6902d0edcfc1b0575b8c570a0c71020c41d6a593ed",
+      "git_blob_sha1": "848c8ddac02841c1d2a6cc7af9be3ce871da8681",
+      "bytes": 839
+    },
+    "qwen_tts/core/__init__.py": {
+      "sha256": "1b380d9de843b6d585d938c339d066136567ca7125412674234204af4386679e",
+      "git_blob_sha1": "66642361c66ce57c3e0f4dcad0acd6a73a7846a0",
+      "bytes": 990
+    },
+    "qwen_tts/inference/qwen3_tts_model.py": {
+      "sha256": "e1da450732857c1f5fe3e36ebab85db2f6dc6a48caaff6973f463384e30275e4",
+      "git_blob_sha1": "f4d33bf3d60c404ee540e58488545ccf5347e25f",
+      "bytes": 37121
+    },
+    "qwen_tts/inference/qwen3_tts_tokenizer.py": {
+      "sha256": "ac2d855022a1bd21d33ab7b267ec952eef71f81d3f8d969a306139ff1a929515",
+      "git_blob_sha1": "24f8768edb1ae2c89761529c3af479f6c3bc390d",
+      "bytes": 15699
+    },
+    "qwen_tts/core/models/modeling_qwen3_tts.py": {
+      "sha256": "25c42656bcf810f06ef6bc1839bd7083f3c8cfedac3a147c4060b4262b1c96a0",
+      "git_blob_sha1": "a3eb30a05771345c7511ca69eea8c96f3359ed66",
+      "bytes": 100211
+    },
+    "pyproject.toml": {
+      "sha256": "3e82fcb21b9d48bba789a7c0a2c2dcb88ad60c4d297d60ae4575ee3eb4e4d5aa",
+      "git_blob_sha1": "d4b6df580c18a6974f7dee32eff9bad170a91351",
+      "bytes": 1099
+    },
+    "LICENSE": {
+      "sha256": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655",
+      "git_blob_sha1": "c347eb5ec781d2702623e8e2b5923fa1a766a64d",
+      "bytes": 11343
+    },
+    "qwen_tts/core/models/__init__.py": {
+      "sha256": "917d38d8fd7ed84de73703fd2394d535ca416e15694d1e50324e4a06d4022c82",
+      "git_blob_sha1": "f376f684ccd2d5060d6738d7ccf8871b4c9e4a38",
+      "bytes": 807
+    },
+    "qwen_tts/core/models/configuration_qwen3_tts.py": {
+      "sha256": "f52867f14fde06a416dd14864d503ce6d13d0a08d5f5da30191e1c80c13f5d18",
+      "git_blob_sha1": "0bd426db0fb6410a21b0649c7b5804739d600106",
+      "bytes": 26428
+    },
+    "qwen_tts/core/models/processing_qwen3_tts.py": {
+      "sha256": "61472203188e46eda68d740c25f0f228ece24a61ecf942e57d6e49e78b4d6bcd",
+      "git_blob_sha1": "bed9bff76b26ffb674bab7c3ce6264a46891d0d7",
+      "bytes": 4022
+    },
+    "qwen_tts/core/tokenizer_12hz/configuration_qwen3_tts_tokenizer_v2.py": {
+      "sha256": "9e30c24394b00cb0366d7da3482b7436468acc1cd3da1a6fe614a1d34653a5e3",
+      "git_blob_sha1": "82658a5da323deebdbee893d5c8e8c448a694ab5",
+      "bytes": 7946
+    },
+    "qwen_tts/core/tokenizer_12hz/modeling_qwen3_tts_tokenizer_v2.py": {
+      "sha256": "844e8dd8c0182ef9c6463c874631c22ef3c5a4fd1899dd657016164cc5379628",
+      "git_blob_sha1": "0c00fd345dbf39395d0d626059c50e463d9e8fb4",
+      "bytes": 40519
+    }
+  }
+}
