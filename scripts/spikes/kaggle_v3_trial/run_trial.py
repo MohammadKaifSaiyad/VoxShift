@@ -533,14 +533,16 @@ def _record_view(report):
         dists[name]=(dist['version'],dist['metadata_sha256'],dist['record'].get('sha256'),
                      json.dumps(dist['native_files'],sort_keys=True))
         for row in dist['record']['entries']:
-            if row['path'] in rows:raise TrialError('overlay_audit_unexpected_difference')
-            rows[row['path']]=(name,row['status'],row.get('sha256'),row.get('bytes'))
+            # Keyed per distribution: several wheels may record one shared path (nvidia/__init__.py).
+            key=(name,row['path'])
+            if key in rows:raise TrialError('overlay_audit_unexpected_difference')
+            rows[key]=(name,row['status'],row.get('sha256'),row.get('bytes'))
     return dists,rows
 
 
 def validate_overlay_audit(before,after,spec):
     """Second RECORD audit, after the overlay: exactly one deliberate difference, anything else fails."""
-    allowed={'record_hash_mismatch','record_size_mismatch'};target=SITE_PACKAGES+'/'+OVERLAY_TARGET
+    allowed={'record_hash_mismatch','record_size_mismatch'};target=('chatterbox-tts',SITE_PACKAGES+'/'+OVERLAY_TARGET)
     try:
         expected=lambda errors:'record_hash_mismatch' in errors and set(errors)<=allowed and len(set(errors))==len(errors)
         valid=(before['status']=='completed' and not before['errors'] and after['status']=='failed'
@@ -548,7 +550,7 @@ def validate_overlay_audit(before,after,spec):
                and all(expected(d['errors']) if normalize_name(d['name'])=='chatterbox-tts' else d['errors']==[]
                        for d in after['distributions']))
         old_dists,old=_record_view(before);new_dists,new=_record_view(after)
-        changed=sorted(path for path in set(old)|set(new) if old.get(path)!=new.get(path))
+        changed=sorted(key for key in set(old)|set(new) if old.get(key)!=new.get(key))
         valid=(valid and old_dists==new_dists and changed==[target]
                and old[target]==('chatterbox-tts','verified',spec['required_installed_sha256_before_replacement'],old[target][3])
                and new[target][:3]==('chatterbox-tts','mismatch',spec['overlay_sha256']))
@@ -556,7 +558,7 @@ def validate_overlay_audit(before,after,spec):
         valid=False
     if not valid:
         raise TrialError('overlay_audit_unexpected_difference')
-    return {'distribution':'chatterbox-tts','changed_record_paths':changed,'sha256_before':old[target][2],
+    return {'distribution':'chatterbox-tts','changed_record_paths':[key[1] for key in changed],'sha256_before':old[target][2],
             'sha256_after':new[target][2],'record_entries_compared':len(old),'distributions_compared':len(old_dists),
             'unexpected_differences':0,'record_file_unchanged':True}
 

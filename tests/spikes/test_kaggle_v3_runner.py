@@ -396,6 +396,28 @@ else:
         next(x for x in only_hash['distributions'] if x['name']=='chatterbox-tts')['errors']=['record_hash_mismatch']
         self.m.validate_overlay_audit(before,only_hash,self.overlay)
 
+    def test_record_audit_allows_a_path_recorded_by_several_distributions(self):
+        # Run 1 regression: twelve NVIDIA wheels each record nvidia/__init__.py; that is not a difference.
+        def shared(report):
+            row={'path':SITE+'nvidia/__init__.py','status':'verified','sha256':'e'*64,'bytes':0}
+            for name in ('torch','chatterbox-tts'):
+                next(x for x in report['distributions'] if x['name']==name)['record']['entries'].append(dict(row))
+        before,after=self.audited();shared(before);shared(after)
+        summary=self.m.validate_overlay_audit(before,after,self.overlay)
+        self.assertEqual(summary['changed_record_paths'],[SITE+TARGET])
+        self.assertEqual(summary['record_entries_compared'],98)
+        # A shared path still counts per distribution: changing it in one of them fails.
+        next(x for x in after['distributions'] if x['name']=='torch')['record']['entries'][-1].update(sha256='f'*64)
+        self.assertEqual(self.code(self.m.validate_overlay_audit,before,after,self.overlay),
+                         'overlay_audit_unexpected_difference')
+        # The same distribution listing one path twice is still rejected.
+        before,after=self.audited()
+        for report in (before,after):
+            entries=next(x for x in report['distributions'] if x['name']=='torch')['record']['entries']
+            entries.append(dict(entries[0]))
+        self.assertEqual(self.code(self.m.validate_overlay_audit,before,after,self.overlay),
+                         'overlay_audit_unexpected_difference')
+
     def test_record_audit_fails_on_any_other_difference(self):
         def chatterbox(report):return next(x for x in report['distributions'] if x['name']=='chatterbox-tts')
         def torch(report):return next(x for x in report['distributions'] if x['name']=='torch')

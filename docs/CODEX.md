@@ -158,9 +158,13 @@ and model lock, once created, govern exact identities and revisions.
   SPEC §4.4 amended; Q-52 closed). Its runner is prepared and main-agent reviewed under
   `scripts/spikes/kaggle_v3_trial/` (adapted from the D-95 runner; Turkish
   fixture hash pinned in the profile; 267 local stdlib spike tests pass; a
-  packaging dry run outside the repo succeeded). It has NOT been submitted:
-  one run only, after remote identity/quota reconciliation and the owner's
-  go-ahead to push. Model
+  packaging dry run outside the repo succeeded). Run 1 was submitted November 15 and FAILED after 174 s
+  with `overlay_audit_unexpected_difference`, before any ML import or model
+  download: the runner's audit comparison rejected a path recorded by twelve
+  NVIDIA wheels. It queued about 102 minutes. The comparison is fixed locally
+  with a regression test (268 tests pass) but not rerun. D-96's single run is
+  consumed; do not resubmit without a new owner decision. See
+  `docs/audits/2026-11-15-d96-v3-trial.md`. Model
   benchmarks follow the environment audit and remaining inference/input gates;
   the candidate JSON does not itself authorize a model launch.
 - Other open questions cover the audio-event tagger and singing (Q-17/Q-24),

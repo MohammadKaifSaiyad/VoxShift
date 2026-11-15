@@ -26,9 +26,11 @@ blocked. D-95 approves the exact four additional GCC components and one bounded
 eager-Nano trial without Triton in `docs/proposals/2026-11-07-eager-tts-trial.*`,
 after runner/preflight checks. That single trial passed and was verified on
 November 15 (`docs/audits/2026-11-15-d95-eager-trial.md`); no repeat or broader
-run is implied. D-96 approves one further bounded V3 built-in-voice tr/en trial
-on the same runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`); one run
-only, after runner/preflight checks. This does not select a model, clear production runtime or finish
+run is implied. D-96 approved one further bounded V3 built-in-voice tr/en trial
+on the same runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`). That run
+failed on November 15 on a runner bug before any model download
+(`docs/audits/2026-11-15-d96-v3-trial.md`); it is consumed and a rerun needs a
+new owner decision. This does not select a model, clear production runtime or finish
 Phase 0.
 
 ## Working rules

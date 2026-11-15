@@ -9,6 +9,11 @@ submitted yet. The exact profile is in
 [`2026-11-15-v3-offline-trial.json`](2026-11-15-v3-offline-trial.json).
 This is a Phase 0 experiment profile, not a production lock.
 
+**Outcome:** the single approved run was submitted November 15 and failed after
+174 s on a runner audit-comparison bug, before any ML import or model download.
+See the [result](../audits/2026-11-15-d96-v3-trial.md). The run is consumed; no
+repeat is authorized by D-96.
+
 ## Why V3 next, and why not Qwen yet
 
 V3 is the SPEC §5 default TTS candidate and has never been run: S4a was V2, and

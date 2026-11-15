@@ -28,3 +28,12 @@ once. No production code, local ML, binary export, cloning or broader exception.
    model fetch, load, per-language inference, transfer) and limitations.
 6. Owner listens to the Turkish clips and reviews the watermark scores. No
    automatic resubmission or scope/limit expansion if the experiment fails.
+
+## Outcome (2026-11-15)
+
+Run 1 was submitted and failed after 173.866 s with
+`overlay_audit_unexpected_difference`, before any ML import or model download:
+the audit comparison rejected a path recorded by twelve NVIDIA wheels. About 102
+minutes queued. The comparison is fixed locally with a regression test; it has
+not been rerun. The approved single run is consumed. Full report:
+`docs/audits/2026-11-15-d96-v3-trial.md`.

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "voxshift-v3-trial-launcher",
+  "decision": "D-96",
+  "modules": {
+    "run_trial.py": "43cca2b81fbc337acbd35e05e58a551a67ea7f71c487e2549cdd9856155b572a",
+    "worker.py": "374d4749445cd3aa6681e624bc0a9e283df489879bc36a1cc44bfe4a8c9abae5",
+    "runtime-profile.json": "b2d4ffdd0cecff1df339c2d25c60370f080ec082b5faee6a9e861f0f9b7b496d",
+    "interpreter.json": "466b4ba852023f97885403a694c580c9e49c853943c531b4586003810c482b40",
+    "source-manifest.json": "e6c1cfc9e3bdb205f3f8b3fa178ceab7add594eb35d1f713408e3edb7d546cd2",
+    "supplemental-notices.json": "a0319e16953da8173bbe334313dec5ebdd03c824ec609b1e262fb2f4a35e4cae",
+    "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf",
+    "profile.json": "dec038bb4f243e094a1cda9fb40c859745460725fc37939dfeb97020602642c2",
+    "tokenizer_overlay.py": "e58b75739d9e11474688944f2d182dd2d3e061835d76185df7e314fc392394c2",
+    "chatterbox-LICENSE.txt": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa"
+  },
+  "source_sha256": "a7f612d7e88cb0da695206f896fbe29b5d5ebf322fe22a2cd101b8a9e768bee2",
+  "returncode": 1,
+  "source_scratch_removed": true
+}

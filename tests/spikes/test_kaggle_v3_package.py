@@ -198,9 +198,5 @@ class V3PackageTests(unittest.TestCase):
             with self.assertRaises(FileExistsError): self.m.prepare(target,'testowner',self.sources())
             self.assertEqual(p.read_text(),'original')
 
-    def test_repository_has_no_submission_or_output_directory(self):
-        self.assertFalse((BASE/'submissions').exists())
-        self.assertFalse((BASE/'out').exists())
-
 
 if __name__=='__main__': unittest.main()

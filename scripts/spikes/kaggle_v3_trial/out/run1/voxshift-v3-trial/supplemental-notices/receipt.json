@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "bytes": 3324,
+      "filename": "gcc-4.8.5-COPYING.RUNTIME.txt",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "source_url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/COPYING.RUNTIME"
+    },
+    {
+      "bytes": 35147,
+      "filename": "gcc-4.8.5-COPYING3.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "source_url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/COPYING3"
+    },
+    {
+      "bytes": 1094,
+      "filename": "gcc-4.8.5-libgomp-source-notice.txt",
+      "sha256": "f9eb0be732b0f5d4fc1055296cad42397bb3206e14471b13237245006e692080",
+      "source_url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/libgomp/libgomp.h"
+    },
+    {
+      "bytes": 2699,
+      "filename": "antlr4-4.9.3-LICENSE.txt",
+      "sha256": "b1b379fcaf3219593a4c433feb1b35c780bed23fafaae440b1ae2771a9521e3a",
+      "source_url": "https://github.com/antlr/antlr4/blob/e4c1a74c66bd5290364ea2b36c97cd724b247357/LICENSE.txt"
+    },
+    {
+      "bytes": 11357,
+      "filename": "tokenizers-0.22.2-LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source_url": "https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/LICENSE"
+    },
+    {
+      "bytes": 11357,
+      "filename": "safetensors-0.5.3-LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source_url": "https://raw.githubusercontent.com/huggingface/safetensors/066773fe638fa62e79c704e25772520a00ea35e7/LICENSE"
+    }
+  ],
+  "schema_version": 1
+}

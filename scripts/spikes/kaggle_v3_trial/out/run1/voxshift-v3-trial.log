@@ -1,0 +1,32 @@
+[{"stream_name":"stdout","time":1.19652467,"data":"{\"stage\": \"gpu_inventory\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":1.398357411,"data":"{\"stage\": \"gpu_inventory\", \"seconds\": 0.201, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":4.140676817,"data":"{\"stage\": \"create_environment\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":4.541909243,"data":"{\"stage\": \"create_environment\", \"seconds\": 0.401, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":4.542041996,"data":"{\"stage\": \"check_python\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":4.742977754,"data":"{\"stage\": \"check_python\", \"seconds\": 0.201, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":5.035338898,"data":"{\"stage\": \"bootstrap_pip\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":7.238558438,"data":"{\"stage\": \"bootstrap_pip\", \"seconds\": 2.203, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":53.332476832,"data":"{\"stage\": \"build_antlr\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":57.337057538,"data":"{\"stage\": \"build_antlr\", \"seconds\": 4.005, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":64.117730022,"data":"{\"stage\": \"install_runtime\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":127.981657762,"data":"{\"stage\": \"install_runtime\", \"seconds\": 63.864, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":128.404940001,"data":"{\"stage\": \"build_chatterbox\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":131.409019439,"data":"{\"stage\": \"build_chatterbox\", \"seconds\": 3.004, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":131.409655838,"data":"{\"stage\": \"install_chatterbox\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":132.811761136,"data":"{\"stage\": \"install_chatterbox\", \"seconds\": 1.402, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":132.811917527,"data":"{\"stage\": \"collect_environment\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":152.030784963,"data":"{\"stage\": \"collect_environment\", \"seconds\": 19.219, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":152.275633666,"data":"{\"stage\": \"dependency_audit\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":153.077311131,"data":"{\"stage\": \"dependency_audit\", \"seconds\": 0.802, \"exit_code\": 0, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":153.077619732,"data":"{\"stage\": \"pip_check\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":154.279678393,"data":"{\"stage\": \"pip_check\", \"seconds\": 1.202, \"exit_code\": 1, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":154.281285288,"data":"{\"stage\": \"collect_overlay_environment\", \"status\": \"started\"}\n"}
+,{"stream_name":"stdout","time":173.701592663,"data":"{\"stage\": \"collect_overlay_environment\", \"seconds\": 19.42, \"exit_code\": 1, \"status\": \"completed\"}\n"}
+,{"stream_name":"stdout","time":175.155418623,"data":"{\"status\": \"failed\", \"error\": \"overlay_audit_unexpected_difference\", \"seconds\": 173.866}\n"}
+,{"stream_name":"stderr","time":177.580797879,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":177.580851901,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":178.330159148,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":178.33019601,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":180.563937631,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":181.741280382,"data":"[NbConvertApp] Writing 935134 bytes to __results__.html\n"}
+]

@@ -81,8 +81,10 @@
   recorded GCC components and the one bounded eager-Nano trial without Triton
   in `docs/proposals/2026-11-07-eager-tts-trial.*`. That single trial passed and
   was verified on November 15; see `docs/audits/2026-11-15-d95-eager-trial.md`.
-  D-96 approves one further bounded V3 built-in-voice tr/en trial on the same
-  runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`), one run only.
+  D-96 approved one further bounded V3 built-in-voice tr/en trial on the same
+  runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`). That run failed on
+  November 15 on a runner bug before any model download and is consumed; see
+  `docs/audits/2026-11-15-d96-v3-trial.md`. A rerun needs a new owner decision.
   Do not infer approval for repeated or broader runs. Keep binaries out of releases, containers,
   saved notebook outputs and result bundles; no driver installation or binary
   redistribution is authorized. Review changed artifacts/terms and escalate new

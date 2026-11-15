@@ -1,6 +1,10 @@
 # D-96 Chatterbox Multilingual V3 offline trial (tr/en, built-in voice)
 
-**Status: prepared, not packaged for submission, not submitted, not run.** One
+**Status: run 1 was submitted on 2026-11-15 and failed after 174 s on a runner
+audit-comparison bug, before any ML import or model download** (see
+`docs/audits/2026-11-15-d96-v3-trial.md`). The bug is fixed here with a
+regression test but not rerun. The single approved run is consumed; the commands
+below document that run, not authorization to repeat it. One
 owner-approved Phase 0 trial. The exact scope is in
 `docs/proposals/2026-11-15-v3-offline-trial.md` and its JSON profile (D-96, SPEC
 §4.4). This is not production provider code and selects no model.
@@ -69,13 +73,12 @@ python3 -B -S -m unittest discover -s tests/spikes -p 'test_kaggle_v3*.py' -v
 python3 -B -m unittest discover -s tests/spikes
 ```
 
-## Packaging and submission (documentation only; not done)
+## Packaging and submission (as done for run 1)
 
 Packaging refuses to run unless the profile says `owner_approved: true`,
 `owner_decision: "D-96"` and `fixture.turkish.text_set_sha256` is pinned to
 `3bbaae835ba086d154f65d23a2dea029cfe21606ab97b32b3c4dfb7f8ab511f9`. The profile
-currently has `null` there, so packaging fails with `turkish_fixture_unpinned`
-until the main agent pins it. It also regenerates the overlay from the pinned
+has carried that value since 2026-11-15. It also regenerates the overlay from the pinned
 sources and requires the embedded text, the generator output and the profile
 hash to agree, then embeds ten reviewed text sources.
 
