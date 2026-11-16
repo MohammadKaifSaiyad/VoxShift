@@ -73,8 +73,9 @@ run.
 - **Watermark:** all six detector scores are 1.0, the same value the Nano clips
   gave. No threshold exists, so acceptance stays open for the owner; survival
   after tempo change, mixing and AAC is untested.
-- **Quality:** nobody has listened to the clips yet. Turkish intelligibility and
-  naturalness are the owner's judgement.
+- **Quality:** the owner listened to all six clips on 2026-11-16 and judged them
+  good ("looks good to me"). This is an informal judgement of six built-in-voice
+  sentences; no formal quality gate, WER or accent measurement was applied.
 - **Timing:** six short sentences. RTF near 1.0 says nothing reliable about
   long-form generation, and the whole-pipeline target (Q-19) is unmeasured.
 - **Voice:** built-in voice only. Cloning, cross-language voice quality and

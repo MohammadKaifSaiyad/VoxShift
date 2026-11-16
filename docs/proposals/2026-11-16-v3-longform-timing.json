@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "kind": "proposed-phase0-v3-longform-timing-trial",
+  "prepared_on": "2026-11-16",
+  "status": "proposed-awaiting-owner-decision",
+  "owner_approved": false,
+  "runtime_qualified": false,
+  "production_cleared": false,
+  "evidence_inputs": [
+    {
+      "path": "docs/proposals/2026-11-07-eager-tts-trial.json",
+      "sha256": "b2d4ffdd0cecff1df339c2d25c60370f080ec082b5faee6a9e861f0f9b7b496d",
+      "role": "Source of the exact 93 runtime artifacts, three bootstrap artifacts, Chatterbox source archive, four GCC component identities, interpreter gate and failure policy; reused unchanged."
+    },
+    {
+      "path": "docs/audits/2026-11-15-d95-eager-trial.md",
+      "sha256": "ab2b84d296047a46e5ef63c738337f23b0172abec55610ad3b69c48172f1309e",
+      "role": "Result of the one D-95 trial using that runtime."
+    },
+    {
+      "path": "docs/audits/2026-11-01-tts-candidates.json",
+      "sha256": "742ed39c1523524e4a67ece863492608c11d427006f06f7ebbd6a31c8193042c",
+      "role": "V3 model repository revision and file identities (upstream-claimed, not downloaded)."
+    },
+    {
+      "path": "scripts/spikes/tts_qualification/v3_overlay.py",
+      "sha256": "03057bf175a3331abe214522462f34691b9403f96c13ee56a452a9959e32445b",
+      "role": "Generator of the tr/en tokenizer overlay."
+    },
+    {
+      "path": "scripts/spikes/tts_qualification/upstream/chatterbox/manifest.json",
+      "sha256": "328d62f005affa44eada8fddd8b03fcacd3fc7167f354dbf854a3b89b727eaff",
+      "role": "Pinned upstream tokenizer/loader/LICENSE hashes."
+    },
+    {
+      "path": "docs/proposals/2026-11-15-v3-offline-trial.json",
+      "sha256": "dec038bb4f243e094a1cda9fb40c859745460725fc37939dfeb97020602642c2",
+      "role": "D-96/D-97 profile; runtime, model, tokenizer overlay and limits reused unchanged."
+    },
+    {
+      "path": "docs/audits/2026-11-16-d97-v3-trial-rerun.md",
+      "sha256": "eac18a35b2ca700d030f1567017454f8d670670691db2d093840e168a8185203",
+      "role": "Passing short V3 run on this exact runtime."
+    },
+    {
+      "path": "scripts/spikes/kaggle_v3_longform/fixture_en.txt",
+      "sha256": "d13bf8a39af9d58dc167fa90a531a62ab5f1ccd93332ad175589e3a1a509889c",
+      "role": "Self-authored 80-line English fixture (file hash; the set hash is in fixture)."
+    }
+  ],
+  "policy": {
+    "new_runtime_components": [],
+    "source_modification": "One Chatterbox source file (models/tokenizers/tokenizer.py, MIT) is replaced by the generated tr/en overlay; header states the modification; LICENSE retained.",
+    "not_requested": [
+      "Qwen run or Qwen dependency set",
+      "voice cloning or any reference recording",
+      "film or consent-bearing media upload",
+      "production model selection",
+      "redistribution",
+      "driver changes",
+      "repeat runs",
+      "any new runtime artifact or model file"
+    ],
+    "requested_decision": "Re-extend the D-95/D-96 scope, unchanged, to one further bounded private run; only the fixture and returned metrics differ."
+  },
+  "runtime": {
+    "reuse": "Identical to runtime in docs/proposals/2026-11-07-eager-tts-trial.json",
+    "artifact_count": 93,
+    "artifact_bytes": 3030480462,
+    "python_version": "3.11.16",
+    "chatterbox_source": {
+      "url": "https://codeload.github.com/resemble-ai/chatterbox/tar.gz/5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+      "revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+      "bytes": 1432683,
+      "sha256": "003f8c85dcfeb2d91b3a6f97f43b74703d15131e987dfabb7f3d9aee7c0da2cf",
+      "sha256_origin": "Computed during the verified November 6 audit; not a publisher checksum.",
+      "build": "Offline --no-deps --no-build-isolation; record resulting wheel and installed source hashes."
+    },
+    "omitted_artifact": {
+      "name": "triton",
+      "version": "3.2.0",
+      "kind": "wheel",
+      "filename": "triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/2e/757d2280d4fefe7d33af7615124e7e298ae7b8e3bc4446cdb8e88b0f9bab/triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 253157636,
+      "sha256": "8009a1fb093ee8546495e96731336a33fb8856a38e45bb4ab6affd6dbc3ba220"
+    },
+    "excluded_distributions": [
+      "triton",
+      "pykakasi",
+      "gradio",
+      "spacy-pkuseg"
+    ],
+    "tokenizer_overlay": {
+      "installed_target": "chatterbox/models/tokenizers/tokenizer.py",
+      "required_installed_sha256_before_replacement": "e169f02f14b008e8e7a4f29df66ecafaa29972ff4a38724b51545b8563861889",
+      "overlay_sha256": "e58b75739d9e11474688944f2d182dd2d3e061835d76185df7e314fc392394c2",
+      "languages": [
+        "tr",
+        "en"
+      ]
+    }
+  },
+  "model": {
+    "model_id": "ResembleAI/chatterbox",
+    "revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+    "loader": "ChatterboxMultilingualTTS.from_local(path, device=\"cuda\", t3_model=\"v3\")",
+    "files": [
+      {
+        "path": "conds.pt",
+        "bytes": 107374,
+        "git_blob_sha1": "e13b43d1ce809473454627428ff413ebfc7e8660",
+        "upstream_lfs_sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+      },
+      {
+        "path": "grapheme_mtl_merged_expanded_v1.json",
+        "bytes": 69989,
+        "git_blob_sha1": "d27fb3f2fd38ca39b7bbfbf83a13b3c617e551df",
+        "upstream_lfs_sha256": null
+      },
+      {
+        "path": "s3gen.pt",
+        "bytes": 1057165844,
+        "git_blob_sha1": "d4ef76740efef1aeb5eb1415214083288cf2cfde",
+        "upstream_lfs_sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3"
+      },
+      {
+        "path": "t3_mtl23ls_v3.safetensors",
+        "bytes": 2143989928,
+        "git_blob_sha1": "1c209b87ad60fc1d4924b0ae2aee5c830c2a4a91",
+        "upstream_lfs_sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953"
+      },
+      {
+        "path": "ve.pt",
+        "bytes": 5698626,
+        "git_blob_sha1": "adae22451d455ceb0592efc42464cadb21978b2a",
+        "upstream_lfs_sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+      }
+    ],
+    "model_bytes": 3207031761,
+    "excluded_files": [
+      "Cangjie5_TC.json",
+      "s3gen_v3.*",
+      "all other repository files"
+    ],
+    "hash_gate": "LFS files: full SHA256 equals upstream_lfs_sha256. Non-LFS vocabulary: byte size and git blob SHA-1 equal the pinned identity; record its computed SHA256."
+  },
+  "fixture": {
+    "voice": "built-in conds.pt",
+    "cloning": false,
+    "external_media": false,
+    "language": "en",
+    "english_longform": {
+      "path": "scripts/spikes/kaggle_v3_longform/fixture_en.txt",
+      "lines": 80,
+      "words": 699,
+      "text_set_sha256": "339a43a868baf7302594a9f129f62e0b80610576095482a6e21d2babd0fc3a73",
+      "origin": "Eighty self-authored dialogue-style sentences written by the main agent on 2026-11-16; sha256 of the newline-joined UTF-8 lines",
+      "seed_rule": "seed = 3000 + zero-based line index",
+      "order": "file order, one line per generate call"
+    },
+    "warmup_seed": 1000,
+    "warmup": "Existing D-91/D-95 warmup sentence, excluded from measurements",
+    "labels": [
+      "AI-generated TTS test"
+    ],
+    "generation": "Pinned source defaults; record effective settings.",
+    "generation_deadline_seconds": 700,
+    "returned_wav_line_indices": [
+      0,
+      13,
+      26,
+      39,
+      52,
+      65,
+      79
+    ]
+  },
+  "limits": {
+    "private": true,
+    "personal_use_only": true,
+    "visible_gpu_count": 1,
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "0",
+    "outer_session_seconds": 1200,
+    "explicit_download_limit_bytes": 8589934592,
+    "known_unique_artifact_and_model_bytes": 6260874094,
+    "model_bytes": 3207031761,
+    "minimum_initial_free_scratch_bytes": 17179869184,
+    "minimum_remaining_free_scratch_bytes": 2147483648,
+    "maximum_returned_bytes": 33554432,
+    "local_model_download_or_execution": false,
+    "driver_installation": false,
+    "interpreter_download_limit_bytes": 536870912,
+    "download_limit_scope": "All explicit runtime, model, bootstrap, source, metadata and interpreter downloads count within 8 GiB; interpreter sub-budget 512 MiB.",
+    "maximum_returned_wavs": 7
+  },
+  "ordered_gates": [
+    "Owner decision recorded; runner adapted from the D-95 runner with test-first model-free checks; main-agent code/diff/spec review complete; Turkish fixture authored and hashed.",
+    "Reconcile private notebook identity, live quota and one-visible-T4 allocation; enforce time/download/scratch/output limits before remote setup.",
+    "Download only the exact 93 artifacts, verify all hashes, install offline without resolution, inventory RECORD/native/notice files; assert excluded packages absent.",
+    "Verify the installed tokenizer file equals the pinned upstream hash, replace it with the generated overlay and verify the overlay hash; record both.",
+    "In an isolated subprocess with hidden networking and compiler/Triton execution blocked: model-free Torch/Chatterbox import, CUDA tensor and attention probe, and overlay tokenizer import. Any failure stops before model download.",
+    "Fetch and verify the five pinned V3 files; load offline with the explicit v3 selector; confirm the loaded T3 file is t3_mtl23ls_v3.safetensors and no Cangjie/pkuseg/hub call occurred.",
+    "Generate the warmup, then the 80 English lines in order with the built-in voice and per-line seeds. Stop cleanly, recording the number completed, if 700 seconds of generation wall time elapse; never extend the session.",
+    "Per line record audio seconds, generation seconds, RTF, token count, token-ID hash, cumulative peak CUDA memory and a finite real-Perth detector score; never text. A non-finite or silent clip, or a missing score, fails the run.",
+    "Report aggregates: lines completed, total audio and generation time, overall/median/p90 RTF, RTF of the first and last ten lines, peak memory after line 1 and after the last line, seconds of audio per token (min/median/max) and the count of Perth scores equal to 1.0. No threshold is invented.",
+    "Return only bounded JSON/text notices and the seven pinned sample WAVs; validate hashes, identities, WAV structure and labels locally.",
+    "Remove source/runtime/model scratch and report observed cleanup; record setup, queue, model fetch, load, generation and transfer timing separately."
+  ],
+  "failure_policy": {
+    "attempted_triton_or_compiler_use": "Fail and record fixed non-content error; no automatic dependency install or backend substitution. Absence checks must be distinguished from actual execution in reviewed runner.",
+    "hidden_network_attempt": "Fail, record counts only; never log secrets or dialogue.",
+    "unexpected_hash_or_component": "Fail before inference.",
+    "incomplete_cleanup": "Mark incomplete/failure; do not claim erasure or success.",
+    "unsupported_language_or_tokenizer_guard": "Fail; no fallback to the unpatched tokenizer.",
+    "model_selector_mismatch": "Fail before inference if the loaded T3 weights are not the pinned V3 file.",
+    "generation_deadline_reached": "Not a failure: stop, report lines completed, and mark the result partial."
+  },
+  "limitations": [
+    "Built-in voice and English only: no cloning, cross-language voice quality or voice consistency evidence.",
+    "About 700 words of isolated sentences in one session: a TTS-only timing sample, not the Q-19 whole-pipeline measurement and not a 90-minute run.",
+    "Only seven clips are returned for listening; the rest are measured and discarded.",
+    "A single session cannot show checkpoint/resume or cross-session voice continuity for V3.",
+    "Does not qualify Qwen, select a production model, clear production runtime or finish Phase 0."
+  ],
+  "open_question": "Q-53"
+}
