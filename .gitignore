@@ -36,6 +36,7 @@ scripts/spikes/kaggle_env_audit/submissions/
 scripts/spikes/kaggle_binary_audit/submissions/
 scripts/spikes/kaggle_eager_trial/submissions/
 scripts/spikes/kaggle_v3_trial/submissions/
+scripts/spikes/kaggle_v3_longform/submissions/
 
 # Secrets
 .env

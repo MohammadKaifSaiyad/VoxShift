@@ -2,9 +2,10 @@
 
 Prepared 2026-11-16.
 
-**Status: draft, awaiting owner decision. Nothing in this document is approved.**
-No runner exists, nothing has been submitted, and D-97 covered one rerun only.
-The exact proposed profile is in
+**Status: owner approved under D-98 on 2026-11-16.** The scoped addition is
+applied to SPEC §4.4. Runner preparation, main-agent review and preflight are
+still required before this one authorized run; nothing has been submitted yet.
+The exact profile is in
 [`2026-11-16-v3-longform-timing.json`](2026-11-16-v3-longform-timing.json).
 This is a Phase 0 experiment profile, not a production lock.
 
@@ -24,7 +25,7 @@ The two alternatives both wait on something else:
   Transformers version), a reference recording, and a first real run of its
   Perth wrapper (Q-50).
 
-## Decision requested
+## Owner-approved decision
 
 Re-extend the D-95/D-96 scope, **unchanged**, to one further bounded private
 run: the same 93 runtime artifacts, four GCC components, Triton omission, five
@@ -33,7 +34,7 @@ V3 model files, tr/en tokenizer overlay, one visible T4, 1,200-second session,
 no-redistribution and no-driver-change limits.
 
 Only the fixture and the returned metrics differ from the D-97 run. Approval
-would not select V3, authorize cloning, approve any Qwen run, authorize a repeat
+does not select V3, authorize cloning, approve any Qwen run, authorize a repeat
 or complete Phase 0.
 
 ## Fixture
@@ -95,7 +96,7 @@ voice consistency across sessions, checkpoint and resume for V3, watermark
 survival through the mix, or anything about Qwen. Model selection (Q-18) stays
 open.
 
-## Proposed SPEC §4.4 addition, to apply only after a recorded decision
+## SPEC §4.4 addition applied under D-98
 
 > For the single Phase 0 long-form Chatterbox Multilingual V3 timing run
 > described in `docs/proposals/2026-11-16-v3-longform-timing.md` and its

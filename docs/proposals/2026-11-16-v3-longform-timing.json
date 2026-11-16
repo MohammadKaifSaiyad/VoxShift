@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "proposed-phase0-v3-longform-timing-trial",
   "prepared_on": "2026-11-16",
-  "status": "proposed-awaiting-owner-decision",
-  "owner_approved": false,
+  "status": "owner-approved-awaiting-runner-and-runtime-qualification",
+  "owner_approved": true,
   "runtime_qualified": false,
   "production_cleared": false,
   "evidence_inputs": [
@@ -61,7 +61,7 @@
       "repeat runs",
       "any new runtime artifact or model file"
     ],
-    "requested_decision": "Re-extend the D-95/D-96 scope, unchanged, to one further bounded private run; only the fixture and returned metrics differ."
+    "requested_decision": "Approved under D-98: re-extend the D-95/D-96 scope, unchanged, to one further bounded private run; only the fixture and returned metrics differ."
   },
   "runtime": {
     "reuse": "Identical to runtime in docs/proposals/2026-11-07-eager-tts-trial.json",
@@ -224,5 +224,6 @@
     "A single session cannot show checkpoint/resume or cross-session voice continuity for V3.",
     "Does not qualify Qwen, select a production model, clear production runtime or finish Phase 0."
   ],
-  "open_question": "Q-53"
+  "owner_decision": "D-98",
+  "approved_on": "2026-11-16"
 }

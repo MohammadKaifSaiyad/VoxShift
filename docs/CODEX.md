@@ -167,9 +167,11 @@ and model lock, once created, govern exact identities and revisions.
   through the overlay without Triton, six built-in-voice en/tr clips, RTF 1.03,
   peak 3.14 GiB, all six Perth scores 1.0, zero guard hits. The owner listened to
   the six clips on November 16 and judged them good (informal); watermark
-  acceptance, cloning and long-form timing stay open. Q-53 holds a draft,
-  unapproved long-form V3 timing proposal
-  (`docs/proposals/2026-11-16-v3-longform-timing.*`). Both approved runs are consumed. See
+  acceptance, cloning and long-form timing stay open. D-98 (November 16) approves one
+  long-form V3 timing run (`docs/proposals/2026-11-16-v3-longform-timing.*`,
+  SPEC §4.4 amended, Q-53 closed): eighty self-authored English lines, built-in
+  voice, same runtime and limits. Its runner is in preparation under
+  `scripts/spikes/kaggle_v3_longform/`; one run only, after review and preflight. Both approved runs are consumed. See
   `docs/audits/2026-11-16-d97-v3-trial-rerun.md`. See
   `docs/audits/2026-11-15-d96-v3-trial.md`. Model
   benchmarks follow the environment audit and remaining inference/input gates;

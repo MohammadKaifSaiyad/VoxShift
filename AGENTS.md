@@ -85,7 +85,9 @@
   runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`). That run failed on
   November 15 on a runner bug before any model download and is consumed; see
   `docs/audits/2026-11-15-d96-v3-trial.md`. D-97 allowed exactly one rerun with the same scope; it passed on
-  November 16 (`docs/audits/2026-11-16-d97-v3-trial-rerun.md`). No further run is implied.
+  November 16 (`docs/audits/2026-11-16-d97-v3-trial-rerun.md`). D-98 approves
+  one long-form V3 timing run with the same scope and an eighty-line English
+  fixture (`docs/proposals/2026-11-16-v3-longform-timing.*`); one run only.
   Do not infer approval for repeated or broader runs. Keep binaries out of releases, containers,
   saved notebook outputs and result bundles; no driver installation or binary
   redistribution is authorized. Review changed artifacts/terms and escalate new
