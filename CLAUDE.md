@@ -29,7 +29,8 @@ November 15 (`docs/audits/2026-11-15-d95-eager-trial.md`); no repeat or broader
 run is implied. D-96 approved one further bounded V3 built-in-voice tr/en trial
 on the same runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`). That run
 failed on November 15 on a runner bug before any model download
-(`docs/audits/2026-11-15-d96-v3-trial.md`); D-97 allows exactly one rerun with the same scope. This does not select a model, clear production runtime or finish
+(`docs/audits/2026-11-15-d96-v3-trial.md`); D-97 allowed exactly one rerun with the same scope; it passed on
+November 16 (`docs/audits/2026-11-16-d97-v3-trial-rerun.md`). No further run is implied. This does not select a model, clear production runtime or finish
 Phase 0.
 
 ## Working rules

@@ -84,7 +84,8 @@
   D-96 approved one further bounded V3 built-in-voice tr/en trial on the same
   runtime (`docs/proposals/2026-11-15-v3-offline-trial.*`). That run failed on
   November 15 on a runner bug before any model download and is consumed; see
-  `docs/audits/2026-11-15-d96-v3-trial.md`. D-97 allows exactly one rerun with the same scope.
+  `docs/audits/2026-11-15-d96-v3-trial.md`. D-97 allowed exactly one rerun with the same scope; it passed on
+  November 16 (`docs/audits/2026-11-16-d97-v3-trial-rerun.md`). No further run is implied.
   Do not infer approval for repeated or broader runs. Keep binaries out of releases, containers,
   saved notebook outputs and result bundles; no driver installation or binary
   redistribution is authorized. Review changed artifacts/terms and escalate new

@@ -1,0 +1,33 @@
+{
+  "after_errors": [
+    "record_hash_mismatch",
+    "record_size_mismatch"
+  ],
+  "after_status": "failed",
+  "changed_distributions": [],
+  "changed_row_count": 1,
+  "changed_rows": [
+    {
+      "after": {
+        "bytes": 11164,
+        "sha256": "e58b75739d9e11474688944f2d182dd2d3e061835d76185df7e314fc392394c2",
+        "status": "mismatch"
+      },
+      "before": {
+        "bytes": 10202,
+        "sha256": "e169f02f14b008e8e7a4f29df66ecafaa29972ff4a38724b51545b8563861889",
+        "status": "verified"
+      },
+      "distribution": "chatterbox-tts",
+      "path": "lib/python3.11/site-packages/chatterbox/models/tokenizers/tokenizer.py"
+    }
+  ],
+  "distribution_errors": {
+    "chatterbox-tts": [
+      "record_hash_mismatch",
+      "record_size_mismatch"
+    ]
+  },
+  "problem": null,
+  "rows_listed_cap": 50
+}

@@ -37,3 +37,10 @@ the audit comparison rejected a path recorded by twelve NVIDIA wheels. About 102
 minutes queued. The comparison is fixed locally with a regression test; it has
 not been rerun. The approved single run is consumed. Full report:
 `docs/audits/2026-11-15-d96-v3-trial.md`.
+
+## Rerun (2026-11-16, D-97)
+
+Version 2 passed in 286.070 s and was verified locally: offline V3 through the
+overlay, six built-in-voice en/tr clips, RTF 1.03, Perth 1.0 on each. Full
+report: `docs/audits/2026-11-16-d97-v3-trial-rerun.md`. Both approved runs are
+consumed; no repeat was submitted.

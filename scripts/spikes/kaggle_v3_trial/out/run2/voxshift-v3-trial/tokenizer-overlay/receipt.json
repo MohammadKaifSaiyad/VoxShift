@@ -1,0 +1,19 @@
+{
+  "installed_bytes_after_replacement": 11164,
+  "installed_bytes_before_replacement": 10202,
+  "installed_sha256_after_replacement": "e58b75739d9e11474688944f2d182dd2d3e061835d76185df7e314fc392394c2",
+  "installed_sha256_before_replacement": "e169f02f14b008e8e7a4f29df66ecafaa29972ff4a38724b51545b8563861889",
+  "installed_target": "chatterbox/models/tokenizers/tokenizer.py",
+  "languages": [
+    "tr",
+    "en"
+  ],
+  "license": "MIT",
+  "license_file": "chatterbox-LICENSE.txt",
+  "license_sha256": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa",
+  "modification_stated_in_file_header": true,
+  "modified_upstream_file": true,
+  "redistributed": false,
+  "schema_version": 1,
+  "source_revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2"
+}

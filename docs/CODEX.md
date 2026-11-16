@@ -162,8 +162,13 @@ and model lock, once created, govern exact identities and revisions.
   with `overlay_audit_unexpected_difference`, before any ML import or model
   download: the runner's audit comparison rejected a path recorded by twelve
   NVIDIA wheels. It queued about 102 minutes. The comparison is fixed locally
-  with a regression test (268 tests pass) but not rerun. D-97 (November 16) approves exactly one rerun with the
-  same scope; the runner now also returns an audit-difference summary. See
+  with a regression test (268 tests pass) but not rerun. D-97 (November 16) approved exactly one rerun with the
+  same scope; it PASSED in 286 s and was locally verified: V3 loaded offline
+  through the overlay without Triton, six built-in-voice en/tr clips, RTF 1.03,
+  peak 3.14 GiB, all six Perth scores 1.0, zero guard hits. Nobody has listened
+  to the clips yet; watermark acceptance, quality, cloning and long-form timing
+  stay open. Both approved runs are consumed. See
+  `docs/audits/2026-11-16-d97-v3-trial-rerun.md`. See
   `docs/audits/2026-11-15-d96-v3-trial.md`. Model
   benchmarks follow the environment audit and remaining inference/input gates;
   the candidate JSON does not itself authorize a model launch.

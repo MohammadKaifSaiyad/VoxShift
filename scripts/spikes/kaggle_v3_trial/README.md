@@ -2,9 +2,9 @@
 
 **Status: run 1 was submitted on 2026-11-15 and failed after 174 s on a runner
 audit-comparison bug, before any ML import or model download** (see
-`docs/audits/2026-11-15-d96-v3-trial.md`). The bug is fixed here with a
-regression test but not rerun. The single approved run is consumed; the commands
-below document that run, not authorization to repeat it. One
+`docs/audits/2026-11-15-d96-v3-trial.md`). The bug was fixed with a regression test and the one D-97 rerun passed on
+2026-11-16 (`docs/audits/2026-11-16-d97-v3-trial-rerun.md`). Both approved runs
+are consumed; the commands below document them, not authorization to repeat. One
 owner-approved Phase 0 trial. The exact scope is in
 `docs/proposals/2026-11-15-v3-offline-trial.md` and its JSON profile (D-96, SPEC
 §4.4). This is not production provider code and selects no model.

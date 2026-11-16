@@ -11,8 +11,9 @@ This is a Phase 0 experiment profile, not a production lock.
 
 **Outcome:** the single approved run was submitted November 15 and failed after
 174 s on a runner audit-comparison bug, before any ML import or model download.
-See the [result](../audits/2026-11-15-d96-v3-trial.md). D-97 (2026-11-16) approves exactly one rerun with
-the same scope and profile.
+See the [result](../audits/2026-11-15-d96-v3-trial.md). D-97 (2026-11-16) approved exactly one rerun with
+the same scope and profile; it [passed](../audits/2026-11-16-d97-v3-trial-rerun.md).
+No further run is authorized.
 
 ## Why V3 next, and why not Qwen yet
 

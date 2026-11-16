@@ -793,3 +793,22 @@ The TTS projection assumes ~55 min of English speech × 1.3 for audition, drift-
 - **S3b:** rerun with silence trimming, fragment merging, budgeted translation with validation, rewrite rounds and a fixed speaker count, to measure how far the spec's mechanisms close the gap.
 - **S2 (voice cloning)** and **S3 (real clip)**: need consented Turkish voices and rights-cleared footage.
 - **Listen** to `out/s1/audio_samples/`: `en_clone_cfg00` vs `en_clone_cfg05` (accent and pacing), and `tiger_dialogue_60s`.
+
+## D-96/D-97 — Chatterbox Multilingual V3 offline on Kaggle (2026-11-15/16)
+
+One Tesla T4 (15 GiB), Python 3.11.16, Torch 2.6.0 without Triton, Chatterbox
+source `5de7a54a`, model `ResembleAI/chatterbox@5bb1f6ee` with
+`t3_mtl23ls_v3.safetensors`, tr/en tokenizer overlay, built-in voice, pinned
+source defaults (cfg 0.5, exaggeration 0.5, temperature 0.8). Reports:
+`docs/audits/2026-11-15-d96-v3-trial.md` and `2026-11-16-d97-v3-trial-rerun.md`.
+
+- **Result:** run 2 passed in 286 s. Six short clips, 16.12 s audio in 16.61 s:
+  RTF 1.03 (English 1.09, Turkish 0.99); warmup 17.9 s; model load 13.4 s; peak
+  3.14 GiB. Perth detector 1.0 on all six. Nano on the same runtime was RTF 0.34.
+- **Surprise 1:** run 1 failed on our own audit comparison, which treated a path
+  recorded by several wheels (`nvidia/__init__.py`, twelve NVIDIA wheels) as an
+  error. Synthetic test reports had no shared path. Fixed, with a regression test.
+- **Surprise 2:** run 1 waited about 102 minutes in Kaggle's queue; run 2 started
+  within seconds. Queue time counts toward Q-19 and is not predictable.
+- **Limits:** six sentences, built-in voice, nobody has listened yet. Not a
+  long-form, cloning or whole-pipeline result.
