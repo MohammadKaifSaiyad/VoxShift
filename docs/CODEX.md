@@ -162,8 +162,8 @@ and model lock, once created, govern exact identities and revisions.
   with `overlay_audit_unexpected_difference`, before any ML import or model
   download: the runner's audit comparison rejected a path recorded by twelve
   NVIDIA wheels. It queued about 102 minutes. The comparison is fixed locally
-  with a regression test (268 tests pass) but not rerun. D-96's single run is
-  consumed; do not resubmit without a new owner decision. See
+  with a regression test (268 tests pass) but not rerun. D-97 (November 16) approves exactly one rerun with the
+  same scope; the runner now also returns an audit-difference summary. See
   `docs/audits/2026-11-15-d96-v3-trial.md`. Model
   benchmarks follow the environment audit and remaining inference/input gates;
   the candidate JSON does not itself authorize a model launch.

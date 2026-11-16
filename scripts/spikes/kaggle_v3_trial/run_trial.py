@@ -540,6 +540,30 @@ def _record_view(report):
     return dists,rows
 
 
+def overlay_audit_difference(before,after,cap=50):
+    """Bounded, content-free summary of how the second audit differs from the first. Never raises:
+    it is written to the returned evidence before validation, so a failure can be diagnosed."""
+    found={'after_status':None,'after_errors':None,'distribution_errors':{},'changed_distributions':[],
+           'changed_row_count':0,'changed_rows':[],'rows_listed_cap':cap,'problem':None}
+    try:
+        found['after_status']=after['status'];found['after_errors']=sorted(after['errors'])[:20]
+        found['distribution_errors']={normalize_name(d['name']):sorted(d['errors'])[:20]
+                                      for d in after['distributions'] if d['errors']}
+        try:
+            old_dists,old=_record_view(before);new_dists,new=_record_view(after)
+        except TrialError:
+            found['problem']='duplicate_row_or_distribution';return found
+        found['changed_distributions']=sorted(n for n in set(old_dists)|set(new_dists) if old_dists.get(n)!=new_dists.get(n))[:cap]
+        changed=sorted(key for key in set(old)|set(new) if old.get(key)!=new.get(key))
+        side=lambda row:None if row is None else {'status':row[1],'sha256':row[2],'bytes':row[3]}
+        found['changed_row_count']=len(changed)
+        found['changed_rows']=[{'distribution':key[0],'path':key[1],'before':side(old.get(key)),'after':side(new.get(key))}
+                               for key in changed[:cap]]
+    except (KeyError,TypeError,AttributeError):
+        found['problem']='audit_report_malformed'
+    return found
+
+
 def validate_overlay_audit(before,after,spec):
     """Second RECORD audit, after the overlay: exactly one deliberate difference, anything else fails."""
     allowed={'record_hash_mismatch','record_size_mismatch'};target=('chatterbox-tts',SITE_PACKAGES+'/'+OVERLAY_TARGET)
@@ -734,8 +758,10 @@ def run_trial(args):
         spec=profile['runtime']['tokenizer_overlay']
         result['tokenizer_overlay']=apply_overlay(site,args.overlay,args.overlay_license,spec,output)
         # Second audit: the collector must now fail (exit 1) with exactly the one deliberate RECORD difference.
-        result['tokenizer_overlay']['record_audit']=validate_overlay_audit(
-            report,collect('collect_overlay_environment',scratch/'collected-overlay',(1,)),spec)
+        second=collect('collect_overlay_environment',scratch/'collected-overlay',(1,))
+        # Returned before validation so that a failing comparison can be diagnosed from the evidence.
+        write_json(output/'tokenizer-overlay'/'audit-difference.json',overlay_audit_difference(report,second))
+        result['tokenizer_overlay']['record_audit']=validate_overlay_audit(report,second,spec)
         result['timing']['setup_s']=round(time.monotonic()-started,3)
         qualify_model(session,python,args.worker,args.profile,args.runtime_profile,args.source_manifest,output,
                       scratch/'model',profile,result)

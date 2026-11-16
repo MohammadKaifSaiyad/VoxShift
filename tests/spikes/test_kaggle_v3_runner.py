@@ -418,6 +418,33 @@ else:
         self.assertEqual(self.code(self.m.validate_overlay_audit,before,after,self.overlay),
                          'overlay_audit_unexpected_difference')
 
+    def test_audit_difference_is_reported_for_diagnosis_and_never_raises(self):
+        # Run 1 returned no second-audit evidence; the difference summary is written before validation.
+        before,after=self.audited()
+        found=self.m.overlay_audit_difference(before,after)
+        self.assertEqual(found['changed_row_count'],1)
+        self.assertEqual(found['changed_rows'][0]['path'],SITE+TARGET)
+        self.assertEqual(found['changed_rows'][0]['distribution'],'chatterbox-tts')
+        self.assertEqual(found['changed_rows'][0]['before']['status'],'verified')
+        self.assertEqual(found['changed_rows'][0]['after']['sha256'],self.overlay['overlay_sha256'])
+        self.assertEqual(found['after_status'],'failed')
+        self.assertEqual(found['after_errors'],['record_hash_mismatch','record_size_mismatch'])
+        self.assertEqual(found['distribution_errors'],{'chatterbox-tts':['record_hash_mismatch','record_size_mismatch']})
+        self.assertEqual(found['changed_distributions'],[])
+        self.assertIsNone(found['problem'])
+        json.dumps(found)
+        # Many differences are counted in full but listed only up to the cap.
+        for dist in after['distributions']:
+            for row in dist['record']['entries']:row['sha256']='f'*64
+        found=self.m.overlay_audit_difference(before,after)
+        self.assertEqual(found['changed_row_count'],96)
+        self.assertEqual(len(found['changed_rows']),50)
+        # Malformed or duplicate input is described, not raised.
+        for broken in ({}, {'distributions':[{'name':'x'}]}, None):
+            self.assertIsInstance(self.m.overlay_audit_difference(before,broken)['problem'],str)
+        twice=copy.deepcopy(before);entries=twice['distributions'][0]['record']['entries'];entries.append(dict(entries[0]))
+        self.assertEqual(self.m.overlay_audit_difference(before,twice)['problem'],'duplicate_row_or_distribution')
+
     def test_record_audit_fails_on_any_other_difference(self):
         def chatterbox(report):return next(x for x in report['distributions'] if x['name']=='chatterbox-tts')
         def torch(report):return next(x for x in report['distributions'] if x['name']=='torch')
