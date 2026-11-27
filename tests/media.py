@@ -89,7 +89,7 @@ def _build(
     if vcodec == "libvpx":
         cmd += ["-b:v", "500k"]
     if n_audio:
-        acodec = "libvorbis" if out.suffix == ".mkv" and vcodec == "libvpx" else "aac"
+        acodec = "libopus" if out.suffix == ".mkv" and vcodec == "libvpx" else "aac"
         cmd += ["-c:a", acodec]
         for i, (lang, default) in enumerate(tracks[:n_audio]):
             cmd += [f"-metadata:s:a:{i}", f"language={lang}"]
