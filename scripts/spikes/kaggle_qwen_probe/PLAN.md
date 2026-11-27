@@ -94,3 +94,17 @@ See `docs/audits/2026-11-24-qwen-static-wheels.md`; future runtime flags stay fa
    execution stays disabled while notice review, source preparation or the
    required Qwen-specific owner decision is missing. Ask for only an actual
    remaining decision after its implementation/scope is reviewable. No commits.
+
+## Environment preparation outcome, 2026-11-27
+
+Steps 1–4 are complete for preparation. Codex delivered the Apple and vendor
+reviews and the runner/contract/packager, but was interrupted before writing the
+future profile and the vendor companion JSON. Claude Code committed that work as
+found, wrote both missing files, re-verified the notice evidence and reviewed the
+coordinator's approval gate, install, audit, probe-validation and cleanup paths.
+The draft `docs/proposals/2026-11-27-qwen-environment-only-trial.*` keeps the
+November 21 candidate identity and stays non-executable; the November 21 profile
+and run1 results are unchanged. All 474 stdlib spike tests pass; dry packaging
+and the bundle's bound-input replay succeed. No remote run. Next: the owner's
+Qwen-specific decision. Claude Code committed the work on the local
+`phase-0-tts-qualification` branch (`c4ab86b`, `a97bdb1`); nothing is pushed.

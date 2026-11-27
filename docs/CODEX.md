@@ -1,6 +1,6 @@
 # Codex project knowledge and setup
 
-This handoff was updated on 2026-11-24 from the checked-out repository. It is a
+This handoff was updated on 2026-11-27 from the checked-out repository. It is a
 navigation aid; `SPEC.md` remains authoritative. Refresh the dated status below
 when new work changes it.
 
@@ -49,7 +49,33 @@ Ollama, Qwen3 for rewrites, Chatterbox, and a WeSpeaker ONNX QC embedder. Treat 
 as spec candidates subject to Phase 0 verification and the license gate. The spec
 and model lock, once created, govern exact identities and revisions.
 
-## Current continuation, 2026-11-24
+## Current continuation, 2026-11-27
+
+Claude Code resumed the Q-50 environment preparation that Codex left on
+November 27. Codex's uncommitted November 16–27 work is committed as found
+(`c4ab86b`). The main agent then wrote the two missing pieces and reviewed the
+rest:
+
+- `docs/audits/2026-11-27-qwen-vendor-provenance.json`, the companion the
+  vendor report already linked to, built from the evidence files. All 18
+  retained vendor licences, the 3 Apple bundle notices and the 204
+  no-leading-header source reads re-verified. The eight empty members are
+  marked "matched" in the evidence file; treat them as unread empty members.
+- The future-only draft profile and proposal
+  `docs/proposals/2026-11-27-qwen-environment-only-trial.*`. The candidate
+  identity is unchanged from November 21; 63-distribution bound baseline;
+  21 supplementary notices. All approval flags are false and the contract blocks
+  it. With only those flags set it passes, and the packaged bundle's own
+  bound-input check accepts it.
+
+All 474 stdlib spike tests pass. No network, download, install, candidate import
+or remote submission. **Next is an owner decision**, not more preparation:
+one environment-only T4 session re-using D-95's four GCC components and Triton
+omission, and whether the two open provenance questions (MRA/YOSO kernel origin;
+credited Hub snippets) may stay open for production review without blocking this
+private probe. Qwen synthesis still needs an eligible consented reference.
+
+## Continuation, 2026-11-24
 
 The [Q-50 CPU collection](audits/2026-11-24-qwen-static-wheels.md) passed once as
 private `voxshift-qwen-wheel-audit` version 1 on November 23. The owner's

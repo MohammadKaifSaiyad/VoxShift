@@ -11,6 +11,19 @@ files verified (3,002,550 bytes; 2.406 seconds collector time). Its authorizatio
 is consumed. See the [result and notice review](../../../docs/audits/2026-11-24-qwen-static-wheels.md).
 Original/vendor notice mapping remains open; this is not runtime clearance.
 
+**Environment stage, November 27:** the notice mapping is finished (two
+provenance questions escalated) and the environment-only runner
+(`run_environment.py`, `environment_contract.py`, `package_environment.py`) is
+prepared against the draft profile
+[`2026-11-27-qwen-environment-only-trial.json`](../../../docs/proposals/2026-11-27-qwen-environment-only-trial.json).
+It refuses to run until a recorded owner decision sets its approval flags. Dry
+packaging (never into the repository) is:
+
+```bash
+python3 -B -S scripts/spikes/kaggle_qwen_probe/package_environment.py \
+  --owner <owner> --output <scratch-dir>/qwen-environment
+```
+
 Read the [proposal](../../../docs/proposals/2026-11-21-qwen-environment-probe.md)
 and its JSON profile before use. The static execution flag and future runtime
 policy flags are separate; only the static execution flag is true. Reading

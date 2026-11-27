@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "kind": "qwen-vendor-notice-provenance",
+  "review_date": "2026-11-27",
+  "companion_written": "2026-11-27 by the main agent from the evidence files listed below; the original subtask referenced this file but was interrupted before writing it",
+  "status": "notices_mapped_two_questions_for_owner",
+  "license_cleared": false,
+  "runtime_approved": false,
+  "production_cleared": false,
+  "policy_exception_granted": false,
+  "candidate_code_executed": false,
+  "packages_installed": false,
+  "model_downloaded": false,
+  "inputs": {
+    "wheel_reports": {
+      "transformers": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/run1/voxshift-qwen-wheel-audit/transformers.json",
+        "sha256": "98bafc7b4598b589395aecab43a03929af1b4854c108a6e5aacdc68e11796f4c"
+      },
+      "huggingface-hub": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/run1/voxshift-qwen-wheel-audit/huggingface-hub.json",
+        "sha256": "f96fc8ac461a1bcfcc0b2239f00862411460d638d7976abce0632ed8c397f15c"
+      }
+    },
+    "supplemental_source_receipt": {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/supplemental-source-notices/receipt.json",
+      "sha256": "d7d0ab3d2ef9e0df664ecb7ecdaccd53866ac2c2ad2027051ebcedf7933ed7c1"
+    }
+  },
+  "evidence_files": {
+    "license-sources.json": {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/license-sources.json",
+      "sha256": "5f3c828d18fbb792215490bb7aad7f5748dacc14c71e06fbebeb9f4bbf57bac4"
+    },
+    "additional-source-reads.json": {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/additional-source-reads.json",
+      "sha256": "e191f857cb3a0eedfb961c790c6dc3ea6809826d5c42fbd4669cd9815e801d8f"
+    },
+    "no-leading-header-source-reads.json": {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/no-leading-header-source-reads.json",
+      "sha256": "25171934fde77ed39ff605dd6236d5029e1e0829540840ec357a4d7eca3ee474"
+    }
+  },
+  "no_leading_header_members": {
+    "total": 204,
+    "nonempty_matched_to_wheel": 196,
+    "empty_members": 8,
+    "empty_member_paths": [
+      "huggingface-hub/huggingface_hub/inference/__init__.py",
+      "huggingface-hub/huggingface_hub/inference/_generated/__init__.py",
+      "huggingface-hub/huggingface_hub/inference/_mcp/__init__.py",
+      "transformers/transformers/kernels/__init__.py",
+      "transformers/transformers/models/deprecated/bort/__init__.py",
+      "transformers/transformers/models/dialogpt/__init__.py",
+      "transformers/transformers/models/dit/__init__.py",
+      "transformers/transformers/models/megatron_gpt2/__init__.py"
+    ],
+    "matched_bytes": 2376463,
+    "note": "The evidence file marks the eight zero-byte members as matched because an empty read and an empty member hash identically; no upstream body was returned for them. Treat them as empty inventory members, not successful reads."
+  },
+  "additional_source_reads": {
+    "count": 16,
+    "note": "Includes the nine model-wrapper and attribution texts named in the report; each matched exact wheel bytes."
+  },
+  "retained_license_texts": [
+    {
+      "name": "graphormer",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/graphormer-LICENSE.txt",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "url": "https://github.com/microsoft/Graphormer/blob/dec51598/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "Graphormer collator and Cython algorithm (MIT, Microsoft)"
+    },
+    {
+      "name": "blip",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/blip-LICENSE.txt",
+      "bytes": 1482,
+      "sha256": "7d5df2d28b2bf297ecec0b51eb23f6d8d0c39338dae8d92f6d61d9441f77b856",
+      "url": "https://github.com/salesforce/BLIP/blob/d664364/LICENSE.txt",
+      "url_is_commit_pin": true,
+      "role": "Two BLIP text implementations (BSD-3-Clause, Salesforce)"
+    },
+    {
+      "name": "flamingo",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/flamingo-LICENSE.txt",
+      "bytes": 1066,
+      "sha256": "c590e42ada471364cf0807aa29ed5f8dda4a7ab9e5d585be774d63ff596d9005",
+      "url": "https://github.com/lucidrains/flamingo-pytorch/blob/27981f3/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "Two Idefics perceiver implementations crediting Flamingo-PyTorch (MIT, Phil Wang)"
+    },
+    {
+      "name": "rwkv",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/rwkv-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://github.com/BlinkDL/RWKV-LM/blob/5163323/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "Three RWKV C/CUDA sources (Apache-2.0, RWKV-LM)"
+    },
+    {
+      "name": "fsspec-47b445",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/fsspec-47b445-LICENSE.txt",
+      "bytes": 1513,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+      "url": "https://github.com/fsspec/filesystem_spec/blob/47b445ae4c284a82dd15e0287b1ffc410e8fc470/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "Hub filesystem reference (BSD-3-Clause, fsspec)"
+    },
+    {
+      "name": "fsspec-3fbb6f",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/fsspec-3fbb6f-LICENSE.txt",
+      "bytes": 1513,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+      "url": "https://github.com/fsspec/filesystem_spec/blob/3fbb6fee33b46cccb015607630843dea049d3243/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "Hub filesystem reference (BSD-3-Clause, fsspec, second cited commit)"
+    },
+    {
+      "name": "typeshed",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/typeshed-LICENSE.txt",
+      "bytes": 12657,
+      "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe",
+      "url": "https://github.com/python/typeshed/blob/9f28171658b9ca6c32a7cb93fbb99fc92b17858b/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "Hub dataclass alias reference (typeshed Apache-2.0/MIT notice file)"
+    },
+    {
+      "name": "clip",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/clip-LICENSE.txt",
+      "bytes": 1064,
+      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db",
+      "url": "https://github.com/openai/CLIP/blob/cfcffb90e69f37bf2ff1e988237a0fbe41f33c04/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "MetaCLIP helper reference (MIT, OpenAI CLIP)"
+    },
+    {
+      "name": "dino",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/dino-LICENSE.txt",
+      "bytes": 11324,
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "url": "https://github.com/facebookresearch/dino/blob/de9ee3df6cf39fac952ab558447af1fa1365362a/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "I-JEPA helper reference (Apache-2.0, DINO)"
+    },
+    {
+      "name": "dinov2",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/dinov2-LICENSE.txt",
+      "bytes": 11359,
+      "sha256": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+      "url": "https://github.com/facebookresearch/dinov2/blob/e1277af2ba9496fbadf7aec6eba56e8d882d1e35/LICENSE",
+      "url_is_commit_pin": true,
+      "role": "I-JEPA helper reference (Apache-2.0, DINOv2)"
+    },
+    {
+      "name": "panopticapi",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/panopticapi-LICENSE.txt",
+      "bytes": 1522,
+      "sha256": "f7a02588d6199e6bf040747098928e2eee1e11276478c0a808a6ccaa7cca7f25",
+      "url": "https://github.com/cocodataset/panopticapi/blob/master/license.txt",
+      "url_is_commit_pin": false,
+      "role": "Four fast DETR-family image processors (two-clause BSD with FreeBSD disclaimer, panopticapi)"
+    },
+    {
+      "name": "git-lfs-agent",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/git-lfs-agent-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "url": "https://github.com/cbartz/git-lfs-swift-transfer-agent/blob/master/LICENSE",
+      "url_is_commit_pin": false,
+      "role": "Hub LFS transfer example reference (Apache-2.0, Swift transfer agent)"
+    },
+    {
+      "name": "mlflow",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/mlflow-LICENSE.txt",
+      "bytes": 11382,
+      "sha256": "6395355de6f391afff35996a30fb41b189b4991a4cb54993ace35ab69a0bfa28",
+      "url": "https://github.com/mlflow/mlflow/blob/v2.9.0/LICENSE.txt",
+      "url_is_commit_pin": false,
+      "role": "Hub hashing compatibility helper reference (Apache-2.0, MLflow)"
+    },
+    {
+      "name": "requests",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/requests-LICENSE.txt",
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "url": "https://github.com/psf/requests/blob/v2.32.5/LICENSE",
+      "url_is_commit_pin": false,
+      "role": "Hub redirect helper reference (Apache-2.0, Requests)"
+    },
+    {
+      "name": "transformers",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/transformers-LICENSE.txt",
+      "bytes": 11418,
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/LICENSE",
+      "url_is_commit_pin": false,
+      "role": "Transformers 4.57.3 project license (also delivered in the wheel)"
+    },
+    {
+      "name": "hub",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/hub-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/LICENSE",
+      "url_is_commit_pin": false,
+      "role": "huggingface_hub 0.36.0 project license (also delivered in the wheel)"
+    },
+    {
+      "name": "torchtune",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/torchtune-LICENSE.txt",
+      "bytes": 1474,
+      "sha256": "8ef78c2d6e787b103a0548e73ba2cfe68bc469b5b0e6f5e7db649f1312f4f2a6",
+      "url": "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/LICENSE",
+      "url_is_commit_pin": false,
+      "role": "integrations/flex_attention.py credit (BSD-3-Clause, torchtune)"
+    },
+    {
+      "name": "hf-js",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/hf-js-LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "d6e7b19451c1b3d1d66353bb4b1274138953b3bfd9ae60c56e77b1f548796982",
+      "url": "https://github.com/huggingface/huggingface.js/blob/main/LICENSE",
+      "url_is_commit_pin": false,
+      "role": "Hub JavaScript-derived formatter reference (MIT, huggingface.js)"
+    }
+  ],
+  "future_notice_bundle_inputs": [
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/graphormer-LICENSE.txt",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/blip-LICENSE.txt",
+      "bytes": 1482,
+      "sha256": "7d5df2d28b2bf297ecec0b51eb23f6d8d0c39338dae8d92f6d61d9441f77b856"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/flamingo-LICENSE.txt",
+      "bytes": 1066,
+      "sha256": "c590e42ada471364cf0807aa29ed5f8dda4a7ab9e5d585be774d63ff596d9005"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/rwkv-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/fsspec-47b445-LICENSE.txt",
+      "bytes": 1513,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/fsspec-3fbb6f-LICENSE.txt",
+      "bytes": 1513,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/typeshed-LICENSE.txt",
+      "bytes": 12657,
+      "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/clip-LICENSE.txt",
+      "bytes": 1064,
+      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/dino-LICENSE.txt",
+      "bytes": 11324,
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/dinov2-LICENSE.txt",
+      "bytes": 11359,
+      "sha256": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/panopticapi-LICENSE.txt",
+      "bytes": 1522,
+      "sha256": "f7a02588d6199e6bf040747098928e2eee1e11276478c0a808a6ccaa7cca7f25"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/git-lfs-agent-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/mlflow-LICENSE.txt",
+      "bytes": 11382,
+      "sha256": "6395355de6f391afff35996a30fb41b189b4991a4cb54993ace35ab69a0bfa28"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/requests-LICENSE.txt",
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/transformers-LICENSE.txt",
+      "bytes": 11418,
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/hub-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/torchtune-LICENSE.txt",
+      "bytes": 1474,
+      "sha256": "8ef78c2d6e787b103a0548e73ba2cfe68bc469b5b0e6f5e7db649f1312f4f2a6"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/hf-js-LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "d6e7b19451c1b3d1d66353bb4b1274138953b3bfd9ae60c56e77b1f548796982"
+    }
+  ],
+  "open_questions_for_owner": [
+    {
+      "id": "mra-yoso-origin-grant",
+      "members": "5 MRA and 8 YOSO C/CUDA sources under transformers/kernels/ in transformers 4.57.3",
+      "finding": "No local license marker; the wheel Apache license and adjacent HF wrappers credit the University of Wisconsin-Madison/Hugging Face; the linked original repositories show no license file or GitHub license metadata.",
+      "exercised_by_environment_probe": false,
+      "note": "Sources are inert package content; they are only compiled when MRA/YOSO models are used, and compiler execution is blocked. Absent from the transformers 5.2.0 environment used by D-95 to D-98."
+    },
+    {
+      "id": "hub-stack-overflow-snippets",
+      "members": "huggingface_hub 0.36.0: repository.py, _safetensors.py, keras_mixin.py, repocard_data.py; utils/sha.py credits a gist with no displayed license",
+      "finding": "Small credited snippets whose linked answers are published under revision-dependent CC BY-SA terms; no additional permissive grant, copied revision or copyrightability is established.",
+      "exercised_by_environment_probe": "Module import of huggingface_hub may load some of these files; none is a license-gated runtime dependency.",
+      "note": "repocard_data.py and utils/sha.py are also present (different bytes) in huggingface_hub 1.33.0 used by D-95 to D-98; whether those copies carry the same credits was not checked."
+    }
+  ],
+  "limitations": [
+    "No formal legal opinion; marker scans are review aids, not complete ancestry proof.",
+    "Branch- or tag-based license URLs are content-hashed snapshots, not historical commit pins.",
+    "Retained notices supplement, and do not replace, the notices delivered in the wheels."
+  ]
+}

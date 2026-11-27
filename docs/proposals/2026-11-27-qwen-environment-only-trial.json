@@ -1,0 +1,1467 @@
+{
+  "schema_version": 1,
+  "kind": "qwen-environment-probe",
+  "prepared_on": "2026-11-27",
+  "status": "draft future environment-only probe; unapproved and non-executable",
+  "owner_approved": false,
+  "owner_decision": null,
+  "runtime_qualified": false,
+  "production_cleared": false,
+  "approval_boundary": "Future-only draft. Root owner_approved, runtime.executable_now, policy.triton_omission_approved and each GCC owner_scope_approved stay false until a recorded owner decision; the runner and packager refuse an executable bundle otherwise. The November 21 profile and its consumed CPU static authorization are unchanged.",
+  "scope": {
+    "qwen_model_download": false,
+    "model_loading": false,
+    "synthesis": false,
+    "reference_upload": false,
+    "perth_construction": false,
+    "runtime_probe": true,
+    "source_import_only": true
+  },
+  "policy": {
+    "existing_decision": "D-94",
+    "additional_gcc_components": [
+      {
+        "package": "scipy",
+        "version": "1.17.1",
+        "artifact_sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+        "bytes": 2833617,
+        "path": "lib/python3.11/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+        "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "owner_scope_approved": false,
+        "notice_evidence": [
+          {
+            "bytes": 46838,
+            "installed_path": "lib/python3.11/site-packages/scipy-1.17.1.dist-info/LICENSE.txt",
+            "output_path": "licenses/scipy-f119877d78f4/4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a.txt",
+            "sha256": "4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a"
+          }
+        ]
+      },
+      {
+        "package": "scipy",
+        "version": "1.17.1",
+        "artifact_sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+        "bytes": 2714697,
+        "path": "lib/python3.11/site-packages/scipy.libs/libgfortran-8f1e9814.so.5.0.0",
+        "sha256": "a95cc4ac4afad889f2d83088f46b5e6fa6cd5efd729db887e1e639147ec55b73",
+        "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "owner_scope_approved": false,
+        "notice_evidence": [
+          {
+            "bytes": 46838,
+            "installed_path": "lib/python3.11/site-packages/scipy-1.17.1.dist-info/LICENSE.txt",
+            "output_path": "licenses/scipy-f119877d78f4/4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a.txt",
+            "sha256": "4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a"
+          }
+        ]
+      },
+      {
+        "package": "scikit-learn",
+        "version": "1.9.1",
+        "artifact_sha256": "52a0703bbc07ad27f560fa63fa68e4c54dd735bfbbf65b4dd3c225dc7547b6df",
+        "bytes": 253289,
+        "path": "lib/python3.11/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "sha256": "a43904e4fa297301d4640dc1bb3c8a3480b406f99e498eba9b1914b68aab604a",
+        "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "owner_scope_approved": false,
+        "notice_evidence": [
+          {
+            "bytes": 5078,
+            "installed_path": "lib/python3.11/site-packages/scikit_learn-1.9.1.dist-info/licenses/COPYING",
+            "output_path": "licenses/scikit-learn-852e15d905f7/8752dfe82d4a768e76ee309b202e7b33906d1ea9004d68cc61564391cc6b1a96.txt",
+            "sha256": "8752dfe82d4a768e76ee309b202e7b33906d1ea9004d68cc61564391cc6b1a96"
+          }
+        ]
+      },
+      {
+        "package": "torch",
+        "version": "2.6.0",
+        "artifact_sha256": "7979834102cd5b7a43cc64e87f2f3b14bd0e1458f06e9f88ffa386d07c7446e1",
+        "bytes": 169113,
+        "path": "lib/python3.11/site-packages/torch/lib/libgomp-a34b3233.so.1",
+        "sha256": "aa9c09dd9d3b8f42b355048284f2894f1b4023f676843a69084276e754914206",
+        "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "owner_scope_approved": false,
+        "notice_evidence": [
+          {
+            "source_manifest": "docs/audits/2026-11-07-q51-torch-notices/manifest.json",
+            "retained_sources": [
+              {
+                "id": "pinned-COPYING.RUNTIME",
+                "url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/COPYING.RUNTIME",
+                "filename": "COPYING.RUNTIME.txt",
+                "bytes": 3324,
+                "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+              },
+              {
+                "id": "pinned-COPYING3",
+                "url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/COPYING3",
+                "filename": "COPYING3.txt",
+                "bytes": 35147,
+                "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+              },
+              {
+                "id": "pinned-libgomp/libgomp.h",
+                "url": "https://github.com/gcc-mirror/gcc/blob/2da13f5a051c8a28a85311fea990355b4797c179/libgomp/libgomp.h",
+                "filename": "libgomp-source-notice.txt",
+                "bytes": 1094,
+                "sha256": "f9eb0be732b0f5d4fc1055296cad42397bb3206e14471b13237245006e692080",
+                "full_source_sha256": "38672edb01af2f05001f88ef6eff3f1d086a1ec6afb5ab58a96c0469fc7508b5",
+                "method": "First complete copyright/license comment extracted from pinned libgomp.h; not a binary notice recovered from the RPM."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "triton_omission_approved": false,
+    "scope": "One-off private Qwen environment import/FP16 CUDA probe only. No Qwen model files, model construction, Perth construction, reference media or synthesis.",
+    "static_torch_comparison": {
+      "status": "completed",
+      "report": "docs/audits/2026-11-07-q51-static-comparison.md",
+      "result": "scripts/spikes/kaggle_binary_audit/out/run1/voxshift-binary-audit/comparison.json",
+      "result_sha256": "40229585bdba32891ee3c5573e1a7787d77c9d96c94812a6febb3e9e250a4205",
+      "identity_match": true,
+      "build_id_match": true,
+      "executable_sections_match": true,
+      "rodata_match": true,
+      "full_binary_identical": false,
+      "build_id": "5f4fb88af97be3ecacc71363136bb015b2a07119",
+      "executable_sections": [
+        ".init",
+        ".plt",
+        ".text",
+        ".fini"
+      ],
+      "changed_section_contents": [
+        ".dynamic",
+        ".dynstr",
+        ".dynsym"
+      ],
+      "limitations": [
+        "No RPM signature verification or independent reproduction of the metadata repair.",
+        "Matching executable/constants sections and build ID are not full-byte identity or clearance of all compiled dependencies."
+      ]
+    },
+    "new_or_changed_component_policy": "Stop and obtain review before installation/import of changed or unreviewed package contents; no exception inferred from metadata or the CPU static collection.",
+    "provenance_questions": [
+      {
+        "id": "mra-yoso-origin-grant",
+        "members": "5 MRA and 8 YOSO C/CUDA sources under transformers/kernels/ in transformers 4.57.3",
+        "finding": "No local license marker; the wheel Apache license and adjacent HF wrappers credit the University of Wisconsin-Madison/Hugging Face; the linked original repositories show no license file or GitHub license metadata.",
+        "exercised_by_environment_probe": false,
+        "note": "Sources are inert package content; they are only compiled when MRA/YOSO models are used, and compiler execution is blocked. Absent from the transformers 5.2.0 environment used by D-95 to D-98."
+      },
+      {
+        "id": "hub-stack-overflow-snippets",
+        "members": "huggingface_hub 0.36.0: repository.py, _safetensors.py, keras_mixin.py, repocard_data.py; utils/sha.py credits a gist with no displayed license",
+        "finding": "Small credited snippets whose linked answers are published under revision-dependent CC BY-SA terms; no additional permissive grant, copied revision or copyrightability is established.",
+        "exercised_by_environment_probe": "Module import of huggingface_hub may load some of these files; none is a license-gated runtime dependency.",
+        "note": "repocard_data.py and utils/sha.py are also present (different bytes) in huggingface_hub 1.33.0 used by D-95 to D-98; whether those copies carry the same credits was not checked."
+      }
+    ],
+    "requested_owner_decision": "One bounded private environment-only Qwen session on one T4 (1,200 s, 4 GiB download cap, 32 MiB output): re-extend the four exact D-95 GCC components and the Triton 3.2.0 omission to this 63-distribution candidate, and accept that the two provenance questions remain open for production/release review without blocking this private, non-redistributed probe."
+  },
+  "runtime": {
+    "executable_now": false,
+    "platform": "Linux x86_64",
+    "python_version": "3.11.16",
+    "artifact_count": 62,
+    "wheel_count": 62,
+    "source_archive_count": 0,
+    "artifacts": [
+      {
+        "filename": "accelerate-1.12.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/9f/d2/c581486aa6c4fbd7394c23c47b83fa1a919d34194e16944241daf9e762dd/accelerate-1.12.0-py3-none-any.whl",
+        "bytes": 380935,
+        "sha256": "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11",
+        "name": "accelerate",
+        "version": "1.12.0",
+        "kind": "wheel",
+        "identity_evidence": "PyPI published full-wheel hash; only text METADATA bytes independently hashed on 2026-11-20",
+        "previous_full_hash_verified": false,
+        "expected_metadata_sha256": "31d880e2aa1eaffb50dfecb62bc81d53f0262ed19ff374e7ff7a76b41b87c6b8",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "audioread",
+        "version": "3.1.0",
+        "kind": "wheel",
+        "filename": "audioread-3.1.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/7e/16/fbe8e1e185a45042f7cd3a282def5bb8d95bb69ab9e9ef6a5368aa17e426/audioread-3.1.0-py3-none-any.whl",
+        "bytes": 23143,
+        "sha256": "b30d1df6c5d3de5dcef0fb0e256f6ea17bdcf5f979408df0297d8a408e2971b4",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "fb8bd8b902ba9ba56d0f9b11caf031819b12fd5d1c59815e3776598d291f6846",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "certifi",
+        "version": "2026.10.23",
+        "kind": "wheel",
+        "filename": "certifi-2026.10.23-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl",
+        "bytes": 135082,
+        "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "e463e38f7fe7da36a11e6d3fecc5dfa5b97be8c8022620400750d79ae7d842bc",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "kind": "wheel",
+        "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/f7/a4/4399daaf8f7dfee9d7c3327fdb0426ee041cc63edc358b93911ceb2bfc7a/cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "bytes": 217807,
+        "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.2",
+        "kind": "wheel",
+        "filename": "charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/e4/ed/cf505d3011ffceb12c2067a7a5d3cfe92b875d4d44bb0ff0d69375e2c184/charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 269972,
+        "sha256": "211d5a3eb6af8f513b8d4ca19a8c1b7accab1b5f0d3175f9826b03c1a920dc1f",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "89ce6362bb7be88558f4be99a98f5d1b4da93d19cd0323e5ee0bac05cf883dfb",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "cloudpickle",
+        "version": "3.1.2",
+        "kind": "wheel",
+        "filename": "cloudpickle-3.1.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl",
+        "bytes": 22228,
+        "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "3d0263bfe9ee4f23b244bdcaff73acbe7a1957ebf82743b6ae42693adc48d721",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "decorator",
+        "version": "5.3.1",
+        "kind": "wheel",
+        "filename": "decorator-5.3.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/05/7f/798705f5296a58ca505d600456748d1be48078eac8a7050d8a98bc9edb89/decorator-5.3.1-py3-none-any.whl",
+        "bytes": 10365,
+        "sha256": "f47fe6fdbd2edd623ecfe36875d37aba411624e2670dd395dddae1358689bb3c",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "2133792485403bbd739e1db5960228bedbcde6d00c0acc052b27f39dbae5b5c4",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "einops",
+        "version": "0.8.2",
+        "kind": "wheel",
+        "filename": "einops-0.8.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl",
+        "bytes": 65638,
+        "sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "0bd65db043688a44f4a29608c1cba521c932f7ff76f238bbd869441e15012653",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "filelock",
+        "version": "4.2.9",
+        "kind": "wheel",
+        "filename": "filelock-4.2.9-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/00/05/76184fe08339723d643ab47887a8e4de8f2921ca4e008617ab7490af7857/filelock-4.2.9-py3-none-any.whl",
+        "bytes": 164734,
+        "sha256": "a379c50a729e5b68c8519a4d26489f755d9769960a236ecd838190e2a78db2e9",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "53f9b39c11e83c1d6283f2150eb08dd66b9389921c664de90c185d20adfb5438",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0",
+        "kind": "wheel",
+        "filename": "fsspec-2026.9.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+        "bytes": 221738,
+        "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "hf-xet",
+        "version": "1.8.0",
+        "kind": "wheel",
+        "filename": "hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/f8/1e/1e8ecc05ef034e9a95c18ed32d2ec07905a7cd2ca611a9d88e25ee1f4850/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "bytes": 4292483,
+        "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "04d03dbf3d08734ec5a7cc8cfd7d93c05dda453a9ed0b20d83683ecdd64942e7",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/cb/bd/1a875e0d592d447cbc02805fd3fe0f497714d6a2583f59d14fa9ebad96eb/huggingface_hub-0.36.0-py3-none-any.whl",
+        "bytes": 566094,
+        "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+        "name": "huggingface-hub",
+        "version": "0.36.0",
+        "kind": "wheel",
+        "identity_evidence": "PyPI published full-wheel hash; only text METADATA bytes independently hashed on 2026-11-20",
+        "previous_full_hash_verified": false,
+        "expected_metadata_sha256": "26ce80563d3402f2935b7d881835b9b1a64d897dc2f986f52bf4114642de71ad",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "kind": "wheel",
+        "filename": "idna-3.20-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+        "bytes": 69583,
+        "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "jinja2",
+        "version": "3.1.6",
+        "kind": "wheel",
+        "filename": "jinja2-3.1.6-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+        "bytes": 134899,
+        "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "joblib",
+        "version": "1.6.0",
+        "kind": "wheel",
+        "filename": "joblib-1.6.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/18/53/84099323c2ec4be98d935f63c033ac4151ee83836ca1050ede3b3aadf155/joblib-1.6.0-py3-none-any.whl",
+        "bytes": 306115,
+        "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "c5fd6509906c5795fd6724d97bc1709d1f266b78aff92c0156d6cf5ad7c045e3",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "lazy-loader",
+        "version": "0.6",
+        "kind": "wheel",
+        "filename": "lazy_loader-0.6-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/23/93/4e45e37f26c820216704b36b8e67cc55c490a7abd287a78a26a2c0e21386/lazy_loader-0.6-py3-none-any.whl",
+        "bytes": 8791,
+        "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "9cd369edae6bf499af0c1acee15d0389361036907742690ac504f9b3b84d56b3",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "librosa",
+        "version": "0.11.0",
+        "kind": "wheel",
+        "filename": "librosa-0.11.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/b5/ba/c63c5786dfee4c3417094c4b00966e61e4a63efecee22cb7b4c0387dda83/librosa-0.11.0-py3-none-any.whl",
+        "bytes": 260749,
+        "sha256": "0b6415c4fd68bff4c29288abe67c6d80b587e0e1e2cfb0aad23e4559504a7fa1",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "5aaba06be0f28ca1ca776f8884fc0945f752a38d7ddca249403644d6f685c6d3",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "llvmlite",
+        "version": "0.50.0",
+        "kind": "wheel",
+        "filename": "llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/59/b2/a5234f59ccf69cc90d29c62e01cacd1d60403fc5dfac77b38e019237d301/llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 59696588,
+        "sha256": "a6ffde00d4be8772a24e3e8b3af6bf86a79e7cf066d944ef56136b3957d707dc",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "8f1269fc707c42d99b010322f95da3fc46a9ad3c542080fa0bc6d9deab6a9c05",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "markupsafe",
+        "version": "3.0.4",
+        "kind": "wheel",
+        "filename": "markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/81/a5/a513b76c139a3915b43404324e55c0b7979ae4f0d39eb6f075b0282e90a8/markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 22961,
+        "sha256": "6da83a088f8ef93b2d483a8232a4dbf4d69d3d8496b568a03c56becac43e1808",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0",
+        "kind": "wheel",
+        "filename": "mpmath-1.3.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+        "bytes": 536198,
+        "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "msgpack",
+        "version": "1.2.4",
+        "kind": "wheel",
+        "filename": "msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/03/41/ed5517a107628f6f7f3a1f46f19de3aca979bd1fc95861cb56ce0e4bcc02/msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 480247,
+        "sha256": "a45ceb5f199d5e388f28b550ba881096a3740d4bda10e661d77f59d9a2e8187a",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "40c51f2c740b8ff4707b6745cb872cf1bb9a577032ffe30969761038a4e5e563",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "narwhals",
+        "version": "2.28.0",
+        "kind": "wheel",
+        "filename": "narwhals-2.28.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/cf/82/8ef9c7e0f50493307a49c09cfa7f00c5a778b6d1921f7b2dabe1d3a5809e/narwhals-2.28.0-py3-none-any.whl",
+        "bytes": 490591,
+        "sha256": "1f69d6385ec30e2fa6e1fdeb37c562ecabd0f713f6f3e3b58a668c5c9df9567f",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "d0da2a7f975c93dc3845bf5d56a4ec09b83709bc31330f5a9cc2031b2a729aed",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "networkx",
+        "version": "3.6.1",
+        "kind": "wheel",
+        "filename": "networkx-3.6.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/9e/c9/b2622292ea83fbb4ec318f5b9ab867d0a28ab43c5717bb85b0a5f6b3b0a4/networkx-3.6.1-py3-none-any.whl",
+        "bytes": 2068504,
+        "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "aca5d94a97d1f70f301d033addb635f6e66be8973a00aba4127637eed2ef316a",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "numba",
+        "version": "0.68.1",
+        "kind": "wheel",
+        "filename": "numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/cc/0c/7cfda35338753113a01e8ba5b9e7736c5c66e6af3e548b5cdb16ffb75f6a/numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 3836514,
+        "sha256": "58fe7a3810261cf13797d8aa94c018cfe91e1e8adf634df60eb60ef834f9367b",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "03180342d0a32eeed6a7ae09124b5c73d4d3acd8208cfe3fd039f4f440088b0b",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "numpy",
+        "version": "1.26.4",
+        "kind": "wheel",
+        "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 18252005,
+        "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "b09734a7fed44e84b4c8161934ce532dff1e779ec6822d415644d117f6381070",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cublas-cu12",
+        "version": "12.4.5.8",
+        "kind": "wheel",
+        "filename": "nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/ae/71/1c91302526c45ab494c23f61c7a84aa568b8c1f9d196efa5993957faf906/nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 363438805,
+        "sha256": "2fc8da60df463fdefa81e323eef2e36489e1c94335b5358bcb38360adf75ac9b",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "16d750be6566aeaccef55a7b55b36d6d0594c57178e5aaccb271a7c1876566e7",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cuda-cupti-cu12",
+        "version": "12.4.127",
+        "kind": "wheel",
+        "filename": "nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/67/42/f4f60238e8194a3106d06a058d494b18e006c10bb2b915655bd9f6ea4cb1/nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 13813957,
+        "sha256": "9dec60f5ac126f7bb551c055072b69d85392b13311fcc1bcda2202d172df30fb",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "5225d83c3e61739e6d41248d89836ae40aa40faf23ab5287342b46f8f26f3ddb",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cuda-nvrtc-cu12",
+        "version": "12.4.127",
+        "kind": "wheel",
+        "filename": "nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/2c/14/91ae57cd4db3f9ef7aa99f4019cfa8d54cb4caa7e00975df6467e9725a9f/nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 24640306,
+        "sha256": "a178759ebb095827bd30ef56598ec182b85547f1508941a3d560eb7ea1fbf338",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "6459fbd8d5e0baf4450e9ccb46825b711e05f735331efa241fc5d2b7795db8db",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cuda-runtime-cu12",
+        "version": "12.4.127",
+        "kind": "wheel",
+        "filename": "nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/ea/27/1795d86fe88ef397885f2e580ac37628ed058a92ed2c39dc8eac3adf0619/nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 883737,
+        "sha256": "64403288fa2136ee8e467cdc9c9427e0434110899d07c779f25b5c068934faa5",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "01c028e64eed5a383ec20915882ae7bfa275bfe424c2e562c0d914cbc3df93fd",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cudnn-cu12",
+        "version": "9.1.0.70",
+        "kind": "wheel",
+        "filename": "nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/9f/fd/713452cd72343f682b1c7b9321e23829f00b842ceaedcda96e742ea0b0b3/nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 664752741,
+        "sha256": "165764f44ef8c61fcdfdfdbe769d687e06374059fbb388b6c89ecb0e28793a6f",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "575bc4ecda950190d417aa63b4ee6e85bf5ab8805ef6a7d18bfb51deb6082b71",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cufft-cu12",
+        "version": "11.2.1.3",
+        "kind": "wheel",
+        "filename": "nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/27/94/3266821f65b92b3138631e9c8e7fe1fb513804ac934485a8d05776e1dd43/nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 211459117,
+        "sha256": "f083fc24912aa410be21fa16d157fed2055dab1cc4b6934a0e03cba69eb242b9",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "7b773c251d614c1008958f7a95f4a26c89e6146924c0d7183ba084c46b9743ac",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-curand-cu12",
+        "version": "10.3.5.147",
+        "kind": "wheel",
+        "filename": "nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/8a/6d/44ad094874c6f1b9c654f8ed939590bdc408349f137f9b98a3a23ccec411/nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 56305206,
+        "sha256": "a88f583d4e0bb643c49743469964103aa59f7f708d862c3ddb0fc07f851e3b8b",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "7496b9fab16dd2d6d9a874d2712ca70e8c622711d390505506d962bfb6e10f3d",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cusolver-cu12",
+        "version": "11.6.1.9",
+        "kind": "wheel",
+        "filename": "nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/3a/e1/5b9089a4b2a4790dfdea8b3a006052cfecff58139d5a4e34cb1a51df8d6f/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 127936057,
+        "sha256": "19e33fa442bcfd085b3086c4ebf7e8debc07cfe01e11513cc6d332fd918ac260",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "1b216c4ff7bac84406a18c07c361199a06411174c5e0ad3babc75850e43e536f",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cusparse-cu12",
+        "version": "12.3.1.170",
+        "kind": "wheel",
+        "filename": "nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/db/f7/97a9ea26ed4bbbfc2d470994b8b4f338ef663be97b8f677519ac195e113d/nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 207454763,
+        "sha256": "ea4f11a2904e2a8dc4b1833cc1b5181cde564edd0d5cd33e3c168eff2d1863f1",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "8af59357366ff3ee1bc72deed427b6c1ddea5197862778d3b87dfef2eec020b3",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-cusparselt-cu12",
+        "version": "0.6.2",
+        "kind": "wheel",
+        "filename": "nvidia_cusparselt_cu12-0.6.2-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/78/a8/bcbb63b53a4b1234feeafb65544ee55495e1bb37ec31b999b963cbccfd1d/nvidia_cusparselt_cu12-0.6.2-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 150057751,
+        "sha256": "df2c24502fd76ebafe7457dbc4716b2fec071aabaed4fb7691a201cde03704d9",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "dadf99277198dbbcf27096ce95c06892984a754098a662bb056b8fbb0532428a",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-nccl-cu12",
+        "version": "2.21.5",
+        "kind": "wheel",
+        "filename": "nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/df/99/12cd266d6233f47d00daf3a72739872bdc10267d0383508b0b9c84a18bb6/nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 188654414,
+        "sha256": "8579076d30a8c24988834445f8d633c697d42397e92ffc3f63fa26766d25e0a0",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "c537492b74e9bea86617888510cb01cf71fbc235e15ca346a48692e5f2516049",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-nvjitlink-cu12",
+        "version": "12.4.127",
+        "kind": "wheel",
+        "filename": "nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/ff/ff/847841bacfbefc97a00036e0fce5a0f086b640756dc38caea5e1bb002655/nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 21066810,
+        "sha256": "06b3b9b25bf3f8af351d664978ca26a16d2c5127dbd53c0497e28d1fb9611d57",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "4e49bdcf1ebd893e301d334163188f8b7d36ef56b0941a5c522020d62b576e7d",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "nvidia-nvtx-cu12",
+        "version": "12.4.127",
+        "kind": "wheel",
+        "filename": "nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/87/20/199b8713428322a2f22b722c62b8cc278cc53dffa9705d744484b5035ee9/nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+        "bytes": 99144,
+        "sha256": "781e950d9b9f60d8241ccea575b32f5105a5baf4c2351cab5256a24869f12a1a",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "f512d79b78518ff5ae28b10fe5e6314c086c2c601e16ddcba07ca68d5aab23b2",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "kind": "wheel",
+        "filename": "packaging-26.3-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+        "bytes": 129956,
+        "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "platformdirs",
+        "version": "4.14.5",
+        "kind": "wheel",
+        "filename": "platformdirs-4.14.5-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/7c/ae/ecbbbfd0e4343a6a521d49b3c8656fb4643dee2a4f6eaf941cf3280391a8/platformdirs-4.14.5-py3-none-any.whl",
+        "bytes": 35402,
+        "sha256": "8e778c6fa421516f4d3369449f8df3b0e1b72c0e0005fe88e3ec772d0a14e750",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "707dadf34f860bd32d498e7d4d7ca9f8df4bec218de1c58f2579ee6bf93d8026",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "pooch",
+        "version": "1.9.0",
+        "kind": "wheel",
+        "filename": "pooch-1.9.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/2a/2d/d4bf65e47cea8ff2c794a600c4fd1273a7902f268757c531e0ee9f18aa58/pooch-1.9.0-py3-none-any.whl",
+        "bytes": 67175,
+        "sha256": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "7a67b1fba8575748276b1abee0db0d0c7d673d1f4f8f404699e949f1359da962",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "psutil",
+        "version": "7.2.2",
+        "kind": "wheel",
+        "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 155560,
+        "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12",
+        "kind": "wheel",
+        "filename": "pycparser-3.12-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+        "bytes": 62600,
+        "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "pyyaml",
+        "version": "6.0.3",
+        "kind": "wheel",
+        "filename": "pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/71/60/917329f640924b18ff085ab889a11c763e0b573da888e8404ff486657602/pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 806638,
+        "sha256": "b8bb0864c5a28024fac8a632c443c87c5aa6f215c0b126c449ae1a150412f31d",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "regex",
+        "version": "2026.9.29",
+        "kind": "wheel",
+        "filename": "regex-2026.9.29-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/8a/70/aa08d1d2b294894b365e5f8ba5380fe3f8546acdb81f10639dfd74209c37/regex-2026.9.29-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 804978,
+        "sha256": "612b709381c0355b70d89cdb51b7f670591ed5cbbc0e3b5337488019dc667b65",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "33859377dbf8dd38ee3de73fd97faebf4a63d50576e3cc1a9dfe44df08b0936a",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2",
+        "kind": "wheel",
+        "filename": "requests-2.34.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+        "bytes": 73075,
+        "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "resemble-perth",
+        "version": "1.0.1",
+        "kind": "wheel",
+        "filename": "resemble_perth-1.0.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/77/cc/73226dd776f8e9c2975f64f4efc22988fb37e5b185ba5cccd6f2e7196954/resemble_perth-1.0.1-py3-none-any.whl",
+        "bytes": 34404578,
+        "sha256": "65e9c37531b1a128a4a56226b75dece4521683cf3611b0b2a5ffe234f00c9342",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "d18ea80ef17bea39504d5d345816bd0c2a0a46d0c32355efc01da6c3428b4ad5",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "safetensors",
+        "version": "0.5.3",
+        "kind": "wheel",
+        "filename": "safetensors-0.5.3-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/a6/f8/dae3421624fcc87a89d42e1898a798bc7ff72c61f38973a65d60df8f124c/safetensors-0.5.3-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 471642,
+        "sha256": "cead1fa41fc54b1e61089fa57452e8834f798cb1dc7a09ba3524f1eb08e0317a",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "fe7d581363ed20b204701623da8f90dd8a3b9995e9a9290b616788d80356adbf",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.9.1",
+        "kind": "wheel",
+        "filename": "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/69/46/f8b95a7a16fd13b458401d5e85a63d88ecb3679f3649812d5fdbea4c8357/scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 9315422,
+        "sha256": "52a0703bbc07ad27f560fa63fa68e4c54dd735bfbbf65b4dd3c225dc7547b6df",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "32e503c710a61e4e04be4edb450f9f8141233ac6af3f3db59a877667538fa4ec",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.1",
+        "kind": "wheel",
+        "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/09/7d/af933f0f6e0767995b4e2d705a0665e454d1c19402aa7e895de3951ebb04/scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 35349300,
+        "sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "setuptools",
+        "version": "80.10.2",
+        "kind": "wheel",
+        "filename": "setuptools-80.10.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/94/b8/f1f62a5e3c0ad2ff1d189590bfa4c46b4f3b6e49cef6f26c6ee4e575394d/setuptools-80.10.2-py3-none-any.whl",
+        "bytes": 1064234,
+        "sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "dbcc9841388b7fb55c2190288fd683b183b0fb557f57a338d86553ef471d287d",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "soundfile",
+        "version": "0.14.0",
+        "kind": "wheel",
+        "filename": "soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/7b/a2/70fd4432b924684c372df8b0a45708c36c057ef3596c9eb53e0a806b980b/soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl",
+        "bytes": 1315963,
+        "sha256": "1e38bac1853412871318e82a1ba69a8be677619b56025bbfcccdb41b6cafe82d",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "266fbe4cb310c5222edd5216564149585c55395db7b29630f2e4b0ff8ac9cd47",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "soxr",
+        "version": "1.1.0",
+        "kind": "wheel",
+        "filename": "soxr-1.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/86/47/d5964551ca818b7f0c7ef7f3899056263b60ef098a801066350a9672ca8f/soxr-1.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 245268,
+        "sha256": "3da87e3ffa3e41823d873b051c7ecb2acebd8d1b6b46b752f5facf10a0d84ab9",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "4e2130ae330b85d863346ac935888e66d6816d8e934b6f4416614e8d22a4dc2e",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "sympy",
+        "version": "1.13.1",
+        "kind": "wheel",
+        "filename": "sympy-1.13.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/b2/fe/81695a1aa331a842b582453b605175f419fe8540355886031328089d840a/sympy-1.13.1-py3-none-any.whl",
+        "bytes": 6189177,
+        "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "d1dbbf156ee3ac2102086ee84196d252330153dc5ba5b290d49918c6ae5b8b1c",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.8.0",
+        "kind": "wheel",
+        "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/54/1b/831f2de4840a25db1dd7b1afea433ccafe6bb10aca07e13264f2079462d0/threadpoolctl-3.8.0-py3-none-any.whl",
+        "bytes": 32091,
+        "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "029ce653dcfe225efdebe95d40c6539948bb7048d15de74bb8d9899c88a3de4f",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "tokenizers",
+        "version": "0.22.2",
+        "kind": "wheel",
+        "filename": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 3274982,
+        "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "15a5ddaf489f592b77e0a934c0eeb46b51130a94064ca129232afdb0a3868efc",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "torch",
+        "version": "2.6.0",
+        "kind": "wheel",
+        "filename": "torch-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/78/a9/97cbbc97002fff0de394a2da2cdfa859481fdca36996d7bd845d50aa9d8d/torch-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+        "bytes": 766715424,
+        "sha256": "7979834102cd5b7a43cc64e87f2f3b14bd0e1458f06e9f88ffa386d07c7446e1",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "f546acb03d7bdc59d64910c6cc22f24a0cc280b2891f65e0c8b3d9a743f85746",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "torchaudio",
+        "version": "2.6.0",
+        "kind": "wheel",
+        "filename": "torchaudio-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/3e/00/2c69d436c613043f3051210d2f84a4c9062a815fa609c5f54d25ea8bfd07/torchaudio-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+        "bytes": 3382518,
+        "sha256": "377b177a3d683a9163e4cab5a06f0346dac9ff96fa527477338fd90fc6a2a4b6",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "e8cb7f679106973e21b371c6b367a43e19c3d66ffa157ee25ebc94720b88fdaf",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.1",
+        "kind": "wheel",
+        "filename": "tqdm-4.70.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+        "bytes": 80199,
+        "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "filename": "transformers-4.57.3-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/6a/6b/2f416568b3c4c91c96e5a365d164f8a4a4a88030aa8ab4644181fdadce97/transformers-4.57.3-py3-none-any.whl",
+        "bytes": 11993463,
+        "sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4",
+        "name": "transformers",
+        "version": "4.57.3",
+        "kind": "wheel",
+        "identity_evidence": "PyPI published full-wheel hash; only text METADATA bytes independently hashed on 2026-11-20",
+        "previous_full_hash_verified": false,
+        "expected_metadata_sha256": "ab7bf54a8650a611b6e045af2b681993f261302f7ee4dca8857712de0737c577",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "kind": "wheel",
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+        "bytes": 45571,
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0",
+        "kind": "wheel",
+        "filename": "urllib3-2.8.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+        "bytes": 135717,
+        "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+        "identity_evidence": "Identical to D-95 artifact and D-98 full-hash receipt; reverify complete bytes and installed records in any approved Qwen environment",
+        "previous_full_hash_verified": true,
+        "expected_metadata_sha256": "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4",
+        "license_review_complete": false,
+        "qwen_scope_approved": false
+      }
+    ],
+    "artifact_bytes": 2999247705,
+    "bootstrap_artifacts": [
+      {
+        "name": "pip",
+        "version": "26.3",
+        "filename": "pip-26.3-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl",
+        "bytes": 1950951,
+        "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+        "role": "audit_installer",
+        "previous_full_hash_verified": true,
+        "qwen_scope_approved": false
+      },
+      {
+        "name": "setuptools",
+        "version": "80.10.2",
+        "filename": "setuptools-80.10.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/94/b8/f1f62a5e3c0ad2ff1d189590bfa4c46b4f3b6e49cef6f26c6ee4e575394d/setuptools-80.10.2-py3-none-any.whl",
+        "bytes": 1064234,
+        "sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173",
+        "role": "audit_build_and_runtime",
+        "previous_full_hash_verified": true,
+        "qwen_scope_approved": false
+      }
+    ],
+    "bootstrap_additional_download_bytes": 1950951,
+    "unused_bootstrap_candidates": [
+      "uv"
+    ],
+    "interpreter": {
+      "schema_version": 1,
+      "version": "3.11.16",
+      "filename": "cpython-3.11.16+20260901-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260901/cpython-3.11.16%2B20260901-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "sha256": "64427febea27864d136db46c8efe968eb6fa5ca2813ce1dca4bb95aec31cb2e4",
+      "bytes": 30778779,
+      "executable_relpath": "python/bin/python3.11",
+      "archive_topdir": "python",
+      "expected_executable_sha256": "1e761eb19d6f2594ab8dc64bd99ad4e1753589f3bf1ec199e4eef3aaa21e3930",
+      "publisher_archive_verified": false,
+      "metadata_checked_on": "2026-11-10",
+      "metadata_sources": [
+        "https://github.com/astral-sh/uv/blob/3c979abda4530fe9bf3d92e9bcf5c5575e3b3126/crates/uv-python/download-metadata.json",
+        "https://api.github.com/repos/astral-sh/python-build-standalone/releases/tags/20260901"
+      ],
+      "release_asset_id": 539915682,
+      "release_asset_digest": "sha256:64427febea27864d136db46c8efe968eb6fa5ca2813ce1dca4bb95aec31cb2e4",
+      "limits": {
+        "max_download_bytes": 536870912,
+        "max_unpacked_bytes": 1073741824
+      },
+      "limitations": [
+        "Metadata digests agree; full archive and executable must be verified on Kaggle before execution.",
+        "Host system libraries remain outside the runtime wheel proof."
+      ]
+    },
+    "interpreter_evidence_path": "scripts/spikes/kaggle_eager_trial/interpreter.json",
+    "interpreter_evidence_sha256": "466b4ba852023f97885403a694c580c9e49c853943c531b4586003810c482b40",
+    "interpreter_archive_previously_full_hash_verified": true,
+    "system_libraries_covered": false,
+    "changed_artifact_review": {
+      "complete": true,
+      "review_date": "2026-11-27",
+      "report": "docs/audits/2026-11-24-qwen-static-wheels.md",
+      "supplements": [
+        "docs/audits/2026-11-27-qwen-apple-provenance.md",
+        "docs/audits/2026-11-27-qwen-vendor-provenance.md"
+      ],
+      "reviewed_artifact_sha256": [
+        "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11",
+        "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+        "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4"
+      ],
+      "required_before_installation_or_import": true,
+      "outcome": "All three changed wheels collected as data, member identities and notices verified; Apple and vendor notices mapped to pinned upstream text and retained in the notice bundle. Two provenance questions are escalated to the owner, not resolved: see policy.provenance_questions."
+    },
+    "omitted_artifact": {
+      "name": "triton",
+      "version": "3.2.0",
+      "kind": "wheel",
+      "filename": "triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/2e/757d2280d4fefe7d33af7615124e7e298ae7b8e3bc4446cdb8e88b0f9bab/triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 253157636,
+      "sha256": "8009a1fb093ee8546495e96731336a33fb8856a38e45bb4ab6affd6dbc3ba220"
+    },
+    "known_missing_dependencies": [
+      {
+        "package": "torch",
+        "version": "2.6.0",
+        "requires": "triton==3.2.0",
+        "approved": false
+      }
+    ],
+    "excluded_distributions": [
+      "triton",
+      "pykakasi",
+      "gradio",
+      "spacy-pkuseg",
+      "sox",
+      "onnxruntime",
+      "flash-attn",
+      "kernels"
+    ],
+    "install_options": [
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation",
+      "--no-compile"
+    ],
+    "resolver_enabled": false,
+    "build_policy": "No sdists or package builds; install only the listed exact reviewed wheels in a fresh isolated environment after separate approval. Qwen overlay is byte-verified source on its explicit path, not an upstream pyproject install.",
+    "dependency_check": "Keep metadata unchanged. Record pip-check and marker-aware requirements; only the separately approved torch->triton omission may be tolerated. Fail every unexpected missing/conflicting dependency.",
+    "expected_installed_distribution_count": 63,
+    "planned_download_bytes": 3031977435,
+    "download_accounting": "62 runtime wheels + pip (setuptools is already in runtime list) + pinned CPython archive. uv and Chatterbox source are absent. Recount all transferred bytes; no cache reuse is assumed."
+  },
+  "source": {
+    "repository": "QwenLM/Qwen3-TTS",
+    "revision": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+    "helper_path": "scripts/spikes/tts_qualification/qwen_overlay.py",
+    "helper_sha256": "1feff5fc8938f28ede5b79661ddbd782f1c71858ac4b22b0f28291dc8bd6cc47",
+    "upstream_source_sha256": {
+      "LICENSE": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655",
+      "pyproject.toml": "3e82fcb21b9d48bba789a7c0a2c2dcb88ad60c4d297d60ae4575ee3eb4e4d5aa",
+      "qwen_tts/__init__.py": "ea52de59d070fde366467a6902d0edcfc1b0575b8c570a0c71020c41d6a593ed",
+      "qwen_tts/core/__init__.py": "1b380d9de843b6d585d938c339d066136567ca7125412674234204af4386679e",
+      "qwen_tts/core/models/__init__.py": "917d38d8fd7ed84de73703fd2394d535ca416e15694d1e50324e4a06d4022c82",
+      "qwen_tts/core/models/configuration_qwen3_tts.py": "f52867f14fde06a416dd14864d503ce6d13d0a08d5f5da30191e1c80c13f5d18",
+      "qwen_tts/core/models/modeling_qwen3_tts.py": "25c42656bcf810f06ef6bc1839bd7083f3c8cfedac3a147c4060b4262b1c96a0",
+      "qwen_tts/core/models/processing_qwen3_tts.py": "61472203188e46eda68d740c25f0f228ece24a61ecf942e57d6e49e78b4d6bcd",
+      "qwen_tts/core/tokenizer_12hz/configuration_qwen3_tts_tokenizer_v2.py": "9e30c24394b00cb0366d7da3482b7436468acc1cd3da1a6fe614a1d34653a5e3",
+      "qwen_tts/core/tokenizer_12hz/modeling_qwen3_tts_tokenizer_v2.py": "844e8dd8c0182ef9c6463c874631c22ef3c5a4fd1899dd657016164cc5379628",
+      "qwen_tts/inference/qwen3_tts_model.py": "e1da450732857c1f5fe3e36ebab85db2f6dc6a48caaff6973f463384e30275e4",
+      "qwen_tts/inference/qwen3_tts_tokenizer.py": "ac2d855022a1bd21d33ab7b267ec952eef71f81d3f8d969a306139ff1a929515"
+    },
+    "overlay": {
+      "files": {
+        "LICENSE": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655",
+        "OVERLAY_RECEIPT.json": "e491067c2cba2f90dc9e1ed1aa58669eb2c040545e605669fce64fc3888c30ca",
+        "qwen_tts/__init__.py": "ea52de59d070fde366467a6902d0edcfc1b0575b8c570a0c71020c41d6a593ed",
+        "qwen_tts/core/__init__.py": "2b08a47a1895762176fdc4976fdc8c49cd4890b584d809f76f38be30ee8989c1",
+        "qwen_tts/core/models/__init__.py": "917d38d8fd7ed84de73703fd2394d535ca416e15694d1e50324e4a06d4022c82",
+        "qwen_tts/core/models/configuration_qwen3_tts.py": "f52867f14fde06a416dd14864d503ce6d13d0a08d5f5da30191e1c80c13f5d18",
+        "qwen_tts/core/models/modeling_qwen3_tts.py": "5e8ef3a8d9d586dad6f74d5dd89c8cae0c159c5c5829a68713e99a32917c155e",
+        "qwen_tts/core/models/processing_qwen3_tts.py": "61472203188e46eda68d740c25f0f228ece24a61ecf942e57d6e49e78b4d6bcd",
+        "qwen_tts/core/tokenizer_12hz/configuration_qwen3_tts_tokenizer_v2.py": "9e30c24394b00cb0366d7da3482b7436468acc1cd3da1a6fe614a1d34653a5e3",
+        "qwen_tts/core/tokenizer_12hz/modeling_qwen3_tts_tokenizer_v2.py": "844e8dd8c0182ef9c6463c874631c22ef3c5a4fd1899dd657016164cc5379628",
+        "qwen_tts/inference/qwen3_tts_model.py": "113f467a07c0212b5532003bfabff82d067af3f47c98ee9d9e5343c3a8147aef",
+        "qwen_tts/inference/qwen3_tts_tokenizer.py": "fdba6dfc17418d600c48d0de4a0c7e7d39dfbd6ff8f41e9022442a7835eb33c7",
+        "qwen_tts/voxshift_snapshot.py": "5fd2fa6607861098a655448d19dc0d433d0a9c118d35c7a5ab1efb69e32f2f8f",
+        "qwen_tts/voxshift_watermark.py": "f2e26d49b86e01625702b0ed44d6e389d5661ee9249c3ac32c9da76e3872fbb5"
+      },
+      "file_bytes": {
+        "LICENSE": 11343,
+        "OVERLAY_RECEIPT.json": 3474,
+        "qwen_tts/__init__.py": 839,
+        "qwen_tts/core/__init__.py": 893,
+        "qwen_tts/core/models/__init__.py": 807,
+        "qwen_tts/core/models/configuration_qwen3_tts.py": 26428,
+        "qwen_tts/core/models/modeling_qwen3_tts.py": 98152,
+        "qwen_tts/core/models/processing_qwen3_tts.py": 4022,
+        "qwen_tts/core/tokenizer_12hz/configuration_qwen3_tts_tokenizer_v2.py": 7946,
+        "qwen_tts/core/tokenizer_12hz/modeling_qwen3_tts_tokenizer_v2.py": 40519,
+        "qwen_tts/inference/qwen3_tts_model.py": 37501,
+        "qwen_tts/inference/qwen3_tts_tokenizer.py": 15892,
+        "qwen_tts/voxshift_snapshot.py": 9079,
+        "qwen_tts/voxshift_watermark.py": 6266
+      },
+      "file_count": 14,
+      "bytes": 263161,
+      "qualified_runtime": false,
+      "watermark_runtime_verified": false,
+      "includes_license": true,
+      "includes_receipt": true
+    },
+    "model_catalog_sha256": "8d8f70570992df960a664019a768c6fdbbb17722e30ced23aa503627835ea0f1",
+    "model_catalog_role": "Static guard data only; no catalogued Qwen model file may be downloaded/loaded in this proposal."
+  },
+  "limits": {
+    "session_count": 1,
+    "gpu_count": 1,
+    "visible_gpu_count": 1,
+    "gpu_name": "Tesla T4",
+    "session_seconds": 1200,
+    "download_limit_bytes": 4294967296,
+    "output_limit_bytes": 33554432,
+    "retry_count": 0,
+    "planned_download_bytes": 3031977435,
+    "download_headroom_bytes": 1262989861
+  },
+  "ordered_gates": [
+    "Recorded owner decision for this exact profile; flip only the approval flags it names; re-run local checks and dry packaging; main-agent review of the final diff.",
+    "Reconcile the private voxshift-qwen-environment notebook identity and live quota; submit once with the 1,200 s cap; no inputs, datasets or secrets.",
+    "Fetch pinned interpreter/bootstrap/62 runtime wheels, full-hash check, install offline without resolution; audit installed RECORD, unrecorded files, direct sources, native and notice identities against the bound baseline before any target import.",
+    "Verify the byte-identical Qwen overlay and the expected dependency result (only torch->triton missing); deny network, compiler and Triton execution.",
+    "Import the exact 12Hz APIs and the real Perth class without constructing any model; check one visible T4 and fixed FP16 eager/SDPA CUDA operations.",
+    "Return fixed diagnostics, installed audit, delivered and supplemental notices within 32 MiB; remove scratch. Stop on success or failure: no retry, model download, model construction, reference upload or synthesis."
+  ],
+  "evidence_inputs": [
+    {
+      "path": "docs/audits/2026-11-20-qwen-runtime-preparation.json",
+      "sha256": "ba5696d00e1be29e17af1e9a7c731518ce459389dd12780fe111b2c70f7440e2"
+    },
+    {
+      "path": "docs/proposals/2026-11-07-eager-tts-trial.json",
+      "sha256": "b2d4ffdd0cecff1df339c2d25c60370f080ec082b5faee6a9e861f0f9b7b496d"
+    },
+    {
+      "path": "docs/proposals/2026-11-16-v3-longform-timing.json",
+      "sha256": "198e633e30a59f4db58849ff08e8d931a1b01c8b4fea850663f4ccbab3ec06ec"
+    },
+    {
+      "path": "scripts/spikes/kaggle_v3_longform/out/run1/voxshift-v3-longform/environment.json",
+      "sha256": "f13c14b483570ee86e22a6ea34f3dc98dc02b07bb04adb9aa46cb76c41559f6d"
+    },
+    {
+      "path": "scripts/spikes/kaggle_v3_longform/out/run1/voxshift-v3-longform/run.json",
+      "sha256": "dc86407cba9284a992e6da04454eaa1beb523b5309732b179ac1311320de4804"
+    },
+    {
+      "path": "scripts/spikes/tts_qualification/upstream/qwen/sources.json",
+      "sha256": "1dec20a6b0092b8c51345576df5c4a3fb7ad989c681c5e4ccdfad7761044530b"
+    },
+    {
+      "path": "scripts/spikes/tts_qualification/upstream/qwen/model-files.json",
+      "sha256": "8d8f70570992df960a664019a768c6fdbbb17722e30ced23aa503627835ea0f1"
+    },
+    {
+      "path": "docs/proposals/2026-11-21-qwen-environment-probe.json",
+      "sha256": "ab7be70fe439c429fa9eefd3204f40a4765ce806dac096560b0b76abb2b70ae0"
+    },
+    {
+      "path": "docs/audits/2026-11-24-qwen-static-wheels.md",
+      "sha256": "5718bed3600266508d1eb7c9b46d0abfcc39585335ab528c2a9bc574c214c8e7"
+    },
+    {
+      "path": "docs/audits/2026-11-27-qwen-apple-provenance.json",
+      "sha256": "5a45de6fb74e769a735a3c46f628c8a530c1396da66c4949e11ca0e7a86f6c9d"
+    },
+    {
+      "path": "docs/audits/2026-11-27-qwen-vendor-provenance.json",
+      "sha256": "b245bdbd779c58836d814789de3ae2bc0a9582ed36f086be8f31fb82677ba970"
+    }
+  ],
+  "limitations": [
+    "No Qwen or Perth model is constructed. The future runtime wheel includes the already identified packaged Perth checkpoint as inert package content; it is never loaded, copied to results or separately fetched.",
+    "No cloning consent is needed for this no-reference/no-synthesis environment stage; a later cloning run requires separately reviewed eligible consent and model/inference scope.",
+    "The environment-only probe does not establish Qwen loading, tokenizer assets, watermark sample-rate compatibility, audio quality, inference speed or production selection.",
+    "No binary redistribution, driver installation/modification, production model selection or Phase 0 completion is authorized.",
+    "Changed-wheel review accounts for every member and maps credited notices; it is not a formal legal opinion or a production license report.",
+    "Two provenance questions (MRA/YOSO kernel origin, credited Hub snippets) stay open for any production or release use.",
+    "A passing probe gives no Qwen voice evidence: the Base models only clone, so any synthesis run also needs an eligible consented reference recording."
+  ],
+  "future_probe_source": {
+    "path": "scripts/spikes/kaggle_qwen_probe/probe.py",
+    "sha256": "98dfba191afb149c472b5fa1dab8f6639c96f980ea48851e2ea57bbb5619e7bd",
+    "executable_now": false,
+    "worker_timeout_seconds": 120,
+    "result_limit_bytes": 65536,
+    "coordinator_and_installed_audit_preparation_complete": true,
+    "coordinator": {
+      "runner": "scripts/spikes/kaggle_qwen_probe/run_environment.py",
+      "contract": "scripts/spikes/kaggle_qwen_probe/environment_contract.py",
+      "packager": "scripts/spikes/kaggle_qwen_probe/package_environment.py",
+      "notebook_slug": "voxshift-qwen-environment"
+    }
+  },
+  "based_on": {
+    "profile": "docs/proposals/2026-11-21-qwen-environment-probe.json",
+    "sha256": "ab7be70fe439c429fa9eefd3204f40a4765ce806dac096560b0b76abb2b70ae0",
+    "static_collection": {
+      "report": "docs/audits/2026-11-24-qwen-static-wheels.md",
+      "authorization": "owner continuation 2026-11-23",
+      "status": "completed and consumed; not reusable"
+    },
+    "candidate_identity_unchanged": true
+  },
+  "environment_preparation": {
+    "review_date": "2026-11-27",
+    "source_files": {
+      "run_environment.py": "2ace42775c696493ef174d208d9192d26841126252357a8e01e66d1da19a6e00",
+      "environment_contract.py": "fa6b708820360f13e8d971bd817f3b107e3832ec5f7504c68bc784c411672adf",
+      "probe.py": "98dfba191afb149c472b5fa1dab8f6639c96f980ea48851e2ea57bbb5619e7bd",
+      "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf"
+    },
+    "baseline_sha256": "9d7ca82aeb7540741f9191e67dfed631c097bc3a46fc64886d594ec07f58a14e",
+    "baseline_distribution_count": 63,
+    "notice_files": {
+      "notices/apple-provenance-apple-2022.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2022.txt",
+        "bytes": 2671,
+        "sha256": "7690560d98748bfe784bd00847a4e7de65ab4582cb04f46e6fc5719c2e0a7ef5",
+        "source": "apple-original-notice-review"
+      },
+      "notices/apple-provenance-tensorflow-helper-NOTICE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-helper-NOTICE.txt",
+        "bytes": 689,
+        "sha256": "60a7bd4ffcea235d2eae4a2c648a5c426a36f883425e15d32a013a998221f845",
+        "source": "apple-original-notice-review"
+      },
+      "notices/apple-provenance-tensorflow-apache.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-apache.txt",
+        "bytes": 11405,
+        "sha256": "d4c434ed1f5b4f853f32acd11f6be7c2b34763babbe9fdd71fb95ed5fd6b3d8a",
+        "source": "apple-original-notice-review"
+      },
+      "notices/vendor-graphormer-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/graphormer-LICENSE.txt",
+        "bytes": 1141,
+        "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-blip-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/blip-LICENSE.txt",
+        "bytes": 1482,
+        "sha256": "7d5df2d28b2bf297ecec0b51eb23f6d8d0c39338dae8d92f6d61d9441f77b856",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-flamingo-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/flamingo-LICENSE.txt",
+        "bytes": 1066,
+        "sha256": "c590e42ada471364cf0807aa29ed5f8dda4a7ab9e5d585be774d63ff596d9005",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-rwkv-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/rwkv-LICENSE.txt",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-fsspec-47b445-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/fsspec-47b445-LICENSE.txt",
+        "bytes": 1513,
+        "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-fsspec-3fbb6f-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/fsspec-3fbb6f-LICENSE.txt",
+        "bytes": 1513,
+        "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-typeshed-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/typeshed-LICENSE.txt",
+        "bytes": 12657,
+        "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-clip-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/clip-LICENSE.txt",
+        "bytes": 1064,
+        "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-dino-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/dino-LICENSE.txt",
+        "bytes": 11324,
+        "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-dinov2-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/dinov2-LICENSE.txt",
+        "bytes": 11359,
+        "sha256": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-panopticapi-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/panopticapi-LICENSE.txt",
+        "bytes": 1522,
+        "sha256": "f7a02588d6199e6bf040747098928e2eee1e11276478c0a808a6ccaa7cca7f25",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-git-lfs-agent-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/git-lfs-agent-LICENSE.txt",
+        "bytes": 11357,
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-mlflow-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/mlflow-LICENSE.txt",
+        "bytes": 11382,
+        "sha256": "6395355de6f391afff35996a30fb41b189b4991a4cb54993ace35ab69a0bfa28",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-requests-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/requests-LICENSE.txt",
+        "bytes": 10142,
+        "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-transformers-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/transformers-LICENSE.txt",
+        "bytes": 11418,
+        "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-hub-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/hub-LICENSE.txt",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-torchtune-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/torchtune-LICENSE.txt",
+        "bytes": 1474,
+        "sha256": "8ef78c2d6e787b103a0548e73ba2cfe68bc469b5b0e6f5e7db649f1312f4f2a6",
+        "source": "vendor-notice-provenance"
+      },
+      "notices/vendor-hf-js-LICENSE.txt": {
+        "path": "scripts/spikes/kaggle_qwen_probe/out/vendor-provenance/licenses/hf-js-LICENSE.txt",
+        "bytes": 1069,
+        "sha256": "d6e7b19451c1b3d1d66353bb4b1274138953b3bfd9ae60c56e77b1f548796982",
+        "source": "vendor-notice-provenance"
+      }
+    },
+    "notice_bytes": 128962,
+    "main_review_complete": true,
+    "notice_review_complete": true,
+    "main_review_scope": "Claude Code main-agent review on 2026-11-27 of the environment runner, contract and packager written in Codex sessions (approval gate, offline wheel install, installed RECORD/tree/direct-source checks, dependency check, probe validation, output/cleanup bounds), and of the Apple/vendor evidence: all retained license texts and the 204 no-leading-header source reads re-verified against their manifests and the wheel inventory.",
+    "not_reviewed_line_by_line": [
+      "probe.py internals beyond its validated output contract",
+      "collect_env.py (reused unchanged from the audited D-94 to D-98 runs)"
+    ]
+  }
+}
