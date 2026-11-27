@@ -921,3 +921,6 @@ Torch 2.6.0 without Triton). Report: `docs/audits/2026-11-27-d99-qwen-environmen
   `compiler_execution_attempt` with one denied guarded call during imports, after
   Transformers' optional `kernels` check. Lesson: a guard should name what it
   blocked from the first run; counting alone cost a run. Now fixed.
+- **Run 4 (D-102, diagnostic):** the blocked call is NumPy 1.26.4's import-time
+  `subprocess.run('lscpu')` SVE check in `numpy.testing`. Harmless, and it ran
+  unguarded in every earlier environment. Queue this time: about 16.5 minutes.

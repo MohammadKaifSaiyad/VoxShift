@@ -132,3 +132,11 @@ working (`excluded_absence_checks: 1`) and one denied guarded call
 (`compiler_execution_attempt`), entry and caller not recorded. The guard now
 records both in bounded fixed-format diagnostics. Report:
 `docs/audits/2026-11-27-d101-qwen-environment-run3.md`.
+
+## D-102 run 4 (diagnostic), 2026-11-27
+
+Named the denied call: `subprocess.Popen('lscpu')` from NumPy 1.26.4's
+`numpy.testing._private.utils.check_support_sve`, run at import; NumPy catches
+`OSError`. About 16.5 min queued. Proposed guard change (answer `lscpu` as not
+found, collect all other denials) awaits an owner decision. Report:
+`docs/audits/2026-11-27-d102-qwen-environment-run4.md`.
