@@ -6,7 +6,6 @@ before the stage runs, and everything a successful stage did is committed in one
 
 import json
 import logging
-import os
 import threading
 import time
 import traceback
