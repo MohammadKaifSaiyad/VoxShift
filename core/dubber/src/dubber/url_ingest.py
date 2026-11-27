@@ -21,7 +21,11 @@ _VERSION_RE = re.compile(r"^(\d{4})\.(\d{2})\.(\d{2})")
 def ytdlp_version_age_days(settings: Settings, today: date | None = None) -> tuple[str, int] | None:
     try:
         proc = subprocess.run(
-            [*settings.ytdlp_command, "--version"], capture_output=True, text=True, timeout=20
+            [*settings.ytdlp_command, "--version"],
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=20,
         )
     except (OSError, subprocess.SubprocessError):
         return None
@@ -127,7 +131,13 @@ _TRANSIENT = ("http error 5", "timed out", "connection reset", "temporary failur
 
 def _run(args: list[str], settings: Settings, stderr_log: Path) -> str:
     try:
-        proc = subprocess.run(args, capture_output=True, text=True, timeout=settings.ytdlp_timeout_s)
+        proc = subprocess.run(
+            args,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=settings.ytdlp_timeout_s,
+        )
     except FileNotFoundError:
         raise Fatal("yt-dlp is not installed; see `dubber doctor`.") from None
     except subprocess.TimeoutExpired as exc:

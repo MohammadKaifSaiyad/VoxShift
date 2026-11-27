@@ -1,15 +1,19 @@
-"""ec35: duplicate submission yields the same job."""
+"""ec35: duplicate submission yields the same job; ec51: duration limit; source extension."""
 
+import json
 import socket
 import sys
 from pathlib import Path
 
 import pytest
 from dubber.config import Settings
+from dubber.db.models import Artifact, JobStatus
 from dubber.errors import Fatal, Retryable
 from dubber.ffmpeg import probe
 from dubber.jobs import JobRequest, create_job, stream_to_file
 from dubber.url_ingest import UrlRejected, download, fetch_metadata, validate_url
+from ingest_helpers import ingest, load, upload_job
+from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from media import make_video
@@ -141,3 +145,99 @@ def test_ec35_same_upload_twice_same_job(
             ids.append(job.id)
             flags.append(created)
     assert ids[0] == ids[1] and flags == [True, False]
+
+
+def test_ec51_duration_limit_upload(settings: Settings, db: sessionmaker[Session], tmp_path: Path) -> None:
+    s = settings.model_copy(update={"max_video_minutes": 0.05})
+    jid = upload_job(db, s, make_video(tmp_path / "v.mp4", seconds=4.0))
+    assert ingest(db, s, jid) == JobStatus.FAILED
+    msg = load(db, jid).error_message or ""
+    assert "limit" in msg and "MAX_VIDEO_MINUTES" in msg and "0.05" in msg
+
+
+def _url_job(db: sessionmaker[Session], settings: Settings) -> str:
+    with db() as s:
+        job, _ = create_job(
+            s, settings, JobRequest(source_url=YT, consent_confirmed=True), source_sha256=None
+        )
+        return job.id
+
+
+def _patch_resolver(monkeypatch: pytest.MonkeyPatch) -> None:
+    import dubber.stages_impl.ingest as mod
+
+    orig = mod.validate_url
+    monkeypatch.setattr(mod, "validate_url", lambda u, st: orig(u, st, _resolver_to("142.250.1.1")))
+
+
+def test_ec51_duration_limit_url_no_download(
+    settings: Settings, db: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    log = tmp_path / "yt.log"
+    monkeypatch.setenv("FAKE_YTDLP_MODE", "long")
+    monkeypatch.setenv("FAKE_YTDLP_LOG", str(log))
+    _patch_resolver(monkeypatch)
+    s = _fake_settings(settings)
+    jid = _url_job(db, s)
+    assert ingest(db, s, jid) == JobStatus.FAILED
+    assert "limit" in (load(db, jid).error_message or "")
+    calls = [json.loads(ln) for ln in log.read_text().splitlines()]
+    assert calls and all("-o" not in c for c in calls)
+
+
+def test_url_ingest_downloads_and_hashes(
+    settings: Settings, db: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    src = make_video(tmp_path / "src.mp4", seconds=2.0)
+    monkeypatch.setenv("FAKE_YTDLP_MODE", "ok")
+    monkeypatch.setenv("FAKE_YTDLP_SOURCE", str(src))
+    _patch_resolver(monkeypatch)
+    s = _fake_settings(settings)
+    jid = _url_job(db, s)
+    assert ingest(db, s, jid) == JobStatus.COMPLETED
+    job = load(db, jid)
+    from dubber.hashing import sha256_file
+
+    assert job.source_sha256 == sha256_file(src)
+    assert (settings.data_dir / "jobs" / jid / "source" / "source.mp4").is_file()
+
+
+def test_source_ext_from_container_not_filename(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    media = make_video(tmp_path / "clip.mp4")
+    renamed = tmp_path / "clip.txt"
+    renamed.write_bytes(media.read_bytes())
+    jid = upload_job(db, settings, renamed)
+    assert ingest(db, settings, jid) == JobStatus.COMPLETED
+    root = settings.data_dir / "jobs" / jid
+    assert (root / "source" / "source.mp4").is_file() and (root / "source" / "probe.json").is_file()
+    with db() as s:
+        arts = {a.name: a for a in s.scalars(select(Artifact).where(Artifact.job_id == jid))}
+    assert arts["source"].kind == "source" and not arts["source"].downloadable
+    assert arts["probe"].kind == "analysis" and not arts["probe"].downloadable
+    assert load(db, jid).source_sha256
+
+
+def test_rerun_after_staged_upload_deleted(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    jid = upload_job(db, settings, make_video(tmp_path / "v.mp4"))
+    assert ingest(db, settings, jid) == JobStatus.COMPLETED
+    staged = Path(str(load(db, jid).metadata_json["upload_path"]))
+    assert staged.is_file()  # linked, never moved
+    staged.unlink()
+    with db() as s:
+        job = s.get(type(load(db, jid)), jid)
+        assert job is not None
+        job.status = JobStatus.QUEUED.value
+        s.commit()
+    s2 = settings.model_copy(update={"max_video_minutes": 60})
+    assert ingest(db, s2, jid) == JobStatus.COMPLETED
+
+
+def test_missing_upload_fails(settings: Settings, db: sessionmaker[Session], tmp_path: Path) -> None:
+    jid = upload_job(db, settings, make_video(tmp_path / "v.mp4"))
+    Path(str(load(db, jid).metadata_json["upload_path"])).unlink()
+    assert ingest(db, settings, jid) == JobStatus.FAILED
+    assert load(db, jid).error_message == "The uploaded file is missing; please upload it again."
