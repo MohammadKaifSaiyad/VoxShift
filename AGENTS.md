@@ -91,6 +91,9 @@
   November 18 and was verified November 19: eighty lines, RTF 1.0767, stable
   3.139 GiB peak allocation; see `docs/audits/2026-11-19-d98-v3-longform.md`.
   The single approval is consumed; no second submission is authorized.
+  D-99 approves one Qwen environment-only probe (no model, no voice) with
+  D-95's GCC/Triton scope (`docs/proposals/2026-11-27-qwen-environment-only-trial.*`);
+  one run only; two provenance questions stay open for production review.
   Do not infer approval for repeated or broader runs. Keep binaries out of releases, containers,
   saved notebook outputs and result bundles; no driver installation or binary
   redistribution is authorized. Review changed artifacts/terms and escalate new

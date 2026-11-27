@@ -69,11 +69,11 @@ rest:
   bound-input check accepts it.
 
 All 474 stdlib spike tests pass. No network, download, install, candidate import
-or remote submission. **Next is an owner decision**, not more preparation:
-one environment-only T4 session re-using D-95's four GCC components and Triton
-omission, and whether the two open provenance questions (MRA/YOSO kernel origin;
-credited Hub snippets) may stay open for production review without blocking this
-private probe. Qwen synthesis still needs an eligible consented reference.
+or remote submission. The owner approved it the same day as **D-99**: one environment-only T4 session
+re-using D-95's four GCC components and Triton omission, with the two provenance
+questions (MRA/YOSO kernel origin; credited Hub snippets) left open for
+production review and not blocking this private probe. SPEC §4.4 is amended.
+One run only; see the probe README for packaging. Qwen synthesis still needs an eligible consented reference.
 
 ## Continuation, 2026-11-24
 

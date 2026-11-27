@@ -2,8 +2,8 @@
 
 Prepared 2026-11-27.
 
-**Status: draft, awaiting owner decision. Nothing in this document is approved.**
-No run has been submitted and nothing here authorizes one. The exact profile is
+**Status: owner approved under D-99 on 2026-11-27.** The scoped addition is
+applied to SPEC §4.4. Preflight and one submission remain; nothing is submitted yet. The exact profile is
 [`2026-11-27-qwen-environment-only-trial.json`](2026-11-27-qwen-environment-only-trial.json).
 It is derived from the [November 21 profile](2026-11-21-qwen-environment-probe.json),
 whose CPU static collection is complete and consumed. The candidate identity is
@@ -34,7 +34,7 @@ returned output, no retry, and no inputs, datasets or secrets.
 There is no Qwen model download, model or Perth construction, reference audio
 or synthesis.
 
-## Decision requested
+## Owner-approved decision
 
 1. **Runtime exceptions.** Re-extend D-95's four exact GCC-exception components
    and the Triton 3.2.0 omission to this one probe. These are the same SciPy,
@@ -56,7 +56,7 @@ or synthesis.
      checked. A new owner exception cannot supply missing third-party rights,
      so this is a judgement about risk, not a clearance.
 
-Approval would not authorize a Qwen model download, synthesis, cloning, a
+Approval does not authorize a Qwen model download, synthesis, cloning, a
 repeat run, production selection or Phase 0 completion.
 
 ## What a pass would and would not show
@@ -86,7 +86,7 @@ sessions, and re-verified the Apple and vendor evidence. It did not read
 `probe.py` internals beyond its validated output contract. `collect_env.py` is
 the unchanged collector from the audited runs.
 
-## Proposed SPEC §4.4 addition, to apply only after a recorded decision
+## SPEC §4.4 addition applied under D-99
 
 > For the single Phase 0 Qwen environment-only probe described in
 > `docs/proposals/2026-11-27-qwen-environment-only-trial.md` and its

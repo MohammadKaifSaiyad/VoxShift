@@ -35,7 +35,10 @@ long-form V3 timing run with the same scope and an eighty-line English fixture
 (`docs/proposals/2026-11-16-v3-longform-timing.*`). It passed November 18 and
 was verified November 19: eighty lines, RTF 1.0767, stable 3.139 GiB peak
 allocation (`docs/audits/2026-11-19-d98-v3-longform.md`). The approval is consumed;
-no second submission is authorized. This does not select a model, clear production runtime or finish
+no second submission is authorized. D-99 approves one Qwen environment-only
+probe (no model, no voice) with D-95's GCC/Triton scope
+(`docs/proposals/2026-11-27-qwen-environment-only-trial.*`); one run only; two
+provenance questions stay open for production review. This does not select a model, clear production runtime or finish
 Phase 0.
 
 ## Working rules

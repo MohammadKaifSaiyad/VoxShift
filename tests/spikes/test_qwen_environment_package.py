@@ -16,9 +16,30 @@ class EnvironmentPackageTests(unittest.TestCase):
             ROOT/'scripts/spikes/kaggle_qwen_probe/package_environment.py')
         cls.m = importlib.util.module_from_spec(spec); spec.loader.exec_module(cls.m)
 
-    def test_prepare_draft_is_private_has_no_inputs_and_remains_disabled(self):
-        sources = self.m.load_sources()
+    def draft_sources(self, tmp):
+        # The same profile with every D-99 approval flag reset: must package as non-executable.
+        profile = json.loads(self.m.PROFILE.read_text())
+        profile.update(owner_approved=False, owner_decision=None)
+        profile['runtime']['executable_now'] = False
+        profile['policy']['triton_omission_approved'] = False
+        for row in profile['policy']['additional_gcc_components']: row['owner_scope_approved'] = False
+        path = Path(tmp)/'draft.json'; path.write_text(json.dumps(profile))
+        return self.m.load_sources(path)
+
+    def test_execution_authorized_only_by_the_recorded_d99_profile(self):
+        approved = json.loads(self.m.load_sources()['profile.json'])
+        self.assertIs(approved['owner_approved'], True)
+        self.assertEqual(approved['owner_decision'], 'D-99')
         with tempfile.TemporaryDirectory() as tmp:
+            receipt = self.m.prepare(Path(tmp)/'approved', 'exampleowner', self.m.load_sources())
+            self.assertTrue(receipt['execution_authorized'])
+            self.assertFalse(receipt['model_download']); self.assertFalse(receipt['synthesis'])
+            draft = self.m.prepare(Path(tmp)/'draft', 'exampleowner', self.draft_sources(tmp))
+            self.assertFalse(draft['execution_authorized'])
+
+    def test_prepare_draft_is_private_has_no_inputs_and_remains_disabled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sources = self.draft_sources(tmp)
             target = Path(tmp)/'bundle'
             receipt = self.m.prepare(target, 'exampleowner', sources)
             metadata = json.loads((target/'kernel-metadata.json').read_text())
@@ -44,11 +65,17 @@ class EnvironmentPackageTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.m.validate(bad)
 
     def test_approval_flags_without_review_cannot_make_executable_bundle(self):
-        sources = self.m.load_sources(); profile = json.loads(sources['profile.json'])
-        profile.update(owner_approved=True, owner_decision='D-999')
-        profile['runtime']['executable_now'] = True
-        bad = dict(sources); bad['profile.json'] = json.dumps(profile)
-        with self.assertRaises(ValueError): self.m.validate(bad)
+        sources = self.m.load_sources()
+        def unreviewed(profile): profile['environment_preparation']['main_review_complete'] = False
+        def notices(profile): profile['environment_preparation']['notice_review_complete'] = False
+        def wheels(profile): profile['runtime']['changed_artifact_review']['complete'] = False
+        def triton(profile): profile['policy']['triton_omission_approved'] = False
+        def gcc(profile): profile['policy']['additional_gcc_components'][0]['owner_scope_approved'] = False
+        def decision(profile): profile['owner_decision'] = 'approved'
+        for mutate in (unreviewed, notices, wheels, triton, gcc, decision):
+            profile = json.loads(sources['profile.json']); mutate(profile)
+            bad = dict(sources); bad['profile.json'] = json.dumps(profile)
+            with self.subTest(case=mutate.__name__), self.assertRaises(ValueError): self.m.validate(bad)
 
     def test_baseline_rebuild_is_deterministic_and_contains_63_distributions(self):
         first = self.m.baseline_bytes()
