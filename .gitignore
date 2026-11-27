@@ -44,3 +44,7 @@ scripts/spikes/kaggle_qwen_probe/submissions/
 *.token
 access_token
 kaggle.json
+
+# Frontend build artifacts
+apps/frontend/node_modules/
+apps/frontend/dist/

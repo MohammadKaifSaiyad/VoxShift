@@ -1,0 +1,41 @@
+[project]
+name = "voxshift"
+version = "0.1.0"
+description = "VoxShift workspace root"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["core/dubber", "apps/api"]
+
+[tool.uv.sources]
+dubber = { workspace = true }
+voxshift-api = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest", "httpx", "ruff", "mypy", "dubber", "voxshift-api"]
+
+[tool.pytest.ini_options]
+addopts = "--ignore=tests/spikes"
+testpaths = ["tests"]
+markers = [
+    "models: tests that need real ML models (never run in Phase 1)",
+    "long: long-running tests",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["scripts", "tests/spikes", "docs", "media", "data", "apps/frontend", "downloadVideo.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "core/dubber/src:apps/api/src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["dubber", "dubber.*", "voxshift_api", "voxshift_api.*"]
+disallow_untyped_defs = true
