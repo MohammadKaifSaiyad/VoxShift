@@ -5,6 +5,7 @@ before the stage runs, and everything a successful stage did is committed in one
 """
 
 import json
+import logging
 import os
 import threading
 import time
@@ -15,20 +16,24 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path, PurePosixPath
 
-from sqlalchemy import func, select, update
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy import event, func, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from dubber.config import Settings
 from dubber.db.models import Artifact, Job, JobStatus, StageRun, StageRunStatus, utcnow
 from dubber.engine.base import StageContext, StageImpl, StageOutput
 from dubber.engine.manifest import export_manifest
-from dubber.errors import DubberError, Fatal, Retryable
+from dubber.errors import DubberError, Retryable
 from dubber.hashing import code_identity, input_hash, sha256_file, short
 from dubber.stages import PIPELINE_PHASE1, STAGE_WEIGHTS, Stage
 from dubber.storage import JobPaths, publish
 
 INTERRUPTED_MESSAGE = "Interrupted (worker stopped)"
+_log = logging.getLogger(__name__)
+
+
+class StageContractError(Exception):
+    """A stage broke the engine contract (bad output path, flush during run); reported as InternalError."""
 
 
 @dataclass(frozen=True)
@@ -75,17 +80,17 @@ def _classify(exc: Exception, stage: Stage, stderr_rel: str, stderr_abs: Path) -
 
 
 def _find_reuse(s: Session, job_id: str, stage: Stage, ih: str, paths: JobPaths) -> _Reuse:
+    """Reuse only the latest SUCCEEDED run (it owns the current Artifact rows) and only on equal hash."""
     prior = s.scalars(
         select(StageRun)
         .where(
             StageRun.job_id == job_id,
             StageRun.stage == stage.value,
             StageRun.status == StageRunStatus.SUCCEEDED.value,
-            StageRun.input_hash == ih,
         )
-        .order_by(StageRun.started_at.desc(), StageRun.attempt.desc())
+        .order_by(StageRun.attempt.desc())
     ).first()
-    if prior is None:
+    if prior is None or prior.input_hash != ih:
         return _Reuse(False, [])
     arts = s.scalars(
         select(Artifact).where(Artifact.job_id == job_id, Artifact.stage_run_id == prior.id)
@@ -102,50 +107,78 @@ def _find_reuse(s: Session, job_id: str, stage: Stage, ih: str, paths: JobPaths)
     return _Reuse(ok, changed)
 
 
+def _move_aside(f: Path, paths: JobPaths, stage: Stage, attempt: int, bucket: str) -> None:
+    dest = paths.attempt_dir(stage, attempt) / bucket / f.relative_to(paths.root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(f, dest)
+
+
 def _quarantine(files: list[Path], paths: JobPaths, stage: Stage, attempt: int) -> None:
     for f in files:
-        dest = paths.attempt_dir(stage, attempt) / "quarantine" / f.relative_to(paths.root)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        os.replace(f, dest)
+        _move_aside(f, paths, stage, attempt, "quarantine")
 
 
-def _safe_rel(rel: str) -> str:
-    p = PurePosixPath(rel)
-    if p.is_absolute() or ".." in p.parts or not p.parts:
-        raise Fatal(f"Invalid output path: {rel}")
-    return rel
+@dataclass(frozen=True)
+class _Planned:
+    out: StageOutput
+    rel: str
+    dest: Path
+    sha: str
 
 
-def _publish_outputs(
-    s: Session, job: Job, run: StageRun, outputs: list[StageOutput], ih: str, paths: JobPaths
-) -> None:
+def _validate_outputs(ctx: StageContext, outputs: list[StageOutput], ih: str) -> list[_Planned]:
+    """Phase 1 (R16): check and hash every output before touching the job directory."""
+    root = ctx.paths.root.resolve()
+    tmp_root = ctx.tmp_dir.resolve()
+    planned: list[_Planned] = []
     for out in outputs:
-        rel = _safe_rel(out.final_rel.format(h=short(ih)))
-        dest = paths.root / rel
-        if not out.tmp_path.is_file():
-            raise Fatal(f"Stage output missing: {out.name}")
-        sha = sha256_file(out.tmp_path)
-        try:
-            publish(out.tmp_path, dest)
-        except FileExistsError:
-            if sha256_file(dest) != sha:
-                raise Fatal(f"Output already exists and differs: {rel}") from None
-            out.tmp_path.unlink()
+        rel = out.final_rel.format(h=short(ih))
+        if PurePosixPath(rel).is_absolute() or not PurePosixPath(rel).parts:
+            raise StageContractError(f"Output path must be relative: {rel}")
+        dest = (root / rel).resolve()
+        if not dest.is_relative_to(root):
+            raise StageContractError(f"Output path escapes the job directory: {rel}")
+        top = dest.relative_to(root).parts
+        if top == ("manifest.json",) or top[0] in ("runs", "batches"):
+            raise StageContractError(f"Output path is reserved: {rel}")
+        tmp = out.tmp_path.resolve()
+        if not tmp.is_relative_to(tmp_root) or not tmp.is_file():
+            raise StageContractError(f"Output {out.name} is missing or outside the stage tmp dir")
+        planned.append(_Planned(out, dest.relative_to(root).as_posix(), root / rel, sha256_file(tmp)))
+    return planned
+
+
+def _place_outputs(
+    s: Session, job_id: str, planned: list[_Planned], stage: Stage, attempt: int, paths: JobPaths
+) -> None:
+    """Phase 2 (R16): file work only. Nothing is ever deleted or replaced in place."""
+    recorded = set(s.scalars(select(Artifact.path).where(Artifact.job_id == job_id)))
+    for p in planned:
+        if p.dest.exists():
+            if sha256_file(p.dest) == p.sha:
+                p.out.tmp_path.unlink()
+                continue
+            bucket = "superseded" if p.rel in recorded else "quarantine"
+            _move_aside(p.dest, paths, stage, attempt, bucket)
+        publish(p.out.tmp_path, p.dest)
+
+
+def _upsert_artifacts(s: Session, job_id: str, run_id: str, planned: list[_Planned]) -> None:
+    for p in planned:
         values = {
-            "stage_run_id": run.id,
-            "kind": out.kind,
-            "path": rel,
-            "sha256": sha,
-            "size": dest.stat().st_size,
-            "downloadable": out.downloadable,
+            "stage_run_id": run_id,
+            "kind": p.out.kind,
+            "path": p.rel,
+            "sha256": p.sha,
+            "size": p.dest.stat().st_size,
+            "downloadable": p.out.downloadable,
         }
-        art = s.scalar(select(Artifact).where(Artifact.job_id == job.id, Artifact.name == out.name))
+        art = s.scalar(select(Artifact).where(Artifact.job_id == job_id, Artifact.name == p.out.name))
         if art is None:
-            s.add(Artifact(job_id=job.id, name=out.name, **values))
+            s.add(Artifact(job_id=job_id, name=p.out.name, **values))
         else:
             for k, v in values.items():
                 setattr(art, k, v)
-    s.flush()
 
 
 @contextmanager
@@ -162,8 +195,8 @@ def _heartbeat(sf: sessionmaker[Session], run_id: str, interval_s: float) -> Ite
                         .values(heartbeat_at=utcnow())
                     )
                     s.commit()
-            except SQLAlchemyError:
-                continue  # best effort; the next beat retries
+            except Exception:
+                _log.warning("Heartbeat update failed; will retry")
 
     thread = threading.Thread(target=beat, name=f"heartbeat-{run_id}", daemon=True)
     thread.start()
@@ -172,6 +205,19 @@ def _heartbeat(sf: sessionmaker[Session], run_id: str, interval_s: float) -> Ite
     finally:
         stop.set()
         thread.join()
+
+
+def _run_guarded(s: Session, impl: StageImpl, ctx: StageContext) -> list[StageOutput]:
+    """Run the stage; any flush while it runs would hold the SQLite write lock, so it is an error."""
+
+    def guard(*_args: object) -> None:
+        raise StageContractError("Stage flushed or committed the session while running")
+
+    event.listen(s, "before_flush", guard)
+    try:
+        return impl.run(ctx)
+    finally:
+        event.remove(s, "before_flush", guard)
 
 
 def _attempt(
@@ -261,8 +307,12 @@ def _attempt(
             try:
                 _quarantine(reuse.quarantine, paths, stage, attempt)
                 ctx.tmp_dir.mkdir(parents=True, exist_ok=True)
-                outputs = impl.run(ctx)
-                _publish_outputs(s, job, run, outputs, ih, paths)
+                with s.no_autoflush:
+                    outputs = _run_guarded(s, impl, ctx)
+                    planned = _validate_outputs(ctx, outputs, ih)
+                    _place_outputs(s, job_id, planned, stage, attempt, paths)
+                    s.refresh(job, ["warnings"])
+                _upsert_artifacts(s, job_id, run_id, planned)
                 run.status = StageRunStatus.SUCCEEDED.value
                 run.finished_at = run.heartbeat_at = utcnow()
                 job.progress = progress_after
@@ -317,10 +367,14 @@ def run_job(
             raise LookupError(f"Unknown job {job_id}")
         if job.status not in (JobStatus.QUEUED.value, JobStatus.RUNNING.value):
             return JobStatus(job.status)
-        job.status = JobStatus.RUNNING.value
-        job.error_type = None
-        job.error_message = None
+        s.execute(
+            update(Job)
+            .where(Job.id == job_id, Job.status.in_([JobStatus.QUEUED.value, JobStatus.RUNNING.value]))
+            .values(status=JobStatus.RUNNING.value, error_type=None, error_message=None)
+        )
         s.commit()
+    if (status := _status(sf, job_id)) != JobStatus.RUNNING:
+        return status
 
     total = sum(STAGE_WEIGHTS[st] for st in pipeline)
     done = 0.0
@@ -339,7 +393,11 @@ def run_job(
                 break
             failures += 1
             if failure.retryable and failures < settings.stage_max_attempts:
+                if (status := _status(sf, job_id)) == JobStatus.CANCELLED:
+                    return status
                 sleep(settings.retry_base_s * 2 ** (failures - 1))
+                if (status := _status(sf, job_id)) == JobStatus.CANCELLED:
+                    return status
                 continue
             _fail_job(sf, job_id, failure)
             return _status(sf, job_id)

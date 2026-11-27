@@ -25,6 +25,14 @@ class StageOutput:
 
 @dataclass
 class StageContext:
+    """What a stage may touch.
+
+    While `run` executes the session has autoflush off and a guard that fails the stage on any flush
+    (a flush would hold the SQLite write lock through long work). Stages buffer changes to `job` and
+    other ORM objects; the engine commits them with the artifacts. Never flush or commit; read
+    queries are fine.
+    """
+
     session: Session
     job: Job
     paths: JobPaths

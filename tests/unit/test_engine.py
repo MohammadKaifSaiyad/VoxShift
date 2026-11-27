@@ -1,15 +1,18 @@
 import json
+import threading
 import time
 from collections.abc import Callable
 from datetime import timedelta
 from pathlib import Path
 
+import pytest
 from dubber.config import Settings
 from dubber.db.models import Artifact, Job, JobStatus, StageRun, utcnow
 from dubber.engine.base import StageContext, StageOutput
 from dubber.engine.manifest import export_manifest
 from dubber.engine.runner import requeue_stale_jobs, run_job
 from dubber.errors import Fatal, Retryable
+from dubber.hashing import sha256_file
 from dubber.stages import Stage
 from dubber.storage import JobPaths
 from sqlalchemy import select
@@ -37,12 +40,13 @@ class Fake:
         self.final_rel = final_rel or f"audio/{stage.value.lower()}.{{h}}.bin"
         self.behaviour = behaviour
         self.calls = 0
+        self.state: dict[str, object] = {}
 
     def inputs(self, ctx: StageContext) -> dict[str, str]:
         return {}
 
     def db_state(self, ctx: StageContext) -> dict[str, object]:
-        return {}
+        return dict(self.state)
 
     def run(self, ctx: StageContext) -> list[StageOutput]:
         self.calls += 1
@@ -246,30 +250,170 @@ def test_success_commits_stage_mutations_and_warnings(settings: Settings, db: se
         assert job and job.source_sha256 == "a" * 64 and job.warnings == ["w1", "w2"]
 
 
-def test_cancel_between_stages(settings: Settings, db: sessionmaker[Session]) -> None:
-    def cancel(ctx: StageContext, n: int) -> None:
-        ctx.job.status = JobStatus.CANCELLED.value
+def cancel_via_api(db: sessionmaker[Session], job_id: str) -> None:
+    with db() as s:
+        job = s.get(Job, job_id)
+        assert job
+        job.status = JobStatus.CANCELLED.value
+        s.commit()
 
+
+def test_cancel_between_stages(settings: Settings, db: sessionmaker[Session]) -> None:
     jid = make_job(db)
     second = Fake(S2)
-    assert go(db, settings, jid, [Fake(S1, behaviour=cancel), second]) == JobStatus.CANCELLED
+    first = Fake(S1, behaviour=lambda ctx, n: cancel_via_api(db, jid))
+    assert go(db, settings, jid, [first, second]) == JobStatus.CANCELLED
     assert second.calls == 0
     with db() as s:
         job = s.get(Job, jid)
         assert job and job.status == "CANCELLED"
 
 
-def test_never_overwrites_published_files(settings: Settings, db: sessionmaker[Session]) -> None:
+def test_cancel_before_retry_stops_without_sleeping(settings: Settings, db: sessionmaker[Session]) -> None:
     jid = make_job(db)
-    dest = JobPaths(settings.data_dir, jid).root / "audio" / "fixed.bin"
-    dest.parent.mkdir(parents=True)
-    dest.write_bytes(b"other")
-    assert go(db, settings, jid, [Fake(S1, b"mine", "audio/fixed.bin"), Fake(S2)]) == JobStatus.FAILED
-    assert dest.read_bytes() == b"other"
+
+    def cancel_then_fail(ctx: StageContext, n: int) -> None:
+        cancel_via_api(db, jid)
+        raise Retryable("temporary")
+
+    a = Fake(S1, behaviour=cancel_then_fail)
+    sleeps: list[float] = []
+    assert go(db, settings, jid, [a, Fake(S2)], sleeps) == JobStatus.CANCELLED
+    assert sleeps == [] and a.calls == 1
+
+
+def test_reuse_requires_latest_succeeded_run_to_match(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+    a, b = Fake(S1), Fake(S2)
+    for state in ({"v": 1}, {"v": 2}, {"v": 1}):
+        a.state = state
+        go(db, settings, jid, [a, b])
+        set_queued(db, jid)
+    assert a.calls == 3
+    assert [r.status for r in runs(db, jid, S1)] == ["SUCCEEDED"] * 3
+    with db() as s:
+        art = s.scalars(select(Artifact).where(Artifact.name == "ingesting")).one()
+        last = runs(db, jid, S1)[-1]
+        assert art.stage_run_id == last.id
+
+
+def test_stage_sees_fresh_warnings_merge(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+
+    def warn(ctx: StageContext, n: int) -> None:
+        with db() as s2:
+            j = s2.get(Job, jid)
+            assert j
+            j.warnings = ["api"]
+            s2.commit()
+        ctx.warnings.append("stage")
+
+    go(db, settings, jid, [Fake(S1, behaviour=warn), Fake(S2)])
     with db() as s:
         job = s.get(Job, jid)
-        assert job and job.error_message == "Output already exists and differs: audio/fixed.bin"
+        assert job and job.warnings == ["api", "stage"]
+
+
+class TwoOutputs(Fake):
+    def run(self, ctx: StageContext) -> list[StageOutput]:
+        good = ctx.tmp_dir / "good.bin"
+        good.write_bytes(b"x")
+        return [
+            StageOutput("good", "audio", good, "audio/good.bin"),
+            StageOutput("bad", "audio", ctx.tmp_dir / "missing.bin", "audio/bad.bin"),
+        ]
+
+
+def test_invalid_output_publishes_nothing(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+    assert go(db, settings, jid, [TwoOutputs(S1), Fake(S2)]) == JobStatus.FAILED
+    root = JobPaths(settings.data_dir, jid).root
+    assert not (root / "audio" / "good.bin").exists()
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.error_type == "InternalError"
         assert s.scalars(select(Artifact)).all() == []
+
+
+@pytest.mark.parametrize("rel", ["../evil.bin", "/abs.bin", "manifest.json", "runs/x.bin", "batches/x.bin"])
+def test_forbidden_output_path_is_internal_error(
+    settings: Settings, db: sessionmaker[Session], rel: str
+) -> None:
+    jid = make_job(db)
+    assert go(db, settings, jid, [Fake(S1, final_rel=rel), Fake(S2)]) == JobStatus.FAILED
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.error_type == "InternalError"
+
+
+def test_orphan_output_is_quarantined_not_replaced_in_place(
+    settings: Settings, db: sessionmaker[Session]
+) -> None:
+    jid = make_job(db)
+    root = JobPaths(settings.data_dir, jid).root
+    dest = root / "audio" / "fixed.bin"
+    dest.parent.mkdir(parents=True)
+    dest.write_bytes(b"orphan")
+    assert go(db, settings, jid, [Fake(S1, b"mine", "audio/fixed.bin"), Fake(S2)]) == JobStatus.COMPLETED
+    assert dest.read_bytes() == b"mine"
+    assert (root / "runs/INGESTING/1/quarantine/audio/fixed.bin").read_bytes() == b"orphan"
+
+
+def test_recorded_output_that_differs_is_superseded(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+    root = JobPaths(settings.data_dir, jid).root
+    a = Fake(S1, b"old", "audio/fixed.bin")
+    go(db, settings, jid, [a, Fake(S2)])
+    set_queued(db, jid)
+    a.state, a.content = {"v": 2}, b"new"
+    assert go(db, settings, jid, [a, Fake(S2)]) == JobStatus.COMPLETED
+    assert (root / "audio/fixed.bin").read_bytes() == b"new"
+    assert (root / "runs/INGESTING/2/superseded/audio/fixed.bin").read_bytes() == b"old"
+    with db() as s:
+        art = s.scalars(select(Artifact).where(Artifact.name == "ingesting")).one()
+        assert art.sha256 == sha256_file(root / "audio/fixed.bin")
+
+
+def test_no_write_lock_held_while_stage_runs(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+    started, release = threading.Event(), threading.Event()
+
+    def block(ctx: StageContext, n: int) -> None:
+        ctx.job.source_sha256 = "b" * 64
+        ctx.session.scalars(select(Artifact)).all()  # would autoflush the mutation
+        started.set()
+        release.wait(10)
+
+    result: list[JobStatus] = []
+    th = threading.Thread(
+        target=lambda: result.append(go(db, settings, jid, [Fake(S1, behaviour=block), Fake(S2)]))
+    )
+    th.start()
+    try:
+        assert started.wait(5)
+        t0 = time.monotonic()
+        with db() as s:
+            j = s.get(Job, jid)
+            assert j
+            j.background_mode = "keep"
+            s.commit()
+        assert time.monotonic() - t0 < 1.0
+    finally:
+        release.set()
+        th.join(10)
+    assert result == [JobStatus.COMPLETED]
+
+
+def test_flush_during_run_fails_as_internal_error(settings: Settings, db: sessionmaker[Session]) -> None:
+    def flush(ctx: StageContext, n: int) -> None:
+        ctx.job.source_sha256 = "c" * 64
+        ctx.session.flush()
+
+    jid = make_job(db)
+    assert go(db, settings, jid, [Fake(S1, behaviour=flush), Fake(S2)]) == JobStatus.FAILED
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.error_type == "InternalError" and job.source_sha256 is None
 
 
 def test_identical_existing_output_is_kept(settings: Settings, db: sessionmaker[Session]) -> None:
@@ -279,11 +423,6 @@ def test_identical_existing_output_is_kept(settings: Settings, db: sessionmaker[
     dest.write_bytes(b"same")
     assert go(db, settings, jid, [Fake(S1, b"same", "audio/fixed.bin"), Fake(S2)]) == JobStatus.COMPLETED
     assert list((JobPaths(settings.data_dir, jid).tmp_dir(S1, 1)).iterdir()) == []
-
-
-def test_escaping_output_path_is_rejected(settings: Settings, db: sessionmaker[Session]) -> None:
-    jid = make_job(db)
-    assert go(db, settings, jid, [Fake(S1, final_rel="../evil.bin"), Fake(S2)]) == JobStatus.FAILED
 
 
 def test_heartbeat_updates_while_stage_runs(settings: Settings, db: sessionmaker[Session]) -> None:
