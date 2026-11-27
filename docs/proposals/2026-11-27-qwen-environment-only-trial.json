@@ -2,9 +2,9 @@
   "schema_version": 1,
   "kind": "qwen-environment-probe",
   "prepared_on": "2026-11-27",
-  "status": "D-99 run 1 failed on a runner check before any import; rerun with the corrected runner awaits a new owner decision",
-  "owner_approved": false,
-  "owner_decision": null,
+  "status": "owner-approved rerun (D-100) awaiting preflight and single submission",
+  "owner_approved": true,
+  "owner_decision": "D-100",
   "runtime_qualified": false,
   "production_cleared": false,
   "approval_boundary": "Future-only draft. Root owner_approved, runtime.executable_now, policy.triton_omission_approved and each GCC owner_scope_approved stay false until a recorded owner decision; the runner and packager refuse an executable bundle otherwise. The November 21 profile and its consumed CPU static authorization are unchanged.",
@@ -28,7 +28,7 @@
         "path": "lib/python3.11/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
         "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
         "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
-        "owner_scope_approved": false,
+        "owner_scope_approved": true,
         "notice_evidence": [
           {
             "bytes": 46838,
@@ -46,7 +46,7 @@
         "path": "lib/python3.11/site-packages/scipy.libs/libgfortran-8f1e9814.so.5.0.0",
         "sha256": "a95cc4ac4afad889f2d83088f46b5e6fa6cd5efd729db887e1e639147ec55b73",
         "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
-        "owner_scope_approved": false,
+        "owner_scope_approved": true,
         "notice_evidence": [
           {
             "bytes": 46838,
@@ -64,7 +64,7 @@
         "path": "lib/python3.11/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
         "sha256": "a43904e4fa297301d4640dc1bb3c8a3480b406f99e498eba9b1914b68aab604a",
         "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
-        "owner_scope_approved": false,
+        "owner_scope_approved": true,
         "notice_evidence": [
           {
             "bytes": 5078,
@@ -82,7 +82,7 @@
         "path": "lib/python3.11/site-packages/torch/lib/libgomp-a34b3233.so.1",
         "sha256": "aa9c09dd9d3b8f42b355048284f2894f1b4023f676843a69084276e754914206",
         "proposed_license_expression": "GPL-3.0-or-later WITH GCC-exception-3.1",
-        "owner_scope_approved": false,
+        "owner_scope_approved": true,
         "notice_evidence": [
           {
             "source_manifest": "docs/audits/2026-11-07-q51-torch-notices/manifest.json",
@@ -115,7 +115,7 @@
         ]
       }
     ],
-    "triton_omission_approved": false,
+    "triton_omission_approved": true,
     "scope": "One-off private Qwen environment import/FP16 CUDA probe only. No Qwen model files, model construction, Perth construction, reference media or synthesis.",
     "static_torch_comparison": {
       "status": "completed",
@@ -165,7 +165,7 @@
     "provenance_questions_disposition": "D-99: open for production and release licence review; not blocking this private, non-redistributed probe."
   },
   "runtime": {
-    "executable_now": false,
+    "executable_now": true,
     "platform": "Linux x86_64",
     "python_version": "3.11.16",
     "artifact_count": 62,
@@ -1232,7 +1232,7 @@
     "download_headroom_bytes": 1262989861
   },
   "ordered_gates": [
-    "Recorded owner decision for the rerun; flip only the approval flags it names; local checks, dry packaging and main-agent review of the final diff.",
+    "Recorded owner decision D-100 (2026-11-27, one rerun of D-99 with the corrected runner); only its approval flags flipped; local checks, dry packaging and main-agent review.",
     "Reconcile the private voxshift-qwen-environment notebook identity and live quota; submit once with the 1,200 s cap; no inputs, datasets or secrets.",
     "Fetch pinned interpreter/bootstrap/62 runtime wheels, full-hash check, install offline without resolution; audit installed RECORD, unrecorded files, direct sources, native and notice identities against the bound baseline before any target import.",
     "Verify the byte-identical Qwen overlay and the expected dependency result (only torch->triton missing); deny network, compiler and Triton execution.",
@@ -1477,5 +1477,6 @@
       "report": "docs/audits/2026-11-27-d99-qwen-environment-run1.md",
       "consumed": true
     }
-  ]
+  ],
+  "approved_on": "2026-11-27"
 }

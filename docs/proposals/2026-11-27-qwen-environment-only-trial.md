@@ -4,8 +4,8 @@ Prepared 2026-11-27.
 
 **Status: D-99 approved one run on 2026-11-27; it was submitted and failed on a
 runner check before any import** ([result](../audits/2026-11-27-d99-qwen-environment-run1.md)).
-The runner is fixed and the profile is back to unapproved; a rerun needs a new
-owner decision. The SPEC §4.4 addition below was applied under D-99. The exact profile is
+The runner is fixed; D-100 (same day) approves exactly one rerun with the same
+scope. The SPEC §4.4 addition below was applied under D-99. The exact profile is
 [`2026-11-27-qwen-environment-only-trial.json`](2026-11-27-qwen-environment-only-trial.json).
 It is derived from the [November 21 profile](2026-11-21-qwen-environment-probe.json),
 whose CPU static collection is complete and consumed. The candidate identity is
