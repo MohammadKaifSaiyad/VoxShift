@@ -26,13 +26,13 @@ class EnvironmentPackageTests(unittest.TestCase):
         path = Path(tmp)/'draft.json'; path.write_text(json.dumps(profile))
         return self.m.load_sources(path)
 
-    def test_execution_authorized_only_by_the_recorded_d99_profile(self):
-        approved = json.loads(self.m.load_sources()['profile.json'])
-        self.assertIs(approved['owner_approved'], True)
-        self.assertEqual(approved['owner_decision'], 'D-99')
+    def test_execution_authorized_only_by_a_recorded_owner_decision(self):
+        current = json.loads(self.m.load_sources()['profile.json'])
+        # D-99's single run is consumed; the profile may only be executable under a newer decision.
+        self.assertIn(current['owner_decision'], (None, *('D-%d' % n for n in range(100, 1000))))
         with tempfile.TemporaryDirectory() as tmp:
-            receipt = self.m.prepare(Path(tmp)/'approved', 'exampleowner', self.m.load_sources())
-            self.assertTrue(receipt['execution_authorized'])
+            receipt = self.m.prepare(Path(tmp)/'current', 'exampleowner', self.m.load_sources())
+            self.assertEqual(receipt['execution_authorized'], current['owner_approved'] is True)
             self.assertFalse(receipt['model_download']); self.assertFalse(receipt['synthesis'])
             draft = self.m.prepare(Path(tmp)/'draft', 'exampleowner', self.draft_sources(tmp))
             self.assertFalse(draft['execution_authorized'])
@@ -72,8 +72,17 @@ class EnvironmentPackageTests(unittest.TestCase):
         def triton(profile): profile['policy']['triton_omission_approved'] = False
         def gcc(profile): profile['policy']['additional_gcc_components'][0]['owner_scope_approved'] = False
         def decision(profile): profile['owner_decision'] = 'approved'
+        def approved():
+            profile = json.loads(sources['profile.json'])
+            profile.update(owner_approved=True, owner_decision='D-999')
+            profile['runtime']['executable_now'] = True
+            profile['policy']['triton_omission_approved'] = True
+            for row in profile['policy']['additional_gcc_components']: row['owner_scope_approved'] = True
+            return profile
+        good = dict(sources); good['profile.json'] = json.dumps(approved())
+        self.m.validate(good)   # fully approved and reviewed: accepted
         for mutate in (unreviewed, notices, wheels, triton, gcc, decision):
-            profile = json.loads(sources['profile.json']); mutate(profile)
+            profile = approved(); mutate(profile)
             bad = dict(sources); bad['profile.json'] = json.dumps(profile)
             with self.subTest(case=mutate.__name__), self.assertRaises(ValueError): self.m.validate(bad)
 

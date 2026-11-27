@@ -286,6 +286,53 @@ class EnvironmentRunnerTests(unittest.TestCase):
                     self.m.verify_installed_tree(env,report,profile,artifacts)
                 path.unlink()
 
+    def test_recorded_and_verified_wheel_bytecode_is_allowed(self):
+        # D-99 run 1 regression: numpy 1.26.4 ships one RECORD-hashed .pyc
+        # (numpy/distutils/__pycache__/conv_template.cpython-311.pyc).
+        env,site,meta,artifacts,report,profile = self.installed_fixture()
+        cached = site / 'demo/__pycache__/conv_template.cpython-311.pyc'
+        cached.parent.mkdir(parents=True); cached.write_bytes(b'wheel bytecode')
+        entry = {'path': cached.relative_to(env).as_posix(), 'status': 'verified'}
+        report['distributions'][0]['record']['entries'].append(entry)
+        self.assertEqual(self.m.verify_installed_tree(env,report,profile,artifacts)['recorded_bytecode_files'], 1)
+        for status in ('mismatch', 'unhashed_observed', None):
+            with self.subTest(status=status):
+                entry['status'] = status
+                with self.assertRaisesRegex(self.m.RunnerError, 'installed_startup_or_bytecode_rejected'):
+                    self.m.verify_installed_tree(env,report,profile,artifacts)
+        entry['status'] = 'verified'
+        hook = site / 'sitecustomize.py'; hook.write_text('pass\n')
+        report['distributions'][0]['record']['entries'].append(
+            {'path': hook.relative_to(env).as_posix(), 'status': 'verified'})
+        with self.assertRaisesRegex(self.m.RunnerError, 'installed_startup_or_bytecode_rejected'):
+            self.m.verify_installed_tree(env,report,profile,artifacts)
+
+    def test_failure_code_exports_only_fixed_codes(self):
+        self.assertEqual(self.m.failure_code(self.m.RunnerError('input_file_invalid')), 'input_file_invalid')
+        contract_error = type('ContractError', (ValueError,), {})
+        self.assertEqual(self.m.failure_code(contract_error('baseline_invalid')), 'baseline_invalid')
+        for error in (ValueError('/private/path'), self.m.RunnerError('Has /path'), KeyError('x'),
+                      contract_error('a'*80), OSError('disk')):
+            with self.subTest(error=type(error).__name__):
+                self.assertEqual(self.m.failure_code(error), 'unexpected_exception')
+
+    def test_child_failure_records_its_fixed_error_code(self):
+        import os
+        with tempfile.TemporaryDirectory() as working:
+            scratch = Path(tempfile.mkdtemp(prefix='voxshift-qwen-env-', dir='/tmp')).resolve()
+            self.addCleanup(lambda: __import__('shutil').rmtree(scratch, ignore_errors=True))
+            working = Path(working).resolve(); probe = working / (scratch.name + '-probe')
+            (scratch / 'owner.json').write_text(json.dumps(
+                {'parent_pid': os.getppid(), 'probe_output': str(probe), 'deadline': 99.0}))
+            args = types.SimpleNamespace(owned_scratch=scratch, probe_output=probe, deadline=99.0,
+                                         profile=scratch / 'missing-profile.json')
+            with mock.patch.object(self.m, 'WORKING', working), \
+                 mock.patch.object(self.m, 'require_remote', return_value=None):
+                self.assertEqual(self.m._child(args), 1)
+            result = json.loads((scratch / 'returned/run.json').read_text())
+            self.assertEqual(result['error'], 'environment_stage_failed')
+            self.assertEqual(result['error_code'], 'input_file_invalid')
+
     def test_generated_direct_url_must_name_exact_reviewed_local_wheel(self):
         env,site,meta,artifacts,report,profile = self.installed_fixture()
         path = meta / 'direct_url.json'; original = json.loads(path.read_text())

@@ -73,7 +73,13 @@ or remote submission. The owner approved it the same day as **D-99**: one enviro
 re-using D-95's four GCC components and Triton omission, with the two provenance
 questions (MRA/YOSO kernel origin; credited Hub snippets) left open for
 production review and not blocking this private probe. SPEC §4.4 is amended.
-One run only; see the probe README for packaging. Qwen synthesis still needs an eligible consented reference.
+That one run was submitted and **failed after 150 s** on the runner's
+installed-tree scan, which rejected numpy 1.26.4's wheel-shipped, RECORD-verified
+`.pyc`. The install (3.03 GB, all hashes) and installed audit (63 distributions)
+passed first; nothing was imported. Fixed locally test-first; the child now
+exports fixed error codes; 478 tests pass. The profile is back to unapproved; a
+rerun needs a new owner decision. See
+`docs/audits/2026-11-27-d99-qwen-environment-run1.md`. Qwen synthesis still needs an eligible consented reference.
 
 ## Continuation, 2026-11-24
 

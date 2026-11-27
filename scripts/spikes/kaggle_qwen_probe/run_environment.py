@@ -44,6 +44,17 @@ class RunnerError(Exception):
     """Internal fixed codes; arbitrary exceptions/child logs are never exported."""
 
 
+FIXED_CODE = re.compile(r'[a-z0-9_]{1,64}')
+
+
+def failure_code(error):
+    """Export only fixed internal codes; anything else becomes a generic label."""
+    code = str(error)
+    if (isinstance(error, RunnerError) or type(error).__name__ == 'ContractError') and FIXED_CODE.fullmatch(code):
+        return code
+    return 'unexpected_exception'
+
+
 def normalize(name):
     return re.sub(r'[-_.]+', '-', name).lower()
 
@@ -392,13 +403,17 @@ def verify_installed_tree(root, report, profile, artifact_root):
     Bind generated direct_url metadata to the exact locally hash-verified wheel.
     """
     root = Path(root); site = root / SITE_PACKAGES
-    recorded = set()
+    recorded = set(); verified_bytecode = set()
     wheels = {normalize(row['name']): row for row in artifact_plan(profile)}
     for dist in report['distributions']:
         for row in dist['record']['entries']:
             path = PurePosixPath(row['path'])
             _require(not path.is_absolute() and '..' not in path.parts, 'installed_path_invalid')
             if path.as_posix().startswith(SITE_PACKAGES + '/'): recorded.add(path.as_posix())
+            # A wheel may ship bytecode in its own RECORD (numpy 1.26.4 does); the
+            # collector has hash-verified it and the baseline pins it.
+            if path.suffix == '.pyc' and row.get('status') == 'verified':
+                verified_bytecode.add(path.as_posix())
         metadata = root / dist['metadata_directory']; wheel = wheels[normalize(dist['name'])]
         direct = read_json(metadata / 'direct_url.json', 65536)
         archive = direct.get('archive_info', {})
@@ -411,11 +426,13 @@ def verify_installed_tree(root, report, profile, artifact_root):
         _require(index < 200000 and not path.is_symlink(), 'installed_tree_invalid')
         if path.is_dir(): continue
         _require(path.is_file(), 'installed_tree_invalid')
-        observed.add(path.relative_to(root).as_posix())
-        _require(path.name not in ('sitecustomize.py', 'usercustomize.py') and path.suffix != '.pyc',
+        relative = path.relative_to(root).as_posix(); observed.add(relative)
+        _require(path.name not in ('sitecustomize.py', 'usercustomize.py')
+                 and (path.suffix != '.pyc' or relative in verified_bytecode),
                  'installed_startup_or_bytecode_rejected')
     _require(observed == recorded, 'installed_unrecorded_or_missing_file')
     return {'site_file_count': len(observed), 'unrecorded_files': 0,
+            'recorded_bytecode_files': len(verified_bytecode & observed),
             'site_initialization_disabled': True, 'direct_sources_verified': len(wheels)}
 
 
@@ -567,8 +584,9 @@ def _child(args):
         execute_environment(args, profile, baseline, contract, session, args.probe_output, output, inputs, result)
         result.update(status='completed', profile_sha256=inputs['profile']['sha256'],
                       owner_decision=profile['owner_decision'])
-    except BaseException:
+    except BaseException as error:
         result['error'] = 'environment_stage_failed'
+        result['error_code'] = failure_code(error)
     finally:
         if output.is_dir():
             result['seconds'] = round(time.monotonic() - started, 3)

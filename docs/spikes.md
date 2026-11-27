@@ -895,3 +895,19 @@ source defaults (cfg 0.5, exaggeration 0.5, temperature 0.8). Reports:
   within seconds. Queue time counts toward Q-19 and is not predictable.
 - **Limits:** six sentences, built-in voice, nobody has listened yet. Not a
   long-form, cloning or whole-pipeline result.
+
+## D-99 — Qwen environment-only probe on Kaggle (2026-11-27)
+
+One Tesla T4 (two allocated, one visible), Python 3.11.16, the 63-distribution
+Qwen candidate (Transformers 4.57.3, Accelerate 1.12.0, huggingface_hub 0.36.0,
+Torch 2.6.0 without Triton). Report: `docs/audits/2026-11-27-d99-qwen-environment-run1.md`.
+
+- **Result:** failed after 150 s, before any import. Download of 3.03 GB and
+  offline install took 63.7 s; the installed audit (19.0 s, 22,506 RECORD rows)
+  passed against the baseline.
+- **Surprise:** numpy 1.26.4's wheel ships a `.pyc` in its own RECORD. A new
+  "no bytecode in site-packages" rule rejected it. Synthetic test sites did not
+  contain one. Second runner-only failure in a new trial (after D-96), both from
+  checks stricter than the real environment; fixtures should come from a real
+  installed audit where one exists.
+- **Queue:** none observed; the run started within seconds.

@@ -108,3 +108,11 @@ and run1 results are unchanged. All 474 stdlib spike tests pass; dry packaging
 and the bundle's bound-input replay succeed. No remote run. Next: the owner's
 Qwen-specific decision. Claude Code committed the work on the local
 `phase-0-tts-qualification` branch (`c4ab86b`, `a97bdb1`); nothing is pushed.
+
+## D-99 run 1, 2026-11-27
+
+Submitted once; failed after 149.98 s on `verify_installed_tree`, which rejected
+numpy 1.26.4's wheel-shipped, RECORD-verified `.pyc`. Download, offline install
+and installed audit passed; no import. The runner now accepts only recorded,
+verified bytecode and exports fixed failure codes; the profile pins it and is
+unapproved again. Report: `docs/audits/2026-11-27-d99-qwen-environment-run1.md`.
