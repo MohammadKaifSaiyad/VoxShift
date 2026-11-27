@@ -33,6 +33,7 @@ def test_probe_reads_streams(settings: Settings, tmp_path: Path) -> None:
     assert len(res.streams) == 2
     assert kinds["video"].codec_name == "h264"
     assert kinds["audio"].codec_name == "aac"
+    assert kinds["audio"].channels == 2 and kinds["audio"].channel_layout == "stereo"
     assert kinds["audio"].language == "tur" and kinds["audio"].default is True
     assert abs(res.duration_s - 4.0) < 0.1
 

@@ -29,6 +29,8 @@ def _audio_input(
             f"{ch}={'c0' if ch == (tone_channel or 'FL') else '0*c0'}" for ch in _LAYOUT_5_1
         )
         return args, f"{pan},volume={volume_db}dB"
+    if kind == "stereo":
+        return args, f"pan=stereo|c0=c0|c1=c0,volume={volume_db}dB"
     return args, f"volume={volume_db}dB"
 
 
