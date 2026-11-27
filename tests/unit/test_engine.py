@@ -479,3 +479,93 @@ def test_manifest_matches_artifact_rows(settings: Settings, db: sessionmaker[Ses
         ]
     assert [a["name"] for a in doc["artifacts"]] == ["extracting_audio", "ingesting"]
     assert not list(paths.root.glob("manifest.json.tmp"))
+
+
+class Dup(Fake):
+    def __init__(self, stage: Stage, rels: list[tuple[str, str]]) -> None:
+        super().__init__(stage)
+        self.rels = rels
+
+    def run(self, ctx: StageContext) -> list[StageOutput]:
+        outs = []
+        for i, (name, rel) in enumerate(self.rels):
+            f = ctx.tmp_dir / f"o{i}.bin"
+            f.write_bytes(b"x%d" % i)
+            outs.append(StageOutput(name, "audio", f, rel))
+        return outs
+
+
+@pytest.mark.parametrize(
+    "rels",
+    [
+        [("a", "audio/a.bin"), ("a", "audio/b.bin")],
+        [("a", "audio/a.bin"), ("b", "audio/x/../a.bin")],
+        [("a", "audio/..")],
+        [("a", "audio/dir")],
+    ],
+    ids=["dup-name", "dup-path", "job-root", "existing-dir"],
+)
+def test_invalid_output_sets_publish_nothing(
+    settings: Settings, db: sessionmaker[Session], rels: list[tuple[str, str]]
+) -> None:
+    jid = make_job(db)
+    root = JobPaths(settings.data_dir, jid).root
+    (root / "audio" / "dir").mkdir(parents=True)
+    assert go(db, settings, jid, [Dup(S1, rels), Fake(S2)]) == JobStatus.FAILED
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.error_type == "InternalError"
+        assert s.scalars(select(Artifact)).all() == []
+    assert not (root / "audio" / "a.bin").exists()
+
+
+def test_move_aside_never_overwrites(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+    root = JobPaths(settings.data_dir, jid).root
+    dest = root / "audio" / "fixed.bin"
+    dest.parent.mkdir(parents=True)
+    dest.write_bytes(b"orphan")
+    taken = root / "runs/INGESTING/1/quarantine/audio/fixed.bin"
+    taken.parent.mkdir(parents=True)
+    taken.write_bytes(b"earlier")
+    assert go(db, settings, jid, [Fake(S1, b"mine", "audio/fixed.bin"), Fake(S2)]) == JobStatus.COMPLETED
+    assert taken.read_bytes() == b"earlier"
+    kept = [p.read_bytes() for p in taken.parent.iterdir()]
+    assert sorted(kept) == [b"earlier", b"orphan"]
+
+
+@pytest.mark.parametrize("mode", ["relative", "symlink"])
+def test_data_dir_forms_work_for_move_aside(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str
+) -> None:
+    from dubber.config import get_settings
+    from dubber.db.session import open_db
+
+    if mode == "relative":
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv("DATA_DIR", "data")
+    else:
+        real = tmp_path / "real"
+        real.mkdir()
+        (tmp_path / "link").symlink_to(real)
+        monkeypatch.setenv("DATA_DIR", str(tmp_path / "link" / "data"))
+    get_settings.cache_clear()
+    try:
+        cfg = get_settings()
+        assert cfg.data_dir.is_absolute()
+        sf = open_db(cfg)
+        jid = make_job(sf)
+        root = JobPaths(cfg.data_dir, jid).root
+        orphan = root / "audio" / "fixed.bin"
+        orphan.parent.mkdir(parents=True)
+        orphan.write_bytes(b"orphan")
+        a = Fake(S1, b"old", "audio/fixed.bin")
+        assert go(sf, cfg, jid, [a, Fake(S2)]) == JobStatus.COMPLETED
+        assert (root / "runs/INGESTING/1/quarantine/audio/fixed.bin").read_bytes() == b"orphan"
+        set_queued(sf, jid)
+        a.state, a.content = {"v": 2}, b"new"
+        assert go(sf, cfg, jid, [a, Fake(S2)]) == JobStatus.COMPLETED
+        assert (root / "runs/INGESTING/2/superseded/audio/fixed.bin").read_bytes() == b"old"
+        assert orphan.read_bytes() == b"new"
+    finally:
+        get_settings.cache_clear()

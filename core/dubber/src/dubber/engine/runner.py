@@ -108,9 +108,17 @@ def _find_reuse(s: Session, job_id: str, stage: Stage, ih: str, paths: JobPaths)
 
 
 def _move_aside(f: Path, paths: JobPaths, stage: Stage, attempt: int, bucket: str) -> None:
-    dest = paths.attempt_dir(stage, attempt) / bucket / f.relative_to(paths.root)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    os.replace(f, dest)
+    """Move f under runs/<stage>/<attempt>/<bucket>/; never overwrites (adds a numeric suffix)."""
+    rel = f.relative_to(paths.root.resolve())
+    base = paths.attempt_dir(stage, attempt) / bucket / rel
+    for n in range(1000):
+        dest = base if n == 0 else base.with_name(f"{base.name}.{n}")
+        try:
+            publish(f, dest)  # hard link then unlink: fails instead of replacing
+        except FileExistsError:
+            continue
+        return
+    raise StageContractError("Too many files already set aside for this output")
 
 
 def _quarantine(files: list[Path], paths: JobPaths, stage: Stage, attempt: int) -> None:
@@ -131,7 +139,11 @@ def _validate_outputs(ctx: StageContext, outputs: list[StageOutput], ih: str) ->
     root = ctx.paths.root.resolve()
     tmp_root = ctx.tmp_dir.resolve()
     planned: list[_Planned] = []
+    names: set[str] = set()
     for out in outputs:
+        if out.name in names:
+            raise StageContractError(f"Duplicate output name: {out.name}")
+        names.add(out.name)
         rel = out.final_rel.format(h=short(ih))
         if PurePosixPath(rel).is_absolute() or not PurePosixPath(rel).parts:
             raise StageContractError(f"Output path must be relative: {rel}")
@@ -139,12 +151,18 @@ def _validate_outputs(ctx: StageContext, outputs: list[StageOutput], ih: str) ->
         if not dest.is_relative_to(root):
             raise StageContractError(f"Output path escapes the job directory: {rel}")
         top = dest.relative_to(root).parts
+        if not top:
+            raise StageContractError(f"Output path is the job directory itself: {rel}")
         if top == ("manifest.json",) or top[0] in ("runs", "batches"):
             raise StageContractError(f"Output path is reserved: {rel}")
+        if dest.is_dir():
+            raise StageContractError(f"Output path is an existing directory: {rel}")
+        if any(q.dest == dest for q in planned):
+            raise StageContractError(f"Duplicate output path: {rel}")
         tmp = out.tmp_path.resolve()
         if not tmp.is_relative_to(tmp_root) or not tmp.is_file():
             raise StageContractError(f"Output {out.name} is missing or outside the stage tmp dir")
-        planned.append(_Planned(out, dest.relative_to(root).as_posix(), root / rel, sha256_file(tmp)))
+        planned.append(_Planned(out, dest.relative_to(root).as_posix(), dest, sha256_file(tmp)))
     return planned
 
 
@@ -360,7 +378,7 @@ def run_job(
     missing = [st.value for st in pipeline if st not in stages]
     if missing:
         raise ValueError(f"No implementation for stages: {', '.join(missing)}")
-    paths = JobPaths(settings.data_dir, job_id)
+    paths = JobPaths(Path(settings.data_dir).resolve(), job_id)
     with sf() as s:
         job = s.get(Job, job_id)
         if job is None:

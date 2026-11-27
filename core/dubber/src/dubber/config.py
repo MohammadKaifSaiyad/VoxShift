@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 GIB = 1024**3
@@ -33,6 +34,11 @@ class Settings(BaseSettings):
     batch_max_bytes: int = 4 * GIB
     batch_max_uncompressed_bytes: int = 8 * GIB
     batch_max_entries: int = 10000
+
+    @field_validator("data_dir")
+    @classmethod
+    def _absolute_data_dir(cls, v: Path) -> Path:
+        return v.expanduser().resolve()
 
 
 @lru_cache

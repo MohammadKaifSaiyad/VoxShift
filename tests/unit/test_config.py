@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pytest
-from dubber.config import get_settings
+from dubber.config import Settings, get_settings
 from dubber.stages import PIPELINE_PHASE1, STAGE_WEIGHTS, Stage
 
 
@@ -33,3 +33,9 @@ def test_env_override(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
         assert get_settings().max_video_minutes == 5
     finally:
         get_settings.cache_clear()
+
+
+def test_data_dir_is_made_absolute(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    cfg = Settings(data_dir=Path("data"))
+    assert cfg.data_dir == (tmp_path / "data").resolve()
