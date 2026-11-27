@@ -6,8 +6,7 @@ Prepared 2026-11-27.
 runner check before any import** ([result](../audits/2026-11-27-d99-qwen-environment-run1.md)).
 D-100 approved one rerun the same day; it passed every environment check and
 failed in the import probe on a guard defect ([result](../audits/2026-11-27-d100-qwen-environment-run2.md)).
-The corrected sources are pinned and the profile is unapproved; another run needs
-a new owner decision. The SPEC §4.4 addition below was applied under D-99. The exact profile is
+D-101 (same day) approves one further run with the corrected sources. The SPEC §4.4 addition below was applied under D-99. The exact profile is
 [`2026-11-27-qwen-environment-only-trial.json`](2026-11-27-qwen-environment-only-trial.json).
 It is derived from the [November 21 profile](2026-11-21-qwen-environment-probe.json),
 whose CPU static collection is complete and consumed. The candidate identity is
