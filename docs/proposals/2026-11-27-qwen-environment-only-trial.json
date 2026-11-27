@@ -162,7 +162,8 @@
       }
     ],
     "requested_owner_decision": "One bounded private environment-only Qwen session on one T4 (1,200 s, 4 GiB download cap, 32 MiB output): re-extend the four exact D-95 GCC components and the Triton 3.2.0 omission to this 63-distribution candidate, and accept that the two provenance questions remain open for production/release review without blocking this private, non-redistributed probe.",
-    "provenance_questions_disposition": "D-99: open for production and release licence review; not blocking this private, non-redistributed probe."
+    "provenance_questions_disposition": "D-99: open for production and release licence review; not blocking this private, non-redistributed probe.",
+    "subprocess_rule_proposed": "Nothing is executed. Only NumPy 1.26.4's exact import-time check subprocess.run('lscpu') from numpy.testing._private.utils is answered as absent (FileNotFoundError) and counted as subprocess_absence_checks (at most 10). Every other subprocess or os.system call is answered as not found (os.system returns 127), recorded in denied_calls and counted as a compiler attempt, so the probe still fails. Awaiting owner decision."
   },
   "runtime": {
     "executable_now": false,
@@ -1296,7 +1297,7 @@
   ],
   "future_probe_source": {
     "path": "scripts/spikes/kaggle_qwen_probe/probe.py",
-    "sha256": "bf7b63ee8ec187a03685018baeb292a58c17d64047de48eef1cd1d70afaa0269",
+    "sha256": "618185b8f4347e228215a8fb87dadf6e60f5b56990ee1f7e52e29e161c6e0060",
     "executable_now": false,
     "worker_timeout_seconds": 120,
     "result_limit_bytes": 65536,
@@ -1321,9 +1322,9 @@
   "environment_preparation": {
     "review_date": "2026-11-27",
     "source_files": {
-      "run_environment.py": "b671000f4edaa7c45d2429fdf754426341bf9071fb01453a4a2bfc4a513bc9e0",
+      "run_environment.py": "df7de40931ab4571865ab673f8bff5133ca3c1c8bc8e2e97443e7c9303b15ed6",
       "environment_contract.py": "fa6b708820360f13e8d971bd817f3b107e3832ec5f7504c68bc784c411672adf",
-      "probe.py": "bf7b63ee8ec187a03685018baeb292a58c17d64047de48eef1cd1d70afaa0269",
+      "probe.py": "618185b8f4347e228215a8fb87dadf6e60f5b56990ee1f7e52e29e161c6e0060",
       "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf"
     },
     "baseline_sha256": "9d7ca82aeb7540741f9191e67dfed631c097bc3a46fc64886d594ec07f58a14e",

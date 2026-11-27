@@ -159,7 +159,8 @@ class EnvironmentRunnerTests(unittest.TestCase):
         for field, key, value in [('execution', 'hub_calls', 1), ('network', 'blocked_calls', 1),
                                   ('hardware', 'visible_devices', 2), ('execution', 'excluded_imports', 0),
                                   ('execution', 'excluded_absence_checks', 10001),
-                                  ('execution', 'excluded_absence_checks', -1)]:
+                                  ('execution', 'excluded_absence_checks', -1),
+                                  ('execution', 'subprocess_absence_checks', 11)]:
             changed = copy.deepcopy(result); changed[field][key] = value
             with self.assertRaises(self.m.RunnerError): self.m.validate_probe(changed, profile, inputs)
         changed = copy.deepcopy(result); changed['denied_calls'] = [{'entry': 'os.system', 'callers': ['x']}]
@@ -178,7 +179,8 @@ class EnvironmentRunnerTests(unittest.TestCase):
                 'watermark_verified': False, 'production_cleared': False,
                 'network': {'blocked_calls': 0},
                 'execution': {'compiler_attempts': 0, 'model_load_attempts': 0, 'hub_calls': 0,
-                              'excluded_absence_checks': 1, 'triton_absence_checks': 2},
+                              'excluded_absence_checks': 1, 'triton_absence_checks': 2,
+                              'subprocess_absence_checks': 1},
                 'denied_calls': [],
                 'hardware': {'gpu': 'Tesla T4', 'visible_devices': 1, 'compute_capability': [7, 5],
                              'dtype': 'float16', 'sdpa_backend': 'math', 'finite_cuda_tensor': True,

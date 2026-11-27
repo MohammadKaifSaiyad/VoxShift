@@ -473,9 +473,9 @@ def validate_probe(report, profile, inputs):
     _require(report.get('network') == {'blocked_calls': 0}, 'probe_guard_attempt')
     execution = report.get('execution', {})
     _require(report.get('denied_calls') == [], 'probe_guard_attempt')
-    absence = ('triton_absence_checks', 'excluded_absence_checks')
+    absence = {'triton_absence_checks': 10000, 'excluded_absence_checks': 10000, 'subprocess_absence_checks': 10}
     _require(set(execution) == {'compiler_attempts', 'model_load_attempts', 'hub_calls', *absence}
-             and all(type(value) is int and (0 <= value <= 10000 if key in absence else value == 0)
+             and all(type(value) is int and (0 <= value <= absence[key] if key in absence else value == 0)
                      for key, value in execution.items()), 'probe_guard_attempt')
     hardware = report.get('hardware', {})
     expected = {'gpu': 'Tesla T4', 'visible_devices': 1, 'compute_capability': [7, 5], 'dtype': 'float16',

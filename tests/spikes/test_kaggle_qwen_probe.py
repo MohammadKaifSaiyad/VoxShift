@@ -187,9 +187,9 @@ class QwenProbeTests(unittest.TestCase):
         library.__dict__['__name__'] = 'fakepkg.config'
         with patch.dict(sys.modules, {'torch': torch}):
             with self.m.execution_guard() as (state, refresh):
-                with self.assertRaises(self.m.ProbeError): library.probe_cpu()
+                with self.assertRaises(FileNotFoundError): library.probe_cpu()
                 with self.assertRaises(self.m.ProbeError): torch.compile(None)
-                with self.assertRaises(self.m.ProbeError): library.weird()
+                with self.assertRaises(FileNotFoundError): library.weird()
                 denials = refresh.denials
         self.assertEqual(denials[0]['entry'], 'subprocess.Popen')
         self.assertEqual(denials[0]['program'], 'uname')
@@ -205,15 +205,52 @@ class QwenProbeTests(unittest.TestCase):
     def test_denial_list_is_bounded(self):
         with self.m.execution_guard() as (state, refresh):
             for _ in range(20):
-                with self.assertRaises(self.m.ProbeError): os.system('x')
+                self.assertEqual(os.system('x'), 127)
             self.assertEqual(len(refresh.denials), 8)
             self.assertEqual(state['compiler_attempts'], 20)
 
     def test_subprocess_cannot_escape_compiler_guard(self):
         with self.m.execution_guard() as (state, refresh):
-            with self.assertRaises(self.m.ProbeError): self.m.subprocess.Popen(['must-not-run'])
-            with self.assertRaises(self.m.ProbeError): os.system('must-not-run')
-            self.assertEqual(state['compiler_attempts'], 2)
+            with self.assertRaises(FileNotFoundError): self.m.subprocess.Popen(['must-not-run'])
+            with self.assertRaises(FileNotFoundError): subprocess.run(['must-not-run'])
+            self.assertEqual(os.system('must-not-run'), 127)
+            self.assertEqual(state['compiler_attempts'], 3)
+            self.assertEqual([d['program'] for d in refresh.denials], ['must-not-run'] * 3)
+
+    def test_only_numpys_exact_lscpu_check_is_answered_as_absent(self):
+        # D-102: numpy 1.26.4 numpy/testing/_private/utils.py check_support_sve() runs
+        # subprocess.run('lscpu', capture_output=True, text=True) at import, except OSError.
+        def module(name):
+            library = types.ModuleType(name)
+            exec('import subprocess\n'
+                 'def check(cmd="lscpu"):\n'
+                 '    try:\n'
+                 '        output = subprocess.run(cmd, capture_output=True, text=True)\n'
+                 '        return "sve" in output.stdout\n'
+                 '    except OSError:\n'
+                 '        return False\n', library.__dict__)
+            library.__dict__['__name__'] = name
+            return library
+        numpy_utils = module('numpy.testing._private.utils')
+        with patch.object(self.m.subprocess, 'Popen', side_effect=AssertionError('executed')) as real:
+            with self.m.execution_guard() as (state, refresh):
+                self.assertIs(numpy_utils.check(), False)
+                self.assertEqual(state['subprocess_absence_checks'], 1)
+                self.assertEqual(state['compiler_attempts'], 0)
+                self.assertEqual(refresh.denials, [])
+                # Arguments, another program or another caller are still attempts.
+                self.assertIs(numpy_utils.check(['lscpu', '-J']), False)
+                self.assertIs(numpy_utils.check('gcc'), False)
+                self.assertIs(module('otherpkg.cpu').check(), False)
+                self.assertEqual(state['compiler_attempts'], 3)
+                self.assertEqual(state['subprocess_absence_checks'], 1)
+                self.assertEqual([d['program'] for d in refresh.denials], ['lscpu', 'gcc', 'lscpu'])
+            real.assert_not_called()
+
+    def test_unhandled_denied_subprocess_reports_compiler_attempt(self):
+        self.assertEqual(self.m.failure_code(FileNotFoundError('x')), 'probe_unexpected_failure')
+        self.assertEqual(self.m.failure_code(FileNotFoundError('x'), denied=True), 'compiler_execution_attempt')
+        self.assertEqual(self.m.failure_code(self.m.ProbeError('probe_timeout'), denied=True), 'probe_timeout')
 
     def test_cuda_probe_uses_fp16_and_math_sdpa_without_model(self):
         torch, events = fake_torch()

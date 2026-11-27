@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import builtins
 import contextlib
+import errno
 import hashlib
 import importlib
 import importlib.metadata
@@ -48,8 +49,12 @@ class ProbeError(Exception):
     """Only allowlisted fixed codes are returned to the coordinator."""
 
 
-def failure_code(error):
-    return str(error) if type(error) is ProbeError and str(error) in ERRORS else 'probe_unexpected_failure'
+def failure_code(error, denied=False):
+    if type(error) is ProbeError and str(error) in ERRORS:
+        return str(error)
+    # A denied subprocess is answered as "not found"; if a library did not handle that,
+    # the denial (recorded in denied_calls) is the cause, not an unexpected failure.
+    return 'compiler_execution_attempt' if denied else 'probe_unexpected_failure'
 
 
 def digest(path):
@@ -212,9 +217,9 @@ CLASS_ENTRIES = {
 SKIPPED_CALLERS = ('importlib', 'runpy', 'subprocess', 'contextlib', 'functools')
 
 
-def caller_modules(limit=3):
+def caller_modules(limit=3, depth=2):
     """Names of the first modules outside the probe/import machinery that led to a denied call."""
-    names, frame = [], sys._getframe(2)
+    names, frame = [], sys._getframe(depth)
     while frame is not None and len(names) < limit:
         name = frame.f_globals.get('__name__', '')
         if (frame.f_code.co_filename != __file__ and isinstance(name, str)
@@ -230,7 +235,8 @@ def caller_modules(limit=3):
 def execution_guard():
     """Patch inspected import paths before callers receive them; no fake providers."""
     state = {'compiler_attempts': 0, 'model_load_attempts': 0, 'hub_calls': 0,
-             'excluded_absence_checks': 0, 'triton_absence_checks': 0}
+             'excluded_absence_checks': 0, 'triton_absence_checks': 0,
+             'subprocess_absence_checks': 0}
     saved, patched = [], set()
     outer_import, outer_module, outer_find = builtins.__import__, importlib.import_module, importlib.util.find_spec
     denials = []
@@ -254,6 +260,28 @@ def execution_guard():
             return deny
         return labelled
     compiler = denier('compiler_attempts', 'compiler_execution_attempt')
+    def program_of(args):
+        first = args[0] if args else None
+        if isinstance(first, (list, tuple)): first = first[0] if first else None
+        if isinstance(first, str) and first.strip(): first = os.path.basename(first.strip().split()[0])
+        return first if isinstance(first, str) and re.fullmatch(r'[A-Za-z0-9._+-]{1,40}', first) else 'unrecognized'
+    def guarded_popen(*args, **kwargs):
+        # Nothing is ever executed. NumPy 1.26.4's import-time SVE check
+        # (numpy/testing/_private/utils.py: subprocess.run('lscpu'), except OSError) is the
+        # one exact call answered as absent (D-102 evidence). Everything else is a recorded
+        # attempt, also answered as "not found" so later denials are collected in one run.
+        command = args[0] if args else kwargs.get('args')
+        exact = command in ('lscpu', ['lscpu'], ('lscpu',)) and len(args) <= 1
+        if exact and caller_modules(limit=1, depth=1) == ['numpy.testing._private.utils']:
+            state['subprocess_absence_checks'] += 1
+        else:
+            state['compiler_attempts'] += 1
+            record('subprocess.Popen', (command,))
+        raise FileNotFoundError(errno.ENOENT, 'program unavailable in this probe', program_of((command,)))
+    def guarded_system(command):
+        state['compiler_attempts'] += 1
+        record('os.system', (command,))
+        return 127  # the shell's "command not found" status; nothing is executed
     model = denier('model_load_attempts', 'model_load_attempt')
     hub = denier('hub_calls', 'hub_call_attempt')
     def replace(owner, name, value):
@@ -299,8 +327,8 @@ def execution_guard():
     def guarded_find(name, package=None):
         return None if check(name, find=True) else outer_find(name, package)
     try:
-        replace(subprocess, 'Popen', compiler('subprocess.Popen'))
-        replace(os, 'system', compiler('os.system'))
+        replace(subprocess, 'Popen', guarded_popen)
+        replace(os, 'system', guarded_system)
         builtins.__import__, importlib.import_module, importlib.util.find_spec = guarded_import, guarded_module, guarded_find
         refresh()
         yield state, refresh
@@ -406,13 +434,14 @@ def run(args):
                 torch, imported = import_runtime(overlay, refresh)
                 result['imported_modules'] = imported
                 result['hardware'] = cuda_probe(torch)
-                if network['blocked_calls'] or any(v for k, v in execution.items()
-                                                   if k not in ('triton_absence_checks', 'excluded_absence_checks')):
+                if network['blocked_calls'] or any(v for k, v in execution.items() if k not in
+                                                   ('triton_absence_checks', 'excluded_absence_checks',
+                                                    'subprocess_absence_checks')):
                     raise ProbeError('guard_attempt_detected')
             verify_overlay(overlay, profile['source']['overlay']['files'])
             result['status'] = 'completed'
         except Exception as error:
-            result['error'] = failure_code(error)
+            result['error'] = failure_code(error, denied=bool(result.get('denied_calls')))
         finally:
             sys.path[:] = original_path
             sys.dont_write_bytecode = original_bytecode
