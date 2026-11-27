@@ -41,8 +41,10 @@ probe (no model, no voice) with D-95's GCC/Triton scope
 questions stay open for production review. Its one run failed on a runner check
 before any import (`docs/audits/2026-11-27-d99-qwen-environment-run1.md`); D-100's
 rerun passed every environment check but failed in the import probe on a guard
-defect (`docs/audits/2026-11-27-d100-qwen-environment-run2.md`); D-101
-allows one further run with the same scope. This does not select a model, clear production runtime or finish
+defect (`docs/audits/2026-11-27-d100-qwen-environment-run2.md`); D-101's
+run passed the environment again and stopped on one denied compiler-guard call
+during imports (`docs/audits/2026-11-27-d101-qwen-environment-run3.md`); another
+run needs a new owner decision. This does not select a model, clear production runtime or finish
 Phase 0.
 
 ## Working rules

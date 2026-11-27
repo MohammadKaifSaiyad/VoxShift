@@ -917,3 +917,7 @@ Torch 2.6.0 without Triton). Report: `docs/audits/2026-11-27-d99-qwen-environmen
   Transformers' optional `kernels` import, breaking its `except ImportError`
   fallback. Guards must make excluded packages *absent*, not raise custom errors.
   The probe's own result was deleted with its directory; failed probes now return it.
+- **Run 3 (D-101):** environment passed again; the returned probe report read
+  `compiler_execution_attempt` with one denied guarded call during imports, after
+  Transformers' optional `kernels` check. Lesson: a guard should name what it
+  blocked from the first run; counting alone cost a run. Now fixed.

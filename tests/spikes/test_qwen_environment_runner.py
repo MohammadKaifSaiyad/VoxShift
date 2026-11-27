@@ -162,6 +162,9 @@ class EnvironmentRunnerTests(unittest.TestCase):
                                   ('execution', 'excluded_absence_checks', -1)]:
             changed = copy.deepcopy(result); changed[field][key] = value
             with self.assertRaises(self.m.RunnerError): self.m.validate_probe(changed, profile, inputs)
+        changed = copy.deepcopy(result); changed['denied_calls'] = [{'entry': 'os.system', 'callers': ['x']}]
+        with self.assertRaisesRegex(self.m.RunnerError, 'probe_guard_attempt'):
+            self.m.validate_probe(changed, profile, inputs)
 
     @staticmethod
     def good_probe(profile, inputs):
@@ -176,6 +179,7 @@ class EnvironmentRunnerTests(unittest.TestCase):
                 'network': {'blocked_calls': 0},
                 'execution': {'compiler_attempts': 0, 'model_load_attempts': 0, 'hub_calls': 0,
                               'excluded_absence_checks': 1, 'triton_absence_checks': 2},
+                'denied_calls': [],
                 'hardware': {'gpu': 'Tesla T4', 'visible_devices': 1, 'compute_capability': [7, 5],
                              'dtype': 'float16', 'sdpa_backend': 'math', 'finite_cuda_tensor': True,
                              'finite_cuda_sdpa': True}, 'total_seconds': 1.0}

@@ -178,6 +178,37 @@ class QwenProbeTests(unittest.TestCase):
                     with self.assertRaises(self.m.ProbeError): module.compile()
                     self.assertEqual(state['compiler_attempts'], 1)
 
+    def test_denied_calls_are_named_with_bounded_caller_modules(self):
+        # D-101 run reported compiler_attempts=1 without saying which entry or caller.
+        torch = types.ModuleType('torch'); torch.compile = lambda *a: 'bad'
+        library = types.ModuleType('fakepkg.config')
+        exec('import subprocess\ndef probe_cpu():\n    return subprocess.Popen(["/usr/bin/uname", "-p"])\n'
+             'def weird():\n    return subprocess.Popen([b"\\x00bad name"])\n', library.__dict__)
+        library.__dict__['__name__'] = 'fakepkg.config'
+        with patch.dict(sys.modules, {'torch': torch}):
+            with self.m.execution_guard() as (state, refresh):
+                with self.assertRaises(self.m.ProbeError): library.probe_cpu()
+                with self.assertRaises(self.m.ProbeError): torch.compile(None)
+                with self.assertRaises(self.m.ProbeError): library.weird()
+                denials = refresh.denials
+        self.assertEqual(denials[0]['entry'], 'subprocess.Popen')
+        self.assertEqual(denials[0]['program'], 'uname')
+        self.assertEqual(denials[0]['callers'][0], 'fakepkg.config')
+        self.assertLessEqual(len(denials[0]['callers']), 3)
+        self.assertEqual(denials[1]['entry'], 'torch.compile')
+        self.assertNotIn('program', denials[1])
+        self.assertEqual(denials[2]['program'], 'unrecognized')
+        for row in denials:
+            for name in row['callers']: self.assertRegex(name, r'^[A-Za-z0-9_.]{1,100}$')
+        json.dumps(denials)
+
+    def test_denial_list_is_bounded(self):
+        with self.m.execution_guard() as (state, refresh):
+            for _ in range(20):
+                with self.assertRaises(self.m.ProbeError): os.system('x')
+            self.assertEqual(len(refresh.denials), 8)
+            self.assertEqual(state['compiler_attempts'], 20)
+
     def test_subprocess_cannot_escape_compiler_guard(self):
         with self.m.execution_guard() as (state, refresh):
             with self.assertRaises(self.m.ProbeError): self.m.subprocess.Popen(['must-not-run'])

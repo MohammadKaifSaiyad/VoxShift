@@ -81,8 +81,12 @@ exports fixed error codes; 478 tests pass. D-100's rerun (same day) passed
 every environment check (install, audit, 22,534-file tree scan, dependencies)
 and failed after 13.2 s in the import probe: the guard raised a non-ImportError
 on Transformers' optional `kernels` import. Fixed test-first; failed probes now
-return their fixed code; 480 tests pass. D-101 allows one further run;
-the profile carries D-101. See `docs/audits/2026-11-27-d100-qwen-environment-run2.md`. See
+return their fixed code; 480 tests pass. D-101's run passed every
+environment check again; the import probe (now returning its own report) stopped
+on `compiler_execution_attempt`, one denied guarded call after Transformers'
+`kernels` check, entry unidentified. The guard now names denied calls (entry,
+program, caller modules); 482 tests pass; profile unapproved. See
+`docs/audits/2026-11-27-d101-qwen-environment-run3.md`. See `docs/audits/2026-11-27-d100-qwen-environment-run2.md`. See
 `docs/audits/2026-11-27-d99-qwen-environment-run1.md`. Qwen synthesis still needs an eligible consented reference.
 
 ## Continuation, 2026-11-24

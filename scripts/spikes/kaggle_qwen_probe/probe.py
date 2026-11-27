@@ -209,6 +209,23 @@ CLASS_ENTRIES = {
 }
 
 
+SKIPPED_CALLERS = ('importlib', 'runpy', 'subprocess', 'contextlib', 'functools')
+
+
+def caller_modules(limit=3):
+    """Names of the first modules outside the probe/import machinery that led to a denied call."""
+    names, frame = [], sys._getframe(2)
+    while frame is not None and len(names) < limit:
+        name = frame.f_globals.get('__name__', '')
+        if (frame.f_code.co_filename != __file__ and isinstance(name, str)
+                and name.split('.')[0] not in SKIPPED_CALLERS and name not in ('__main__',)
+                and not name.startswith('_frozen_importlib')):
+            clean = name if re.fullmatch(r'[A-Za-z0-9_.]{1,100}', name) else 'unrecognized'
+            if not names or names[-1] != clean: names.append(clean)
+        frame = frame.f_back
+    return names
+
+
 @contextlib.contextmanager
 def execution_guard():
     """Patch inspected import paths before callers receive them; no fake providers."""
@@ -216,11 +233,26 @@ def execution_guard():
              'excluded_absence_checks': 0, 'triton_absence_checks': 0}
     saved, patched = [], set()
     outer_import, outer_module, outer_find = builtins.__import__, importlib.import_module, importlib.util.find_spec
+    denials = []
+    def record(entry, args):
+        # Fixed-format diagnostics only: guarded entry, program basename, caller module names.
+        if len(denials) >= 8: return
+        row = {'entry': entry, 'callers': caller_modules()}
+        if entry in ('subprocess.Popen', 'os.system'):
+            first = args[0] if args else None
+            if isinstance(first, (list, tuple)): first = first[0] if first else None
+            if isinstance(first, str) and first.strip():
+                first = os.path.basename(first.strip().split()[0])
+            row['program'] = first if isinstance(first, str) and re.fullmatch(r'[A-Za-z0-9._+-]{1,40}', first) else 'unrecognized'
+        denials.append(row)
     def denier(key, code):
-        def deny(*args, **kwargs):
-            state[key] += 1
-            raise ProbeError(code)
-        return deny
+        def labelled(entry):
+            def deny(*args, **kwargs):
+                state[key] += 1
+                record(entry, args)
+                raise ProbeError(code)
+            return deny
+        return labelled
     compiler = denier('compiler_attempts', 'compiler_execution_attempt')
     model = denier('model_load_attempts', 'model_load_attempt')
     hub = denier('hub_calls', 'hub_call_attempt')
@@ -235,14 +267,15 @@ def execution_guard():
             for name, functions in entries.items():
                 module = sys.modules.get(name)
                 if module is not None:
-                    for function in functions: replace(module, function, deny)
-        for name, classes in CLASS_ENTRIES.items():
-            module = sys.modules.get(name)
+                    for function in functions: replace(module, function, deny(name + '.' + function))
+        for module_name, classes in CLASS_ENTRIES.items():
+            module = sys.modules.get(module_name)
             if module is None: continue
             for name, functions in classes.items():
                 cls = vars(module).get(name)
                 if isinstance(cls, type):
-                    for function in functions: replace(cls, function, model)
+                    for function in functions: replace(cls, function, model(name + '.' + function))
+    refresh.denials = denials
     def check(name, find=False):
         if name == 'triton' or name.startswith('triton.'):
             state['triton_absence_checks'] += 1
@@ -266,8 +299,8 @@ def execution_guard():
     def guarded_find(name, package=None):
         return None if check(name, find=True) else outer_find(name, package)
     try:
-        replace(subprocess, 'Popen', compiler)
-        replace(os, 'system', compiler)
+        replace(subprocess, 'Popen', compiler('subprocess.Popen'))
+        replace(os, 'system', compiler('os.system'))
         builtins.__import__, importlib.import_module, importlib.util.find_spec = guarded_import, guarded_module, guarded_find
         refresh()
         yield state, refresh
@@ -369,6 +402,7 @@ def run(args):
             sys.path.insert(0, str(overlay))
             with offline_guard() as network, execution_guard() as (execution, refresh):
                 result['network'], result['execution'] = network, execution
+                result['denied_calls'] = refresh.denials
                 torch, imported = import_runtime(overlay, refresh)
                 result['imported_modules'] = imported
                 result['hardware'] = cuda_probe(torch)

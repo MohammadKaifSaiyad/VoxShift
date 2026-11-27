@@ -124,3 +124,11 @@ passed; the import probe exited 1 after 13.2 s. The guard raised `ProbeError` on
 Transformers 4.57.3's optional `from kernels import` (inside `except ImportError`).
 Excluded packages are now absent (`ModuleNotFoundError`, counted), and failed
 probes return their fixed code. Report: `docs/audits/2026-11-27-d100-qwen-environment-run2.md`.
+
+## D-101 run 3, 2026-11-27
+
+Environment passed again. The returned probe report shows the `kernels` fix
+working (`excluded_absence_checks: 1`) and one denied guarded call
+(`compiler_execution_attempt`), entry and caller not recorded. The guard now
+records both in bounded fixed-format diagnostics. Report:
+`docs/audits/2026-11-27-d101-qwen-environment-run3.md`.

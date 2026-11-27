@@ -97,8 +97,10 @@
   on a runner check before any import
   (`docs/audits/2026-11-27-d99-qwen-environment-run1.md`); D-100's rerun passed every
   environment check but failed in the import probe on a guard defect
-  (`docs/audits/2026-11-27-d100-qwen-environment-run2.md`); D-101 allows one further
-  run with the same scope.
+  (`docs/audits/2026-11-27-d100-qwen-environment-run2.md`); D-101's run passed the
+  environment again and stopped on one denied compiler-guard call during imports
+  (`docs/audits/2026-11-27-d101-qwen-environment-run3.md`); another run needs a
+  new owner decision.
   Do not infer approval for repeated or broader runs. Keep binaries out of releases, containers,
   saved notebook outputs and result bundles; no driver installation or binary
   redistribution is authorized. Review changed artifacts/terms and escalate new
