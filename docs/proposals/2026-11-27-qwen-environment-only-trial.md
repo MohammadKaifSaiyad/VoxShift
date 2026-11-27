@@ -10,7 +10,9 @@ D-101 approved one further run the same day; the environment passed again and th
 import probe stopped on one denied compiler-guard call ([result](../audits/2026-11-27-d101-qwen-environment-run3.md)).
 The probe now names denied calls; D-102's diagnostic run identified the call as
 NumPy's import-time `lscpu` SVE check ([result](../audits/2026-11-27-d102-qwen-environment-run4.md)).
-D-103 approves answering that exact call as absent (never executed) plus one run. The SPEC §4.4 addition below was applied under D-99. The exact profile is
+D-103 approved answering that exact call as absent (never executed) plus one
+run, which **passed** and was verified ([result](../audits/2026-11-27-d103-qwen-environment-passed.md)).
+No further run is authorized. The SPEC §4.4 addition below was applied under D-99. The exact profile is
 [`2026-11-27-qwen-environment-only-trial.json`](2026-11-27-qwen-environment-only-trial.json).
 It is derived from the [November 21 profile](2026-11-21-qwen-environment-probe.json),
 whose CPU static collection is complete and consumed. The candidate identity is

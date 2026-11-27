@@ -45,8 +45,10 @@ defect (`docs/audits/2026-11-27-d100-qwen-environment-run2.md`); D-101's
 run passed the environment again and stopped on one denied compiler-guard call
 during imports (`docs/audits/2026-11-27-d101-qwen-environment-run3.md`); D-102's
 diagnostic run named it: NumPy's import-time `lscpu` SVE check
-(`docs/audits/2026-11-27-d102-qwen-environment-run4.md`); D-103 answers
-that exact call as absent (never executed) and allows one run. This does not select a model, clear production runtime or finish
+(`docs/audits/2026-11-27-d102-qwen-environment-run4.md`); D-103's run
+passed on November 27: the Qwen environment installs, audits and imports under
+all guards on the T4 (`docs/audits/2026-11-27-d103-qwen-environment-passed.md`).
+No model was loaded; no further run is authorized. This does not select a model, clear production runtime or finish
 Phase 0.
 
 ## Working rules

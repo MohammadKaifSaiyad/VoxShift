@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "qwen-environment-run5-local-verification",
+  "verified_on": "2026-11-27",
+  "checks": {
+    "launcher_source_is_pushed": true,
+    "launcher_modules_match_snapshot": true,
+    "launcher_returncode_0_and_cleanup": true,
+    "run_profile_is_submitted": true,
+    "submitted_profile_passes_contract": true,
+    "probe_passes_runner_validation_offline": true,
+    "installed_audit_revalidated": true,
+    "dependencies_revalidated": true,
+    "notices_21_match": true,
+    "gcc_components_match": true,
+    "only_json_txt": true,
+    "under_32MiB": true,
+    "no_model_no_synthesis": true
+  },
+  "returned_files": 149,
+  "returned_bytes": 10616190,
+  "submitted_hashes": {
+    "profile.json": "4ef4f56392e919193818726d28899a0441454e025148738f94125f60baf929c9",
+    "probe.py": "618185b8f4347e228215a8fb87dadf6e60f5b56990ee1f7e52e29e161c6e0060",
+    "run_environment.py": "df7de40931ab4571865ab673f8bff5133ca3c1c8bc8e2e97443e7c9303b15ed6",
+    "environment_contract.py": "fa6b708820360f13e8d971bd817f3b107e3832ec5f7504c68bc784c411672adf",
+    "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf",
+    "baseline.json": "9d7ca82aeb7540741f9191e67dfed631c097bc3a46fc64886d594ec07f58a14e"
+  },
+  "method": "Re-ran the submitted contract and runner validators (from the run snapshot) on the returned audit, dependency and probe files; compared launcher/module hashes and notice hashes."
+}

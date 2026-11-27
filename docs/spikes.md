@@ -924,3 +924,8 @@ Torch 2.6.0 without Triton). Report: `docs/audits/2026-11-27-d99-qwen-environmen
 - **Run 4 (D-102, diagnostic):** the blocked call is NumPy 1.26.4's import-time
   `subprocess.run('lscpu')` SVE check in `numpy.testing`. Harmless, and it ran
   unguarded in every earlier environment. Queue this time: about 16.5 minutes.
+- **Run 5 (D-103): passed.** Install 66.3 s, audit 18.4 s, dependencies 0.8 s,
+  import and CUDA probe 22.2 s (imports about 20 s); 150 s runner, about 18 min
+  queued. Zero denied calls; 5 excluded-package and 4 Triton absence checks, 1
+  NumPy `lscpu` absence. FP16 math SDPA on T4 finite. Five runs and 0.21 GPU-h to
+  get here, every failure in our own runner/probe code.

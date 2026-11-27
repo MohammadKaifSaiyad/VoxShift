@@ -140,3 +140,10 @@ Named the denied call: `subprocess.Popen('lscpu')` from NumPy 1.26.4's
 `OSError`. About 16.5 min queued. Proposed guard change (answer `lscpu` as not
 found, collect all other denials) awaits an owner decision. Report:
 `docs/audits/2026-11-27-d102-qwen-environment-run4.md`.
+
+## D-103 run 5, 2026-11-27: passed
+
+Environment, imports under all guards and FP16 CUDA checks passed; zero denied
+calls; NumPy's `lscpu` check answered as absent. Verified locally with the
+submitted validators (`out/env-run5-verification.json`). Report:
+`docs/audits/2026-11-27-d103-qwen-environment-passed.md`. Approval consumed.
