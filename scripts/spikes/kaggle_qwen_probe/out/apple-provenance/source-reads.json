@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "read_date": "2026-11-26",
+  "method": "GitHub fetch_file, UTF-8 text only; complete source hashed, only headers/attribution excerpts retained",
+  "sources": [
+    {
+      "id": "hf_mobilevit_4573",
+      "repository": "huggingface/transformers",
+      "path": "src/transformers/models/mobilevit/modeling_mobilevit.py",
+      "ref": "47b0e478f324b54f177ea7998a0791870fdd0324",
+      "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/mobilevit/modeling_mobilevit.py",
+      "git_blob_sha": "415c33a7cb8527a9df0439a62fc5026cd5d92e00",
+      "source_bytes": 36742,
+      "source_sha256": "fb58873d372da3463275061ce688d6b6760fc5a5eb47700986264951d0ca0118",
+      "full_source_retained": false,
+      "leading_lines": "# coding=utf-8\n# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 5,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 6,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 8,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 11,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 13,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 14,
+          "text": "# limitations under the License."
+        },
+        {
+          "line": 16,
+          "text": "# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE"
+        },
+        {
+          "line": 45,
+          "text": "    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the"
+        },
+        {
+          "line": 47,
+          "text": "    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py"
+        },
+        {
+          "line": 239,
+          "text": "        # seem a bit unusual, but is taken from the original Transformer paper."
+        },
+        {
+          "line": 635,
+          "text": "            # cf https://github.com/pytorch/pytorch/pull/5617"
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 43,
+        "last_line": 57,
+        "text": "def make_divisible(value: int, divisor: int = 8, min_value: Optional[int] = None) -> int:\n    \"\"\"\n    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the\n    original TensorFlow repo. It can be seen here:\n    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py\n    \"\"\"\n    if min_value is None:\n        min_value = divisor\n    new_value = max(min_value, int(value + divisor / 2) // divisor * divisor)\n    # Make sure that round down does not go down by more than 10%.\n    if new_value < 0.9 * value:\n        new_value += divisor\n    return int(new_value)\n\n\n"
+      },
+      "audited_wheel_match": {
+        "member": "transformers/models/mobilevit/modeling_mobilevit.py",
+        "complete_source_bytes_match": true,
+        "complete_source_sha256_match": true,
+        "exported_header": {
+          "bytes": 716,
+          "kind": "source_header",
+          "member": "transformers/models/mobilevit/modeling_mobilevit.py",
+          "output_path": "source_header/67669472fece7a6254feb202d427a10f216dc6b94d2bbe65d454abd6515ecf6c.txt",
+          "sha256": "76d91cd4c704ce4d596fe2facf09e68e4483c14c1cdbd63b158bdf8bb9fc7be0"
+        }
+      },
+      "cvnets_import_statement_found": false
+    },
+    {
+      "id": "hf_mobilevitv2_4573",
+      "repository": "huggingface/transformers",
+      "path": "src/transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "ref": "47b0e478f324b54f177ea7998a0791870fdd0324",
+      "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "git_blob_sha": "4e0e972a648ad028f37d4a5928e3c4f178fa9b27",
+      "source_bytes": 34491,
+      "source_sha256": "620c82c0cc9ba831a20c4a09fe3b2e1b638c6916d8e25483e55758dcbc4d279b",
+      "full_source_retained": false,
+      "leading_lines": "# coding=utf-8\n# Copyright 2023 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# Copyright 2023 Apple Inc. and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 5,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 6,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 8,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 11,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 13,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 14,
+          "text": "# limitations under the License."
+        },
+        {
+          "line": 16,
+          "text": "# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE"
+        },
+        {
+          "line": 41,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.make_divisible"
+        },
+        {
+          "line": 44,
+          "text": "    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the"
+        },
+        {
+          "line": 46,
+          "text": "    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py"
+        },
+        {
+          "line": 61,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTConvLayer with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 126,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTInvertedResidual with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 175,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTMobileNetLayer with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 582,
+          "text": "            # cf https://github.com/pytorch/pytorch/pull/5617"
+        },
+        {
+          "line": 735,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTASPPPooling with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 820,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTDeepLabV3 with MobileViT->MobileViTV2"
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 42,
+        "last_line": 56,
+        "text": "def make_divisible(value: int, divisor: int = 8, min_value: Optional[int] = None) -> int:\n    \"\"\"\n    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the\n    original TensorFlow repo. It can be seen here:\n    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py\n    \"\"\"\n    if min_value is None:\n        min_value = divisor\n    new_value = max(min_value, int(value + divisor / 2) // divisor * divisor)\n    # Make sure that round down does not go down by more than 10%.\n    if new_value < 0.9 * value:\n        new_value += divisor\n    return int(new_value)\n\n\n"
+      },
+      "audited_wheel_match": {
+        "member": "transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+        "complete_source_bytes_match": true,
+        "complete_source_sha256_match": true,
+        "exported_header": {
+          "bytes": 716,
+          "kind": "source_header",
+          "member": "transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+          "output_path": "source_header/0e958ce25068ff665cfddeca053246a1d29a0517936aea649526988077aff5f5.txt",
+          "sha256": "75340e02ba8bf6ab340c3ad4f4ede753f6577d5f48bd59f240890161b4651788"
+        }
+      },
+      "cvnets_import_statement_found": false
+    },
+    {
+      "id": "hf_tf_mobilevit_4573",
+      "repository": "huggingface/transformers",
+      "path": "src/transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "ref": "47b0e478f324b54f177ea7998a0791870fdd0324",
+      "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "git_blob_sha": "dcad0f302a8ebfdc0679f140eb6dd7e139f215c2",
+      "source_bytes": 54753,
+      "source_sha256": "556fa25ef7709607e562b9a65bfb5f81bfd0284e00481d48ff971bae312f4143",
+      "full_source_retained": false,
+      "leading_lines": "# coding=utf-8\n# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 5,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 6,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 8,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 11,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 13,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 14,
+          "text": "# limitations under the License."
+        },
+        {
+          "line": 16,
+          "text": "# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE"
+        },
+        {
+          "line": 64,
+          "text": "    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the"
+        },
+        {
+          "line": 66,
+          "text": "    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py"
+        },
+        {
+          "line": 300,
+          "text": "        # seem a bit unusual, but is taken from the original Transformer paper."
+        },
+        {
+          "line": 1275,
+          "text": "            # https://github.com/huggingface/transformers/blob/main/src/transformers/modeling_tf_utils.py#L210"
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 62,
+        "last_line": 76,
+        "text": "def make_divisible(value: int, divisor: int = 8, min_value: int | None = None) -> int:\n    \"\"\"\n    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the\n    original TensorFlow repo. It can be seen here:\n    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py\n    \"\"\"\n    if min_value is None:\n        min_value = divisor\n    new_value = max(min_value, int(value + divisor / 2) // divisor * divisor)\n    # Make sure that round down does not go down by more than 10%.\n    if new_value < 0.9 * value:\n        new_value += divisor\n    return int(new_value)\n\n\n"
+      },
+      "audited_wheel_match": {
+        "member": "transformers/models/mobilevit/modeling_tf_mobilevit.py",
+        "complete_source_bytes_match": true,
+        "complete_source_sha256_match": true,
+        "exported_header": {
+          "bytes": 716,
+          "kind": "source_header",
+          "member": "transformers/models/mobilevit/modeling_tf_mobilevit.py",
+          "output_path": "source_header/80fc55a86ecdfc142041346ce102c7e86cf21f25333c506ecd20899f1a12a407.txt",
+          "sha256": "76d91cd4c704ce4d596fe2facf09e68e4483c14c1cdbd63b158bdf8bb9fc7be0"
+        }
+      },
+      "cvnets_import_statement_found": false
+    },
+    {
+      "id": "hf_mobilevit_initial",
+      "repository": "huggingface/transformers",
+      "path": "src/transformers/models/mobilevit/modeling_mobilevit.py",
+      "ref": "fbc7598babd06a49797db7142016f0029cdc41b2",
+      "url": "https://github.com/huggingface/transformers/blob/fbc7598babd06a49797db7142016f0029cdc41b2/src/transformers/models/mobilevit/modeling_mobilevit.py",
+      "git_blob_sha": "fadfc4de3052ed38322ba264f999071ec5ebe2d9",
+      "source_bytes": 40682,
+      "source_sha256": "255a21194caf5372ce5e13a4a2b491fa6579513630146f67fcfe041dedd116d3",
+      "full_source_retained": false,
+      "leading_lines": "# coding=utf-8\n# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 5,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 6,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 8,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 11,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 13,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 14,
+          "text": "# limitations under the License."
+        },
+        {
+          "line": 16,
+          "text": "# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE"
+        },
+        {
+          "line": 76,
+          "text": "    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the"
+        },
+        {
+          "line": 78,
+          "text": "    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py"
+        },
+        {
+          "line": 264,
+          "text": "        # seem a bit unusual, but is taken from the original Transformer paper."
+        },
+        {
+          "line": 668,
+          "text": "            # cf https://github.com/pytorch/pytorch/pull/5617"
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 74,
+        "last_line": 88,
+        "text": "def make_divisible(value: int, divisor: int = 8, min_value: Optional[int] = None) -> int:\n    \"\"\"\n    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the\n    original TensorFlow repo. It can be seen here:\n    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py\n    \"\"\"\n    if min_value is None:\n        min_value = divisor\n    new_value = max(min_value, int(value + divisor / 2) // divisor * divisor)\n    # Make sure that round down does not go down by more than 10%.\n    if new_value < 0.9 * value:\n        new_value += divisor\n    return int(new_value)\n\n\n"
+      }
+    },
+    {
+      "id": "hf_mobilevitv2_initial",
+      "repository": "huggingface/transformers",
+      "path": "src/transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "ref": "07c54413ac24f891fc37920f6c61ad8b7b035dc3",
+      "url": "https://github.com/huggingface/transformers/blob/07c54413ac24f891fc37920f6c61ad8b7b035dc3/src/transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "git_blob_sha": "b8c071a74f4b1ea8d6d643af965e6f7a02f70248",
+      "source_bytes": 38877,
+      "source_sha256": "b9d7b9579284fa2179bc66975e9cf4e9e62cc12c815e2609106c318e1c120bf4",
+      "full_source_retained": false,
+      "leading_lines": "# coding=utf-8\n# Copyright 2023 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# Copyright 2023 Apple Inc. and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 5,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 6,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 8,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 11,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 13,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 14,
+          "text": "# limitations under the License."
+        },
+        {
+          "line": 16,
+          "text": "# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE"
+        },
+        {
+          "line": 66,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.make_divisible"
+        },
+        {
+          "line": 69,
+          "text": "    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the"
+        },
+        {
+          "line": 71,
+          "text": "    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py"
+        },
+        {
+          "line": 86,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTConvLayer with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 151,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTInvertedResidual with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 200,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTMobileNetLayer with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 608,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTPreTrainedModel with MobileViT->MobileViTV2,mobilevit->mobilevitv2"
+        },
+        {
+          "line": 624,
+          "text": "            # cf https://github.com/pytorch/pytorch/pull/5617"
+        },
+        {
+          "line": 836,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTASPPPooling with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 921,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTDeepLabV3 with MobileViT->MobileViTV2"
+        },
+        {
+          "line": 956,
+          "text": "# Copied from transformers.models.mobilevit.modeling_mobilevit.MobileViTForSemanticSegmentation with MOBILEVIT->MOBILEVITV2,MobileViT->MobileViTV2,mobilevit->mobilevitv2"
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 67,
+        "last_line": 81,
+        "text": "def make_divisible(value: int, divisor: int = 8, min_value: Optional[int] = None) -> int:\n    \"\"\"\n    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the\n    original TensorFlow repo. It can be seen here:\n    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py\n    \"\"\"\n    if min_value is None:\n        min_value = divisor\n    new_value = max(min_value, int(value + divisor / 2) // divisor * divisor)\n    # Make sure that round down does not go down by more than 10%.\n    if new_value < 0.9 * value:\n        new_value += divisor\n    return int(new_value)\n\n\n"
+      }
+    },
+    {
+      "id": "hf_tf_mobilevit_initial",
+      "repository": "huggingface/transformers",
+      "path": "src/transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "ref": "954e18ab9713da83e1484f78a6f6e178b0d9fe2a",
+      "url": "https://github.com/huggingface/transformers/blob/954e18ab9713da83e1484f78a6f6e178b0d9fe2a/src/transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "git_blob_sha": "c54bd6554dc35dc9f06a9f705a1c397aec9847ee",
+      "source_bytes": 45593,
+      "source_sha256": "52a103b7b16ed35d17c12a459ca2760fdde9918d709aef1629aec54ee488d3fe",
+      "full_source_retained": false,
+      "leading_lines": "# coding=utf-8\n# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 5,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 6,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 8,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 11,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 13,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 14,
+          "text": "# limitations under the License."
+        },
+        {
+          "line": 16,
+          "text": "# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE"
+        },
+        {
+          "line": 70,
+          "text": "    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the"
+        },
+        {
+          "line": 72,
+          "text": "    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py"
+        },
+        {
+          "line": 265,
+          "text": "        # seem a bit unusual, but is taken from the original Transformer paper."
+        },
+        {
+          "line": 1065,
+          "text": "            # https://github.com/huggingface/transformers/blob/main/src/transformers/modeling_tf_utils.py#L210"
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 68,
+        "last_line": 82,
+        "text": "def make_divisible(value: int, divisor: int = 8, min_value: Optional[int] = None) -> int:\n    \"\"\"\n    Ensure that all layers have a channel count that is divisible by `divisor`. This function is taken from the\n    original TensorFlow repo. It can be seen here:\n    https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mobilenet.py\n    \"\"\"\n    if min_value is None:\n        min_value = divisor\n    new_value = max(min_value, int(value + divisor / 2) // divisor * divisor)\n    # Make sure that round down does not go down by more than 10%.\n    if new_value < 0.9 * value:\n        new_value += divisor\n    return int(new_value)\n\n\n"
+      }
+    },
+    {
+      "id": "apple_mobilevit_2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "path": "cvnets/models/classification/mobilevit.py",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/cvnets/models/classification/mobilevit.py",
+      "git_blob_sha": "afce703cfdcd5c911f2e36badc9f0a58dcb97c77",
+      "source_bytes": 10133,
+      "source_sha256": "999b05998751e06d12aaeb0ed4ff334e1f55f8384e2ec439adc19af5e1703026",
+      "full_source_retained": false,
+      "leading_lines": "#\n# For licensing see accompanying LICENSE file.\n# Copyright (C) 2022 Apple Inc. All Rights Reserved.\n#\n\nfrom torch import nn\nimport argparse\nfrom typing import Dict, Tuple, Optional\n\nfrom utils import logger\n\nfrom . import register_cls_models\nfrom .base_cls import BaseEncoder\nfrom .config.mobilevit import get_configuration\nfrom ...layers import ConvLayer, LinearLayer, GlobalPool, Dropout, SeparableConv\nfrom ...modules import InvertedResidual, MobileViTBlock\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# For licensing see accompanying LICENSE file."
+        },
+        {
+          "line": 3,
+          "text": "# Copyright (C) 2022 Apple Inc. All Rights Reserved."
+        }
+      ]
+    },
+    {
+      "id": "apple_mobilevitv2_2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "path": "cvnets/models/classification/mobilevit_v2.py",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/cvnets/models/classification/mobilevit_v2.py",
+      "git_blob_sha": "637991fead94a4bfac25159e82deb8aa4b705c4e",
+      "source_bytes": 7852,
+      "source_sha256": "3b348b9e55fd050dc9379ba90c0bd18495bb7862945db99603454720d7090f06",
+      "full_source_retained": false,
+      "leading_lines": "#\n# For licensing see accompanying LICENSE file.\n# Copyright (C) 2022 Apple Inc. All Rights Reserved.\n#\n\nfrom torch import nn\nimport argparse\nfrom typing import Dict, Tuple, Optional\n\nfrom . import register_cls_models\nfrom .base_cls import BaseEncoder\nfrom .config.mobilevit_v2 import get_configuration\nfrom ...layers import ConvLayer, LinearLayer, GlobalPool, Identity\nfrom ...modules import InvertedResidual\nfrom ...modules import MobileViTBlockv2 as Block\n\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# For licensing see accompanying LICENSE file."
+        },
+        {
+          "line": 3,
+          "text": "# Copyright (C) 2022 Apple Inc. All Rights Reserved."
+        }
+      ]
+    },
+    {
+      "id": "apple_mobilevit_block_2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "path": "cvnets/modules/mobilevit_block.py",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/cvnets/modules/mobilevit_block.py",
+      "git_blob_sha": "17cd59fc54077918df61da8dbcd9437f5bf62395",
+      "source_bytes": 25611,
+      "source_sha256": "844ca4bd6e72c259ecb660cb327c8f0ade4932c2df184de94296f85213460eab",
+      "full_source_retained": false,
+      "leading_lines": "#\n# For licensing see accompanying LICENSE file.\n# Copyright (C) 2022 Apple Inc. All Rights Reserved.\n#\n\nimport numpy as np\nfrom torch import nn, Tensor\nimport math\nimport torch\nfrom torch.nn import functional as F\nfrom typing import Optional, Dict, Tuple, Union, Sequence\n\nfrom .transformer import TransformerEncoder, LinearAttnFFN\nfrom .base_module import BaseModule\nfrom ..misc.profiler import module_profile\nfrom ..layers import ConvLayer, get_normalization_layer\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# For licensing see accompanying LICENSE file."
+        },
+        {
+          "line": 3,
+          "text": "# Copyright (C) 2022 Apple Inc. All Rights Reserved."
+        }
+      ]
+    },
+    {
+      "id": "apple_transformer_2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "path": "cvnets/modules/transformer.py",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/cvnets/modules/transformer.py",
+      "git_blob_sha": "336c3de54f5068ff303147e3f576f53d6b67a86b",
+      "source_bytes": 9591,
+      "source_sha256": "3235542116538251156d8f5c63ded7242cefa864a4c9ca950d64ac977c2e7ae9",
+      "full_source_retained": false,
+      "leading_lines": "#\n# For licensing see accompanying LICENSE file.\n# Copyright (C) 2022 Apple Inc. All Rights Reserved.\n#\n\nfrom torch import nn, Tensor\nfrom typing import Optional, Union, Tuple\n\nfrom ..layers import (\n    get_normalization_layer,\n    LinearLayer,\n    get_activation_fn,\n    ConvLayer,\n    MultiHeadAttention,\n    Dropout,\n    SingleHeadAttention,\n",
+      "attribution_matches": [
+        {
+          "line": 2,
+          "text": "# For licensing see accompanying LICENSE file."
+        },
+        {
+          "line": 3,
+          "text": "# Copyright (C) 2022 Apple Inc. All Rights Reserved."
+        }
+      ]
+    },
+    {
+      "id": "tf_mobilenet_historical",
+      "repository": "tensorflow/models",
+      "path": "research/slim/nets/mobilenet/mobilenet.py",
+      "ref": "9f901e086a9e9b5f5f26a0e2ad0e3891e7871890",
+      "url": "https://github.com/tensorflow/models/blob/9f901e086a9e9b5f5f26a0e2ad0e3891e7871890/research/slim/nets/mobilenet/mobilenet.py",
+      "git_blob_sha": "3969124b3a4337b56a80b4fffcddb4ab4a0e0d03",
+      "source_bytes": 18440,
+      "source_sha256": "a790279a552de241c9ddf4f4792b1a76909d5b9ac97fc5a21cd62ba7aed4b026",
+      "full_source_retained": false,
+      "leading_lines": "# Copyright 2018 The TensorFlow Authors. All Rights Reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n# ==============================================================================\n\"\"\"Mobilenet Base Class.\"\"\"\n\n",
+      "attribution_matches": [
+        {
+          "line": 1,
+          "text": "# Copyright 2018 The TensorFlow Authors. All Rights Reserved."
+        },
+        {
+          "line": 3,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 4,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 5,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 7,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 10,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 12,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 13,
+          "text": "# limitations under the License."
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 62,
+        "last_line": 71,
+        "text": "def _make_divisible(v, divisor, min_value=None):\n  if min_value is None:\n    min_value = divisor\n  new_v = max(min_value, int(v + divisor / 2) // divisor * divisor)\n  # Make sure that round down does not go down by more than 10%.\n  if new_v < 0.9 * v:\n    new_v += divisor\n  return int(new_v)\n\n\n"
+      }
+    },
+    {
+      "id": "tf_mobilenet_pinned",
+      "repository": "tensorflow/models",
+      "path": "research/slim/nets/mobilenet/mobilenet.py",
+      "ref": "8f3b2e48fff92a7fa8d504908b51a6eb51e868a0",
+      "url": "https://github.com/tensorflow/models/blob/8f3b2e48fff92a7fa8d504908b51a6eb51e868a0/research/slim/nets/mobilenet/mobilenet.py",
+      "git_blob_sha": "3969124b3a4337b56a80b4fffcddb4ab4a0e0d03",
+      "source_bytes": 18440,
+      "source_sha256": "a790279a552de241c9ddf4f4792b1a76909d5b9ac97fc5a21cd62ba7aed4b026",
+      "full_source_retained": false,
+      "leading_lines": "# Copyright 2018 The TensorFlow Authors. All Rights Reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n# ==============================================================================\n\"\"\"Mobilenet Base Class.\"\"\"\n\n",
+      "attribution_matches": [
+        {
+          "line": 1,
+          "text": "# Copyright 2018 The TensorFlow Authors. All Rights Reserved."
+        },
+        {
+          "line": 3,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 4,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 5,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 7,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 10,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 12,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 13,
+          "text": "# limitations under the License."
+        }
+      ],
+      "helper_excerpt": {
+        "first_line": 62,
+        "last_line": 71,
+        "text": "def _make_divisible(v, divisor, min_value=None):\n  if min_value is None:\n    min_value = divisor\n  new_v = max(min_value, int(v + divisor / 2) // divisor * divisor)\n  # Make sure that round down does not go down by more than 10%.\n  if new_v < 0.9 * v:\n    new_v += divisor\n  return int(new_v)\n\n\n"
+      }
+    }
+  ]
+}

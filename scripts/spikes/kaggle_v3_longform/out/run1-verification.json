@@ -1,0 +1,790 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-11-19T04:52:09.831410+00:00",
+  "decision": "D-98",
+  "status": "verified",
+  "source_sha256": "7a39c9648ed30a3a29aeadefaefd5e6ece0685c3bd3b8512504a6ffd6df72cba",
+  "profile_sha256": "198e633e30a59f4db58849ff08e8d931a1b01c8b4fea850663f4ccbab3ec06ec",
+  "records_verified_reported": 25459,
+  "native_files_matched_d97": 319,
+  "notice_entries_verified": 186,
+  "supplemental_notices_verified": 6,
+  "lines_completed": 80,
+  "partial": false,
+  "summary": {
+    "audio_s_per_token_max": 0.33599999999999997,
+    "audio_s_per_token_median": 0.08617554858934169,
+    "audio_s_per_token_min": 0.06,
+    "cuda_peak_bytes_after_first_line": 3370748416,
+    "cuda_peak_bytes_after_last_line": 3370748416,
+    "deadline_reached": false,
+    "lines_completed": 80,
+    "lines_planned": 80,
+    "partial": false,
+    "rtf_first_ten_mean": 1.0987672073227757,
+    "rtf_last_ten_mean": 1.158699084277405,
+    "rtf_median": 1.0671544000479858,
+    "rtf_overall": 1.0766658561328986,
+    "rtf_p90": 1.2896674946969968,
+    "rtf_p90_method": "nearest_rank",
+    "rtf_window_lines": 10,
+    "total_audio_s": 183.6,
+    "total_generation_s": 197.67585118600016,
+    "watermark_scores_equal_to_one": 60
+  },
+  "generation_wall_s": 200.532790932,
+  "remote_seconds": 548.717,
+  "returned_file_count": 186,
+  "returned_bytes": 13080742,
+  "files": {
+    "voxshift-v3-longform.log": {
+      "bytes": 4737,
+      "sha256": "98a342845c238e0394792154c9cf5e063d3bd03c5c70d170f3f7149174d07c6e"
+    },
+    "voxshift-v3-longform/en_line_026.wav": {
+      "bytes": 57644,
+      "sha256": "4070f26b67de3c6e6414d52a9d4c4fbb207caff5192ce6623873269c7c077dcc"
+    },
+    "voxshift-v3-longform/dependencies.json": {
+      "bytes": 605,
+      "sha256": "3fe5f4744a760def048f648a91dc81d8746524bc6ab02cf8193742879382b4ec"
+    },
+    "voxshift-v3-longform/launcher.json": {
+      "bytes": 1270,
+      "sha256": "4eb563f099bfdaf9f16c47e9e29dc8713d78d1c60aef459dea8f043236a96c97"
+    },
+    "voxshift-v3-longform/en_line_079.wav": {
+      "bytes": 57644,
+      "sha256": "72830a7398cab123406322ac71cb8bd9361fc060a5626ff1b4897a1a56b330ec"
+    },
+    "voxshift-v3-longform/en_line_052.wav": {
+      "bytes": 86444,
+      "sha256": "b3ac6e56b5ea3bdc8f27ccfe4d565ef9b0bb69772f3e0108b3273a425722cc4e"
+    },
+    "voxshift-v3-longform/worker.json": {
+      "bytes": 85377,
+      "sha256": "25cfa2c971c28a5b40b2e2752fec0f1149bae22edea3dfd829555242df2d0d00"
+    },
+    "voxshift-v3-longform/en_line_065.wav": {
+      "bytes": 142124,
+      "sha256": "ff787cfff682e01982fd9dcdeb7823986a70da033017e257e223dd06f79c5af3"
+    },
+    "voxshift-v3-longform/probe.json": {
+      "bytes": 9974,
+      "sha256": "90c9ac4b3ef5450afa354b31b99819c69de36ba806d05025e39c9bd79e0eb81b"
+    },
+    "voxshift-v3-longform/en_line_013.wav": {
+      "bytes": 124844,
+      "sha256": "6b7e0341d8ba1ff2098dc238a9a01c287136a40c59a7f99e039ce72e6d403b0a"
+    },
+    "voxshift-v3-longform/en_line_039.wav": {
+      "bytes": 82604,
+      "sha256": "52f01a7bd59cd0912bd16557d55f9b9d394860817db1e2bd099d1e98c77c0e40"
+    },
+    "voxshift-v3-longform/run.json": {
+      "bytes": 56047,
+      "sha256": "dc86407cba9284a992e6da04454eaa1beb523b5309732b179ac1311320de4804"
+    },
+    "voxshift-v3-longform/environment.json": {
+      "bytes": 9785744,
+      "sha256": "f13c14b483570ee86e22a6ea34f3dc98dc02b07bb04adb9aa46cb76c41559f6d"
+    },
+    "voxshift-v3-longform/en_line_000.wav": {
+      "bytes": 122924,
+      "sha256": "36cf0f47cadbb783d0984bd3dc8ed56309cab45476b918a7941ec7b25e23d30e"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cusolver-cu12-39726191800d/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/pycparser-116b24ca1394/0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90.txt": {
+      "bytes": 1543,
+      "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+    },
+    "voxshift-v3-longform/licenses/threadpoolctl-c830e717a11d/ecd5f3320c3064582c4ebd53e413d8cd3ee5bb85f039e4137a3e9d3497a43cd4.txt": {
+      "bytes": 1508,
+      "sha256": "ecd5f3320c3064582c4ebd53e413d8cd3ee5bb85f039e4137a3e9d3497a43cd4"
+    },
+    "voxshift-v3-longform/licenses/transformers-acf22695e95b/77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049.txt": {
+      "bytes": 11418,
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049"
+    },
+    "voxshift-v3-longform/licenses/regex-d8d1053d8792/bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d.txt": {
+      "bytes": 11584,
+      "sha256": "bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594.txt": {
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8.txt": {
+      "bytes": 493,
+      "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46.txt": {
+      "bytes": 1053,
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe.txt": {
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5.txt": {
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48.txt": {
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654.txt": {
+      "bytes": 1107,
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d.txt": {
+      "bytes": 7634,
+      "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/5d300dbfa643138b013b75ac9caeee591f951b8b0ee24288c34ccd926c4780c8.txt": {
+      "bytes": 18737,
+      "sha256": "5d300dbfa643138b013b75ac9caeee591f951b8b0ee24288c34ccd926c4780c8"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6.txt": {
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741.txt": {
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04.txt": {
+      "bytes": 10278,
+      "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683.txt": {
+      "bytes": 1076,
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d.txt": {
+      "bytes": 1076,
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/4f05cb1d9097c1281d17044b3f15bad364fa99289eba74851cce9fa7ca605bbf.txt": {
+      "bytes": 5819,
+      "sha256": "4f05cb1d9097c1281d17044b3f15bad364fa99289eba74851cce9fa7ca605bbf"
+    },
+    "voxshift-v3-longform/licenses/setuptools-571fc9632b9f/596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314.txt": {
+      "bytes": 51122,
+      "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+    },
+    "voxshift-v3-longform/licenses/distlib-9c5a77918d42/808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d.txt": {
+      "bytes": 14531,
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d"
+    },
+    "voxshift-v3-longform/licenses/h11-e6d1a04cb148/37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361.txt": {
+      "bytes": 1124,
+      "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+    },
+    "voxshift-v3-longform/licenses/httpcore-c51f986d2913/fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5.txt": {
+      "bytes": 1518,
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
+    },
+    "voxshift-v3-longform/licenses/nodeenv-e2fb92c2b265/6223a48381418ce047246fc6714397a6882de47b2629d28527bb9e7cb995523c.txt": {
+      "bytes": 1909,
+      "sha256": "6223a48381418ce047246fc6714397a6882de47b2629d28527bb9e7cb995523c"
+    },
+    "voxshift-v3-longform/licenses/nodeenv-e2fb92c2b265/606faf42d48b54d539dae99db6fecd48544535587e27275b319a3f36113cb6fa.txt": {
+      "bytes": 1532,
+      "sha256": "606faf42d48b54d539dae99db6fecd48544535587e27275b319a3f36113cb6fa"
+    },
+    "voxshift-v3-longform/licenses/hf-xet-877475eb3087/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "voxshift-v3-longform/licenses/chatterbox-tts-3d323a4a9bff/4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa.txt": {
+      "bytes": 1067,
+      "sha256": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa"
+    },
+    "voxshift-v3-longform/licenses/requests-e87b94bcfb3e/f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc.txt": {
+      "bytes": 38,
+      "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc"
+    },
+    "voxshift-v3-longform/licenses/requests-e87b94bcfb3e/09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b.txt": {
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "voxshift-v3-longform/licenses/markdown-it-py-b9182b106a36/4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484.txt": {
+      "bytes": 1078,
+      "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+    },
+    "voxshift-v3-longform/licenses/markdown-it-py-b9182b106a36/792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473.txt": {
+      "bytes": 1073,
+      "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+    },
+    "voxshift-v3-longform/licenses/onnx-34cf15933e93/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "voxshift-v3-longform/licenses/onnx-34cf15933e93/a4a6f2d7c4df16d4478df326169800219a6b4f51ce6f9a86074cc467e8adab28.txt": {
+      "bytes": 2133,
+      "sha256": "a4a6f2d7c4df16d4478df326169800219a6b4f51ce6f9a86074cc467e8adab28"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cuda-cupti-cu12-f4961398efb1/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/msgpack-f3d63458c69f/492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427.txt": {
+      "bytes": 614,
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cublas-cu12-17c4fc3b410f/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cuda-runtime-cu12-a5fc8211175f/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/python-discovery-7deeba8abd57/90e25e1faf2a4aaea8d95ee8e7f5738b052a1acc0c9c58068101f931a86bd588.txt": {
+      "bytes": 1023,
+      "sha256": "90e25e1faf2a4aaea8d95ee8e7f5738b052a1acc0c9c58068101f931a86bd588"
+    },
+    "voxshift-v3-longform/licenses/cloudpickle-3aac8d76473a/3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5.txt": {
+      "bytes": 1754,
+      "sha256": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5"
+    },
+    "voxshift-v3-longform/licenses/psutil-c08936df7321/b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10.txt": {
+      "bytes": 1548,
+      "sha256": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10"
+    },
+    "voxshift-v3-longform/licenses/ml-dtypes-044188b2498d/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "voxshift-v3-longform/licenses/ml-dtypes-044188b2498d/3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04.txt": {
+      "bytes": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    "voxshift-v3-longform/licenses/pyyaml-d0675d80a5c1/8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4.txt": {
+      "bytes": 1101,
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+    },
+    "voxshift-v3-longform/licenses/resemble-perth-1f46d0636be6/4543f6777abede354f09bc2ba6580bd475c364e7d6f39315bf9d315d033b48f4.txt": {
+      "bytes": 1068,
+      "sha256": "4543f6777abede354f09bc2ba6580bd475c364e7d6f39315bf9d315d033b48f4"
+    },
+    "voxshift-v3-longform/licenses/anyio-6422caadfd5e/5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0.txt": {
+      "bytes": 1081,
+      "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+    },
+    "voxshift-v3-longform/licenses/nvidia-curand-cu12-4786c5eac312/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/s3tokenizer-8f6dbebf818a/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "voxshift-v3-longform/licenses/joblib-b9f84dab9888/42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a.txt": {
+      "bytes": 1527,
+      "sha256": "42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a"
+    },
+    "voxshift-v3-longform/licenses/mpmath-c1e62ad4e06b/c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7.txt": {
+      "bytes": 1537,
+      "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cusparse-cu12-56294b48e786/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/soundfile-277ed32efdda/ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140.txt": {
+      "bytes": 26518,
+      "sha256": "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140"
+    },
+    "voxshift-v3-longform/licenses/soundfile-277ed32efdda/35630e1f59b5c54b0bcbe2ec173bcf5a63b727a6e2f7834ca6d35a1af91a2b5f.txt": {
+      "bytes": 2631,
+      "sha256": "35630e1f59b5c54b0bcbe2ec173bcf5a63b727a6e2f7834ca6d35a1af91a2b5f"
+    },
+    "voxshift-v3-longform/licenses/soundfile-277ed32efdda/0dd2e411fed553ba891845077e5a32c5b726d1bbc46ff31a2118ae1ccf816752.txt": {
+      "bytes": 1512,
+      "sha256": "0dd2e411fed553ba891845077e5a32c5b726d1bbc46ff31a2118ae1ccf816752"
+    },
+    "voxshift-v3-longform/licenses/lazy-loader-83f0b32bd746/797b6937a4f976836efbbbb3ae333d7866ddc3eb3cb152972b2be348d3529372.txt": {
+      "bytes": 1539,
+      "sha256": "797b6937a4f976836efbbbb3ae333d7866ddc3eb3cb152972b2be348d3529372"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cuda-nvrtc-cu12-b61d816ba048/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cusparselt-cu12-fa8f0bc524a2/e8d158885a681b95ec7a6fc06dd8d4a52989f374cb1380c8a4c8fb27fd3d5d5e.txt": {
+      "bytes": 17948,
+      "sha256": "e8d158885a681b95ec7a6fc06dd8d4a52989f374cb1380c8a4c8fb27fd3d5d5e"
+    },
+    "voxshift-v3-longform/licenses/jinja2-ac42761dde60/3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b.txt": {
+      "bytes": 1475,
+      "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+    },
+    "voxshift-v3-longform/licenses/platformdirs-bcee150dcd85/29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6.txt": {
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+    },
+    "voxshift-v3-longform/licenses/click-05b813115dc7/9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d.txt": {
+      "bytes": 1475,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    },
+    "voxshift-v3-longform/licenses/protobuf-8acc2f4bf8dc/6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d.txt": {
+      "bytes": 1732,
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+    },
+    "voxshift-v3-longform/licenses/packaging-e59d756dc3f6/0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594.txt": {
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "voxshift-v3-longform/licenses/packaging-e59d756dc3f6/b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5.txt": {
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "voxshift-v3-longform/licenses/packaging-e59d756dc3f6/cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48.txt": {
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    "voxshift-v3-longform/licenses/packaging-e59d756dc3f6/596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314.txt": {
+      "bytes": 51122,
+      "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+    },
+    "voxshift-v3-longform/licenses/packaging-e59d756dc3f6/590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b.txt": {
+      "bytes": 7859,
+      "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+    },
+    "voxshift-v3-longform/licenses/idna-fc4126a94b7f/1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04.txt": {
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+    },
+    "voxshift-v3-longform/licenses/numpy-1c5df3f75b86/05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6.txt": {
+      "bytes": 1593,
+      "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
+    },
+    "voxshift-v3-longform/licenses/numpy-1c5df3f75b86/1107b0c831e918d4f1dbc28a33190c77215ef278d4a4c4009572088770d4334a.txt": {
+      "bytes": 47721,
+      "sha256": "1107b0c831e918d4f1dbc28a33190c77215ef278d4a4c4009572088770d4334a"
+    },
+    "voxshift-v3-longform/licenses/numpy-1c5df3f75b86/fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec.txt": {
+      "bytes": 1018,
+      "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+    },
+    "voxshift-v3-longform/licenses/numpy-1c5df3f75b86/103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f.txt": {
+      "bytes": 3511,
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+    },
+    "voxshift-v3-longform/licenses/identify-b446011b0ddd/edbc2ad3b7084fac873e1b1b450fd370d914eb97f7f31263b4ff65f47dc10c43.txt": {
+      "bytes": 1072,
+      "sha256": "edbc2ad3b7084fac873e1b1b450fd370d914eb97f7f31263b4ff65f47dc10c43"
+    },
+    "voxshift-v3-longform/licenses/identify-b446011b0ddd/8ec02badbeffe6a7616e4788ac349c35686cf486754c4c3f27cd66d39159401c.txt": {
+      "bytes": 335105,
+      "sha256": "8ec02badbeffe6a7616e4788ac349c35686cf486754c4c3f27cd66d39159401c"
+    },
+    "voxshift-v3-longform/licenses/torch-a3847137e6b9/c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0.txt": {
+      "bytes": 23632,
+      "sha256": "c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0"
+    },
+    "voxshift-v3-longform/licenses/torch-a3847137e6b9/6ecc267746f8c2b9c1faa1facc857c6f0d26db9bd00e6f43017da06f06120313.txt": {
+      "bytes": 486384,
+      "sha256": "6ecc267746f8c2b9c1faa1facc857c6f0d26db9bd00e6f43017da06f06120313"
+    },
+    "voxshift-v3-longform/licenses/httpx-2320391d08d8/4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d.txt": {
+      "bytes": 1508,
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+    },
+    "voxshift-v3-longform/licenses/filelock-52e34041f487/608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48.txt": {
+      "bytes": 1088,
+      "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
+    },
+    "voxshift-v3-longform/licenses/llvmlite-88b6843ea7e6/5d0772f4dc4cb16e6bee2419bfa57c0a129808400e341b87fd9f87cbe6a5963d.txt": {
+      "bytes": 1285,
+      "sha256": "5d0772f4dc4cb16e6bee2419bfa57c0a129808400e341b87fd9f87cbe6a5963d"
+    },
+    "voxshift-v3-longform/licenses/llvmlite-88b6843ea7e6/dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b.txt": {
+      "bytes": 12561,
+      "sha256": "dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b"
+    },
+    "voxshift-v3-longform/licenses/einops-2a035479f64e/30d984364296f51ffaecad4b01ee127e95250c5068918d4b66fc96206723e434.txt": {
+      "bytes": 1073,
+      "sha256": "30d984364296f51ffaecad4b01ee127e95250c5068918d4b66fc96206723e434"
+    },
+    "voxshift-v3-longform/licenses/torchaudio-87ab8138b1d4/93a58861a858cc108e6b6b833e08e76e8b2a66339e4a8007c8a5a8c1ff9c40d6.txt": {
+      "bytes": 1338,
+      "sha256": "93a58861a858cc108e6b6b833e08e76e8b2a66339e4a8007c8a5a8c1ff9c40d6"
+    },
+    "voxshift-v3-longform/licenses/urllib3-b863049e3b95/130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686.txt": {
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    "voxshift-v3-longform/licenses/nvidia-nvjitlink-cu12-8a80377ea3f9/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/shellingham-e07269263557/f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d.txt": {
+      "bytes": 751,
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
+    },
+    "voxshift-v3-longform/licenses/cfgv-8ca42f2ae056/01fc3f8031a672b3f5d7d8ac262e432f3ea812809f5697d6bc5b270bf6446561.txt": {
+      "bytes": 1059,
+      "sha256": "01fc3f8031a672b3f5d7d8ac262e432f3ea812809f5697d6bc5b270bf6446561"
+    },
+    "voxshift-v3-longform/licenses/scikit-learn-852e15d905f7/4ffd978e3fa18d058d98c66771cfea7ed634aaf7023cf9612b8b55eee9a8f0fe.txt": {
+      "bytes": 1097,
+      "sha256": "4ffd978e3fa18d058d98c66771cfea7ed634aaf7023cf9612b8b55eee9a8f0fe"
+    },
+    "voxshift-v3-longform/licenses/scikit-learn-852e15d905f7/58494398fe147fdce76a68b2decd4c08ce3a1ea237b6d6785001c15f822c6ed6.txt": {
+      "bytes": 1097,
+      "sha256": "58494398fe147fdce76a68b2decd4c08ce3a1ea237b6d6785001c15f822c6ed6"
+    },
+    "voxshift-v3-longform/licenses/scikit-learn-852e15d905f7/8752dfe82d4a768e76ee309b202e7b33906d1ea9004d68cc61564391cc6b1a96.txt": {
+      "bytes": 5078,
+      "sha256": "8752dfe82d4a768e76ee309b202e7b33906d1ea9004d68cc61564391cc6b1a96"
+    },
+    "voxshift-v3-longform/licenses/pre-commit-91c3d56994ab/ea2ca27cba7cc35822d95a46d59bcd3cc88e196592e6390d1949a359ffc990e8.txt": {
+      "bytes": 1092,
+      "sha256": "ea2ca27cba7cc35822d95a46d59bcd3cc88e196592e6390d1949a359ffc990e8"
+    },
+    "voxshift-v3-longform/licenses/omegaconf-8fab1d8f0b9d/b31375ed5d5cbe7ec2d0c4c14df8afa7a8e5501bbe25f70b6cbc461685f4b91a.txt": {
+      "bytes": 1518,
+      "sha256": "b31375ed5d5cbe7ec2d0c4c14df8afa7a8e5501bbe25f70b6cbc461685f4b91a"
+    },
+    "voxshift-v3-longform/licenses/typer-slim-02195ad30300/58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49.txt": {
+      "bytes": 1086,
+      "sha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49"
+    },
+    "voxshift-v3-longform/licenses/virtualenv-0ac6b322dcc0/e11a60cef9e23787ac743976b3b0d5718304fafdcac4f285683498955f0704f4.txt": {
+      "bytes": 2844,
+      "sha256": "e11a60cef9e23787ac743976b3b0d5718304fafdcac4f285683498955f0704f4"
+    },
+    "voxshift-v3-longform/licenses/virtualenv-0ac6b322dcc0/38ef740a641ff08df082680e98ab30d09badccee9e5fb686bce21212f3a663f0.txt": {
+      "bytes": 1077,
+      "sha256": "38ef740a641ff08df082680e98ab30d09badccee9e5fb686bce21212f3a663f0"
+    },
+    "voxshift-v3-longform/licenses/librosa-eae1eaf5b0a5/1746ca32b53fa31941c38b63a986e4126ab998e81a2f73a566000847a588e2a3.txt": {
+      "bytes": 766,
+      "sha256": "1746ca32b53fa31941c38b63a986e4126ab998e81a2f73a566000847a588e2a3"
+    },
+    "voxshift-v3-longform/licenses/rich-3e8cb1ec79a4/deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15.txt": {
+      "bytes": 1056,
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+    },
+    "voxshift-v3-longform/licenses/tqdm-8e2b4397e7e9/fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de.txt": {
+      "bytes": 1985,
+      "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+    },
+    "voxshift-v3-longform/licenses/narwhals-77ed71477af0/811445f30147b8f0c9d444c9025fd528f9532c54b7b83f6e2368473dc91cfdf0.txt": {
+      "bytes": 1082,
+      "sha256": "811445f30147b8f0c9d444c9025fd528f9532c54b7b83f6e2368473dc91cfdf0"
+    },
+    "voxshift-v3-longform/licenses/decorator-7d8e642636a2/bd12cc51405c10872497c10ca21601f1d4abc50496595cc89e89ab5dad24fb62.txt": {
+      "bytes": 1308,
+      "sha256": "bd12cc51405c10872497c10ca21601f1d4abc50496595cc89e89ab5dad24fb62"
+    },
+    "voxshift-v3-longform/licenses/fsspec-77dc35c6a4b9/2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94.txt": {
+      "bytes": 1513,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    "voxshift-v3-longform/licenses/diffusers-5f3ad0fdf63c/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "voxshift-v3-longform/licenses/numba-c45c76fa9950/3a70e0a21cad03147246f6363d07bf76fae216c72779707f4ae5db06bcacf067.txt": {
+      "bytes": 1286,
+      "sha256": "3a70e0a21cad03147246f6363d07bf76fae216c72779707f4ae5db06bcacf067"
+    },
+    "voxshift-v3-longform/licenses/numba-c45c76fa9950/fdc60ca21d827beb3835ffc6b7a99bda14a5cfcb379d0c82c05e3c1ff4a482f2.txt": {
+      "bytes": 26322,
+      "sha256": "fdc60ca21d827beb3835ffc6b7a99bda14a5cfcb379d0c82c05e3c1ff4a482f2"
+    },
+    "voxshift-v3-longform/licenses/cffi-426cb326380c/5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63.txt": {
+      "bytes": 1123,
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+    },
+    "voxshift-v3-longform/licenses/sympy-79bb1d15daf7/007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1.txt": {
+      "bytes": 1075,
+      "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1"
+    },
+    "voxshift-v3-longform/licenses/sympy-79bb1d15daf7/f4fa0dea50337e189d0f300e61c51ba39d714ed80d4d732385cea92442d112fa.txt": {
+      "bytes": 53048,
+      "sha256": "f4fa0dea50337e189d0f300e61c51ba39d714ed80d4d732385cea92442d112fa"
+    },
+    "voxshift-v3-longform/licenses/sympy-79bb1d15daf7/07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286.txt": {
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cudnn-cu12-42c9e3d66371/49cf79bdb35734b52fe6203013b3bd759f81e998cd32aa2c65c51db9a88c61d2.txt": {
+      "bytes": 18174,
+      "sha256": "49cf79bdb35734b52fe6203013b3bd759f81e998cd32aa2c65c51db9a88c61d2"
+    },
+    "voxshift-v3-longform/licenses/pyloudnorm-7fa9e6886996/1616faebaa2add8b57d4f76403c0c4aa427fdb0d241d8e52b7a12dce4906beaa.txt": {
+      "bytes": 1076,
+      "sha256": "1616faebaa2add8b57d4f76403c0c4aa427fdb0d241d8e52b7a12dce4906beaa"
+    },
+    "voxshift-v3-longform/licenses/zipp-03ade938150b/9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683.txt": {
+      "bytes": 1076,
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594.txt": {
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/f8998e1ed3151771c2fbc899ccf0e18b0817d425dff4983eb0fede4e48db47e4.txt": {
+      "bytes": 12239,
+      "sha256": "f8998e1ed3151771c2fbc899ccf0e18b0817d425dff4983eb0fede4e48db47e4"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe.txt": {
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5.txt": {
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48.txt": {
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d.txt": {
+      "bytes": 751,
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6.txt": {
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741.txt": {
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427.txt": {
+      "bytes": 614,
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15.txt": {
+      "bytes": 1056,
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17.txt": {
+      "bytes": 1331,
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b.txt": {
+      "bytes": 558,
+      "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04.txt": {
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154.txt": {
+      "bytes": 1081,
+      "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d.txt": {
+      "bytes": 14531,
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686.txt": {
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b.txt": {
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314.txt": {
+      "bytes": 51122,
+      "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7.txt": {
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b.txt": {
+      "bytes": 7859,
+      "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca.txt": {
+      "bytes": 1086,
+      "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14.txt": {
+      "bytes": 11325,
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+    },
+    "voxshift-v3-longform/licenses/pip-8bb47450feb6/634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104.txt": {
+      "bytes": 1093,
+      "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104"
+    },
+    "voxshift-v3-longform/licenses/importlib-metadata-3a8a26a357c6/e2f7bb0557e7a381499f15baa7c1d776d83d6616599179d71d3109b8e39f7b25.txt": {
+      "bytes": 10278,
+      "sha256": "e2f7bb0557e7a381499f15baa7c1d776d83d6616599179d71d3109b8e39f7b25"
+    },
+    "voxshift-v3-longform/licenses/huggingface-hub-0c89252c5376/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "voxshift-v3-longform/licenses/nvidia-nccl-cu12-01d2164abfeb/f769fa2d363213f599366da46e2a8d650c86eaae845aec4d44b2f5fd01d4ec59.txt": {
+      "bytes": 1735,
+      "sha256": "f769fa2d363213f599366da46e2a8d650c86eaae845aec4d44b2f5fd01d4ec59"
+    },
+    "voxshift-v3-longform/licenses/pillow-4b2d9fddf450/dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce.txt": {
+      "bytes": 70307,
+      "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
+    },
+    "voxshift-v3-longform/licenses/markupsafe-f987cd7ca69a/489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea.txt": {
+      "bytes": 1475,
+      "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+    },
+    "voxshift-v3-longform/licenses/scipy-f119877d78f4/4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a.txt": {
+      "bytes": 46838,
+      "sha256": "4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a"
+    },
+    "voxshift-v3-longform/licenses/scipy-f119877d78f4/ed9bf58c6d74d3fad9d92d1d67d9bff8141d8ab60de784516b0711364fd43357.txt": {
+      "bytes": 3572,
+      "sha256": "ed9bf58c6d74d3fad9d92d1d67d9bff8141d8ab60de784516b0711364fd43357"
+    },
+    "voxshift-v3-longform/licenses/scipy-f119877d78f4/c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789.txt": {
+      "bytes": 1498,
+      "sha256": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789"
+    },
+    "voxshift-v3-longform/licenses/scipy-f119877d78f4/c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4.txt": {
+      "bytes": 1514,
+      "sha256": "c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4"
+    },
+    "voxshift-v3-longform/licenses/scipy-f119877d78f4/106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d.txt": {
+      "bytes": 1720,
+      "sha256": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d"
+    },
+    "voxshift-v3-longform/licenses/soxr-b0dc467633fd/dc98676341fdcd29d9f279c9679d6a75288785b174ded8d1b2e316c366166135.txt": {
+      "bytes": 1024,
+      "sha256": "dc98676341fdcd29d9f279c9679d6a75288785b174ded8d1b2e316c366166135"
+    },
+    "voxshift-v3-longform/licenses/soxr-b0dc467633fd/f2f118b9029ec1871b953639ecc46651b2fc7b62e295e6cf3ef2ac4c9a058b33.txt": {
+      "bytes": 26432,
+      "sha256": "f2f118b9029ec1871b953639ecc46651b2fc7b62e295e6cf3ef2ac4c9a058b33"
+    },
+    "voxshift-v3-longform/licenses/soxr-b0dc467633fd/aeeb7bce59a3dcc7bb08a48a2f012f340c6b28ec50cd22f0ad93194a7d254420.txt": {
+      "bytes": 713,
+      "sha256": "aeeb7bce59a3dcc7bb08a48a2f012f340c6b28ec50cd22f0ad93194a7d254420"
+    },
+    "voxshift-v3-longform/licenses/soxr-b0dc467633fd/a9f3d236f3c14a41a1293f176d4c7c46d85404403417fcb8df6d6c9707104e42.txt": {
+      "bytes": 2122,
+      "sha256": "a9f3d236f3c14a41a1293f176d4c7c46d85404403417fcb8df6d6c9707104e42"
+    },
+    "voxshift-v3-longform/licenses/nvidia-nvtx-cu12-426d9684009f/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/audioread-7579add8961c/e00fff68a75a582132842e33426730699255986f1dec362252f7423db027019d.txt": {
+      "bytes": 1063,
+      "sha256": "e00fff68a75a582132842e33426730699255986f1dec362252f7423db027019d"
+    },
+    "voxshift-v3-longform/licenses/typing-extensions-bf10bec550dc/3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf.txt": {
+      "bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    "voxshift-v3-longform/licenses/networkx-4596df351966/3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33.txt": {
+      "bytes": 1763,
+      "sha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33"
+    },
+    "voxshift-v3-longform/licenses/mdurl-3fc465e77ced/7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955.txt": {
+      "bytes": 2338,
+      "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+    },
+    "voxshift-v3-longform/licenses/certifi-8f3e3f02a529/e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7.txt": {
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+    },
+    "voxshift-v3-longform/licenses/pygments-db6602995c7a/a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17.txt": {
+      "bytes": 1331,
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    "voxshift-v3-longform/licenses/pygments-db6602995c7a/71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f.txt": {
+      "bytes": 11048,
+      "sha256": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f"
+    },
+    "voxshift-v3-longform/licenses/pooch-640da230cad7/af0482d59fc7a9d68d9f64682c74ce6e8a4684406bb3a21a191ae329950916b4.txt": {
+      "bytes": 1496,
+      "sha256": "af0482d59fc7a9d68d9f64682c74ce6e8a4684406bb3a21a191ae329950916b4"
+    },
+    "voxshift-v3-longform/licenses/pooch-640da230cad7/6400dc5b23d3c56c955ab82c44fe49db242d4d9a6d9b80f5575d8b9ccdbc4631.txt": {
+      "bytes": 3225,
+      "sha256": "6400dc5b23d3c56c955ab82c44fe49db242d4d9a6d9b80f5575d8b9ccdbc4631"
+    },
+    "voxshift-v3-longform/licenses/charset-normalizer-7f3f38431216/6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887.txt": {
+      "bytes": 1071,
+      "sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887"
+    },
+    "voxshift-v3-longform/licenses/conformer-542cb290d7ac/02cf6ed7df17f94fafa61e67a089ee51faac006db35ffa173c70e6763c253cf6.txt": {
+      "bytes": 1066,
+      "sha256": "02cf6ed7df17f94fafa61e67a089ee51faac006db35ffa173c70e6763c253cf6"
+    },
+    "voxshift-v3-longform/licenses/nvidia-cufft-cu12-cc732a3a91a1/ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd.txt": {
+      "bytes": 59262,
+      "sha256": "ad6f5853fba0ca0d159d0f58d49ae49830c2f8c93f7a92648b9ce90adb4c6ccd"
+    },
+    "voxshift-v3-longform/licenses/typer-9161a4b18e8d/9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d.txt": {
+      "bytes": 1475,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    },
+    "voxshift-v3-longform/licenses/typer-9161a4b18e8d/58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49.txt": {
+      "bytes": 1086,
+      "sha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49"
+    },
+    "voxshift-v3-longform/licenses/annotated-doc-aed65f111de2/fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf.txt": {
+      "bytes": 1086,
+      "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+    },
+    "voxshift-v3-longform/tokenizer-overlay/audit-difference.json": {
+      "bytes": 828,
+      "sha256": "b972e16a52671d958eba2e3749a3d748aaafbd98cf2bf29db3e7f4af6672ab32"
+    },
+    "voxshift-v3-longform/tokenizer-overlay/chatterbox-LICENSE.txt": {
+      "bytes": 1067,
+      "sha256": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa"
+    },
+    "voxshift-v3-longform/tokenizer-overlay/receipt.json": {
+      "bytes": 767,
+      "sha256": "fd8e8f0b1d0c50ab39f76ec04c6f75bdec8d400d566fc67e228737e9d4a752b4"
+    },
+    "voxshift-v3-longform/supplemental-notices/tokenizers-0.22.2-LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "voxshift-v3-longform/supplemental-notices/safetensors-0.5.3-LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "voxshift-v3-longform/supplemental-notices/antlr4-4.9.3-LICENSE.txt": {
+      "bytes": 2699,
+      "sha256": "b1b379fcaf3219593a4c433feb1b35c780bed23fafaae440b1ae2771a9521e3a"
+    },
+    "voxshift-v3-longform/supplemental-notices/gcc-4.8.5-COPYING3.txt": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "voxshift-v3-longform/supplemental-notices/gcc-4.8.5-libgomp-source-notice.txt": {
+      "bytes": 1094,
+      "sha256": "f9eb0be732b0f5d4fc1055296cad42397bb3206e14471b13237245006e692080"
+    },
+    "voxshift-v3-longform/supplemental-notices/gcc-4.8.5-COPYING.RUNTIME.txt": {
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    "voxshift-v3-longform/supplemental-notices/receipt.json": {
+      "bytes": 1762,
+      "sha256": "3d707508d4b204303a22f0d72045255b8e37b7c3e525079360266961962bd660"
+    }
+  },
+  "limitations": [
+    "Remote installed/model bytes were hashed on the runner; local verification cross-checks those receipts and independently hashes all returned artifacts.",
+    "Raw detector values are not calibrated confidence or mixed-output survival.",
+    "Queue and transfer timing are recorded separately in run1-submission.json."
+  ]
+}

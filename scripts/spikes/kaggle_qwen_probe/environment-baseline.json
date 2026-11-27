@@ -1,0 +1,1816 @@
+{
+  "distributions": {
+    "accelerate": {
+      "fixed_files": {
+        "count": 91,
+        "sha256": "8651f7510e69df2bec9939fffd9d5c08c048e334d7f5ff5a909676fd143cb017"
+      },
+      "generated_paths": {
+        "bin/accelerate": 65536,
+        "bin/accelerate-config": 65536,
+        "bin/accelerate-estimate-memory": 65536,
+        "bin/accelerate-launch": 65536,
+        "bin/accelerate-merge-weights": 65536,
+        "lib/python3.11/site-packages/accelerate-1.12.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/accelerate-1.12.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "8ae10071d913b5ae6042cc8f08ee8614430c14b07b55b12ffba1fb5f2d45620e"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/accelerate-1.12.0.dist-info",
+      "metadata_sha256": "31d880e2aa1eaffb50dfecb62bc81d53f0262ed19ff374e7ff7a76b41b87c6b8",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "verified_changed_wheel",
+      "review_flags": [],
+      "source_files": {
+        "count": 84,
+        "sha256": "a913c112a4c117efba63a6c18132d3901fdcd809c0213e51a989e12fde299c8e"
+      },
+      "version": "1.12.0"
+    },
+    "audioread": {
+      "fixed_files": {
+        "count": 13,
+        "sha256": "cf4989ab2f99e8773b3cf3babcc8f9a59b99cd73beef900c5592868e06e53a37"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/audioread-3.1.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/audioread-3.1.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "9474ae88c35370cfe6027ae1dd5c040cdb035ddf7260be5f3adcd01aa503dabf"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/audioread-3.1.0.dist-info",
+      "metadata_sha256": "fb8bd8b902ba9ba56d0f9b11caf031819b12fd5d1c59815e3776598d291f6846",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 8,
+        "sha256": "a2252ab956f8e8b8f37123b2a742afc6bd08078e57a6d5577f69ed1c2eacaa35"
+      },
+      "version": "3.1.0"
+    },
+    "certifi": {
+      "fixed_files": {
+        "count": 13,
+        "sha256": "32e35dc206d6055627e0b171d774f47390fb57faca39ce8ec3881bef55cb3db8"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/certifi-2026.10.23.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/certifi-2026.10.23.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "92251c43c2842fffd3a84479ef91d40680a315ce79d54a8810f4765c227c0ec6"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/certifi-2026.10.23.dist-info",
+      "metadata_sha256": "e463e38f7fe7da36a11e6d3fecc5dfa5b97be8c8022620400750d79ae7d842bc",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 5,
+        "sha256": "e707a8335ca0b239823799664ecec8c4f6ceecde2e7bb2f55ca8c4cf9e08e83d"
+      },
+      "version": "2026.10.23"
+    },
+    "cffi": {
+      "fixed_files": {
+        "count": 32,
+        "sha256": "10ddad57368dfccfcba26915570d92c0ff9d5a6733d2850fd088e0efa1be7c8a"
+      },
+      "generated_paths": {
+        "bin/cffi-gen-src": 65536,
+        "lib/python3.11/site-packages/cffi-2.1.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/cffi-2.1.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "26f106b6b709db39cc680ff01b1c7403e05d7d53514586d6a61838592d6b586e"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/cffi-2.1.1.dist-info",
+      "metadata_sha256": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918",
+      "native_files": {
+        "count": 1,
+        "sha256": "a98b44392d0a107626341af5df5fcb8ea10a34817aa8cface72998540b3891a4"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 20,
+        "sha256": "7309a80c8fbee0633ae61278d3a76e86e73e58b79d4e56710c198f3ffa235ffe"
+      },
+      "version": "2.1.1"
+    },
+    "charset-normalizer": {
+      "fixed_files": {
+        "count": 22,
+        "sha256": "5dd3e3c8cb7df4302fff021f2e77b3df1a1e8291a81b3a72c50afa3c86f09444"
+      },
+      "generated_paths": {
+        "bin/normalizer": 65536,
+        "lib/python3.11/site-packages/charset_normalizer-3.5.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/charset_normalizer-3.5.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "50e1268bdb97b121f2dffa4107cdf9bee0c5113cba8edecb0acf00b13226cd3c"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/charset_normalizer-3.5.2.dist-info",
+      "metadata_sha256": "89ce6362bb7be88558f4be99a98f5d1b4da93d19cd0323e5ee0bac05cf883dfb",
+      "native_files": {
+        "count": 2,
+        "sha256": "4e9626adde5517d5c3861c4fe17ef61ea466b77b622e34f92694b0cbfa186ce0"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 12,
+        "sha256": "bbf7c26ef6c94db4ccd2dc5687d6ae069de87533b204e543a1719e61937e12d1"
+      },
+      "version": "3.5.2"
+    },
+    "cloudpickle": {
+      "fixed_files": {
+        "count": 8,
+        "sha256": "248086022424169544afb5dcab252d2cf2caade877f9c5df6b9d533b36a903ec"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/cloudpickle-3.1.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/cloudpickle-3.1.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "38007f0116a0fea7a009aedeb9165d30ae30a6c87d7bcb3e134e8754e1bd6e90"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/cloudpickle-3.1.2.dist-info",
+      "metadata_sha256": "3d0263bfe9ee4f23b244bdcaff73acbe7a1957ebf82743b6ae42693adc48d721",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 3,
+        "sha256": "092a9b5ea8373506204a22d267c5b0fc8e8c5daa10827297a0f50512c663d0e0"
+      },
+      "version": "3.1.2"
+    },
+    "decorator": {
+      "fixed_files": {
+        "count": 9,
+        "sha256": "a2abe130235d2259737ebfa498c105d5706d70e9e3776f948773a5a5ea5e9987"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/decorator-5.3.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/decorator-5.3.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "9733ed6e02b921c133ba94b5055f430a2d75b2ac4120708de7664f4291aeffb9"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/decorator-5.3.1.dist-info",
+      "metadata_sha256": "2133792485403bbd739e1db5960228bedbcde6d00c0acc052b27f39dbae5b5c4",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 1,
+        "sha256": "ba1f406f255b4192ccdfd457497faa2aa25f7dd2cacf5fdbf5140dea1a6cd371"
+      },
+      "version": "5.3.1"
+    },
+    "einops": {
+      "fixed_files": {
+        "count": 32,
+        "sha256": "5ecb5d8c77e74edafb7e6ae335d1bf9ae2792a9eace94c533bb1e6c708d420ad"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/einops-0.8.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/einops-0.8.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "e6285ae11093a5d9e6a3c546ba09cb5364bcabfab40da811a74630f5854d18a0"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/einops-0.8.2.dist-info",
+      "metadata_sha256": "0bd65db043688a44f4a29608c1cba521c932f7ff76f238bbd869441e15012653",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 26,
+        "sha256": "e86ade7761029c55199a38d780e9a5df896c0243fcf0a3889aecf914ab0d52b8"
+      },
+      "version": "0.8.2"
+    },
+    "filelock": {
+      "fixed_files": {
+        "count": 29,
+        "sha256": "f9748443cb3e33c0ce3b45054f8cb346ccf82612da68b34663fd6198ed119870"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/filelock-4.2.9.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/filelock-4.2.9.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "770467a5673cfe18d64f53d58b9dab4e617896a6f7bde6bae7a55e7ed8de22fc"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/filelock-4.2.9.dist-info",
+      "metadata_sha256": "53f9b39c11e83c1d6283f2150eb08dd66b9389921c664de90c185d20adfb5438",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 23,
+        "sha256": "bd0e6319cea4d5a83304c53f762cf22dd5f75e416a0341f3f863e5ade6be9895"
+      },
+      "version": "4.2.9"
+    },
+    "fsspec": {
+      "fixed_files": {
+        "count": 63,
+        "sha256": "ed34c33b51eac237bc3ad63121bdd433238c4fd4be2fd6fe92c1a0c27b23807f"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/fsspec-2026.9.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/fsspec-2026.9.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "3dc5d040f55fe823fe90e31c130c59184c50548eec6d4feffc21f9990878e9c0"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/fsspec-2026.9.0.dist-info",
+      "metadata_sha256": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 58,
+        "sha256": "409691034bdbe6235522b1b58eb49e38f16d3251dd65e62d3db534b2bbf4c552"
+      },
+      "version": "2026.9.0"
+    },
+    "hf-xet": {
+      "fixed_files": {
+        "count": 8,
+        "sha256": "fdd595f26a6edde8f8911fb8c3b8c50f9a9777e88c1444d9a81f16bd2e832a07"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/hf_xet-1.8.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/hf_xet-1.8.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "b83166b207967ad890c57e28b3043057eee9617ce383d77a3e07429846fcb6f0"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/hf_xet-1.8.0.dist-info",
+      "metadata_sha256": "04d03dbf3d08734ec5a7cc8cfd7d93c05dda453a9ed0b20d83683ecdd64942e7",
+      "native_files": {
+        "count": 1,
+        "sha256": "08b7e7ab8f4a0866656abedd67aa356408842c7a6cb1ad6f7ab93a07dbfb6c2c"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 1,
+        "sha256": "17942871c8910681cb96b5f7a8f555d6292525ef4b9357383988cf29d079698e"
+      },
+      "version": "1.8.0"
+    },
+    "huggingface-hub": {
+      "fixed_files": {
+        "count": 171,
+        "sha256": "bfa8a5414eb79be8ff03689ff37eb620a2c0c09c0c08ff3e085e9a4275c82f5b"
+      },
+      "generated_paths": {
+        "bin/hf": 65536,
+        "bin/huggingface-cli": 65536,
+        "bin/tiny-agents": 65536,
+        "lib/python3.11/site-packages/huggingface_hub-0.36.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/huggingface_hub-0.36.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "b4327d89e78fdd80946cc44632f42204b9e2e87483d77a44cb95c3676fde61ba"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/huggingface_hub-0.36.0.dist-info",
+      "metadata_sha256": "26ce80563d3402f2935b7d881835b9b1a64d897dc2f986f52bf4114642de71ad",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "verified_changed_wheel",
+      "review_flags": [],
+      "source_files": {
+        "count": 161,
+        "sha256": "785bfa30e45cc11e6b14c391caefd7cdc8b55430c103f9fecfbc69a0f83067fd"
+      },
+      "version": "0.36.0"
+    },
+    "idna": {
+      "fixed_files": {
+        "count": 17,
+        "sha256": "b80dac87673aa4fae7540b5d154859335ab35e92b7a7ba818e1ec134066863d3"
+      },
+      "generated_paths": {
+        "bin/idna": 65536,
+        "lib/python3.11/site-packages/idna-3.20.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/idna-3.20.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "3f59dcf682eb22ba8ba7ce4181cdcd2ae3e44b9eda94ce0cbb08ff0d8da502a7"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/idna-3.20.dist-info",
+      "metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 10,
+        "sha256": "b4e700e15bd29fd3b6c77f98ac87375fa025aa3c70d6c1bf81d1c7941cadde07"
+      },
+      "version": "3.20"
+    },
+    "jinja2": {
+      "fixed_files": {
+        "count": 32,
+        "sha256": "189f9d18d92091f6f71faec4e5a4042423f980b935f6843ba49a04a991790c8b"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/jinja2-3.1.6.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/jinja2-3.1.6.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "b03cfe050612c82050dd806a7b814ff7d417ed99d8b1c98c00198337423dc195"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/jinja2-3.1.6.dist-info",
+      "metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 25,
+        "sha256": "2eb6fc8b32786a1b3d6a107aea7ab46fbb728e2007c88a2ff2b97ee3811a25b9"
+      },
+      "version": "3.1.6"
+    },
+    "joblib": {
+      "fixed_files": {
+        "count": 142,
+        "sha256": "61baed0fafde24430baa380bc4f847436b5f2472f4e7f2401564e83eeeb9e81d"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/joblib-1.6.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/joblib-1.6.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "1e30b62ad7c07d0af88bc929ae1242b2d86e624362e20211f8fadf7fdbd9064c"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/joblib-1.6.0.dist-info",
+      "metadata_sha256": "c5fd6509906c5795fd6724d97bc1709d1f266b78aff92c0156d6cf5ad7c045e3",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 71,
+        "sha256": "3341efaba031eda6744d57fb5760c31d4b840e6382f001f549cdbdbe87597e01"
+      },
+      "version": "1.6.0"
+    },
+    "lazy-loader": {
+      "fixed_files": {
+        "count": 7,
+        "sha256": "0ed65bcd982976c9a92018bde043de00623d0c26beb6516ff044f397c7640f10"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/lazy_loader-0.6.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/lazy_loader-0.6.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "d1780c28919c966168cd0ff2703be11913bedf296ae7201f71398cebd2a90fe0"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/lazy_loader-0.6.dist-info",
+      "metadata_sha256": "9cd369edae6bf499af0c1acee15d0389361036907742690ac504f9b3b84d56b3",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 1,
+        "sha256": "4a876995e8503817ba41a6587d9b47e451e88e4976913fb3be2bda069bd70190"
+      },
+      "version": "0.6"
+    },
+    "librosa": {
+      "fixed_files": {
+        "count": 50,
+        "sha256": "385311fc1abc5ab0ec186e24ed6eff35e9f3f5f62c75eda4ac23c081633d6f5e"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/librosa-0.11.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/librosa-0.11.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "a7b669d998624cd847781bbc72d0dbea9fe1184231453abdcabc0a5a3e611669"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/librosa-0.11.0.dist-info",
+      "metadata_sha256": "5aaba06be0f28ca1ca776f8884fc0945f752a38d7ddca249403644d6f685c6d3",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 36,
+        "sha256": "4e5a81903dc41a648b6d537cb43160a00bf9325f936fa7b373f07eb3e20461c1"
+      },
+      "version": "0.11.0"
+    },
+    "llvmlite": {
+      "fixed_files": {
+        "count": 46,
+        "sha256": "2a40800efd5ec77db9b22b41ca2d2a3e3dd0762b26f806c5da26cf604b3b8d67"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/llvmlite-0.50.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/llvmlite-0.50.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 2,
+        "sha256": "c0dc1dfc58c88668ed875ccabb6614850b1212d70b0634d27ec7ec615fede396"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/llvmlite-0.50.0.dist-info",
+      "metadata_sha256": "8f1269fc707c42d99b010322f95da3fc46a9ad3c542080fa0bc6d9deab6a9c05",
+      "native_files": {
+        "count": 1,
+        "sha256": "5bfbf093dd68c4013318f262d77acbdfde418bc9499c444fd74b763b46b5c83a"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 38,
+        "sha256": "c1f39cf9f8c971862f97418b0ca412ca006f5e3bf3acdd92e234b3d2f6e3b0ef"
+      },
+      "version": "0.50.0"
+    },
+    "markupsafe": {
+      "fixed_files": {
+        "count": 12,
+        "sha256": "54d50791322b3c396501230f00f1d3e6791c4d109bba481f403d20a0a4727317"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/markupsafe-3.0.4.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/markupsafe-3.0.4.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "565ff1934cb5a98279740bcf3fa21a5e77fb8d270d015ea989422a29e258da8f"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/markupsafe-3.0.4.dist-info",
+      "metadata_sha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4",
+      "native_files": {
+        "count": 1,
+        "sha256": "f419f8244d93317e8b0d9e4999ccd94bc367947ae9e230c6cc809eb907f71003"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 2,
+        "sha256": "8c65d9125cb15f3d3ccc4e4b20f9bbd46d239c636bb09f78871dcba0f7f33075"
+      },
+      "version": "3.0.4"
+    },
+    "mpmath": {
+      "fixed_files": {
+        "count": 93,
+        "sha256": "d0e3c28b86e71761adb94be51ddaaa729ab3bceb41731806734d84aed6eed942"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/mpmath-1.3.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/mpmath-1.3.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "770bc305034970131e820a8b6ded19adeb8c4543944f1a61e506771159f25b6c"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/mpmath-1.3.0.dist-info",
+      "metadata_sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 87,
+        "sha256": "e586ec7c5c9e8e67340c968586a46c7bb3c24ef1044e1c74148aaae12a6b89b8"
+      },
+      "version": "1.3.0"
+    },
+    "msgpack": {
+      "fixed_files": {
+        "count": 11,
+        "sha256": "800bc690d056591052180ac124f03f2de15af99c0e4998d48b3acfce8edad5dc"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/msgpack-1.2.4.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/msgpack-1.2.4.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "4ef4b4e12359d12b1c6b759843bf94dcb70409964feaa68365dc554f85103939"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/msgpack-1.2.4.dist-info",
+      "metadata_sha256": "40c51f2c740b8ff4707b6745cb872cf1bb9a577032ffe30969761038a4e5e563",
+      "native_files": {
+        "count": 1,
+        "sha256": "e768f71b14011a071a840fb8d30fdfb7e3aa45b0bb84de4b35ad8c581329fc9a"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 4,
+        "sha256": "bf12f8d7d2b8aafd7ac0fd74ed5a5fdf30bedf6fa3217f5a56031eca599676ec"
+      },
+      "version": "1.2.4"
+    },
+    "narwhals": {
+      "fixed_files": {
+        "count": 169,
+        "sha256": "1da8d192262408564c2137373adc0d8d5723c4188dcf448fef5db57914bc52f5"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/narwhals-2.28.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/narwhals-2.28.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "c81578350fcaad9696d5a3f153a89fdc82bb8c4c8391312f5b14aee1984b0b71"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/narwhals-2.28.0.dist-info",
+      "metadata_sha256": "d0da2a7f975c93dc3845bf5d56a4ec09b83709bc31330f5a9cc2031b2a729aed",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 163,
+        "sha256": "c9cc48bce162c69bd521313f8cba75bf674241dfcc3b4f3962be27c04e1b5fd5"
+      },
+      "version": "2.28.0"
+    },
+    "networkx": {
+      "fixed_files": {
+        "count": 602,
+        "sha256": "f83f0cc62fe174380210d30f1536dd57727fef07810f3d50dcde037d913f5a9c"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/networkx-3.6.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/networkx-3.6.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "a60ed2e1dac967989e39dffbb02b59d44820f55613f1c618d82c606de14a0874"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/networkx-3.6.1.dist-info",
+      "metadata_sha256": "aca5d94a97d1f70f301d033addb635f6e66be8973a00aba4127637eed2ef316a",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 580,
+        "sha256": "3649039026bab6b7c0ac35fcb7126dc650c8cacec84691c5d4331fa287e493ff"
+      },
+      "version": "3.6.1"
+    },
+    "numba": {
+      "fixed_files": {
+        "count": 823,
+        "sha256": "94875758e7f5164f75a282d07a5930510eabf18a4ee01f24da3d7bee08057887"
+      },
+      "generated_paths": {
+        "bin/numba": 65536,
+        "lib/python3.11/site-packages/numba-0.68.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/numba-0.68.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 2,
+        "sha256": "b4912947578e6a972bf77800b57fd6fe7d538b0e6ffbc6673ecdd5487e32f01b"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/numba-0.68.1.dist-info",
+      "metadata_sha256": "03180342d0a32eeed6a7ae09124b5c73d4d3acd8208cfe3fd039f4f440088b0b",
+      "native_files": {
+        "count": 14,
+        "sha256": "afe7cb4e168b68dcf2c2f03c1e45e7ddbe74b1f663d093e51488f39f6dbd0447"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review"
+      ],
+      "source_files": {
+        "count": 737,
+        "sha256": "1a2a69e2d773b342a4a41df50f82e4cc90e6ed2bc38157ec8e514feb35416422"
+      },
+      "version": "0.68.1"
+    },
+    "numpy": {
+      "fixed_files": {
+        "count": 916,
+        "sha256": "098e98a017151c196970e161bb2b39c610da4b483382c252bbec536a8ae60091"
+      },
+      "generated_paths": {
+        "bin/f2py": 65536,
+        "lib/python3.11/site-packages/numpy-1.26.4.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/numpy-1.26.4.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 4,
+        "sha256": "def0824504f5e7aaa0bbedf5fdef10a9ebe23ec85f47ad498c2bc7b398118e63"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/numpy-1.26.4.dist-info",
+      "metadata_sha256": "b09734a7fed44e84b4c8161934ce532dff1e779ec6822d415644d117f6381070",
+      "native_files": {
+        "count": 24,
+        "sha256": "2095126cec4d1197a4dc875e40ff6ae166c7d4a810bb4d03821d1c5952de47d7"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "gcc_exception_scope_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 489,
+        "sha256": "66f8292d33f0d140d3468e1c51206b78e427f164312079571b118c6237e1b818"
+      },
+      "version": "1.26.4"
+    },
+    "nvidia-cublas-cu12": {
+      "fixed_files": {
+        "count": 19,
+        "sha256": "b72adf381208a6a56d8f70b2e6c970b283ae2e7b24bfc42219a4dd2c874808ef"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cublas_cu12-12.4.5.8.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cublas_cu12-12.4.5.8.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "410dce1cdb09a01cf173ca4f62ba59721f0019e7c3b2b6cbdc87a7ddfa1cbcf0"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cublas_cu12-12.4.5.8.dist-info",
+      "metadata_sha256": "16d750be6566aeaccef55a7b55b36d6d0594c57178e5aaccb271a7c1876566e7",
+      "native_files": {
+        "count": 3,
+        "sha256": "8d144aef79fb7e350ebf9ce7ea9dd9a1f89c492acda8e466a659c8a922c454f8"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "c2a5fc07cb2ef3e682cdc85d64bec6f0e4698cfc7e91c80078f54397ba015ddb"
+      },
+      "version": "12.4.5.8"
+    },
+    "nvidia-cuda-cupti-cu12": {
+      "fixed_files": {
+        "count": 49,
+        "sha256": "a3abee3a24d63f269c9f49616028784355387fa0595a9579f6fdc9204d2d634a"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cuda_cupti_cu12-12.4.127.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cuda_cupti_cu12-12.4.127.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "3c4e44c2b1985b37be0ce99e95e2cfd58195eb5b5ccbb1bded46e1acdef6ded1"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cuda_cupti_cu12-12.4.127.dist-info",
+      "metadata_sha256": "5225d83c3e61739e6d41248d89836ae40aa40faf23ab5287342b46f8f26f3ddb",
+      "native_files": {
+        "count": 5,
+        "sha256": "c4401720050b1e2dba122e9b7786a273456fbf555c1fda696f74b7eecf9d693b"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "8a6f19ada82b7bd4fad48683714a9fccb9b965c2f72af892a1dd20a2db868fa5"
+      },
+      "version": "12.4.127"
+    },
+    "nvidia-cuda-nvrtc-cu12": {
+      "fixed_files": {
+        "count": 13,
+        "sha256": "d8da2c94791683dbfed21ecfa36a8d4eb81a438650abfb8b70ba72de19c66580"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cuda_nvrtc_cu12-12.4.127.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cuda_nvrtc_cu12-12.4.127.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "5514c5f8f7973bcc70f1126070cc2c92e6b5ee01355e1410c95a35d34429e8f5"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cuda_nvrtc_cu12-12.4.127.dist-info",
+      "metadata_sha256": "6459fbd8d5e0baf4450e9ccb46825b711e05f735331efa241fc5d2b7795db8db",
+      "native_files": {
+        "count": 2,
+        "sha256": "dd62c9a6bca6bd4a714f0ac868279ddbbebe2a0ace47e0ece9ee4428d5bbca81"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "0a535d3cfcd4f1a19424b08906b3532ad1de22377e4f07a72a1c5f484a89c0be"
+      },
+      "version": "12.4.127"
+    },
+    "nvidia-cuda-runtime-cu12": {
+      "fixed_files": {
+        "count": 102,
+        "sha256": "9a105700a01ae11f2c79c7c3104ea647834339da09c3beb3c322998ca5ee0a60"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cuda_runtime_cu12-12.4.127.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cuda_runtime_cu12-12.4.127.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "fbfe02efd0201213c34f7ca9713f6b44b6b0950c515c7141686c92f3f64c3a51"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cuda_runtime_cu12-12.4.127.dist-info",
+      "metadata_sha256": "01c028e64eed5a383ec20915882ae7bfa275bfe424c2e562c0d914cbc3df93fd",
+      "native_files": {
+        "count": 1,
+        "sha256": "0b1b2455601da571b8e2a18a7101a82eb1d3b86bc161bc754a21c3c98044bca8"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "32f068ef9977472acb4525a5fdce2148f78568723987fc72e25d5cfba158b2cd"
+      },
+      "version": "12.4.127"
+    },
+    "nvidia-cudnn-cu12": {
+      "fixed_files": {
+        "count": 32,
+        "sha256": "110471b12270197efe61ad499a58b0f68c969d3b48b65cd617e4c8477ccd10d3"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cudnn_cu12-9.1.0.70.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cudnn_cu12-9.1.0.70.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "fdb017ac250f4fb1cb9fb1281179c15712543383c359b6e8af7718a736759136"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cudnn_cu12-9.1.0.70.dist-info",
+      "metadata_sha256": "575bc4ecda950190d417aa63b4ee6e85bf5ab8805ef6a7d18bfb51deb6082b71",
+      "native_files": {
+        "count": 8,
+        "sha256": "c5bf0d98172bf649bffa07d1eb34760195292a501f0878bc810219bbc464e83d"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "bca4c951a70b593ccd706c3e9b30bde559e784dae2ea9c2788a9eb095244b3ff"
+      },
+      "version": "9.1.0.70"
+    },
+    "nvidia-cufft-cu12": {
+      "fixed_files": {
+        "count": 16,
+        "sha256": "b5919d66df4bbc4a38e706ac8cea6104206d52f0aeed0032e36cf4a3458d340b"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cufft_cu12-11.2.1.3.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cufft_cu12-11.2.1.3.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "e705d5dcd64d77aa07deb70a49348b9c64d3427d9ee2bc74ff4ce47197a0298f"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cufft_cu12-11.2.1.3.dist-info",
+      "metadata_sha256": "7b773c251d614c1008958f7a95f4a26c89e6146924c0d7183ba084c46b9743ac",
+      "native_files": {
+        "count": 2,
+        "sha256": "41195a71b6b9ae4e57b06c257dde413a86543cae7fb31630bf39b02ddcb24e67"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "a762d766b0909408cefecd99f84db190699a396219490a202ca8125babbca09b"
+      },
+      "version": "11.2.1.3"
+    },
+    "nvidia-curand-cu12": {
+      "fixed_files": {
+        "count": 28,
+        "sha256": "1aed97efe02efbdd22523ade5d2da2632fd3f8f93aa7780fd5439a6389bf507f"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_curand_cu12-10.3.5.147.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_curand_cu12-10.3.5.147.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "1bfc7fe5dc11be5b0fd76eda0f6d8897a24b2aaf71c4afa90a7894866d696e3b"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_curand_cu12-10.3.5.147.dist-info",
+      "metadata_sha256": "7496b9fab16dd2d6d9a874d2712ca70e8c622711d390505506d962bfb6e10f3d",
+      "native_files": {
+        "count": 1,
+        "sha256": "11d6b82d6f6cd5abe0c81862a5feedfec2aba1551b6bed865538c6870094430c"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "e4e24a3df7520fad600c6a82a4449e0e51cec0a5e820b871a05f1e88e7801db5"
+      },
+      "version": "10.3.5.147"
+    },
+    "nvidia-cusolver-cu12": {
+      "fixed_files": {
+        "count": 18,
+        "sha256": "4cb30d6c944365f973a5f15703d2eba65e5838af062f104b6fe979915ba0930c"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cusolver_cu12-11.6.1.9.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cusolver_cu12-11.6.1.9.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "3f363e1e36a069db2a104240ddfd8384c299feb896740d37ff0d99ace9c0cb65"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cusolver_cu12-11.6.1.9.dist-info",
+      "metadata_sha256": "1b216c4ff7bac84406a18c07c361199a06411174c5e0ad3babc75850e43e536f",
+      "native_files": {
+        "count": 2,
+        "sha256": "799d680e327bb7137e7a0ac12379bfe3bb6354e5f6c0060a1c3c608e4db38ee3"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "460f3efb322e0f8c57b1afcd38df5a593acb874088076e2e9c9eea7adc029fe8"
+      },
+      "version": "11.6.1.9"
+    },
+    "nvidia-cusparse-cu12": {
+      "fixed_files": {
+        "count": 13,
+        "sha256": "0dd3c391773a71a703e67b7ebe84f218160c72265beba899b765a8f5acf69d91"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cusparse_cu12-12.3.1.170.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cusparse_cu12-12.3.1.170.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "3277e6bfc9d913d0922d8d7f111cf16bdfb6770d12920c21e6d39ce769bb8035"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cusparse_cu12-12.3.1.170.dist-info",
+      "metadata_sha256": "8af59357366ff3ee1bc72deed427b6c1ddea5197862778d3b87dfef2eec020b3",
+      "native_files": {
+        "count": 1,
+        "sha256": "e119ab04a4f1da1e66aceeff06d26a8ae4e088879e36fbd39866bea7d531d009"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "b404afd98ff8932f0f78065d7c33f18d8f6bc21b3d071bb4b2136a71118774ce"
+      },
+      "version": "12.3.1.170"
+    },
+    "nvidia-cusparselt-cu12": {
+      "fixed_files": {
+        "count": 8,
+        "sha256": "1f389672cab686d59430236c55284eae6cfbe44cf841717762c6273f56d3206e"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_cusparselt_cu12-0.6.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_cusparselt_cu12-0.6.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "e59f05d9d4671e0118b9ca54eb2da7c96baed5691853f4935d196e8ae4954e5b"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_cusparselt_cu12-0.6.2.dist-info",
+      "metadata_sha256": "dadf99277198dbbcf27096ce95c06892984a754098a662bb056b8fbb0532428a",
+      "native_files": {
+        "count": 1,
+        "sha256": "9249705b77bd38730ca59e2d4e3d93f99ea68b0ac299a34f9f78327be2b82fe0"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "version": "0.6.2"
+    },
+    "nvidia-nccl-cu12": {
+      "fixed_files": {
+        "count": 13,
+        "sha256": "1f16cdcaf2e01fd814e0a932f53d3bc4046e209f06286a0f17b8a2597a691fa2"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_nccl_cu12-2.21.5.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_nccl_cu12-2.21.5.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "6011ee242e6dfaae64eb70946153c5353c8da173f4162185dedd04f698e945dc"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_nccl_cu12-2.21.5.dist-info",
+      "metadata_sha256": "c537492b74e9bea86617888510cb01cf71fbc235e15ca346a48692e5f2516049",
+      "native_files": {
+        "count": 1,
+        "sha256": "d29d514940211901bc32e034840096480392d663dc008a5c02894fc18a0894f6"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "1161fbc53ad4eb71e9ace28d5ad61db76b7e3ac435742b7a72f1191a58cc5a6b"
+      },
+      "version": "2.21.5"
+    },
+    "nvidia-nvjitlink-cu12": {
+      "fixed_files": {
+        "count": 12,
+        "sha256": "906b27c75b1dfc033bcaa31bc29f248fa36287322ac9f31253acd4277122f99d"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_nvjitlink_cu12-12.4.127.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_nvjitlink_cu12-12.4.127.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "dcfd8f5d4f951224661fbad02e4802107089e67ae9f4247caa63b9793d0752c8"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_nvjitlink_cu12-12.4.127.dist-info",
+      "metadata_sha256": "4e49bdcf1ebd893e301d334163188f8b7d36ef56b0941a5c522020d62b576e7d",
+      "native_files": {
+        "count": 1,
+        "sha256": "afe6d526c45a751b1332e0ce796bafb0f3b6d30ac2834700a1a276eb36200397"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "0dc4c7727f03380d18c7e3a680cddaef732344cd24df11ce1aae3cdf879b7e6a"
+      },
+      "version": "12.4.127"
+    },
+    "nvidia-nvtx-cu12": {
+      "fixed_files": {
+        "count": 32,
+        "sha256": "94526952213750b8dcc2d4a351a912f7bfc82777aa136140f12175c60a13a86f"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/nvidia_nvtx_cu12-12.4.127.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/nvidia_nvtx_cu12-12.4.127.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "01d438958f1ddbbc95d5e38c653083aa07a00542c08e54a4b2eba5316b03660c"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/nvidia_nvtx_cu12-12.4.127.dist-info",
+      "metadata_sha256": "f512d79b78518ff5ae28b10fe5e6314c086c2c601e16ddcba07ca68d5aab23b2",
+      "native_files": {
+        "count": 1,
+        "sha256": "2aac6e34fbb87507cd262f1b0cc765dadd96b3a7a385606bad63e6d80aadbe37"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 4,
+        "sha256": "4b54ddbdb44307ae783aa7081b4d493cc6174e37e74154e9af315b23f808b893"
+      },
+      "version": "12.4.127"
+    },
+    "packaging": {
+      "fixed_files": {
+        "count": 30,
+        "sha256": "51a298058bb4175da5760c1a7cce5dd1c4d759a277fe0ac9d241d62aa82b9d91"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/packaging-26.3.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/packaging-26.3.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 5,
+        "sha256": "5ab3629eca6756de8605cfca973c1627c8bec6b71d78630887165a6d50cbbc0c"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/packaging-26.3.dist-info",
+      "metadata_sha256": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "gcc_exception_scope_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 22,
+        "sha256": "7746fc4d134a6501971b99df004913499cb4d699c939d4b33081079326a14ebb"
+      },
+      "version": "26.3"
+    },
+    "pip": {
+      "fixed_files": {
+        "count": 514,
+        "sha256": "7a7dab5139c121f1519fedce0a317703eb2633a7cb06636ffd7492e5bbd50896"
+      },
+      "generated_paths": {
+        "bin/pip": 65536,
+        "bin/pip3": 65536,
+        "bin/pip3.11": 65536,
+        "lib/python3.11/site-packages/pip-26.3.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/pip-26.3.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 44,
+        "sha256": "07cda6ceb9941d02b09817aca40dc0be43305673f1e6a2c06ecac2a8a585d8ec"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/pip-26.3.dist-info",
+      "metadata_sha256": "ad63a8564cd158c8de9e6a912e92776b4abc56cfa2d8286ef4c35bfb9cb9e439",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "gcc_exception_scope_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 441,
+        "sha256": "b1e84c5765119116af0b6762f4284821fbc2964d4273710962bf7e0a247c0d84"
+      },
+      "version": "26.3"
+    },
+    "platformdirs": {
+      "fixed_files": {
+        "count": 19,
+        "sha256": "30c67f7146546cb1dfcbc70ed0123bd64da35ecc53272fc382391fb2dc7413ae"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/platformdirs-4.14.5.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/platformdirs-4.14.5.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "e47b202a54d01540edcd0dd3a497253fbc40ab10a5000f5b61adae1100068d22"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/platformdirs-4.14.5.dist-info",
+      "metadata_sha256": "707dadf34f860bd32d498e7d4d7ca9f8df4bec218de1c58f2579ee6bf93d8026",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 12,
+        "sha256": "673fbee8bd92e0fc95aead1e04e99551a93ea3e22bab2b7c214433bad67cfca8"
+      },
+      "version": "4.14.5"
+    },
+    "pooch": {
+      "fixed_files": {
+        "count": 40,
+        "sha256": "eb424b8d31c4f8cda8deea1853418e174f201f327c752571d546f0536381b520"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/pooch-1.9.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/pooch-1.9.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 2,
+        "sha256": "7cd0f74af3ce865d6eea5ad6413f7f9df921353f2ff8e7804433048946f0f2b9"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/pooch-1.9.0.dist-info",
+      "metadata_sha256": "7a67b1fba8575748276b1abee0db0d0c7d673d1f4f8f404699e949f1359da962",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 17,
+        "sha256": "c29a7c0995cbf08eae5374f910938ed68a9161c99cc57599e23ad8892a801c16"
+      },
+      "version": "1.9.0"
+    },
+    "psutil": {
+      "fixed_files": {
+        "count": 17,
+        "sha256": "ec3695b8cd81651b58565fe95f434512dc332e0e7af825b26baf788b6de1c192"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/psutil-7.2.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/psutil-7.2.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "ca7fcd92f7ba76abcc6b2923058f79c9c57dd4c5ca9f51bef733359628782416"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/psutil-7.2.2.dist-info",
+      "metadata_sha256": "525f8ba78523cf7bc3759d62a105e7c57fd679ea702402b9449fb0746aa0217f",
+      "native_files": {
+        "count": 1,
+        "sha256": "63825d319ac6eab616e0d20912846e43b83b0f09e18971280c3da2b6b0ec4c3d"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 10,
+        "sha256": "6bdc77882463c7c84cf4a915d10bf78b9bdb0c3f108984141ad952f3f84eb048"
+      },
+      "version": "7.2.2"
+    },
+    "pycparser": {
+      "fixed_files": {
+        "count": 14,
+        "sha256": "4e73e7bcac7eb1ad5abd7f1cbdb837c1f6d97d2f3fdee515ddc1db8116aa2f15"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/pycparser-3.12.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/pycparser-3.12.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "b08b3e8fb18ccd4f04440220468cf9abf281c90d87f734a4cf388f02cc7c7757"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/pycparser-3.12.dist-info",
+      "metadata_sha256": "ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 7,
+        "sha256": "03694c20d4e712f910cadc00da7e00b81a1f5434a83c2ccee15f0078017acbba"
+      },
+      "version": "3.12"
+    },
+    "pyyaml": {
+      "fixed_files": {
+        "count": 25,
+        "sha256": "c19cc6601291896b4fda1c19827ff909b3147de18c378139d146cdd7a06bf325"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/pyyaml-6.0.3.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/pyyaml-6.0.3.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "ea0f5ae60478a7139c69f8619daa3ee22604b65c5419a0d7907b449f2177a833"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/pyyaml-6.0.3.dist-info",
+      "metadata_sha256": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34",
+      "native_files": {
+        "count": 1,
+        "sha256": "976cf2d927d7f92ccc6493cba9ca553b4979f36f132695e6a4fd9d70badc5909"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 18,
+        "sha256": "ff7e9535df50d997e31018956396bbb57ae77d05d06c37df5a1109cfe5969c22"
+      },
+      "version": "6.0.3"
+    },
+    "regex": {
+      "fixed_files": {
+        "count": 11,
+        "sha256": "5d1acef6c67b1f830da6f5e2cbe2f2e4b70d089b0e316dcee6e18ddbfe306fc2"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/regex-2026.9.29.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/regex-2026.9.29.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "1ff7cb76ae0ea28c24c1d9f781ab750609fea154e484f7dced5734e3221d9d0b"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/regex-2026.9.29.dist-info",
+      "metadata_sha256": "33859377dbf8dd38ee3de73fd97faebf4a63d50576e3cc1a9dfe44df08b0936a",
+      "native_files": {
+        "count": 1,
+        "sha256": "7fd8199eadf2f74398af6dc6bc249a2f475927879a738073b3867a0687c6918c"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 4,
+        "sha256": "0e8583e635772c6c1286d54b24379a3208e1fd61e39ba5055d933a4d48a41995"
+      },
+      "version": "2026.9.29"
+    },
+    "requests": {
+      "fixed_files": {
+        "count": 27,
+        "sha256": "9ddcba0b70b0d7843e1c47a4e1f7877e4ffc26d1ed3d9a1d811df9492ae5735b"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/requests-2.34.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/requests-2.34.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 2,
+        "sha256": "bdaad2c7832c1a53c18434c60174b0171dc69e1672de68e4f9c5494aaaa88131"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/requests-2.34.2.dist-info",
+      "metadata_sha256": "8c384ba3e979480faae2859d3c5e6c1276dd2c3616e322e124d52c8cfc556f27",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 19,
+        "sha256": "ee341e38470be3927ae9ecedf17829e30f5c5772b8d86eaedb05e4a309fbffb9"
+      },
+      "version": "2.34.2"
+    },
+    "resemble-perth": {
+      "fixed_files": {
+        "count": 29,
+        "sha256": "f7ce287affbf43f5b2c0b02f1e238703dc7e1761354bb3eca562bbd597c202fe"
+      },
+      "generated_paths": {
+        "bin/perth": 65536,
+        "lib/python3.11/site-packages/resemble_perth-1.0.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/resemble_perth-1.0.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "afda81f315bdd0f88421c6eb7c5b9690af52f0db961b3bcf1e2093dfd1aff19e"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/resemble_perth-1.0.1.dist-info",
+      "metadata_sha256": "d18ea80ef17bea39504d5d345816bd0c2a0a46d0c32355efc01da6c3428b4ad5",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 19,
+        "sha256": "919183c3fc8ef786a859ade114144337e9cc8bf07d0a8a8e85b0c1db9a278ad5"
+      },
+      "version": "1.0.1"
+    },
+    "safetensors": {
+      "fixed_files": {
+        "count": 14,
+        "sha256": "a3180ad1d8506ed3c6ce08da6a8108e4affde77c120cf4b992250c6984c0ce9a"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/safetensors-0.5.3.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/safetensors-0.5.3.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/safetensors-0.5.3.dist-info",
+      "metadata_sha256": "fe7d581363ed20b204701623da8f90dd8a3b9995e9a9290b616788d80356adbf",
+      "native_files": {
+        "count": 1,
+        "sha256": "624972f9fa1dbb1862a602f6b660339a9803682e1ca93b5550651b5ae97bbe24"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "no_license_file_found"
+      ],
+      "source_files": {
+        "count": 7,
+        "sha256": "9eea26bf75bc4a92dfe6d6eee5d6fe4d269c648a30a30143ea4a577b991f8a66"
+      },
+      "version": "0.5.3"
+    },
+    "scikit-learn": {
+      "fixed_files": {
+        "count": 1009,
+        "sha256": "d285586147cd38cee1e3eb4dd5f00fadaaa69c039b9322103865c9dde2fc6926"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/scikit_learn-1.9.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/scikit_learn-1.9.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 3,
+        "sha256": "b699a1a338ef0125316f4c08cb2cbefdd86c8b01b22c05894526fce323996676"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/scikit_learn-1.9.1.dist-info",
+      "metadata_sha256": "32e503c710a61e4e04be4edb450f9f8141233ac6af3f3db59a877667538fa4ec",
+      "native_files": {
+        "count": 70,
+        "sha256": "5ff50dfce6a1ae439df8703dfe97cd63ed880afba6858f54b8a67dfa8e227dbe"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "gcc_exception_scope_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 671,
+        "sha256": "bffdc846260b47a748d5e4fa1da941451c588ebeb3a87d0b98a5f717da504280"
+      },
+      "version": "1.9.1"
+    },
+    "scipy": {
+      "fixed_files": {
+        "count": 1426,
+        "sha256": "7d254ee95b8e3f22c044df8e21c257ccf80cd9ca7de8b8c4718240673130a8af"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/scipy-1.17.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/scipy-1.17.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 5,
+        "sha256": "8d05f06247fed319baba4a1cb46d103f8017559cfc5bcc0a1f0b311fda220227"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/scipy-1.17.1.dist-info",
+      "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+      "native_files": {
+        "count": 114,
+        "sha256": "998ff30e72e5a8f39865acb4aca5b1a4f02918711d1ffc7f79a4b3d379240129"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "gcc_exception_scope_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 973,
+        "sha256": "081febf6870d5c3bd51a4a61f6725e54fec4ca210c7741293f2cf12b26b39532"
+      },
+      "version": "1.17.1"
+    },
+    "setuptools": {
+      "fixed_files": {
+        "count": 459,
+        "sha256": "4d4add87af38964d658198e4bfa752af25e522866d9a2d39e10484e31ba07c54"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/setuptools-80.10.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/setuptools-80.10.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 19,
+        "sha256": "7a43222072d34f22d7aaededef4331c9abf4b618f2627eb37cee185732c3b0ee"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/setuptools-80.10.2.dist-info",
+      "metadata_sha256": "dbcc9841388b7fb55c2190288fd683b183b0fb557f57a338d86553ef471d287d",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "gcc_exception_scope_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 328,
+        "sha256": "ede1462a0e0ae019c229f888b0e536af3f5fd82f47ea3345861af392dff4fdbe"
+      },
+      "version": "80.10.2"
+    },
+    "soundfile": {
+      "fixed_files": {
+        "count": 12,
+        "sha256": "b0973e304ed8e9a8961eaac3a7a8dc80b9648c9a89211fb083f2ef16fa88c0dd"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/soundfile-0.14.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/soundfile-0.14.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 3,
+        "sha256": "4ba107afbb9eb21ff2618d114f841a1efd3ead36aa9e53c1f45ecda854ae43b9"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/soundfile-0.14.0.dist-info",
+      "metadata_sha256": "266fbe4cb310c5222edd5216564149585c55395db7b29630f2e4b0ff8ac9cd47",
+      "native_files": {
+        "count": 1,
+        "sha256": "68dc3b56f524db8308253263653c50b919e72b8982e1d7d0d4f1f561046566c0"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 3,
+        "sha256": "22003ffd474ee893aee3b2987cfd4d6583e80d8171394d196029c8ce6bccaa16"
+      },
+      "version": "0.14.0"
+    },
+    "soxr": {
+      "fixed_files": {
+        "count": 12,
+        "sha256": "2965530c8dc6ddbcbc1cb31552e2158a9ee01bfa366b0afb05b4aab30f0be620"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/soxr-1.1.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/soxr-1.1.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 4,
+        "sha256": "3891dadc9c4ada8b2dfedb991c5fcd5da7da96951379cde0bb2b2be144f32b8a"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/soxr-1.1.0.dist-info",
+      "metadata_sha256": "4e2130ae330b85d863346ac935888e66d6816d8e934b6f4416614e8d22a4dc2e",
+      "native_files": {
+        "count": 1,
+        "sha256": "4c6f0fbd3dc13b9f9f14b99276c046a851f4cd07c209f06ef7f3f1aecb778dac"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 2,
+        "sha256": "bf8918bb480d4593e1cbddfe476abad801101877508a81b4a0c9570cf4127647"
+      },
+      "version": "1.1.0"
+    },
+    "sympy": {
+      "fixed_files": {
+        "count": 1556,
+        "sha256": "b110e2a34e41961d75f2bbb71cbf0eefbe9a66ffb5907041be5793aa53df549c"
+      },
+      "generated_paths": {
+        "bin/isympy": 65536,
+        "lib/python3.11/site-packages/sympy-1.13.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/sympy-1.13.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 3,
+        "sha256": "fa58c7882f4285e086dad5a7053d6d93ce365988b6c1180dfdbd15cbc8be8644"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/sympy-1.13.1.dist-info",
+      "metadata_sha256": "d1dbbf156ee3ac2102086ee84196d252330153dc5ba5b290d49918c6ae5b8b1c",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 1518,
+        "sha256": "60bd14aef3093a172a840310cc1758509c3f3086d9a68b84df0b5737fc8409de"
+      },
+      "version": "1.13.1"
+    },
+    "threadpoolctl": {
+      "fixed_files": {
+        "count": 6,
+        "sha256": "5f96f41ddef4757d76e319aee8c0c333900120a8fd128c885c3c6d26b22cbad0"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/threadpoolctl-3.8.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/threadpoolctl-3.8.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "1034f1af8b19b8cddf4a26f729bc8b1d353d403db786a3f99e692b5e24fbc1ff"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/threadpoolctl-3.8.0.dist-info",
+      "metadata_sha256": "029ce653dcfe225efdebe95d40c6539948bb7048d15de74bb8d9899c88a3de4f",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 1,
+        "sha256": "afaefbb22ea27f46b10daf2269381663a19985fc0bdf0f11a00ea1601ce9b483"
+      },
+      "version": "3.8.0"
+    },
+    "tokenizers": {
+      "fixed_files": {
+        "count": 30,
+        "sha256": "b7c3b20ae564e2f8c9411051fe7b16acab9fd900a9d9cb2a55e70c76a71f098b"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/tokenizers-0.22.2.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/tokenizers-0.22.2.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/tokenizers-0.22.2.dist-info",
+      "metadata_sha256": "15a5ddaf489f592b77e0a934c0eeb46b51130a94064ca129232afdb0a3868efc",
+      "native_files": {
+        "count": 1,
+        "sha256": "560e82b5e3bf329b5e95af803e7e41167cc2f373e5915d408445515bc9afdd83"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "no_license_file_found"
+      ],
+      "source_files": {
+        "count": 16,
+        "sha256": "a40ba74ef9e8ae584f43c55fb45804e6759f2284b4ade906cd664cadbda2ee21"
+      },
+      "version": "0.22.2"
+    },
+    "torch": {
+      "fixed_files": {
+        "count": 10919,
+        "sha256": "55b4248f5d5554b74123e5becea6ee580362be33cc7e82b2fe2defdfc43275bb"
+      },
+      "generated_paths": {
+        "bin/torchfrtrace": 65536,
+        "bin/torchrun": 65536,
+        "lib/python3.11/site-packages/torch-2.6.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/torch-2.6.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 2,
+        "sha256": "05639e26df25334e286fd2c2c64d52763d6bd9e8e4f883a57c1f39c4b939ff4c"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/torch-2.6.0.dist-info",
+      "metadata_sha256": "f546acb03d7bdc59d64910c6cc22f24a0cc280b2891f65e0c8b3d9a743f85746",
+      "native_files": {
+        "count": 13,
+        "sha256": "38b90583479a92d56c350b7b2d08c3691b28158eec0da74caa6afb98ba13ffd5"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review",
+        "restricted_text_requires_review"
+      ],
+      "source_files": {
+        "count": 2027,
+        "sha256": "cb05e5a5557604871ed330e1cac691fe8a3967c16004346f2cdc54ac5dcc291f"
+      },
+      "version": "2.6.0"
+    },
+    "torchaudio": {
+      "fixed_files": {
+        "count": 149,
+        "sha256": "3f9a51fbc9c17867a2bf0f8befee7819e67ffa80a31fdfa1010a34dd9633aa85"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/torchaudio-2.6.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/torchaudio-2.6.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "f8b6ac1c303e1390ed6dce5d8752dfca66f7c8243e9dbf84bb0634489796a174"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/torchaudio-2.6.0.dist-info",
+      "metadata_sha256": "e8cb7f679106973e21b371c6b367a43e19c3d66ffa157ee25ebc94720b88fdaf",
+      "native_files": {
+        "count": 12,
+        "sha256": "61a5f93df2f9e45431fed127e5bf1cf8443db3c5fadfb126b26706c35c8915a2"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 131,
+        "sha256": "e8496df82a9399f15d5081c2f286ec11df558801cd4a6ba1f45885ad041b9dcb"
+      },
+      "version": "2.6.0"
+    },
+    "tqdm": {
+      "fixed_files": {
+        "count": 40,
+        "sha256": "72490cf94565f4731b176783327a1c7c7610993dcb386d6a70f49f162386e54f"
+      },
+      "generated_paths": {
+        "bin/tqdm": 65536,
+        "lib/python3.11/site-packages/tqdm-4.70.1.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/tqdm-4.70.1.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "15225ed554fed5b5421cd0716d3fd72cd8c759f7c0eb544eb7b239af24e83eeb"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/tqdm-4.70.1.dist-info",
+      "metadata_sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 31,
+        "sha256": "7f6e9e3c60be4bf4858d43780e3c431e77a350796ce4d499892dc85e7ec06037"
+      },
+      "version": "4.70.1"
+    },
+    "transformers": {
+      "fixed_files": {
+        "count": 2247,
+        "sha256": "047ea9d555c969b52af282c0e37d1c86130b1bb721e31498f434f103b8aa6a95"
+      },
+      "generated_paths": {
+        "bin/transformers": 65536,
+        "bin/transformers-cli": 65536,
+        "lib/python3.11/site-packages/transformers-4.57.3.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/transformers-4.57.3.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "ddd95ac6363c152e309b9a1c8f022547b896a549c15045cd5dea8409968f4bb6"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/transformers-4.57.3.dist-info",
+      "metadata_sha256": "ab7bf54a8650a611b6e045af2b681993f261302f7ee4dca8857712de0737c577",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "verified_changed_wheel",
+      "review_flags": [],
+      "source_files": {
+        "count": 2214,
+        "sha256": "54e504bd0a0246ef378fba6d2ab26693664bafa7e92a946d937b57378421edd2"
+      },
+      "version": "4.57.3"
+    },
+    "typing-extensions": {
+      "fixed_files": {
+        "count": 6,
+        "sha256": "9991bfe62be80319c7bf06f0f638d07e7ff34f66cde1c22db08aaff5093b876e"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/typing_extensions-4.16.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/typing_extensions-4.16.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "1b19150a039bc07c5f31c8b2b1f26e602b7c9c0b7f9b25d0f6348f44cc1deba1"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/typing_extensions-4.16.0.dist-info",
+      "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [
+        "copyleft_text_requires_review"
+      ],
+      "source_files": {
+        "count": 1,
+        "sha256": "ee3449155ed26c580dc995b86859bdd58691e27a3ed4bbc7cdec8ea90a49e47e"
+      },
+      "version": "4.16.0"
+    },
+    "urllib3": {
+      "fixed_files": {
+        "count": 43,
+        "sha256": "2b9c8ff1befd073fa37ae1fb9fd85b3b549d44c66dde1f7cc77d4e4cc38b1520"
+      },
+      "generated_paths": {
+        "lib/python3.11/site-packages/urllib3-2.8.0.dist-info/RECORD": 16777216,
+        "lib/python3.11/site-packages/urllib3-2.8.0.dist-info/direct_url.json": 4096
+      },
+      "license_files": {
+        "count": 1,
+        "sha256": "c15592bac72267b58e3b85f3f99df66371b212dc4b17d4f571c864e607812e48"
+      },
+      "metadata_directory": "lib/python3.11/site-packages/urllib3-2.8.0.dist-info",
+      "metadata_sha256": "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4",
+      "native_files": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "origin": "D-98_installed_audit",
+      "review_flags": [],
+      "source_files": {
+        "count": 36,
+        "sha256": "d8bf17fe2000f0f0a99290a485d1082f4a7d36a1c526ce26429b68cb90ba4a2c"
+      },
+      "version": "2.8.0"
+    }
+  },
+  "evidence_inputs": {
+    "docs/proposals/2026-11-21-qwen-environment-probe.json": "ab7be70fe439c429fa9eefd3204f40a4765ce806dac096560b0b76abb2b70ae0",
+    "scripts/spikes/kaggle_qwen_probe/out/run1/voxshift-qwen-wheel-audit/accelerate.json": "2096061d2ad9341aee0d4d8bdda808bb497402f58c80f0877d7739032a2612bf",
+    "scripts/spikes/kaggle_qwen_probe/out/run1/voxshift-qwen-wheel-audit/huggingface-hub.json": "f96fc8ac461a1bcfcc0b2239f00862411460d638d7976abce0632ed8c397f15c",
+    "scripts/spikes/kaggle_qwen_probe/out/run1/voxshift-qwen-wheel-audit/transformers.json": "98bafc7b4598b589395aecab43a03929af1b4854c108a6e5aacdc68e11796f4c",
+    "scripts/spikes/kaggle_v3_longform/out/run1/voxshift-v3-longform/environment.json": "f13c14b483570ee86e22a6ea34f3dc98dc02b07bb04adb9aa46cb76c41559f6d"
+  },
+  "kind": "qwen-installed-baseline",
+  "license_cleared": false,
+  "production_cleared": false,
+  "schema_version": 1
+}

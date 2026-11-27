@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "kind": "qwen-apple-original-notice-review",
+  "review_date": "2026-11-27",
+  "status": "targeted_notices_mapped_requires_main_review",
+  "license_cleared": false,
+  "runtime_approved": false,
+  "production_cleared": false,
+  "policy_exception_granted": false,
+  "candidate_code_executed": false,
+  "packages_installed": false,
+  "model_downloaded": false,
+  "scope": "Three exact Transformers 4.57.3 MobileViT-family wheel files, their Apple original-license references and explicit TensorFlow helper attribution. No whole-repository ancestry assertion.",
+  "wheel_report": {
+    "path": "scripts/spikes/kaggle_qwen_probe/out/run1/voxshift-qwen-wheel-audit/transformers.json",
+    "bytes": 1247745,
+    "sha256": "98bafc7b4598b589395aecab43a03929af1b4854c108a6e5aacdc68e11796f4c"
+  },
+  "wheel_sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4",
+  "release_sources": [
+    {
+      "id": "mobilevit",
+      "repository": "huggingface/transformers",
+      "ref": "47b0e478f324b54f177ea7998a0791870fdd0324",
+      "path": "src/transformers/models/mobilevit/modeling_mobilevit.py",
+      "git_blob_sha": "415c33a7cb8527a9df0439a62fc5026cd5d92e00",
+      "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/mobilevit/modeling_mobilevit.py",
+      "bytes": 36742,
+      "sha256": "fb58873d372da3463275061ce688d6b6760fc5a5eb47700986264951d0ca0118",
+      "read_on": "2026-11-27",
+      "complete_text_hashed": true,
+      "full_source_retained": false,
+      "wheel_member": "transformers/models/mobilevit/modeling_mobilevit.py",
+      "wheel_identity_match": true,
+      "exported_header_sha256": "76d91cd4c704ce4d596fe2facf09e68e4483c14c1cdbd63b158bdf8bb9fc7be0",
+      "tensorflow_copyright_line_present": false,
+      "tensorflow_attribution_url_present": true
+    },
+    {
+      "id": "tf-mobilevit",
+      "repository": "huggingface/transformers",
+      "ref": "47b0e478f324b54f177ea7998a0791870fdd0324",
+      "path": "src/transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "git_blob_sha": "dcad0f302a8ebfdc0679f140eb6dd7e139f215c2",
+      "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "bytes": 54753,
+      "sha256": "556fa25ef7709607e562b9a65bfb5f81bfd0284e00481d48ff971bae312f4143",
+      "read_on": "2026-11-27",
+      "complete_text_hashed": true,
+      "full_source_retained": false,
+      "wheel_member": "transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "wheel_identity_match": true,
+      "exported_header_sha256": "76d91cd4c704ce4d596fe2facf09e68e4483c14c1cdbd63b158bdf8bb9fc7be0",
+      "tensorflow_copyright_line_present": false,
+      "tensorflow_attribution_url_present": true
+    },
+    {
+      "id": "mobilevitv2",
+      "repository": "huggingface/transformers",
+      "ref": "47b0e478f324b54f177ea7998a0791870fdd0324",
+      "path": "src/transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "git_blob_sha": "4e0e972a648ad028f37d4a5928e3c4f178fa9b27",
+      "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "bytes": 34491,
+      "sha256": "620c82c0cc9ba831a20c4a09fe3b2e1b638c6916d8e25483e55758dcbc4d279b",
+      "read_on": "2026-11-27",
+      "complete_text_hashed": true,
+      "full_source_retained": false,
+      "wheel_member": "transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "wheel_identity_match": true,
+      "exported_header_sha256": "75340e02ba8bf6ab340c3ad4f4ede753f6577d5f48bd59f240890161b4651788",
+      "tensorflow_copyright_line_present": false,
+      "tensorflow_attribution_url_present": true
+    }
+  ],
+  "introduction_evidence": [
+    {
+      "source_id": "hf_mobilevit_initial",
+      "revision": "fbc7598babd06a49797db7142016f0029cdc41b2",
+      "url": "https://github.com/huggingface/transformers/blob/fbc7598babd06a49797db7142016f0029cdc41b2/src/transformers/models/mobilevit/modeling_mobilevit.py",
+      "source_sha256": "255a21194caf5372ce5e13a4a2b491fa6579513630146f67fcfe041dedd116d3",
+      "leading_lines": "# coding=utf-8\n# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n"
+    },
+    {
+      "source_id": "hf_mobilevitv2_initial",
+      "revision": "07c54413ac24f891fc37920f6c61ad8b7b035dc3",
+      "url": "https://github.com/huggingface/transformers/blob/07c54413ac24f891fc37920f6c61ad8b7b035dc3/src/transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "source_sha256": "b9d7b9579284fa2179bc66975e9cf4e9e62cc12c815e2609106c318e1c120bf4",
+      "leading_lines": "# coding=utf-8\n# Copyright 2023 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n"
+    },
+    {
+      "source_id": "hf_tf_mobilevit_initial",
+      "revision": "954e18ab9713da83e1484f78a6f6e178b0d9fe2a",
+      "url": "https://github.com/huggingface/transformers/blob/954e18ab9713da83e1484f78a6f6e178b0d9fe2a/src/transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "source_sha256": "52a103b7b16ed35d17c12a459ca2760fdde9918d709aef1629aec54ee488d3fe",
+      "leading_lines": "# coding=utf-8\n# Copyright 2022 Apple Inc. and The HuggingFace Inc. team. All rights reserved.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n# Original license: https://github.com/apple/ml-cvnets/blob/main/LICENSE\n"
+    }
+  ],
+  "port_commits": [
+    {
+      "sha": "fbc7598babd06a49797db7142016f0029cdc41b2",
+      "url": "https://github.com/huggingface/transformers/commit/fbc7598babd06a49797db7142016f0029cdc41b2",
+      "date": "2022-06-29T20:07:51Z",
+      "title": "add MobileViT model (#17354)"
+    },
+    {
+      "sha": "954e18ab9713da83e1484f78a6f6e178b0d9fe2a",
+      "url": "https://github.com/huggingface/transformers/commit/954e18ab9713da83e1484f78a6f6e178b0d9fe2a",
+      "date": "2022-09-01T14:35:15Z",
+      "title": "TensorFlow MobileViT (#18555)"
+    },
+    {
+      "sha": "07c54413ac24f891fc37920f6c61ad8b7b035dc3",
+      "url": "https://github.com/huggingface/transformers/commit/07c54413ac24f891fc37920f6c61ad8b7b035dc3",
+      "date": "2023-06-02T09:37:02Z",
+      "title": "Add MobileViTv2 (#22820)"
+    }
+  ],
+  "apple_license_history": {
+    "read_on": "2026-11-27",
+    "url": "https://api.github.com/repos/apple-aiml-research/ml-cvnets/commits?path=LICENSE&per_page=100",
+    "pagination_link": null,
+    "commits": [
+      {
+        "sha": "0c0f79822f0ae6670319b5befccb7be24adca16e",
+        "date": "2023-07-12T17:35:46Z",
+        "title": "CVNets release",
+        "url": "https://github.com/apple-aiml-research/ml-cvnets/commit/0c0f79822f0ae6670319b5befccb7be24adca16e"
+      },
+      {
+        "sha": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+        "date": "2022-05-27T18:30:12Z",
+        "title": "v0.2; releasing MobileViTv2",
+        "url": "https://github.com/apple-aiml-research/ml-cvnets/commit/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc"
+      },
+      {
+        "sha": "d38a116fe134a8cd5db18670764fdaafd39a5d4f",
+        "date": "2021-10-22T23:18:34Z",
+        "title": "Initial commit",
+        "url": "https://github.com/apple-aiml-research/ml-cvnets/commit/d38a116fe134a8cd5db18670764fdaafd39a5d4f"
+      }
+    ]
+  },
+  "historical_grants_identical_after_year_and_trailing_newline_normalization": true,
+  "apple_license_selection": {
+    "id": "apple-2022",
+    "revision": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+    "reason": "Latest observed LICENSE path revision before all three HF port introduction commits; all historical grant/condition text agrees. Precise source-copy revision is not established."
+  },
+  "apple_terms": {
+    "classification": "custom permissive copyright grant; retain original terms with delivered Apache headers",
+    "commercial_use_prohibition_found": false,
+    "scope_of_explicit_notice_condition": "entire, unmodified redistribution of Apple software",
+    "endorsement_restricted": true,
+    "implied_patent_license": false,
+    "separate_subcomponent_terms": true,
+    "interpretation_requires_main_review": true
+  },
+  "acknowledgements_scope": {
+    "historical_revision": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+    "purpose": "Context only; named upstream repository components are not automatically installed packages or proved copied source.",
+    "sections": [
+      "Facebook (Fairseq)",
+      "Hao Gao (pytorch-ssd)",
+      "Max deGroot, Ellis Brown (ssd.pytorch)",
+      "Sachin Mehta (EdgeNets)",
+      "Namuk Park, Songkuk Kim (How Do Vision Transformers Work?)",
+      "OpenMMLab (mmSegmentation)",
+      "PyTorch (Torchvision)"
+    ]
+  },
+  "tensorflow_helper": {
+    "source": {
+      "id": "tf-helper",
+      "repository": "tensorflow/models",
+      "ref": "9f901e086a9e9b5f5f26a0e2ad0e3891e7871890",
+      "path": "research/slim/nets/mobilenet/mobilenet.py",
+      "git_blob_sha": "3969124b3a4337b56a80b4fffcddb4ab4a0e0d03",
+      "url": "https://github.com/tensorflow/models/blob/9f901e086a9e9b5f5f26a0e2ad0e3891e7871890/research/slim/nets/mobilenet/mobilenet.py",
+      "bytes": 18440,
+      "sha256": "a790279a552de241c9ddf4f4792b1a76909d5b9ac97fc5a21cd62ba7aed4b026",
+      "read_on": "2026-11-27",
+      "complete_text_hashed": true,
+      "full_source_retained": false,
+      "retained_header_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-helper-NOTICE.txt",
+      "retained_header_sha256": "60a7bd4ffcea235d2eae4a2c648a5c426a36f883425e15d32a013a998221f845"
+    },
+    "declared_license": "Apache-2.0",
+    "copyright": "Copyright 2018 The TensorFlow Authors. All Rights Reserved.",
+    "attribution_url_present_in_all_three": true,
+    "copyright_line_present_in_any_of_three": false,
+    "action": "Include original helper header plus complete TensorFlow Models Apache license in future supplemental notices. Do not alter wheel bytes or infer a whole-wheel infringement finding."
+  },
+  "license_sources": [
+    {
+      "id": "apple-2021",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "d38a116fe134a8cd5db18670764fdaafd39a5d4f",
+      "path": "LICENSE",
+      "git_blob_sha": "f7641a9902fdd212738d4931ed2fcefa72fa57ec",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/d38a116fe134a8cd5db18670764fdaafd39a5d4f/LICENSE",
+      "bytes": 2671,
+      "sha256": "dfff15aac30896a52e1f4640e6bb317c04c9540e874f72bff7153806155cddb5",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2021.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "apple-2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "path": "LICENSE",
+      "git_blob_sha": "0fd2f31b43a66b3cbe1e17a0af82c179e33711f5",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/LICENSE",
+      "bytes": 2671,
+      "sha256": "7690560d98748bfe784bd00847a4e7de65ab4582cb04f46e6fc5719c2e0a7ef5",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2022.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "apple-2023",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "0c0f79822f0ae6670319b5befccb7be24adca16e",
+      "path": "LICENSE",
+      "git_blob_sha": "af8c5cbfafc946baffbd21a00ae2753ddb0144bd",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/0c0f79822f0ae6670319b5befccb7be24adca16e/LICENSE",
+      "bytes": 2672,
+      "sha256": "b15175b1f030eb34604779b5a9f088da922da877c04e5a18538fdfeb44610e90",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2023.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "apple-ack-2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "path": "ACKNOWLEDGEMENTS",
+      "git_blob_sha": "4f1589535ce97aa6192f07475cf7dfec021e2978",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/ACKNOWLEDGEMENTS",
+      "bytes": 29286,
+      "sha256": "fd5ee098d25015943d72751b38679435c15222893ef246235bd468927a80d9a7",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-ack-2022.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "tensorflow-apache",
+      "repository": "tensorflow/models",
+      "ref": "9f901e086a9e9b5f5f26a0e2ad0e3891e7871890",
+      "path": "LICENSE",
+      "git_blob_sha": "43fcf7bf1f1f9f824a1debf05d6ced45bf5810aa",
+      "url": "https://github.com/tensorflow/models/blob/9f901e086a9e9b5f5f26a0e2ad0e3891e7871890/LICENSE",
+      "bytes": 11405,
+      "sha256": "d4c434ed1f5b4f853f32acd11f6be7c2b34763babbe9fdd71fb95ed5fd6b3d8a",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-apache.txt",
+      "read_on": "2026-11-27"
+    }
+  ],
+  "future_notice_bundle_inputs": [
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2022.txt",
+      "bytes": 2671,
+      "sha256": "7690560d98748bfe784bd00847a4e7de65ab4582cb04f46e6fc5719c2e0a7ef5"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-helper-NOTICE.txt",
+      "bytes": 689,
+      "sha256": "60a7bd4ffcea235d2eae4a2c648a5c426a36f883425e15d32a013a998221f845"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-apache.txt",
+      "bytes": 11405,
+      "sha256": "d4c434ed1f5b4f853f32acd11f6be7c2b34763babbe9fdd71fb95ed5fd6b3d8a"
+    }
+  ],
+  "future_notice_bundle_requires_delivered_wheel_notices": true,
+  "remaining_actions": [
+    "Main-agent review and incorporation of targeted notices into future environment/profile package.",
+    "Separate non-Apple vendor review and installed-environment audit.",
+    "Fresh owner decision for Qwen-specific runtime exceptions before installation/import; this review grants none."
+  ],
+  "limitations": [
+    "No formal legal opinion or proof of exact copied CVNets revision.",
+    "No blanket propagation of CVNets ACKNOWLEDGEMENTS into the installed dependency set.",
+    "No statement that Apache port headers replace original Apple terms.",
+    "No runtime, model, voice-quality, licensing-release or binary-redistribution clearance."
+  ],
+  "evidence_files": [
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2021.txt",
+      "bytes": 2671,
+      "sha256": "dfff15aac30896a52e1f4640e6bb317c04c9540e874f72bff7153806155cddb5"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2022.txt",
+      "bytes": 2671,
+      "sha256": "7690560d98748bfe784bd00847a4e7de65ab4582cb04f46e6fc5719c2e0a7ef5"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2023.txt",
+      "bytes": 2672,
+      "sha256": "b15175b1f030eb34604779b5a9f088da922da877c04e5a18538fdfeb44610e90"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-ack-2022.txt",
+      "bytes": 29286,
+      "sha256": "fd5ee098d25015943d72751b38679435c15222893ef246235bd468927a80d9a7"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/license-history.json",
+      "bytes": 953,
+      "sha256": "96323c2a8bb3ea47b17c35b4d599372b9c071878d8d12562d658a32d8b63fd09"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/license-sources.json",
+      "bytes": 4066,
+      "sha256": "f60755f7716a4023c9d25bdafb685e5f376b295c15731a73415d540180be16cc"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/source-reads.json",
+      "bytes": 38647,
+      "sha256": "a99bb818723b54132e89973644c027e6eb30d956c3d426e0ab92d92677fdbbae"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/source-reverification.json",
+      "bytes": 3978,
+      "sha256": "db1f1b12b79c4aa4166dd638cd981d54ee2c539f1c8e59275e2dd8704759aa9c"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-apache.txt",
+      "bytes": 11405,
+      "sha256": "d4c434ed1f5b4f853f32acd11f6be7c2b34763babbe9fdd71fb95ed5fd6b3d8a"
+    },
+    {
+      "path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-helper-NOTICE.txt",
+      "bytes": 689,
+      "sha256": "60a7bd4ffcea235d2eae4a2c648a5c426a36f883425e15d32a013a998221f845"
+    }
+  ],
+  "verification": {
+    "release_files_matched_to_wheel": 3,
+    "exported_headers_matched": 3,
+    "new_retained_license_files_verified_against_git_blob_sha1": 5,
+    "source_reverification_reads": 4,
+    "historical_license_revisions_compared": 3
+  }
+}

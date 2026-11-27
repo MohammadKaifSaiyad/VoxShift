@@ -1,0 +1,367 @@
+{
+  "checked_on": "2026-11-27",
+  "files": [
+    {
+      "bytes": 3020,
+      "modified_date": "2025-10-03T16:29:51Z",
+      "name": "mra-doc",
+      "notice_and_origin_lines": [
+        {
+          "line": 1,
+          "text": "<!--Copyright 2023 The HuggingFace Team. All rights reserved."
+        },
+        {
+          "line": 3,
+          "text": "Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with"
+        },
+        {
+          "line": 30,
+          "text": "*Transformers have emerged as a preferred model for many tasks in natural language processing and vision. Recent efforts on training and deploying Transformers more efficiently have identified many strategies to approximate the self-attention matrix, a key module in a Transformer architecture. Effective ideas include various prespecified sparsity patterns, low-rank basis expansions and combinations thereof. In this paper, we revisit classical Multiresolution Analysis (MRA) concepts such as Wavelets, whose potential value in this setting remains underexplored thus far. We show that simple approximations based on empirical feedback and design choices informed by modern hardware and implementation challenges, eventually yield a MRA-based approach for self-attention with an excellent performance profile across most criteria of interest. We undertake an extensive set of experiments and demonstrate that this multi-resolution scheme outperforms most efficient self-attention proposals and is favorable for both short and long sequences. Code is available at https://github.com/mlpen/mra-attention.*"
+        },
+        {
+          "line": 33,
+          "text": "The original code can be found [here](https://github.com/mlpen/mra-attention)."
+        }
+      ],
+      "sha256": "963bb78eea760e0ce275f011e63b255e05def8fc27f2e9c0e7bf21d2d4c1ba6f",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/docs/source/en/model_doc/mra.md"
+    },
+    {
+      "bytes": 4913,
+      "modified_date": "2025-10-03T16:29:51Z",
+      "name": "yoso-doc",
+      "notice_and_origin_lines": [
+        {
+          "line": 1,
+          "text": "<!--Copyright 2022 The HuggingFace Team. All rights reserved."
+        },
+        {
+          "line": 3,
+          "text": "Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with"
+        },
+        {
+          "line": 45,
+          "text": "This model was contributed by [novice03](https://huggingface.co/novice03). The original code can be found [here](https://github.com/mlpen/YOSO)."
+        }
+      ],
+      "sha256": "b09889f573223c291cf438df6da2b447441a0bde890e6610b1a0e0f2a72e8bb2",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/docs/source/en/model_doc/yoso.md"
+    },
+    {
+      "bytes": 7074,
+      "modified_date": "2025-10-03T16:29:51Z",
+      "name": "rwkv-doc",
+      "notice_and_origin_lines": [
+        {
+          "line": 1,
+          "text": "<!--Copyright 2023 The HuggingFace Team. All rights reserved."
+        },
+        {
+          "line": 3,
+          "text": "Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with"
+        },
+        {
+          "line": 26,
+          "text": "The RWKV model (version 4) was proposed in [this repo](https://github.com/BlinkDL/RWKV-LM)"
+        },
+        {
+          "line": 33,
+          "text": "The original code can be found [here](https://github.com/BlinkDL/RWKV-LM)."
+        }
+      ],
+      "sha256": "1acde7c6dcf4f029019375fc1ef1c1bd4fcdf3fe2a366fbd913b221377a4ae8f",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/docs/source/en/model_doc/rwkv.md"
+    },
+    {
+      "bytes": 33588,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/rwkv/modeling_rwkv.py",
+      "modified_date": "2025-10-03T16:29:51Z",
+      "name": "rwkv-model",
+      "notice_and_origin_lines": [
+        {
+          "line": 2,
+          "text": "# Copyright 2023 Bo Peng and HuggingFace Inc. team."
+        },
+        {
+          "line": 3,
+          "text": "# Copyright (c) 2018, NVIDIA CORPORATION.  All rights reserved."
+        },
+        {
+          "line": 5,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        }
+      ],
+      "sha256": "1241f356dbbca7cec9713fabca66a1f781869e997fbdd5a92b4f9719396de3bc",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/rwkv/modeling_rwkv.py"
+    },
+    {
+      "bytes": 57289,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/mra/modeling_mra.py",
+      "modified_date": "2025-09-17T15:37:56Z",
+      "name": "mra-model",
+      "notice_and_origin_lines": [
+        {
+          "line": 2,
+          "text": "# Copyright 2023 University of Wisconsin-Madison and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        }
+      ],
+      "sha256": "6dc56151e59e5bb74fe8cea17a24b048caf3a97cd739029f192ef0370a71aa1e",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/mra/modeling_mra.py"
+    },
+    {
+      "bytes": 49723,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/yoso/modeling_yoso.py",
+      "modified_date": "2025-09-17T15:37:56Z",
+      "name": "yoso-model",
+      "notice_and_origin_lines": [
+        {
+          "line": 2,
+          "text": "# Copyright 2022 University of Wisconsin-Madison and The HuggingFace Inc. team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        }
+      ],
+      "sha256": "1a5118b103499b6523de3ddd38f091ec6b034cd22ee3d9e6aa2e8026808775e2",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/yoso/modeling_yoso.py"
+    },
+    {
+      "bytes": 5091,
+      "default_branch": "main",
+      "modified_date": null,
+      "name": "mra-repo",
+      "observed_license_metadata": null,
+      "pushed_at": "2022-12-21T16:00:10Z",
+      "sha256": "26ffcbbc1bc97fc36a656c6845ce2e94a3a3e599115ca93bb47e4fb805951508",
+      "url": "https://github.com/mlpen/mra-attention"
+    },
+    {
+      "bytes": 4717,
+      "default_branch": "main",
+      "modified_date": null,
+      "name": "yoso-repo",
+      "observed_license_metadata": null,
+      "pushed_at": "2021-07-01T17:17:33Z",
+      "sha256": "ff2709be06a35027b40844001ac577e0b2a8cd39680ad53ac7f23140aefb8987",
+      "url": "https://github.com/mlpen/YOSO"
+    },
+    {
+      "bytes": 4210,
+      "modified_date": null,
+      "name": "mra-tree",
+      "observed_root_entries": [
+        {
+          "name": "README.md",
+          "sha": "777efc4b3f694f6037bf4424eabd58122c331dbc",
+          "type": "file"
+        },
+        {
+          "name": "cfgs",
+          "sha": "feefa79184db28cd16b76ef626bafc4b5781c591",
+          "type": "dir"
+        },
+        {
+          "name": "main.py",
+          "sha": "e742b1f08515b045062e1e43a7d38c6c7de21733",
+          "type": "file"
+        },
+        {
+          "name": "old_code",
+          "sha": "9522654e6235112a416e9b51a60bfea6b0d6cafc",
+          "type": "dir"
+        },
+        {
+          "name": "requirements.txt",
+          "sha": "af7b332bca5e0fc85ac0d697310e0f4c01e7effc",
+          "type": "file"
+        },
+        {
+          "name": "src",
+          "sha": "4cd215c73e6cc260906d94eb7c6ec682058977a4",
+          "type": "dir"
+        }
+      ],
+      "root_license_file_observed": false,
+      "sha256": "f914d3b9249d6d431cef325f891e3bbae4f6a82e40c783ec21368d793e59db9c",
+      "url": "https://github.com/mlpen/mra-attention/tree/main"
+    },
+    {
+      "bytes": 4968,
+      "modified_date": null,
+      "name": "yoso-tree",
+      "observed_root_entries": [
+        {
+          "name": ".DS_Store",
+          "sha": "b61e0de83c8841217d03a838539e77c669aaedc9",
+          "type": "file"
+        },
+        {
+          "name": "BERT",
+          "sha": "c04c8543e7af5d1f1ce7abbf6c87f0ccd06c218a",
+          "type": "dir"
+        },
+        {
+          "name": "LRA",
+          "sha": "c5abf5847f61fa34cc05c6db073aefb93bf14e09",
+          "type": "dir"
+        },
+        {
+          "name": "README.md",
+          "sha": "c1372e616250ed1955b8d58266b09b406d2dda27",
+          "type": "file"
+        },
+        {
+          "name": "RoBERTa",
+          "sha": "a611197ad6bd66e23ace9eefa6b82ee55c289138",
+          "type": "dir"
+        },
+        {
+          "name": "efficiency",
+          "sha": "15ca3ec1bd3994f4f343063494037eb25ee096f1",
+          "type": "dir"
+        },
+        {
+          "name": "encoders",
+          "sha": "9265d7fa95a1da772d3d5ac3ba7e03d432959572",
+          "type": "dir"
+        },
+        {
+          "name": "imgs",
+          "sha": "1ccb4ba2627ea28bd705b111d8fcca674456dd74",
+          "type": "dir"
+        }
+      ],
+      "root_license_file_observed": false,
+      "sha256": "5d5a7462563ac89ca5f48d58f75143d42568fb512c5066101b6f8edde619e008",
+      "url": "https://github.com/mlpen/YOSO/tree/main"
+    },
+    {
+      "bytes": 6075,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/deprecated/graphormer/collating_graphormer.py",
+      "modified_date": "2025-10-03T16:29:51Z",
+      "name": "graphormer-source",
+      "notice_and_origin_lines": [
+        {
+          "line": 1,
+          "text": "# Copyright (c) Microsoft Corporation and HuggingFace"
+        },
+        {
+          "line": 2,
+          "text": "# Licensed under the MIT License."
+        }
+      ],
+      "sha256": "4ec9b4d1ba9778a0c2b4448d1d4138aba3a8b710a35bdadb8f2f4c2b2a37aef9",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deprecated/graphormer/collating_graphormer.py"
+    },
+    {
+      "bytes": 45452,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/blip/modeling_blip_text.py",
+      "modified_date": "2025-09-17T15:37:56Z",
+      "name": "blip-source",
+      "notice_and_origin_lines": [
+        {
+          "line": 2,
+          "text": "# Copyright 2022 The Salesforce Team Authors and The HuggingFace Team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the BSD-3-clause license (the \"License\");"
+        }
+      ],
+      "sha256": "6f1055fe42f98a06ee208f30140700ffc8686fb2d3df69c3a59d11701c221046",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/blip/modeling_blip_text.py"
+    },
+    {
+      "bytes": 49960,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/blip/modeling_tf_blip_text.py",
+      "modified_date": "2025-07-29T11:40:34Z",
+      "name": "blip-tf-source",
+      "notice_and_origin_lines": [
+        {
+          "line": 2,
+          "text": "# Copyright 2023 The Salesforce Team Authors and The HuggingFace Team. All rights reserved."
+        },
+        {
+          "line": 4,
+          "text": "# Licensed under the BSD-3-clause license (the \"License\");"
+        }
+      ],
+      "sha256": "6ac12620d968a37206856629c333ec8fb2318cc94e9717b970318edf26691d75",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/blip/modeling_tf_blip_text.py"
+    },
+    {
+      "bytes": 9426,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/idefics/perceiver.py",
+      "modified_date": "2025-06-17T18:37:18Z",
+      "name": "idefics-source",
+      "notice_and_origin_lines": [
+        {
+          "line": 1,
+          "text": "# This code was adapted from https://github.com/lucidrains/flamingo-pytorch licensed under the MIT License."
+        },
+        {
+          "line": 5,
+          "text": "# Copyright (c) 2020  The Google AI Language Team Authors, The HuggingFace Inc. team and github/lonePatient"
+        },
+        {
+          "line": 36,
+          "text": "- Code borrowed w/ love from: https://github.com/lucidrains/flamingo-pytorch"
+        }
+      ],
+      "sha256": "324277e17e1d81534975d727f30516c837f4ad38a8565e161b774fe462d74744",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/idefics/perceiver.py"
+    },
+    {
+      "bytes": 9999,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/idefics/perceiver_tf.py",
+      "modified_date": "2025-06-17T18:37:18Z",
+      "name": "idefics-tf-source",
+      "notice_and_origin_lines": [
+        {
+          "line": 1,
+          "text": "# This code was adapted from https://github.com/lucidrains/flamingo-pytorch licensed under the MIT License."
+        },
+        {
+          "line": 5,
+          "text": "# Copyright (c) 2020  The Google AI Language Team Authors, The HuggingFace Inc. team and github/lonePatient"
+        },
+        {
+          "line": 36,
+          "text": "- Code borrowed w/ love from: https://github.com/lucidrains/flamingo-pytorch"
+        }
+      ],
+      "sha256": "5c644fdc569871b1dbc506bdfcda1a2e48a915fcbdb62ca681fc76c351814fa1",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/idefics/perceiver_tf.py"
+    },
+    {
+      "bytes": 63164,
+      "full_source_matches_wheel_member": true,
+      "member": "transformers/models/mobilebert/modeling_mobilebert.py",
+      "modified_date": "2025-07-16T12:50:35Z",
+      "name": "mobilebert-source",
+      "notice_and_origin_lines": [
+        {
+          "line": 3,
+          "text": "# Copyright (c) 2020  The Google AI Language Team Authors, The HuggingFace Inc. team and github/lonePatient"
+        }
+      ],
+      "sha256": "89cad5cce0e6f84a7cde192a43316aca014428a2e9079cb196d5618b5057736f",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/mobilebert/modeling_mobilebert.py"
+    }
+  ],
+  "limitation": "Root file listings and repository license metadata do not prove absence of grants elsewhere; no original-origin blanket license assertion.",
+  "schema_version": 1
+}

@@ -1,0 +1,1365 @@
+{
+  "candidate_code_executed": false,
+  "distribution": "accelerate",
+  "entry_points": {
+    "console_scripts": {
+      "accelerate": "accelerate.commands.accelerate_cli:main",
+      "accelerate-config": "accelerate.commands.config:main",
+      "accelerate-estimate-memory": "accelerate.commands.estimate:main",
+      "accelerate-launch": "accelerate.commands.launch:main",
+      "accelerate-merge-weights": "accelerate.commands.merge:main"
+    }
+  },
+  "evidence": [
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/__init__.py",
+      "output_path": "source_header/a7b7da1b74c6118479436f82d7bb1d6a81ee79b7bf574cc2b4a3c8e95c0768ca.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/accelerator.py",
+      "output_path": "source_header/b32e2516734a49e23c1b838f142f7433f69c5c24c9f2b5c510750ed84cc7067c.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/big_modeling.py",
+      "output_path": "source_header/3a46cc729417313c66d77096a7db8cc0529a9490944775151ac1b3b6ec179923.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/checkpointing.py",
+      "output_path": "source_header/08e90587c038e6f37a8472f0e8bbe53401ffea6a5b7c5bb9a5407bcefd8ee24e.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/data_loader.py",
+      "output_path": "source_header/ac04187d14e1ea51f5c9fd1520441b6044cbfe29b1df782b05a83b814bcfb633.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/hooks.py",
+      "output_path": "source_header/4c03c80cd5a55d331fd0b9b38d3b81de7da0cdd0a23c51a2d47913d404aec4b6.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/inference.py",
+      "output_path": "source_header/9ffe51f9feb75b9b6ddc9290b80eac0062d61cb07bc05350f3b4314019d2bac9.txt",
+      "sha256": "a844eca82c1acaee989a3fc9e3f03f7a2c2268c4474349e858a337e6769a9f37"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/launchers.py",
+      "output_path": "source_header/3346a9a2c9e20fe3d9d562e2c39b337ee6ea6132cae8a021d2680741882fe862.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/local_sgd.py",
+      "output_path": "source_header/a978ad1dda71c38524ff70799ee851bc87a20d4a6b3843dedebfdbf23a85450b.txt",
+      "sha256": "0f1b03d7942a494c8a9252d5506d7ebe2bdd2d730581f2124e937c714f01a343"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/logging.py",
+      "output_path": "source_header/30e54ad68a2a841019e7c1cee81c7965926cf7dff754a7192cbe4558ba1e1205.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/memory_utils.py",
+      "output_path": "source_header/50436679423d89b73c7a27ad5a496e37279d1bc7b698a296f6f1a45ba639f2c1.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/optimizer.py",
+      "output_path": "source_header/64d3599e900d6313f1090749808ff141293a537d58c0928e8eae3a0de82a725e.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 612,
+      "kind": "source_header",
+      "member": "accelerate/parallelism_config.py",
+      "output_path": "source_header/dd22596b4ddb1ee643abe0085272464c48b2f14baf5a03af8eab39085dd1ff2b.txt",
+      "sha256": "538808e789b5b52186351cc2a22048d0457fc5544f59cdf6f9084e5224ab6432"
+    },
+    {
+      "bytes": 714,
+      "kind": "source_header",
+      "member": "accelerate/scheduler.py",
+      "output_path": "source_header/e528ea50c720aab59ac8f22c2655bca581f7360ef6d7f5a1ef10e1d0a059cfbc.txt",
+      "sha256": "3edcdc51e610149fec001cac16595d679c1677acea1827ee3dcbd72fce4c4205"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/state.py",
+      "output_path": "source_header/3325ae51e1334fb67c16f0205d487f9861625e3e6dcec61b41f0e19615a935ec.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 717,
+      "kind": "source_header",
+      "member": "accelerate/tracking.py",
+      "output_path": "source_header/6de62004ee98565eb7caad8476b63615c2f7b1c1bd32acbf0889e343c4f71030.txt",
+      "sha256": "6d83140218a6b63c4bd7cbafebc37fd8d0893dcb69d1ae0941b5a1a6d637422e"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/commands/__init__.py",
+      "output_path": "source_header/b14612d1ba0b94f0166d652277fbedf63febec46d6b083349330ea0e67b425ff.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/accelerate_cli.py",
+      "output_path": "source_header/226fe1836dabb04ae437fa29d802480a995116258485ec80184e59566e25c1a6.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/env.py",
+      "output_path": "source_header/8621c797f65ebf639e74fb62a047868c165943e539a694103bd8a752c12390a8.txt",
+      "sha256": "edf119c9c5584baa52a9dc84a7e3f41b6fb5b4897ff32e427d4a6561eaa0f6eb"
+    },
+    {
+      "bytes": 629,
+      "kind": "source_header",
+      "member": "accelerate/commands/estimate.py",
+      "output_path": "source_header/d87e9e7cfa4716c1bbb3b1a19a640edf30e77927f404154ff98f33195aa51e43.txt",
+      "sha256": "dc9ce1b13fa125bd0b6736c847129f9f390167cfc30ee0a1e7b8ced114b0badd"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/launch.py",
+      "output_path": "source_header/18fb4e5a40a976f39f079ffc50b73a34526779d753eba0773da48da67c661835.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 629,
+      "kind": "source_header",
+      "member": "accelerate/commands/merge.py",
+      "output_path": "source_header/8265db02cba5460b6245acb347eb8861b36f7c7c86a165ff4cc0abbca75d390f.txt",
+      "sha256": "cae89dbdf5be94709c225891e8d65fd7c596762319d2727e74489129221c1f3f"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/test.py",
+      "output_path": "source_header/03854c4a6f13929d4a66370793b1ea36732851cfde5cdfc5ccf54d22bd3db936.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/to_fsdp2.py",
+      "output_path": "source_header/bf9c6e8af448ab93d51239654fb6838a38148faf3e93e2c5954b0b73b79013f9.txt",
+      "sha256": "edc74c5b213629dcf80f9ecd21e5187fdafa58c607903cac11a106df3265265f"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/tpu.py",
+      "output_path": "source_header/5195e54485264ae0d9d1730551f104245196e21f86e6ec100c766c7a4b19eb6f.txt",
+      "sha256": "edf119c9c5584baa52a9dc84a7e3f41b6fb5b4897ff32e427d4a6561eaa0f6eb"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/commands/utils.py",
+      "output_path": "source_header/ff09c58813b0c5027b35db6b1b5109b253f7656f9944fdae6c6071cfcefaa70f.txt",
+      "sha256": "981f60594a079f3559472b57a89df24ef05ac753f158548cc386af2c29bcdf6d"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/__init__.py",
+      "output_path": "source_header/0522c456c4f8b84af45891c000de2d2e7f4f770b00680ad2589619c92f72e3d6.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/cluster.py",
+      "output_path": "source_header/f7133274fd8d414c4b0ba6c35a48d71d1fb4dfbde05deb85cc0459e787796f32.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/config.py",
+      "output_path": "source_header/a07f0ca0a0a9361c07ceff418a3f7b000edb04fc639d927a566650438db0ea40.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/config_args.py",
+      "output_path": "source_header/8127b5ba3a30a69bf82631d541fb6039dd9bcbe8bc75925c55e54d6eb873edfc.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/config_utils.py",
+      "output_path": "source_header/a8d3f63af3eee68d64eaae93597ccea964c4ff1f1347ce42025906cf585d53a9.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/default.py",
+      "output_path": "source_header/ae54021743053198522fc6ccec597b40505069d5dbf19c63ae56c890a20d90ba.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 629,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/sagemaker.py",
+      "output_path": "source_header/23661fc040492e459bf8c56e80e95d711cbd45bda1eeb12a6ff8e624cec716b9.txt",
+      "sha256": "74a95f293c7ac1b7c846905cb5984a7d97f4fbb00a4178db4581bf89c67ca417"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/commands/config/update.py",
+      "output_path": "source_header/38c4bd7f3ee71e048c7f40e049369ad4f8622ac82eba9f887ecad02212ecfc0b.txt",
+      "sha256": "edf119c9c5584baa52a9dc84a7e3f41b6fb5b4897ff32e427d4a6561eaa0f6eb"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/commands/menu/__init__.py",
+      "output_path": "source_header/91309244d0f37c5aacc36009100ae1246496abb7efa9049f1f2e8c801aa4ddd0.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 622,
+      "kind": "source_header",
+      "member": "accelerate/commands/menu/cursor.py",
+      "output_path": "source_header/6f79c98c8cd50b857ef7e6e6dd183f0517cf581d657cbd3bcf6aef10680a7ab9.txt",
+      "sha256": "0ab55e07a8c484d38d7007ed87d902d73919295b0f569cc4c4ec24cbfff5eb5f"
+    },
+    {
+      "bytes": 622,
+      "kind": "source_header",
+      "member": "accelerate/commands/menu/helpers.py",
+      "output_path": "source_header/6fde65091f7ae983945d8dc18adb604f33d102d29265f02f19c051a4e47f3bc8.txt",
+      "sha256": "0ab55e07a8c484d38d7007ed87d902d73919295b0f569cc4c4ec24cbfff5eb5f"
+    },
+    {
+      "bytes": 622,
+      "kind": "source_header",
+      "member": "accelerate/commands/menu/input.py",
+      "output_path": "source_header/37e4262b2ca38d83bf0c29265ba701c7bfc48d96de0e0448b3fad64e4e916693.txt",
+      "sha256": "0ab55e07a8c484d38d7007ed87d902d73919295b0f569cc4c4ec24cbfff5eb5f"
+    },
+    {
+      "bytes": 622,
+      "kind": "source_header",
+      "member": "accelerate/commands/menu/keymap.py",
+      "output_path": "source_header/740696b700af5eeb0dfbdcab93384b3f4e3d0471de9d9f6b56ea3ad7793842fb.txt",
+      "sha256": "0ab55e07a8c484d38d7007ed87d902d73919295b0f569cc4c4ec24cbfff5eb5f"
+    },
+    {
+      "bytes": 622,
+      "kind": "source_header",
+      "member": "accelerate/commands/menu/selection_menu.py",
+      "output_path": "source_header/15a12d182d47b92097d39fae80a7ae0035c32c9b364ff7d397072a1b5e38233c.txt",
+      "sha256": "0ab55e07a8c484d38d7007ed87d902d73919295b0f569cc4c4ec24cbfff5eb5f"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/__init__.py",
+      "output_path": "source_header/44e20b0015261c269d50c5b520bdea67f5483477e1a27e4688791d738a932190.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 629,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/examples.py",
+      "output_path": "source_header/877abaaef553b1312375f6bebd591318a7315355641fbbe7b4bfa15110a9f540.txt",
+      "sha256": "7c1eb4df74e60eced6d7a07f550bc13d07dc2d901d84b7e69709d9272e7a2b90"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/testing.py",
+      "output_path": "source_header/81cd501c0654caaecdc1ad39c6f6abebe77e7b7b0361c8b6302be1cb54054627.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/training.py",
+      "output_path": "source_header/09851b75d91cbefa77951738f287be416f7a777f342d3f550e7f5648c6c0020d.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/__init__.py",
+      "output_path": "source_header/8c98933e8e240aa302ed8ce5e1484de47bb2fe10c28881a8307bf90f13f00eed.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_cli.py",
+      "output_path": "source_header/1568690763d9bd8b7093d40fa0fc734134288c19a7b8b66508fcafeb6ec1bab3.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_ddp_comm_hook.py",
+      "output_path": "source_header/7aa89983bbc7bf860c7b3d61bda165021eb1f4fcbd9d2e9ae22cbe522eac86c2.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_distributed_data_loop.py",
+      "output_path": "source_header/fed6be0cbab4b44339f36b2cb35cf6f680483cc94c2c42353bb082cba9c92c7f.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_merge_weights.py",
+      "output_path": "source_header/536879c3e04ae18e954309016fa657d256049d11de5e6367320cc57ae10bf96b.txt",
+      "sha256": "981f60594a079f3559472b57a89df24ef05ac753f158548cc386af2c29bcdf6d"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_notebook.py",
+      "output_path": "source_header/1374f774d2f6ac6a10d39bf331e6e65a3b86e7ed7411f31bbdbaba0f8c58be37.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_ops.py",
+      "output_path": "source_header/402275809f64db439686ed4413ce5bc6c512faa28eba9ca688c32f60a4c4f30c.txt",
+      "sha256": "1f1b684abe56012e02d6894da9a91c3f92faa37bc88a96781d394b5477de3830"
+    },
+    {
+      "bytes": 630,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_script.py",
+      "output_path": "source_header/6c5b8fbf4815a9b9109a900527ac7345a9d3c781099251ac97316b99da1c253e.txt",
+      "sha256": "5ad6d4e26ac3cfd02f0c5074b24823fe5085be1c7af6fb9b5285981fbafd9d02"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/test_sync.py",
+      "output_path": "source_header/ecb6376a0408bfbd522c56f42d20464f96e3a5fcd8a3535a7dd393cb5269fbd8.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/__init__.py",
+      "output_path": "source_header/5088c712a24a5330d0165a4a73e1835012c0c10424004bc8701262a6fdc69451.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 611,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_checkpointing.py",
+      "output_path": "source_header/ebd73fdb6180e23f916bb15691afb3ad20e3240cfd2db0ca218bf9b578a8519a.txt",
+      "sha256": "90ca9af0c39083090aebb892c68bad019a5df4be481e38cdfd2179148aaf2304"
+    },
+    {
+      "bytes": 612,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_ds_alst_ulysses_sp.py",
+      "output_path": "source_header/a88d61cc59be59d8cb2b1e9647b322075c78343ec89dc3641f6a8461bea984c8.txt",
+      "sha256": "1e72ff1defcf882c7e1e7782b63ad2db7c2b5d25b303c0c8d408d56816f44395"
+    },
+    {
+      "bytes": 612,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_ds_multiple_model.py",
+      "output_path": "source_header/0bb7eab982c29408f46a086c474ba6f40af8cb95aa1b0a48fdb7b8ca49269831.txt",
+      "sha256": "1e72ff1defcf882c7e1e7782b63ad2db7c2b5d25b303c0c8d408d56816f44395"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_metrics.py",
+      "output_path": "source_header/8a4cf0715b213a9bb56d0b75b7fdb19efa2abd69d30f9d2a488b8ef53b50201c.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 611,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_peak_memory_usage.py",
+      "output_path": "source_header/2ab3e1510748289a7689465c4761464cd106953a398142f5d80e06ca9234167c.txt",
+      "sha256": "90ca9af0c39083090aebb892c68bad019a5df4be481e38cdfd2179148aaf2304"
+    },
+    {
+      "bytes": 611,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_performance.py",
+      "output_path": "source_header/b766f60d494a4148aae5365bf98980f6998eb9d6e48582019bb17694ac658bf0.txt",
+      "sha256": "90ca9af0c39083090aebb892c68bad019a5df4be481e38cdfd2179148aaf2304"
+    },
+    {
+      "bytes": 611,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_pippy.py",
+      "output_path": "source_header/384a4db1e711d2683f274d57e71ce07bf0abc3bf856447f8fff2f5dcd73ff76d.txt",
+      "sha256": "7c685e1896165e21778b442e0568c114ac33322d177aedc52c6134b329a09174"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/test_utils/scripts/external_deps/test_zero3_integration.py",
+      "output_path": "source_header/48093cc987fa5c404329214a17394d18c4c739014a7e27451378a40feee14d66.txt",
+      "sha256": "981f60594a079f3559472b57a89df24ef05ac753f158548cc386af2c29bcdf6d"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/utils/__init__.py",
+      "output_path": "source_header/de4d98725a75a1187de5d58e0d26e23970c9d10ba213b8eb6505be167e09ee5a.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/ao.py",
+      "output_path": "source_header/e7743918e17d7342e8631670d54e256e00e0738f0c1be43dd87a362e36eec105.txt",
+      "sha256": "1dbed0f78df74cadd2936c416081899b56659be89830d540064648c1ba8ca8a6"
+    },
+    {
+      "bytes": 608,
+      "kind": "source_header",
+      "member": "accelerate/utils/bnb.py",
+      "output_path": "source_header/90bb9c92ef3fc2e4f31c82a06038f114fb169bbd197e646dab1079f8ffcbd3f6.txt",
+      "sha256": "dcb9b7565826c8ff576c9fe55b25f64e62c3491c76d4cb7b7e4e97b0c76a3fcc"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/constants.py",
+      "output_path": "source_header/8ba60e722e68cfb99b95babcce1720176995e44317cac536b3bfab4e962dba8f.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/dataclasses.py",
+      "output_path": "source_header/f9f5755668d7f08941ac60d86f0fb239a13024bfa6f84a735e6dfcd978e3cf6a.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/deepspeed.py",
+      "output_path": "source_header/7c77941f3335a2dd1ce3380a337bff6c7c3b729e1ab60ddcfee58e7e40edfe31.txt",
+      "sha256": "8d11c4bb168788e7fd532028999f905de49619c82ff69d974a2b708e58b49403"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/environment.py",
+      "output_path": "source_header/dccdcbb2d2aa0ab27d9b0e7aae514e1cad9665049756bfadec03bb5193c0ead4.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/utils/fsdp_utils.py",
+      "output_path": "source_header/632651ca491315cd59625c696c957c729426c88af3ba4584c6d48de37b434c7a.txt",
+      "sha256": "0f1b03d7942a494c8a9252d5506d7ebe2bdd2d730581f2124e937c714f01a343"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/imports.py",
+      "output_path": "source_header/313a99bc3fab232df91877b1151ea701fb48d195817474faaeff1bbcee611ce1.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/launch.py",
+      "output_path": "source_header/6cd8cedb898c3728b9a118e07c7c88b18a5da575cdba221a32c74a4622606fe8.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/megatron_lm.py",
+      "output_path": "source_header/9aba2797a0b2c8de04db0afb10579ea40da01d13aa347f69c9238e4c3c5c4ad9.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/memory.py",
+      "output_path": "source_header/256bfd57877393c36cae099f418076c1b8662b45053fd68bb65345d02451f3aa.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/modeling.py",
+      "output_path": "source_header/d42f1b0d6bc1a5dfdf63e7c3eae782803ad1883275f10c667437f2c9a5497f40.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/offload.py",
+      "output_path": "source_header/b2e5dd69c2499d4b8414be377f9282afd275b583363defd13049d9b90609ce20.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "accelerate/utils/operations.py",
+      "output_path": "source_header/b72f3417eda2e8c8e7a233cb268b1349c7755a47144c3a315c49613f19b4071a.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/other.py",
+      "output_path": "source_header/82f2cdd9fe0e0f9970b736793d0bb72de799ea857ae1575727544dd1f7818f1c.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/random.py",
+      "output_path": "source_header/c74abae7753a23611795e9805b011c681de531577ec347105b4ec359465b26b1.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/rich.py",
+      "output_path": "source_header/dbd7c476fc7112f09e7bd718c13af1a52cc31252bd5a439e800d8459be73b4f6.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/torch_xla.py",
+      "output_path": "source_header/c02c2bf9f2920dc42c51ac28db6683251f364e2ca9d908dfb5da9e31abfd901a.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 608,
+      "kind": "source_header",
+      "member": "accelerate/utils/tqdm.py",
+      "output_path": "source_header/78022b2893495c685c809e3aafd5523ea88c592a9b07bbc80fe50b5f4ebfbae4.txt",
+      "sha256": "d52e5e7e3f4bdad3dcc862201925ac909c9dcbfbed1b718514e127512575338f"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/transformer_engine.py",
+      "output_path": "source_header/664dffe77adcbed5b2d2c21b45f0c2afa43ef222926cfd231ed8185c8fb12170.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "accelerate/utils/versions.py",
+      "output_path": "source_header/9411f3de2ca3c910f14c34c03e0fa656b3e255ee7cf8b670e4e5e04224b14938.txt",
+      "sha256": "e1cbc294c88018aa7e84f3baa44d29fc10a0aa6e570ac15b7ac700a3af54edd5"
+    },
+    {
+      "bytes": 11357,
+      "kind": "license_or_notice",
+      "member": "accelerate-1.12.0.dist-info/licenses/LICENSE",
+      "output_path": "license_or_notice/ee699da3a9cc86b92acd0c3ab710a3fc51dd55f3eb34e54064310c024cd81c0a.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ],
+  "evidence_bytes": 63112,
+  "expanded_bytes": 1490305,
+  "license_cleared": false,
+  "limitations": [
+    "RECORD and classifiers are not license clearance.",
+    "Only leading comment notices are exported; embedded or later notices need main review.",
+    "No dependency resolution, native environment audit or candidate execution was performed."
+  ],
+  "limits": {
+    "max_header_bytes": 16384,
+    "max_member_bytes": 8388608,
+    "max_members": 20000,
+    "max_output_bytes": 16777216,
+    "max_ratio": 200,
+    "max_text_bytes": 262144,
+    "max_total_bytes": 134217728,
+    "max_wheel_bytes": 16777216
+  },
+  "member_count": 90,
+  "members": [
+    {
+      "bytes": 19601,
+      "compressed_bytes": 6612,
+      "kind": "file",
+      "path": "accelerate-1.12.0.dist-info/METADATA",
+      "sha256": "31d880e2aa1eaffb50dfecb62bc81d53f0262ed19ff374e7ff7a76b41b87c6b8"
+    },
+    {
+      "bytes": 8263,
+      "compressed_bytes": 4164,
+      "kind": "file",
+      "path": "accelerate-1.12.0.dist-info/RECORD",
+      "sha256": "d0339212ea306a80df7d56c6ad4b7725663d07fb607e8e52382c6ed71461532b"
+    },
+    {
+      "bytes": 91,
+      "compressed_bytes": 92,
+      "kind": "file",
+      "path": "accelerate-1.12.0.dist-info/WHEEL",
+      "sha256": "95353a07a7887d8a224094d935cf9fc9a47a0692fa7a14f3537c466319f69fc9"
+    },
+    {
+      "bytes": 296,
+      "compressed_bytes": 115,
+      "kind": "file",
+      "path": "accelerate-1.12.0.dist-info/entry_points.txt",
+      "sha256": "569cbc81419f67ed559ccdb6dbd7dbf02a4934b05d307ff0b49f4f43b6ffdad4"
+    },
+    {
+      "bytes": 11357,
+      "compressed_bytes": 3948,
+      "kind": "file",
+      "path": "accelerate-1.12.0.dist-info/licenses/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "bytes": 11,
+      "compressed_bytes": 13,
+      "kind": "file",
+      "path": "accelerate-1.12.0.dist-info/top_level.txt",
+      "sha256": "7ac55f7714e276c8d0f74cec37facfa632c52788a3465c789a72eb1b4f6196de"
+    },
+    {
+      "bytes": 1555,
+      "compressed_bytes": 786,
+      "kind": "file",
+      "path": "accelerate/__init__.py",
+      "sha256": "0da668fb3b65d0810aa84b418d4cf68cb4fea914025ebeb3f242ce940d6efab3"
+    },
+    {
+      "bytes": 197200,
+      "compressed_bytes": 42225,
+      "kind": "file",
+      "path": "accelerate/accelerator.py",
+      "sha256": "8acd976354c667b858a61cff08baaaedd88dbef775ef4da3bb88c9327b3ddfd7"
+    },
+    {
+      "bytes": 36931,
+      "compressed_bytes": 9279,
+      "kind": "file",
+      "path": "accelerate/big_modeling.py",
+      "sha256": "b38df85d2e081ef89d5117b3fa238a029cb95750e462686cb474abdcb681ea5a"
+    },
+    {
+      "bytes": 13995,
+      "compressed_bytes": 3403,
+      "kind": "file",
+      "path": "accelerate/checkpointing.py",
+      "sha256": "7253a2669d292e1b7646d923a7650551239da30de156b1bc3e8f315ed217a98d"
+    },
+    {
+      "bytes": 606,
+      "compressed_bytes": 380,
+      "kind": "file",
+      "path": "accelerate/commands/__init__.py",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 1972,
+      "compressed_bytes": 770,
+      "kind": "file",
+      "path": "accelerate/commands/accelerate_cli.py",
+      "sha256": "4a4c0569de99d59b068ed9bb4e25c5abc8def9a92c869ff45b15ffeab192070f"
+    },
+    {
+      "bytes": 1645,
+      "compressed_bytes": 758,
+      "kind": "file",
+      "path": "accelerate/commands/config/__init__.py",
+      "sha256": "8892bc7608f7a5ce5576bd44ed4b86a05bbe065c9bc972f1603a1383d8179e01"
+    },
+    {
+      "bytes": 39376,
+      "compressed_bytes": 7312,
+      "kind": "file",
+      "path": "accelerate/commands/config/cluster.py",
+      "sha256": "6879642f8a36047de1db0e5108bdc8502287dfb7ef97dbc65b1d35ba9fe5b6f1"
+    },
+    {
+      "bytes": 3035,
+      "compressed_bytes": 1275,
+      "kind": "file",
+      "path": "accelerate/commands/config/config.py",
+      "sha256": "16e46542f3a38004c4b72a8e4ac183f8a12d382bc008e1e3b360be92baed95d9"
+    },
+    {
+      "bytes": 10275,
+      "compressed_bytes": 2824,
+      "kind": "file",
+      "path": "accelerate/commands/config/config_args.py",
+      "sha256": "6fefc62c928cdbfef0f386637fa3d2595e62b3e5541e61b429513c5de5aea415"
+    },
+    {
+      "bytes": 3299,
+      "compressed_bytes": 1316,
+      "kind": "file",
+      "path": "accelerate/commands/config/config_utils.py",
+      "sha256": "95b57d88a015485e5b5324031a9cc576e847e4910d62002294fa512cb94212af"
+    },
+    {
+      "bytes": 6213,
+      "compressed_bytes": 2007,
+      "kind": "file",
+      "path": "accelerate/commands/config/default.py",
+      "sha256": "518d1d43bc35a5e06441ef100c29b75c9ad39ec45c9bf1befe17f8e0dccd01b5"
+    },
+    {
+      "bytes": 10636,
+      "compressed_bytes": 3060,
+      "kind": "file",
+      "path": "accelerate/commands/config/sagemaker.py",
+      "sha256": "4912eea7d5eb57f67edb703777c8196e4a9ba270dcb1c3030e66e99b2b42cdb6"
+    },
+    {
+      "bytes": 2396,
+      "compressed_bytes": 1033,
+      "kind": "file",
+      "path": "accelerate/commands/config/update.py",
+      "sha256": "d04b76a8a2a0a1e8ac5508b1b09292aa9e1d2f34a87db6768d79803e024ff834"
+    },
+    {
+      "bytes": 4336,
+      "compressed_bytes": 1571,
+      "kind": "file",
+      "path": "accelerate/commands/env.py",
+      "sha256": "8111b0b4f84c316999e4d4cc68cae01d768ecc157a4af02d3fbf13bae26f0ba8"
+    },
+    {
+      "bytes": 12650,
+      "compressed_bytes": 4073,
+      "kind": "file",
+      "path": "accelerate/commands/estimate.py",
+      "sha256": "e25a57f3d6e1ecf99696133dba1e4b91319ace99596405a7dafed5bdb1ce1779"
+    },
+    {
+      "bytes": 50197,
+      "compressed_bytes": 11557,
+      "kind": "file",
+      "path": "accelerate/commands/launch.py",
+      "sha256": "9f0df7a1d8a8cc5e95e6541805614f2d67407fdc2537a4ad27e2d4ebe90a866a"
+    },
+    {
+      "bytes": 645,
+      "compressed_bytes": 405,
+      "kind": "file",
+      "path": "accelerate/commands/menu/__init__.py",
+      "sha256": "baa4a504cd13147070cddbf7a774977e9024d65645a788756bb99b05db1c3c7b"
+    },
+    {
+      "bytes": 2028,
+      "compressed_bytes": 829,
+      "kind": "file",
+      "path": "accelerate/commands/menu/cursor.py",
+      "sha256": "fa59a9255033bcd73473710eb52b8ba0a079f73ab295509b63258b3e7ace9af4"
+    },
+    {
+      "bytes": 1483,
+      "compressed_bytes": 796,
+      "kind": "file",
+      "path": "accelerate/commands/menu/helpers.py",
+      "sha256": "2ab481e5f2631f831411401027a6d868dd7a01872797d51a943acf0f70d879e8"
+    },
+    {
+      "bytes": 2512,
+      "compressed_bytes": 1029,
+      "kind": "file",
+      "path": "accelerate/commands/menu/input.py",
+      "sha256": "4fc31d77e63f394460a9f0d5f6a661e167fa8664f6d809de36d2738f8240d519"
+    },
+    {
+      "bytes": 4086,
+      "compressed_bytes": 1465,
+      "kind": "file",
+      "path": "accelerate/commands/menu/keymap.py",
+      "sha256": "7978feb2ec98b359b97441e850a37898a00c2dcf035879f084fe86e89494d234"
+    },
+    {
+      "bytes": 4959,
+      "compressed_bytes": 1653,
+      "kind": "file",
+      "path": "accelerate/commands/menu/selection_menu.py",
+      "sha256": "8b294f1d49847a61219fa83089d6e075318eac2262477225d448ea8986e7b9eb"
+    },
+    {
+      "bytes": 2387,
+      "compressed_bytes": 1057,
+      "kind": "file",
+      "path": "accelerate/commands/merge.py",
+      "sha256": "dd4a35e0b003be4f1127067f8ba908b06c16077525e72f14ab8ee81e40d8a8a5"
+    },
+    {
+      "bytes": 2149,
+      "compressed_bytes": 1014,
+      "kind": "file",
+      "path": "accelerate/commands/test.py",
+      "sha256": "62b3d811a00008e199e9bb67d8c57a35b31211d05470c5800cb6d059a6521ed9"
+    },
+    {
+      "bytes": 5992,
+      "compressed_bytes": 2008,
+      "kind": "file",
+      "path": "accelerate/commands/to_fsdp2.py",
+      "sha256": "4d619cee60b8af38d0985a769b050452289dacf58ff4f2dd3342299b4a0417ca"
+    },
+    {
+      "bytes": 5548,
+      "compressed_bytes": 1817,
+      "kind": "file",
+      "path": "accelerate/commands/tpu.py",
+      "sha256": "2b2c433fb22ebde89d66b6d6e2bc76b3c2aede8fe9b48eadcf0aff47b724d28b"
+    },
+    {
+      "bytes": 4150,
+      "compressed_bytes": 1243,
+      "kind": "file",
+      "path": "accelerate/commands/utils.py",
+      "sha256": "693f315027b6a42905208ef267171f6a88448e0040ccc50ced6883e14b9648e6"
+    },
+    {
+      "bytes": 65614,
+      "compressed_bytes": 13860,
+      "kind": "file",
+      "path": "accelerate/data_loader.py",
+      "sha256": "8debfb20c6ae58eff3a466cfd67244a12cc8b8d3de00316a6c1d54b0310ee6ca"
+    },
+    {
+      "bytes": 33855,
+      "compressed_bytes": 6631,
+      "kind": "file",
+      "path": "accelerate/hooks.py",
+      "sha256": "18418fd0636991c75ccabaa95d38deccc7082cb34eed308004e080afd7ca80ed"
+    },
+    {
+      "bytes": 7684,
+      "compressed_bytes": 2722,
+      "kind": "file",
+      "path": "accelerate/inference.py",
+      "sha256": "f0cd4b4427d74acb4e5214bc3ba5250a2a50d78713420bc0a96a835d01109f9d"
+    },
+    {
+      "bytes": 14168,
+      "compressed_bytes": 4158,
+      "kind": "file",
+      "path": "accelerate/launchers.py",
+      "sha256": "2728a78bb9a6a85a3b255ec1a1d905cd0037a646e7844759477de72b3698a871"
+    },
+    {
+      "bytes": 4176,
+      "compressed_bytes": 1686,
+      "kind": "file",
+      "path": "accelerate/local_sgd.py",
+      "sha256": "5ed9f9fd76d483d2a0b111311f2ac4a57a3eab4ff9f25bd3d37e9e36ba13ee6e"
+    },
+    {
+      "bytes": 5080,
+      "compressed_bytes": 1999,
+      "kind": "file",
+      "path": "accelerate/logging.py",
+      "sha256": "ae95e2ef33b870a9edef671cfd1dd64b6c4fc8bfe0656cddff4bd6069da14da7"
+    },
+    {
+      "bytes": 862,
+      "compressed_bytes": 512,
+      "kind": "file",
+      "path": "accelerate/memory_utils.py",
+      "sha256": "dd1e4ba1e1e5e8681367e20c3eb0d931d6847a159aac674fa8e0eeb216feea98"
+    },
+    {
+      "bytes": 8158,
+      "compressed_bytes": 2227,
+      "kind": "file",
+      "path": "accelerate/optimizer.py",
+      "sha256": "a79a9f08e322f03023bf1e9e102ca9a387a3de9be643f53f6e09ab10029ce216"
+    },
+    {
+      "bytes": 15906,
+      "compressed_bytes": 3909,
+      "kind": "file",
+      "path": "accelerate/parallelism_config.py",
+      "sha256": "453c5af9a36f0f8fd5c5db3e5f509a748c26d4027dd004cd9fbda43ddefd12e8"
+    },
+    {
+      "bytes": 4238,
+      "compressed_bytes": 1532,
+      "kind": "file",
+      "path": "accelerate/scheduler.py",
+      "sha256": "75eb3fe0cfd3b755bc80261965b2e56b41870448096375b1d8418140f4f37a26"
+    },
+    {
+      "bytes": 58300,
+      "compressed_bytes": 12222,
+      "kind": "file",
+      "path": "accelerate/state.py",
+      "sha256": "a483947d74f6437063d92778b759c6076e9ac6ecc29dfec76300d92201f1f0f0"
+    },
+    {
+      "bytes": 1826,
+      "compressed_bytes": 799,
+      "kind": "file",
+      "path": "accelerate/test_utils/__init__.py",
+      "sha256": "137e3b24a2f26befef8b821b5a176c015434142b9db5c683ec4ad7d9b87a442d"
+    },
+    {
+      "bytes": 7301,
+      "compressed_bytes": 2280,
+      "kind": "file",
+      "path": "accelerate/test_utils/examples.py",
+      "sha256": "9125c9af1e8e8548211c6cea2e70b0a9db0352e7cc8e60760cf4324127d91ef4"
+    },
+    {
+      "bytes": 606,
+      "compressed_bytes": 380,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/__init__.py",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 606,
+      "compressed_bytes": 380,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/__init__.py",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 10699,
+      "compressed_bytes": 3443,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_checkpointing.py",
+      "sha256": "5c768d4669eb0117758b35c58d61a2e548d819ab3ee2fa9ac96e758c01c13c20"
+    },
+    {
+      "bytes": 4047,
+      "compressed_bytes": 1668,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_ds_alst_ulysses_sp.py",
+      "sha256": "c0f83888486fc31f3ed9e37339d0b71e17428a5986deb3c0514a1be7e0617920"
+    },
+    {
+      "bytes": 13765,
+      "compressed_bytes": 3713,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_ds_multiple_model.py",
+      "sha256": "8447dbeb0a04507069bcc6bc7076be3f9309db2322ffcf40040e39ab4e4fd2ee"
+    },
+    {
+      "bytes": 12168,
+      "compressed_bytes": 3332,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_metrics.py",
+      "sha256": "12fd9729a8b09b39e8c4aba3b24000b884860a15bae3a30e8b27f409710f6fd6"
+    },
+    {
+      "bytes": 12495,
+      "compressed_bytes": 3596,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_peak_memory_usage.py",
+      "sha256": "8e52aafa4c1de66404ef59347463bf5e4eb57427a7d50c3d67b75eba5abc37ee"
+    },
+    {
+      "bytes": 11749,
+      "compressed_bytes": 3855,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_performance.py",
+      "sha256": "cbbeced98f49a5c0de3f6201853d24d05831add718227ebcccc3c297ba9fa3c8"
+    },
+    {
+      "bytes": 4789,
+      "compressed_bytes": 1629,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_pippy.py",
+      "sha256": "ad81796ea4827bfa5fca5c43bf6ff643b4b698721bf7fe9f1a7b3e21c2e013f1"
+    },
+    {
+      "bytes": 1666,
+      "compressed_bytes": 799,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/external_deps/test_zero3_integration.py",
+      "sha256": "f9f7379773d2029954f3614b69e21608025d01506c4fbdaf050a5d25f6761ecc"
+    },
+    {
+      "bytes": 1081,
+      "compressed_bytes": 562,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_cli.py",
+      "sha256": "fa9efc35326029d793343ab2ad0b8611966a3299f37541cfc96674e45325e442"
+    },
+    {
+      "bytes": 3566,
+      "compressed_bytes": 1212,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_ddp_comm_hook.py",
+      "sha256": "93ffb63018cb28d74c1887277936ee19df382b4e56a75184417e8351517d501c"
+    },
+    {
+      "bytes": 15137,
+      "compressed_bytes": 3529,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_distributed_data_loop.py",
+      "sha256": "454593c1dec3229af67e5ec9b4a3acbd38cc8898a84f13bc15d4abd8bc3fe6e2"
+    },
+    {
+      "bytes": 5982,
+      "compressed_bytes": 1972,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_merge_weights.py",
+      "sha256": "af5a2a3ce30ea8b7b9cd67a75964f297d7036db90525a76934d88f341960475f"
+    },
+    {
+      "bytes": 3894,
+      "compressed_bytes": 1425,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_notebook.py",
+      "sha256": "a9f232dc8bc7ef8fa41a7f2769d067fe4eeaaef8aabecc72e628ec9d486e63aa"
+    },
+    {
+      "bytes": 6268,
+      "compressed_bytes": 1720,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_ops.py",
+      "sha256": "93cd7bc3eea1e7817538222bb1aac0bbc5e27963371fca1957b6ef2bee1a2799"
+    },
+    {
+      "bytes": 36259,
+      "compressed_bytes": 6239,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_script.py",
+      "sha256": "763f73841848587bd9ed8490226cf2e41ea55969d5d24027a44364fa4d499294"
+    },
+    {
+      "bytes": 18817,
+      "compressed_bytes": 3314,
+      "kind": "file",
+      "path": "accelerate/test_utils/scripts/test_sync.py",
+      "sha256": "3c37bcb1864b08bd8b2a38ff2fd6fe061d818c08de8a2f4467cb1935fb98c79b"
+    },
+    {
+      "bytes": 30165,
+      "compressed_bytes": 7216,
+      "kind": "file",
+      "path": "accelerate/test_utils/testing.py",
+      "sha256": "d2a7f9aaa4e59f3683a81b89913e23baae720b591981b8d135452a6af6e1b8f0"
+    },
+    {
+      "bytes": 5935,
+      "compressed_bytes": 1853,
+      "kind": "file",
+      "path": "accelerate/test_utils/training.py",
+      "sha256": "5e7d5f21e0546ba411ed206ffe3f893862fd7b7365e0866b6ed14b2fe65fcba9"
+    },
+    {
+      "bytes": 51520,
+      "compressed_bytes": 9350,
+      "kind": "file",
+      "path": "accelerate/tracking.py",
+      "sha256": "4c121ac3ff9dc99900d77abe0b81b1605d9317240713839b8507efe884103411"
+    },
+    {
+      "bytes": 8252,
+      "compressed_bytes": 2733,
+      "kind": "file",
+      "path": "accelerate/utils/__init__.py",
+      "sha256": "8836e6f79d4fe38075071887eb74e4e0c1fdc9a2b8626c99669f80d6ac5d5401"
+    },
+    {
+      "bytes": 4777,
+      "compressed_bytes": 1681,
+      "kind": "file",
+      "path": "accelerate/utils/ao.py",
+      "sha256": "c9f8bce32c0da57b0a67a762e236e6b5de9b22f462f5b9b282bde088df76fcf8"
+    },
+    {
+      "bytes": 20660,
+      "compressed_bytes": 5598,
+      "kind": "file",
+      "path": "accelerate/utils/bnb.py",
+      "sha256": "9a591e9658739ee3e79492e7bfe74b16c59159a662fcb918d1aeb4f51ed2b2c5"
+    },
+    {
+      "bytes": 3608,
+      "compressed_bytes": 1574,
+      "kind": "file",
+      "path": "accelerate/utils/constants.py",
+      "sha256": "b9580358f6094af8c356939ca0c1619420312f5bdadb2c11a2bcd3ac45fa1793"
+    },
+    {
+      "bytes": 139788,
+      "compressed_bytes": 27181,
+      "kind": "file",
+      "path": "accelerate/utils/dataclasses.py",
+      "sha256": "6f6db1018c1be71436e34baec4b48ef3add91be8056a884cb032576dd867e90d"
+    },
+    {
+      "bytes": 14796,
+      "compressed_bytes": 4407,
+      "kind": "file",
+      "path": "accelerate/utils/deepspeed.py",
+      "sha256": "82dfa3c0ea4eb51b3a378b2886e48ed88df1d6a2e83bab986239cfacaa7a664e"
+    },
+    {
+      "bytes": 16964,
+      "compressed_bytes": 5620,
+      "kind": "file",
+      "path": "accelerate/utils/environment.py",
+      "sha256": "ec78580cd32c2d13e33f0a8729c80049c1766f072418fced96d1453a0433a11b"
+    },
+    {
+      "bytes": 38174,
+      "compressed_bytes": 9028,
+      "kind": "file",
+      "path": "accelerate/utils/fsdp_utils.py",
+      "sha256": "6b3e87c159515558a15795abbf8803d9dffddbe3be2fbca6444983ee6ba6628d"
+    },
+    {
+      "bytes": 17166,
+      "compressed_bytes": 4216,
+      "kind": "file",
+      "path": "accelerate/utils/imports.py",
+      "sha256": "03b00e136ce5217ac1cb781fabf70bff823ef41d0fe337ae34ec220ed6c3d5ed"
+    },
+    {
+      "bytes": 35225,
+      "compressed_bytes": 7690,
+      "kind": "file",
+      "path": "accelerate/utils/launch.py",
+      "sha256": "895833e72e76831ffc8f563cc96cb62e120a0c1119333fd924d6f45b42023f44"
+    },
+    {
+      "bytes": 58055,
+      "compressed_bytes": 11947,
+      "kind": "file",
+      "path": "accelerate/utils/megatron_lm.py",
+      "sha256": "48ecdee9f527d53fe63dbb701894a60431b3f3b026814151a826711ee842e580"
+    },
+    {
+      "bytes": 7270,
+      "compressed_bytes": 2690,
+      "kind": "file",
+      "path": "accelerate/utils/memory.py",
+      "sha256": "e46b685af8bc1f893c79d20793de50c72f7c8456236c21e1e1d37822a85cdfc4"
+    },
+    {
+      "bytes": 95544,
+      "compressed_bytes": 22021,
+      "kind": "file",
+      "path": "accelerate/utils/modeling.py",
+      "sha256": "421a88fba25d6a50791fb54ea52e7eefd3beb678d1a131055176c09a87e820d6"
+    },
+    {
+      "bytes": 7845,
+      "compressed_bytes": 2599,
+      "kind": "file",
+      "path": "accelerate/utils/offload.py",
+      "sha256": "37a013a4e66987b806ad9523ae289c0fb17aa08859be624d0faea3472cb59e5c"
+    },
+    {
+      "bytes": 31301,
+      "compressed_bytes": 7911,
+      "kind": "file",
+      "path": "accelerate/utils/operations.py",
+      "sha256": "189e83d740e58153a1ad3bd2addbfaceadfb7734c13725594b25092373a0d93f"
+    },
+    {
+      "bytes": 20321,
+      "compressed_bytes": 6360,
+      "kind": "file",
+      "path": "accelerate/utils/other.py",
+      "sha256": "66db5b2ebf98b06bc8d865cb0101f40e14629a1d4c425e5daaa84b7e2e12859c"
+    },
+    {
+      "bytes": 6220,
+      "compressed_bytes": 1658,
+      "kind": "file",
+      "path": "accelerate/utils/random.py",
+      "sha256": "5effd9266f5e682d90eeb819cbd3a93ae9cab938a780c8834021f4d2a84d5711"
+    },
+    {
+      "bytes": 847,
+      "compressed_bytes": 503,
+      "kind": "file",
+      "path": "accelerate/utils/rich.py",
+      "sha256": "f09657fee18c417f81b9f757c49a5d9deec159dd4ac8b1d281b886c6b0cc62bf"
+    },
+    {
+      "bytes": 1908,
+      "compressed_bytes": 935,
+      "kind": "file",
+      "path": "accelerate/utils/torch_xla.py",
+      "sha256": "3ead6dbaa3745ffa560d5cdae988237cee39ba825da11551168acb78b43316eb"
+    },
+    {
+      "bytes": 1657,
+      "compressed_bytes": 835,
+      "kind": "file",
+      "path": "accelerate/utils/tqdm.py",
+      "sha256": "93c7bd26789e4c44070823416a2072b3b84fc569446f244049d2266beab2fd7f"
+    },
+    {
+      "bytes": 7521,
+      "compressed_bytes": 2088,
+      "kind": "file",
+      "path": "accelerate/utils/transformer_engine.py",
+      "sha256": "b1587ba2a40bd8b7a97730053c7c6cd9af15b60ba44c56ef68dc732e56aada6a"
+    },
+    {
+      "bytes": 2149,
+      "compressed_bytes": 865,
+      "kind": "file",
+      "path": "accelerate/utils/versions.py",
+      "sha256": "52099c6e3066fbee82231d596a648032300afc1ff6978f0b6de68dca0a9e8fc3"
+    }
+  ],
+  "metadata": {
+    "bytes": 19601,
+    "license": "Apache",
+    "license_classifiers": [
+      "License :: OSI Approved :: Apache Software License"
+    ],
+    "license_expression": null,
+    "license_files": [
+      "LICENSE"
+    ],
+    "name": "accelerate",
+    "requires_dist": [
+      "numpy>=1.17",
+      "packaging>=20.0",
+      "psutil",
+      "pyyaml",
+      "torch>=2.0.0",
+      "huggingface_hub>=0.21.0",
+      "safetensors>=0.4.3",
+      "ruff==0.13.1; extra == \"quality\"",
+      "pytest>=7.2.0; extra == \"test-prod\"",
+      "pytest-xdist; extra == \"test-prod\"",
+      "pytest-subtests; extra == \"test-prod\"",
+      "parameterized; extra == \"test-prod\"",
+      "pytest-order; extra == \"test-prod\"",
+      "datasets; extra == \"test-dev\"",
+      "diffusers; extra == \"test-dev\"",
+      "evaluate; extra == \"test-dev\"",
+      "torchdata>=0.8.0; extra == \"test-dev\"",
+      "torchpippy>=0.2.0; extra == \"test-dev\"",
+      "transformers; extra == \"test-dev\"",
+      "scipy; extra == \"test-dev\"",
+      "scikit-learn; extra == \"test-dev\"",
+      "tqdm; extra == \"test-dev\"",
+      "bitsandbytes; extra == \"test-dev\"",
+      "timm; extra == \"test-dev\"",
+      "pytest>=7.2.0; extra == \"testing\"",
+      "pytest-xdist; extra == \"testing\"",
+      "pytest-subtests; extra == \"testing\"",
+      "parameterized; extra == \"testing\"",
+      "pytest-order; extra == \"testing\"",
+      "datasets; extra == \"testing\"",
+      "diffusers; extra == \"testing\"",
+      "evaluate; extra == \"testing\"",
+      "torchdata>=0.8.0; extra == \"testing\"",
+      "torchpippy>=0.2.0; extra == \"testing\"",
+      "transformers; extra == \"testing\"",
+      "scipy; extra == \"testing\"",
+      "scikit-learn; extra == \"testing\"",
+      "tqdm; extra == \"testing\"",
+      "bitsandbytes; extra == \"testing\"",
+      "timm; extra == \"testing\"",
+      "deepspeed; extra == \"deepspeed\"",
+      "rich; extra == \"rich\"",
+      "torchao; extra == \"test-fp8\"",
+      "wandb; extra == \"test-trackers\"",
+      "comet-ml; extra == \"test-trackers\"",
+      "tensorboard; extra == \"test-trackers\"",
+      "dvclive; extra == \"test-trackers\"",
+      "matplotlib; extra == \"test-trackers\"",
+      "swanlab[dashboard]; extra == \"test-trackers\"",
+      "trackio; extra == \"test-trackers\"",
+      "ruff==0.13.1; extra == \"dev\"",
+      "pytest>=7.2.0; extra == \"dev\"",
+      "pytest-xdist; extra == \"dev\"",
+      "pytest-subtests; extra == \"dev\"",
+      "parameterized; extra == \"dev\"",
+      "pytest-order; extra == \"dev\"",
+      "datasets; extra == \"dev\"",
+      "diffusers; extra == \"dev\"",
+      "evaluate; extra == \"dev\"",
+      "torchdata>=0.8.0; extra == \"dev\"",
+      "torchpippy>=0.2.0; extra == \"dev\"",
+      "transformers; extra == \"dev\"",
+      "scipy; extra == \"dev\"",
+      "scikit-learn; extra == \"dev\"",
+      "tqdm; extra == \"dev\"",
+      "bitsandbytes; extra == \"dev\"",
+      "timm; extra == \"dev\"",
+      "rich; extra == \"dev\"",
+      "sagemaker; extra == \"sagemaker\""
+    ],
+    "requires_python": ">=3.10.0",
+    "sha256": "31d880e2aa1eaffb50dfecb62bc81d53f0262ed19ff374e7ff7a76b41b87c6b8",
+    "version": "1.12.0"
+  },
+  "record_validation": "verified",
+  "schema_version": 1,
+  "sources_without_header_notice": [],
+  "status": "requires_main_review",
+  "version": "1.12.0",
+  "wheel": {
+    "bytes": 380935,
+    "filename": "accelerate-1.12.0-py3-none-any.whl",
+    "sha256": "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11"
+  },
+  "wheel_metadata": {
+    "generator": "setuptools (78.1.1)",
+    "root_is_purelib": true,
+    "tags": [
+      "py3-none-any"
+    ],
+    "wheel_version": "1.0"
+  }
+}

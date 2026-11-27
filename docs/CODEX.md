@@ -1,6 +1,6 @@
 # Codex project knowledge and setup
 
-This handoff was updated on 2026-11-15 from the checked-out repository. It is a
+This handoff was updated on 2026-11-24 from the checked-out repository. It is a
 navigation aid; `SPEC.md` remains authoritative. Refresh the dated status below
 when new work changes it.
 
@@ -49,7 +49,89 @@ Ollama, Qwen3 for rewrites, Chatterbox, and a WeSpeaker ONNX QC embedder. Treat 
 as spec candidates subject to Phase 0 verification and the license gate. The spec
 and model lock, once created, govern exact identities and revisions.
 
-## Observed status on 2026-11-15
+## Current continuation, 2026-11-24
+
+The [Q-50 CPU collection](audits/2026-11-24-qwen-static-wheels.md) passed once as
+private `voxshift-qwen-wheel-audit` version 1 on November 23. The owner's
+continuation authorized that prepared operation; its authorization is consumed.
+Retrieval finished November 24. All three archive identities, 2,506 members and
+2,263 returned JSON/text files (3,002,550 bytes) verified, including 2,258 notice
+files and both cleanup receipts. Collector elapsed: 2.406 seconds. No candidate
+package install/import, model or voice input. All 437 stdlib spike tests pass.
+
+The immutable pre-submission profile has only its static execution flag true;
+run status is in `scripts/spikes/kaggle_qwen_probe/out/`. Do not reuse it to
+resubmit. Retrieval exposed API path/pagination/throttling issues and expired
+links; an approval-service usage limit interrupted work overnight. Calendar
+submission-to-retrieval was 19h10m17.902s, not compute time or Q-19 acceptance.
+Source/privacy/current version matched before and after transfer. The API's
+inconsistent `lastRunTime` is not used for timing.
+
+Main notice review found Apache/MIT/BSD declarations plus three MobileViT-family
+references to Apple's original terms. Twenty-five supplementary public source
+texts matched wheel member hashes. Exact original/vendor notice mapping remains
+open; see `scripts/spikes/kaggle_qwen_probe/out/run1-notice-review.json` and the report. Next finish that mapping
+and the concrete environment coordinator/installed-audit path before requesting
+the Qwen-specific four-GCC/Triton decision. The 62-wheel environment annex and
+`probe.py` remain disabled; do not treat collected evidence as blanket clearance.
+No policy/SPEC change or Qwen model execution occurred. Cloning still requires
+its own scope and eligible consent.
+
+## Q-50 source follow-up, 2026-11-20
+
+Q-50 source preparation is reviewed and model-free checks pass. The Qwen overlay
+now emits a standalone pinned-catalog helper and requires complete snapshot
+validation before model/processor/core/embedded-tokenizer loads. Public overrides
+that replace config or weights are rejected; the internal Transformers config
+handoff is preserved. The real-Perth wrapper requests unrounded detection and
+rejects malformed, non-finite or silent floating-point mono audio. Modified
+upstream files retain their notices and carry modification headers. Raw upstream
+generation/decode remains callable and unwatermarked; only the wrapper is the
+intended experiment-output entry point. See the boundary and limitations in
+`scripts/spikes/tts_qualification/README.md`.
+
+All **375 stdlib spike tests** pass, including 38 Qwen tests. Main-agent review
+covered the generated source diff, synthetic snapshot/loader checks, real-Perth
+test doubles, dry generation and preserved V3/pinned-source/result identities.
+There was no real Qwen/Perth execution, dependency install or model download.
+The [runtime preparation](audits/2026-11-20-qwen-runtime-preparation.md) records
+a 62-package metadata projection with three changed/added packages and explicit
+Perth dependencies; it is not a resolved lock or an installed audit.
+
+Next prepare the complete source/metadata-pinned Qwen artifact-audit/probe scope
+and its bounded approval proposal. Any trial-specific GCC/Triton exception needs
+a fresh owner decision. After approval, full byte/native/installed/probe checks
+must pass before a model download or inference. No Qwen run is authorized yet.
+Cloning additionally needs an eligible consented reference. Q-50, watermark
+acceptance, formal voice quality and Phase 0 remain open; SPEC is unchanged.
+
+## Completed D-98 continuation, 2026-11-19
+
+Claude Code completed D-96/D-97 and recorded the owner's positive informal
+listening review. D-98 approved the eighty-line built-in-voice V3 timing run;
+Codex resumed its unfinished runner/tests. Main-agent review corrected the
+generation wall-time deadline, explicit unrounded Perth reporting, silent PCM16
+checks and the output allowance for the final launcher receipt. All 364 local
+stdlib spike tests pass. No runtime/model/fixture/profile pin changed.
+
+The single D-98 run passed November 18 and was verified November 19: all
+80 built-in-voice English lines, 183.6 s audio in 197.676 s generation (RTF
+1.0767), stable 3.139 GiB peak CUDA allocation, 80 finite raw Perth readings
+(0.984459–1.0), zero guard attempts and successful scratch cleanup. The runner
+took 548.717 s; queue/launch wait was 48m24s–48m55s. Next-day retrieval adds a
+separate handoff gap, so calendar submission-to-retrieval was 14h32m17s. This is
+not Q-19 acceptance. All returned hashes/notices and seven sample WAVs were
+verified. See `docs/audits/2026-11-19-d98-v3-longform.md` and
+`scripts/spikes/kaggle_v3_longform/out/run1-verification.json`.
+
+D-98 is consumed; do not repeat it. Next work is formal/consented voice quality,
+Qwen's separate runtime/offline/watermark qualification (Q-50), remaining model
+comparisons and whole-pipeline timing (Q-19). No production model is selected;
+eligible golden inputs, locks/license reports and Phase 0 exit remain open.
+The seven new samples await listening; the owner's positive D-97 review applies
+to that earlier six-clip set. No application/provider scaffold exists yet.
+
+## Earlier observations, through 2026-11-16
 
 - Phase 0 is unfinished. The checkout contains documentation and the S1,
   S3/S3b/S3c/S3d Kaggle experiments plus the S4a Mac experiment. No app is runnable

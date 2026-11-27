@@ -2,6 +2,89 @@
 
 Measured results from Phase 0 spikes. Desk research lives in `docs/feasibility.md`. Defaults are not chosen yet; that needs S2 and S3.
 
+## Q-50 CPU static collection (run November 23; verified November 24, 2026)
+
+The single private CPU collection passed: three pinned wheels, **12,940,492
+archive bytes**, **2.406 seconds** collector time, complete artifact/METADATA/
+RECORD checks and reported scratch removal. All **2,263 returned files /
+3,002,550 bytes** verified locally, including three delivered LICENSE files and
+2,255 Python notice excerpts. CPU/GPU settings and saved source matched; no
+candidate package install/import, model download/execution or voice input.
+All 437 stdlib spike tests pass. This one authorization is consumed.
+
+Initial notice review found Apache/MIT/BSD declarations and Apple original-term
+references. Twenty-five additional public C/CUDA/Cython source texts matched
+wheel member hashes; original/vendor notice mapping remains open. No blanket
+license/runtime clearance. The future environment probe still needs a complete
+coordinator/installed audit path and fresh scoped GCC/Triton decision.
+
+The final resumed transfer took 196.563 seconds. API/transfer failures and an
+overnight approval-service usage interruption made submission-to-local-retrieval
+**19h10m17.902s**. Queue/setup are not independently bracketed; this is not TTS
+timing or Q-19 acceptance. Hardware/measurement limits and retrieval issues are
+in the [full report](audits/2026-11-24-qwen-static-wheels.md).
+
+## Q-50 static audit/probe preparation (2026-11-23)
+
+**Preparation only; no remote result.** The [staged proposal](proposals/2026-11-21-qwen-environment-probe.md)
+and `scripts/spikes/kaggle_qwen_probe/` now contain a reviewed CPU ZIP collector,
+inspector and packager for the three changed wheels, plus a disabled future
+import/FP16 probe. The CPU scope is 12,940,492 archive bytes inside 16 MiB,
+600 seconds, bounded JSON/notices only, no package import or model/voice input.
+Main review required collection and human review of changed contents/notices
+before considering the future Qwen runtime. No new policy decision was made.
+
+All 429 stdlib spike tests pass, including 54 new tests with synthetic archives
+and doubles. Source/profile/overlay hashes, byte accounting, generated-source
+syntax and private CPU dry packaging passed. Collector failures keep unvalidated
+evidence out of saved outputs; outer timeout cleanup owns downloaded scratch.
+Static execution and runtime policy flags remain false. No wheel/model download,
+install, target-package import or remote submission occurred. Q-50 and Phase 0
+remain open; no performance or watermark qualification is claimed.
+
+## Q-50 source checks and dependency preparation (2026-11-20)
+
+**Model-free checks only; no Qwen benchmark.** The 12Hz overlay now requires
+pinned snapshot validation before its model/processor/core/embedded-tokenizer
+loads and rejects caller replacement/redirect options. The real-Perth wrapper
+explicitly requests `round=False` and rejects malformed, non-finite or silent
+floating-point mono input/output. Four modified upstream files retain their
+notices and gain change headers. Raw generation/tokenizer algorithms are
+unchanged; direct upstream generation/decode remains unwatermarked.
+
+All **375 stdlib spike tests** pass, including 38 Qwen checks with synthetic
+snapshots and provider doubles. Main-agent dry generation/hash checks passed;
+208 preserved pinned-source/V3 runner/profile/result hashes match. The generated
+receipt still records runtime/watermark qualification as false. Real loading,
+sample-rate compatibility, saved-waveform/mix detection and hashing overhead
+remain unmeasured. See the [entry-point boundary](../scripts/spikes/tts_qualification/README.md).
+
+The [dependency preparation](audits/2026-11-20-qwen-runtime-preparation.md)
+records a 62-package metadata projection with three changed/added packages and
+Perth's undeclared imports. It is not a resolved lock or installed audit; Torch's
+declared Triton requirement remains missing and no Qwen omission is approved.
+Only source and public text metadata were read; no runtime binary/model download,
+install or remote run. Next is a concrete bounded artifact-audit/probe proposal;
+consented references and the remaining Q-50/Phase 0 gates stay open.
+
+## D-98 V3 sustained timing (run November 18; verified November 19, 2026)
+
+All eighty built-in-voice English lines completed on one visible Tesla T4:
+183.6 s audio in 197.676 s generation, **RTF 1.0767**. Peak CUDA allocation
+stayed at **3.139 GiB** across the measured batch. Full generation-loop wall
+time was 200.533 s; whole runner 548.717 s. All eighty raw Perth readings were
+finite (0.984459–1.0; 60 exactly 1.0), with zero network/compiler/hub/Cangjie/
+pkuseg attempts. All returned notices/identities and seven sample WAVs verified;
+source and runtime/model scratch cleanup reported complete. 364 local stdlib
+checks passed before the single submission.
+
+Queue/launch wait was **48m24s–48m55s**. Retrieval happened the next day, making
+calendar submission-to-local-retrieval **14h32m17s**; that handoff gap is not
+compute time and is not silently excluded from Q-19 accounting. This remains a
+three-minute TTS sample, not whole-pipeline acceptance, cloning/voice consistency,
+formal quality or production selection. D-98 is consumed. See the
+[full report](audits/2026-11-19-d98-v3-longform.md).
+
 ## D-95 eager Nano without Triton (run 2026-11-11; verified 2026-11-15)
 
 **Passed for the approved short built-in-voice English trial.** The private

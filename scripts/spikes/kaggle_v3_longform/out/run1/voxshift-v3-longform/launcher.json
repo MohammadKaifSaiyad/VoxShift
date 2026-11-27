@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "voxshift-v3-longform-launcher",
+  "decision": "D-98",
+  "modules": {
+    "run_trial.py": "e8d4bd3728612296b851ff9a39882a345fbfa68eab4bf817c5578b3b96d42561",
+    "worker.py": "d927567a8864203f179fb7a1a253522ea920c10db31b0d2932dbf2e3c51a8f59",
+    "runtime-profile.json": "b2d4ffdd0cecff1df339c2d25c60370f080ec082b5faee6a9e861f0f9b7b496d",
+    "interpreter.json": "466b4ba852023f97885403a694c580c9e49c853943c531b4586003810c482b40",
+    "source-manifest.json": "e6c1cfc9e3bdb205f3f8b3fa178ceab7add594eb35d1f713408e3edb7d546cd2",
+    "supplemental-notices.json": "a0319e16953da8173bbe334313dec5ebdd03c824ec609b1e262fb2f4a35e4cae",
+    "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf",
+    "profile.json": "198e633e30a59f4db58849ff08e8d931a1b01c8b4fea850663f4ccbab3ec06ec",
+    "fixture_en.txt": "d13bf8a39af9d58dc167fa90a531a62ab5f1ccd93332ad175589e3a1a509889c",
+    "tokenizer_overlay.py": "e58b75739d9e11474688944f2d182dd2d3e061835d76185df7e314fc392394c2",
+    "chatterbox-LICENSE.txt": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa"
+  },
+  "source_sha256": "7a39c9648ed30a3a29aeadefaefd5e6ece0685c3bd3b8512504a6ffd6df72cba",
+  "returncode": 0,
+  "source_scratch_removed": true
+}

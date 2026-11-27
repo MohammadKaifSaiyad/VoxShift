@@ -1,0 +1,25 @@
+{
+  "read_on": "2026-11-27",
+  "url": "https://api.github.com/repos/apple-aiml-research/ml-cvnets/commits?path=LICENSE&per_page=100",
+  "pagination_link": null,
+  "commits": [
+    {
+      "sha": "0c0f79822f0ae6670319b5befccb7be24adca16e",
+      "date": "2023-07-12T17:35:46Z",
+      "title": "CVNets release",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/commit/0c0f79822f0ae6670319b5befccb7be24adca16e"
+    },
+    {
+      "sha": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "date": "2022-05-27T18:30:12Z",
+      "title": "v0.2; releasing MobileViTv2",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/commit/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc"
+    },
+    {
+      "sha": "d38a116fe134a8cd5db18670764fdaafd39a5d4f",
+      "date": "2021-10-22T23:18:34Z",
+      "title": "Initial commit",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/commit/d38a116fe134a8cd5db18670764fdaafd39a5d4f"
+    }
+  ]
+}

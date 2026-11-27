@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-24",
+  "status": "reviewed_with_open_provenance_items",
+  "package_license_clearance": false,
+  "runtime_approved": false,
+  "packages": [
+    {
+      "name": "accelerate",
+      "version": "1.12.0",
+      "wheel": {
+        "bytes": 380935,
+        "filename": "accelerate-1.12.0-py3-none-any.whl",
+        "sha256": "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11"
+      },
+      "report_sha256": "2096061d2ad9341aee0d4d8bdda808bb497402f58c80f0877d7739032a2612bf",
+      "members": 90,
+      "python_files": 84,
+      "expanded_bytes": 1490305,
+      "full_license_files": 1,
+      "python_header_files": 84,
+      "python_without_header_notice": 0,
+      "observed_evidence_labels": {
+        "Apache-2.0": 85
+      },
+      "entry_points": {
+        "console_scripts": {
+          "accelerate": "accelerate.commands.accelerate_cli:main",
+          "accelerate-config": "accelerate.commands.config:main",
+          "accelerate-estimate-memory": "accelerate.commands.estimate:main",
+          "accelerate-launch": "accelerate.commands.launch:main",
+          "accelerate-merge-weights": "accelerate.commands.merge:main"
+        }
+      }
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "0.36.0",
+      "wheel": {
+        "bytes": 566094,
+        "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+        "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d"
+      },
+      "report_sha256": "f96fc8ac461a1bcfcc0b2239f00862411460d638d7976abce0632ed8c397f15c",
+      "members": 170,
+      "python_files": 161,
+      "expanded_bytes": 2254952,
+      "full_license_files": 1,
+      "python_header_files": 66,
+      "python_without_header_notice": 95,
+      "observed_evidence_labels": {
+        "Apache-2.0": 67
+      },
+      "entry_points": {
+        "console_scripts": {
+          "hf": "huggingface_hub.cli.hf:main",
+          "huggingface-cli": "huggingface_hub.commands.huggingface_cli:main",
+          "tiny-agents": "huggingface_hub.inference._mcp.cli:app"
+        },
+        "fsspec.specs": {
+          "hf": "huggingface_hub.HfFileSystem"
+        }
+      }
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.3",
+      "wheel": {
+        "bytes": 11993463,
+        "filename": "transformers-4.57.3-py3-none-any.whl",
+        "sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4"
+      },
+      "report_sha256": "98bafc7b4598b589395aecab43a03929af1b4854c108a6e5aacdc68e11796f4c",
+      "members": 2246,
+      "python_files": 2214,
+      "expanded_bytes": 52419746,
+      "full_license_files": 1,
+      "python_header_files": 2105,
+      "python_without_header_notice": 109,
+      "observed_evidence_labels": {
+        "Apache-2.0": 2099,
+        "BSD-3-Clause": 2,
+        "MIT": 4,
+        "copyright_only": 1
+      },
+      "entry_points": {
+        "console_scripts": {
+          "transformers": "transformers.commands.transformers_cli:main",
+          "transformers-cli": "transformers.commands.transformers_cli:main_cli"
+        }
+      }
+    }
+  ],
+  "notable_headers": [
+    {
+      "package": "transformers",
+      "member": "transformers/models/blip/modeling_blip_text.py",
+      "notice_label": "BSD-3-Clause",
+      "apple_original_license_reference": false,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/4960c499b2dd0fa5a16e86fca4d4f45e150955015d540781cf44cedafe60d749.txt",
+      "evidence_sha256": "af134dec10334b135a928637524deda92ef11de38e3c87f15fab0e0009e034d7"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/blip/modeling_tf_blip_text.py",
+      "notice_label": "BSD-3-Clause",
+      "apple_original_license_reference": false,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/e717be5346f98241a709f11efa886cf0a9c300738047d40cf3060988c4c2d576.txt",
+      "evidence_sha256": "de0293d2567a74cc8057634e31efcb1c0576113ac686a05b235118249d499ef8"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/deprecated/graphormer/collating_graphormer.py",
+      "notice_label": "MIT",
+      "apple_original_license_reference": false,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/411af2a51a61de16182122a4d9619c1c3cb203740fe88a240a8c3f597ade4b85.txt",
+      "evidence_sha256": "5baccde35db8781883d08e0e4351033662754678781aa568cc281bfb5ed60605"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/idefics/perceiver.py",
+      "notice_label": "MIT",
+      "apple_original_license_reference": false,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/ba752be294c1edb09093b1037c09f47f12334c63a02680a4b00133f1518444b5.txt",
+      "evidence_sha256": "b8f7083f6405667f0b8d219f28581183d9f5c0a632cc87b5e04afa114964d157"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/idefics/perceiver_tf.py",
+      "notice_label": "MIT",
+      "apple_original_license_reference": false,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/0efd91faa07958daad14e1bb8658d73ae67701b36bbefa37c15b15e0c62c40ea.txt",
+      "evidence_sha256": "b8f7083f6405667f0b8d219f28581183d9f5c0a632cc87b5e04afa114964d157"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/mobilebert/modeling_mobilebert.py",
+      "notice_label": "MIT",
+      "apple_original_license_reference": false,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/b12ba1b9f6617553c4c531bb841dbe9bc8dade5632e6449bc76d331b186d76be.txt",
+      "evidence_sha256": "d5a9cdbe33ec5b8e50e356b73fe01df934a6b2969c41f2b4e90e002ad738895c"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/mobilevit/modeling_mobilevit.py",
+      "notice_label": "Apache-2.0",
+      "apple_original_license_reference": true,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/67669472fece7a6254feb202d427a10f216dc6b94d2bbe65d454abd6515ecf6c.txt",
+      "evidence_sha256": "76d91cd4c704ce4d596fe2facf09e68e4483c14c1cdbd63b158bdf8bb9fc7be0"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/mobilevit/modeling_tf_mobilevit.py",
+      "notice_label": "Apache-2.0",
+      "apple_original_license_reference": true,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/80fc55a86ecdfc142041346ce102c7e86cf21f25333c506ecd20899f1a12a407.txt",
+      "evidence_sha256": "76d91cd4c704ce4d596fe2facf09e68e4483c14c1cdbd63b158bdf8bb9fc7be0"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/models/mobilevitv2/modeling_mobilevitv2.py",
+      "notice_label": "Apache-2.0",
+      "apple_original_license_reference": true,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/0e958ce25068ff665cfddeca053246a1d29a0517936aea649526988077aff5f5.txt",
+      "evidence_sha256": "75340e02ba8bf6ab340c3ad4f4ede753f6577d5f48bd59f240890161b4651788"
+    },
+    {
+      "package": "transformers",
+      "member": "transformers/pipelines/audio_utils.py",
+      "notice_label": "copyright_only",
+      "apple_original_license_reference": false,
+      "evidence_path": "run1/voxshift-qwen-wheel-audit/notices/transformers/source_header/62ce1eb2c46ee8c9003b5d1a5058d51089b6e5d0ba695a3957752fca2e5e3c2d.txt",
+      "evidence_sha256": "0fd2fb44bf2c0f9a1c67a51f2321cf4c06c68fc286e5383a85b0a47132c8e630"
+    }
+  ],
+  "supplemental_source_receipt": "supplemental-source-notices/receipt.json",
+  "supplemental_upstream_receipt": "supplemental-source-notices/upstream-license-sources.json",
+  "findings": [
+    "All exported leading notices reviewed by classification and inspection of exceptions/cross-references. Full wheel licenses are Apache-2.0; Transformers includes MIT and BSD-3-Clause per-file notices.",
+    "Three MobileViT-family Apache headers also point to Apple CVNets original terms. Custom original license and acknowledgements are retained; exact applicability/provenance is not yet mapped. Do not label the entire wheel Apache-only.",
+    "All 25 C/CUDA/Cython source text members matched official v4.57.3 source hashes. Eight have Apache headers, one has an MIT header, sixteen have no in-file license markers.",
+    "The 204 Python files without an exported leading notice are inventoried. Lack of an individual header is not itself a license violation; leading-header export cannot prove absence of later/docstring notices.",
+    "Console and fsspec plugin declarations were recorded, never executed. No archive binary/startup-hook rejection occurred."
+  ],
+  "remaining_before_environment_use": [
+    "Resolve original-license/third-party notice mapping, including Apple cross-references and headerless/vendor sources, with evidence appropriate to the exact changed wheels.",
+    "Complete and review future environment coordinator and installed RECORD/native/notice/dependency audit path.",
+    "Obtain fresh scoped Qwen authorization for the four GCC components and omitted Triton."
+  ],
+  "limitations": [
+    "Supplemental upstream licenses are content-hashed current-branch snapshots, not a historical derivation proof.",
+    "No new local archive/package/model download or target import; public source text and notices were read only.",
+    "Static review does not qualify the runtime, models, performance, watermark or production selection."
+  ]
+}

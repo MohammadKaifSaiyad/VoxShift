@@ -1,0 +1,23 @@
+{
+  "observed_utc": "2026-11-24T06:57:20.844516+00:00",
+  "source_sha256": "00b8de5c75f453ffe58cd4c5f5e7895a5b2d18f670a03b9f6e9cfa067dd82f0e",
+  "metadata": {
+    "id": 146873053,
+    "ref": "mohammadkaifsaiyad/voxshift-qwen-wheel-audit",
+    "title": "voxshift-qwen-wheel-audit",
+    "author": "mohammadkaifsaiyad",
+    "slug": "voxshift-qwen-wheel-audit",
+    "lastRunTime": "2026-11-21T06:57:20.158Z",
+    "language": "python",
+    "kernelType": "script",
+    "isPrivate": true,
+    "enableGpu": false,
+    "enableInternet": true,
+    "enableTpu": false,
+    "currentVersionNumber": 1,
+    "dockerImage": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "machineShape": "None"
+  },
+  "source_matches": true,
+  "private_cpu_empty_inputs": true
+}

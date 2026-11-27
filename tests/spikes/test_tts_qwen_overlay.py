@@ -2,7 +2,10 @@
 import ast
 import hashlib
 import importlib.util
+import inspect
+import itertools
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -27,7 +30,7 @@ class QwenOverlayTests(unittest.TestCase):
         self.q = load_file(MODULE, 'qwen_overlay_test')
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
 
     def fixture(self):
         root = self.root / 'snapshot'
@@ -153,6 +156,257 @@ class QwenOverlayTests(unittest.TestCase):
                 new_node = next(n for n in ast.walk(new) if isinstance(n, ast.FunctionDef) and n.name == name)
                 self.assertEqual(ast.dump(old_node), ast.dump(new_node))
 
+    def test_modified_sources_have_notices_and_keep_original_headers(self):
+        out = self.root / 'overlay'
+        self.q.prepare_overlay(out)
+        for rel in self.q.EDITS:
+            original = (self.q.SOURCE_ROOT / rel).read_text()
+            generated = (out / rel).read_text()
+            self.assertIn('Modified by VoxShift', generated.splitlines()[0])
+            original_header = '\n'.join(itertools.takewhile(lambda line: line.startswith('#'), original.splitlines()))
+            self.assertIn(original_header, generated)
+        for rel in ('qwen_tts/voxshift_snapshot.py', WATERMARK_REL):
+            self.assertNotIn('SPDX-License-Identifier', (out / rel).read_text())
+
+    def runtime_helper(self):
+        out = self.root / 'overlay'
+        self.q.prepare_overlay(out)
+        helper = load_file(out / 'qwen_tts/voxshift_snapshot.py', 'qwen_snapshot_test')
+        return out, helper
+
+    def test_generated_helper_is_standalone_and_has_only_pinned_catalog(self):
+        # Replacing generator globals cannot replace the verified emitted catalog.
+        with patch.object(self.q, 'MODEL_FILES', {'caller replacement': {}}):
+            out, helper = self.runtime_helper()
+        self.assertEqual(helper.MODEL_FILES, self.q._load_model_files())
+        source = (out / 'qwen_tts/voxshift_snapshot.py').read_text()
+        self.assertNotIn(str(ROOT), source)
+        self.assertNotIn('MODEL_FILES_MANIFEST', source)
+        self.assertEqual(list(inspect.signature(helper.preflight_snapshot).parameters),
+                         ['path', 'revision'])
+        imports = {n.name for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Import) for n in n.names}
+        self.assertLessEqual(imports, {'hashlib', 'json', 'os', 'stat'})
+
+    def extracted_loader(self, out, helper, kind, calls):
+        """Execute the actual generated loader body against test-only Transformers doubles."""
+        rel, name = {
+            'model': ('inference/qwen3_tts_model.py', 'Qwen3TTSModel'),
+            'tokenizer': ('inference/qwen3_tts_tokenizer.py', 'Qwen3TTSTokenizer'),
+            'core': ('core/models/modeling_qwen3_tts.py', 'Qwen3TTSForConditionalGeneration'),
+        }[kind]
+        tree = ast.parse((out / 'qwen_tts' / rel).read_text())
+        source_cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == name)
+        method = next(n for n in source_cls.body if isinstance(n, ast.FunctionDef) and n.name == 'from_pretrained')
+        method.returns = None
+        for arg in method.args.args + method.args.kwonlyargs:
+            arg.annotation = None
+
+        class Loaded:
+            config = object()
+            device = 'test-device'
+            generate_config = {}
+
+            def load_speech_tokenizer(self, value):
+                calls.append(('attach_tokenizer', value))
+
+            def load_generate_config(self, value):
+                calls.append(('attach_generation_config', value))
+
+        class Base:
+            def __init__(self, **kwargs):
+                self.__dict__.update(kwargs)
+
+            @classmethod
+            def from_pretrained(cls, path, *args, **kwargs):
+                calls.append(('core_weights', str(path), kwargs))
+                return Loaded()
+
+        class Config:
+            def __init__(self, attention='eager'):
+                self._attn_implementation = attention
+
+        def loader(label):
+            class Auto:
+                @classmethod
+                def register(cls, *args):
+                    pass
+
+                @classmethod
+                def from_pretrained(cls, path, **kwargs):
+                    calls.append((label, str(path), kwargs))
+                    return Loaded()
+            return Auto
+
+        namespace = dict(vars(helper), os=os, json=json, Base=Base,
+                         AutoModel=loader('model_weights'), AutoProcessor=loader('processor'),
+                         AutoFeatureExtractor=loader('feature_extractor'), AutoConfig=loader('config'),
+                         Qwen3TTSTokenizer=loader('embedded_tokenizer'),
+                         Qwen3TTSForConditionalGeneration=Loaded,
+                         Qwen3TTSTokenizerV2Config=object, Qwen3TTSTokenizerV2Model=object,
+                         Qwen3TTSConfig=Config, Qwen3TTSProcessor=object)
+        cls = ast.ClassDef(name='TestLoader', bases=[ast.Name(id='Base', ctx=ast.Load())],
+                           keywords=[], body=[method], decorator_list=[])
+        module = ast.fix_missing_locations(ast.Module(body=[cls], type_ignores=[]))
+        exec(compile(module, '<generated-loader-test>', 'exec'), namespace)
+        return namespace['TestLoader']
+
+    def test_actual_loaders_reject_invalid_snapshots_before_any_ml_load(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        pristine = {p: p.read_bytes() for p in root.rglob('*') if p.is_file()}
+        for case in ('changed', 'missing', 'extra', 'symlink', 'wrong_revision', 'other_pinned_revision'):
+            with self.subTest(case=case):
+                member = root / 'vocab.json'
+                if case == 'changed':
+                    member.write_bytes(b'x' * len(pristine[member]))
+                elif case == 'missing':
+                    member.unlink()
+                elif case == 'extra':
+                    (root / 'unexpected').mkdir()
+                elif case == 'symlink':
+                    target = self.root / 'target'
+                    target.write_bytes(pristine[member])
+                    member.unlink()
+                    member.symlink_to(target)
+                revision = 'main' if case == 'wrong_revision' else self.q.REVISIONS[0]
+                if case == 'other_pinned_revision':
+                    revision = self.q.REVISIONS[1]
+                with patch.object(helper, 'MODEL_FILES', catalog):
+                    for kind in ('model', 'tokenizer', 'core'):
+                        calls = []
+                        loader = self.extracted_loader(out, helper, kind, calls)
+                        path = root / 'speech_tokenizer' if kind == 'tokenizer' else root
+                        with self.subTest(kind=kind), self.assertRaises(ValueError):
+                            loader.from_pretrained(str(path), revision=revision)
+                        self.assertEqual(calls, [], (kind, calls))
+                if member.is_symlink():
+                    member.unlink()
+                member.write_bytes(pristine[member])
+                if (root / 'unexpected').exists():
+                    (root / 'unexpected').rmdir()
+
+    def test_mutation_after_first_loader_prevents_next_loader(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        for kind in ('model', 'tokenizer'):
+            calls = []
+            with patch.object(helper, 'MODEL_FILES', catalog):
+                loader = self.extracted_loader(out, helper, kind, calls)
+                namespace = loader.from_pretrained.__func__.__globals__
+                first = namespace['AutoModel' if kind == 'model' else 'AutoFeatureExtractor']
+                original = first.from_pretrained
+
+                def mutate(path, **kwargs):
+                    value = original(path, **kwargs)
+                    (root / 'unverified').write_bytes(b'changed after first load')
+                    return value
+
+                first.from_pretrained = mutate
+                path = root / 'speech_tokenizer' if kind == 'tokenizer' else root
+                with self.subTest(kind=kind), self.assertRaises(ValueError):
+                    loader.from_pretrained(str(path), revision=self.q.REVISIONS[0])
+                self.assertEqual(len(calls), 1)
+                (root / 'unverified').unlink()
+
+    def test_core_accepts_transformers_config_handoff_without_forwarding_internals(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        (root / 'generation_config.json').write_bytes(b'{}')
+        item = next(i for i in catalog[self.q.REVISIONS[0]]['files'] if i['path'] == 'generation_config.json')
+        item.update(bytes=2, upstream_lfs_sha256=hashlib.sha256(b'{}').hexdigest())
+        calls = []
+        with patch.object(helper, 'MODEL_FILES', catalog):
+            loader = self.extracted_loader(out, helper, 'core', calls)
+            config = loader.from_pretrained.__func__.__globals__['Qwen3TTSConfig']()
+            loader.from_pretrained(str(root), revision=self.q.REVISIONS[0], config=config,
+                                   _from_auto=True, _commit_hash=None, adapter_kwargs=None,
+                                   trust_remote_code=False, torch_dtype='test-dtype', device_map='cuda:0')
+        core_kwargs = calls[0][2]
+        self.assertIs(core_kwargs['config'], config)
+        self.assertEqual(core_kwargs['attn_implementation'], 'eager')
+        embedded_kwargs = calls[1][2]
+        self.assertEqual(embedded_kwargs, dict(revision=self.q.REVISIONS[0], local_files_only=True,
+                                             torch_dtype='test-dtype', device_map='cuda:0'))
+
+    def test_core_rejects_file_replacement_before_super_loader(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        with patch.object(helper, 'MODEL_FILES', catalog):
+            for options in ({'state_dict': {}}, {'subfolder': 'other'}, {'force_download': True},
+                            {'ignore_mismatched_sizes': True}, {'weights_only': False},
+                            {'use_safetensors': False}, {'adapter_kwargs': {'adapter': 'other'}},
+                            {'trust_remote_code': True}):
+                calls = []
+                loader = self.extracted_loader(out, helper, 'core', calls)
+                with self.subTest(options=options), self.assertRaises(ValueError):
+                    loader.from_pretrained(str(root), revision=self.q.REVISIONS[0], **options)
+                self.assertEqual(calls, [])
+
+    def test_core_rejects_config_path_and_foreign_object_before_loading(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        with patch.object(helper, 'MODEL_FILES', catalog):
+            for config in ('other/repository', str(root / 'config.json'),
+                           types.SimpleNamespace(_attn_implementation='eager')):
+                calls = []
+                loader = self.extracted_loader(out, helper, 'core', calls)
+                with self.subTest(config=config), self.assertRaises(ValueError):
+                    loader.from_pretrained(str(root), revision=self.q.REVISIONS[0],
+                                           config=config, attn_implementation='eager')
+                self.assertEqual(calls, [])
+
+    def test_generation_revalidates_original_catalog_bytes(self):
+        catalog = self.root / 'model-files.json'
+        catalog.write_text('{}')
+        with patch.object(self.q, 'MODEL_FILES_MANIFEST', catalog), self.assertRaises(ValueError):
+            self.q.prepare_overlay(self.root / 'bad')
+        self.assertFalse((self.root / 'bad').exists())
+
+    def test_actual_loaders_accept_verified_snapshot_and_force_offline(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        # Core reads this config after loading; synthetic bytes must be valid JSON.
+        (root / 'generation_config.json').write_bytes(b'{}')
+        item = next(i for i in catalog[self.q.REVISIONS[0]]['files'] if i['path'] == 'generation_config.json')
+        item.update(bytes=2, upstream_lfs_sha256=hashlib.sha256(b'{}').hexdigest())
+        with patch.object(helper, 'MODEL_FILES', catalog):
+            for kind in ('model', 'tokenizer', 'core'):
+                calls = []
+                loader = self.extracted_loader(out, helper, kind, calls)
+                path = root / 'speech_tokenizer' if kind == 'tokenizer' else root
+                loader.from_pretrained(str(path), revision=self.q.REVISIONS[0])
+                loads = [c for c in calls if not c[0].startswith('attach_')]
+                self.assertEqual(len(loads), 2)
+                for _, _, kwargs in loads:
+                    self.assertIs(kwargs['local_files_only'], True)
+                    self.assertEqual(kwargs['revision'], self.q.REVISIONS[0])
+
+    def test_public_loaders_reject_replacement_and_redirect_options(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        with patch.object(helper, 'MODEL_FILES', catalog):
+            for kind in ('model', 'tokenizer'):
+                for key, value in [('subfolder', 'other'), ('config', object()), ('state_dict', {}),
+                                   ('trust_remote_code', True), ('force_download', True),
+                                   ('manifest', {}), ('revision', 'main')]:
+                    calls = []
+                    loader = self.extracted_loader(out, helper, kind, calls)
+                    path = root / 'speech_tokenizer' if kind == 'tokenizer' else root
+                    options = dict(revision=self.q.REVISIONS[0], **{key: value}) if key != 'revision' else {key: value}
+                    with self.subTest(kind=kind, key=key), self.assertRaises(ValueError):
+                        loader.from_pretrained(str(path), **options)
+                    self.assertEqual(calls, [])
+
+    def test_tokenizer_requires_the_embedded_path_in_a_complete_snapshot(self):
+        out, helper = self.runtime_helper()
+        root, catalog = self.fixture()
+        with patch.object(helper, 'MODEL_FILES', catalog):
+            calls = []
+            loader = self.extracted_loader(out, helper, 'tokenizer', calls)
+            with self.assertRaises(ValueError):
+                loader.from_pretrained(str(root), revision=self.q.REVISIONS[0])
+            self.assertEqual(calls, [])
+
 
 WATERMARK_REL = 'qwen_tts/voxshift_watermark.py'
 REAL_MODULE = 'perth.perth_net.perth_net_implicit.perth_watermarker'
@@ -162,8 +416,9 @@ NAN, INF = float('nan'), float('inf')
 class FakeArray:
     """Test-only stand-in for a numpy array: just the attributes the wrapper reads."""
 
-    def __init__(self, ndim=1, size=8, lo=-0.5, hi=0.5):
+    def __init__(self, ndim=1, size=8, lo=-0.5, hi=0.5, dtype='f'):
         self.ndim, self.size, self._lo, self._hi = ndim, size, lo, hi
+        self.dtype = types.SimpleNamespace(kind=dtype)
 
     def min(self):
         return self._lo
@@ -192,8 +447,10 @@ def fake_perth(module_name=REAL_MODULE, apply=None, get=None):
             log.append(('apply', wav, sample_rate))
             return apply(wav) if apply else FakeArray()
 
-        def get_watermark(self, wav, sample_rate=None):
+        def get_watermark(self, wav, sample_rate=None, round=True):
             log.append(('get', wav, sample_rate))
+            if round is not False:
+                raise AssertionError('detector must explicitly request unrounded scores')
             return get(wav) if get else 1.0
 
     PerthImplicitWatermarker.__module__ = module_name
@@ -236,7 +493,7 @@ class QwenWatermarkWrapperTests(unittest.TestCase):
         self.assertIs(receipt['qualified_runtime'], False)
         self.assertIs(receipt['watermark_wrapper_included'], True)
         self.assertIs(receipt['watermark_runtime_verified'], False)
-        self.assertEqual(receipt['added_files'], [WATERMARK_REL])
+        self.assertEqual(receipt['added_files'], ['qwen_tts/voxshift_snapshot.py', WATERMARK_REL])
         self.assertEqual(receipt['files'][WATERMARK_REL], hashlib.sha256(self.path.read_bytes()).hexdigest())
         self.assertNotIn(WATERMARK_REL, receipt['modified_files'])
         self.assertNotIn(WATERMARK_REL, receipt['source_sha256'])
@@ -297,7 +554,7 @@ class QwenWatermarkWrapperTests(unittest.TestCase):
             self.assertEqual(source.count(attr), 1)
 
     def test_load_real_watermarker_returns_real_class_instance(self):
-        for name in (REAL_MODULE, 'perth'):
+        for name in (REAL_MODULE,):
             module, cls, _ = fake_perth(module_name=name)
             with self.subTest(name=name), patch.dict(sys.modules, {'perth': module}):
                 self.assertIs(type(self.w.load_real_watermarker()), cls)
@@ -313,6 +570,8 @@ class QwenWatermarkWrapperTests(unittest.TestCase):
         cases = {'missing': None, 'no attribute': absent, 'None class': none_class, 'not a class': function,
                  'constructor raises': broken,
                  'other module': fake_perth(module_name='chatterbox.fake')[0],
+                 'package root': fake_perth(module_name='perth')[0],
+                 'other perth submodule': fake_perth(module_name='perth.unreviewed')[0],
                  'prefix look-alike': fake_perth(module_name='perthx.impl')[0],
                  'tests module': fake_perth(module_name=__name__)[0]}
         for label, module in cases.items():
@@ -374,6 +633,8 @@ class QwenWatermarkWrapperTests(unittest.TestCase):
                  '2-D': lambda w: FakeArray(ndim=2), '0-D': lambda w: FakeArray(ndim=0, size=1),
                  'nan': lambda w: FakeArray(lo=NAN, hi=NAN), '+inf': lambda w: FakeArray(hi=INF),
                  '-inf': lambda w: FakeArray(lo=-INF), 'list': lambda w: [0.0, 0.1],
+                 'silent': lambda w: FakeArray(lo=0.0, hi=0.0),
+                 'object dtype': lambda w: FakeArray(dtype='O'),
                  'bool ndim': lambda w: FakeArray(ndim=True), 'float size': lambda w: FakeArray(size=8.0)}
         for label, apply in cases.items():
             with self.subTest(label):
@@ -398,12 +659,18 @@ class QwenWatermarkWrapperTests(unittest.TestCase):
                  'fs bool': ([wav], True), 'fs none': ([wav], None), 'fs string': ([wav], '24000'),
                  'item 2-D': ([FakeArray(ndim=2)], 24000), 'item empty': ([FakeArray(size=0)], 24000),
                  'item none': ([None], 24000)}
+        cases.update({label: ([wav], 24000) for label, wav in {
+            'item nan': FakeArray(lo=NAN), 'item inf': FakeArray(hi=INF),
+            'item silent': FakeArray(lo=0.0, hi=0.0),
+            'item integer': FakeArray(dtype='i'), 'item bool': FakeArray(dtype='b'),
+            'item complex': FakeArray(dtype='c'), 'item object': FakeArray(dtype='O'),
+        }.items()})
         for label, result in cases.items():
             with self.subTest(label):
                 _, log, _ = self.run_failing(result)
                 self.assertEqual(log, [])
 
-    def test_later_item_failure_returns_and_leaks_nothing(self):
+    def test_later_item_failure_does_not_attach_output_arrays_to_wrapper_error(self):
         originals = [FakeArray(), FakeArray(), FakeArray()]
         first_marked = FakeArray()
         calls = []

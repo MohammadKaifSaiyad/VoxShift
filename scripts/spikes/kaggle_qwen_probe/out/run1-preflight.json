@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-11-23T11:45:56.423991+00:00",
+  "notebook": "mohammadkaifsaiyad/voxshift-qwen-wheel-audit",
+  "inventory_count": 15,
+  "notebook_absent": true,
+  "quota": {
+    "quotaRefreshTime": "2026-11-28T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "21600s",
+      "minimumTimeAllowed": "21600s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "gpu_requested": false
+}

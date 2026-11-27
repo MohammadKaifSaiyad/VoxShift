@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "notebook": "mohammadkaifsaiyad/voxshift-qwen-wheel-audit",
+  "source_sha256": "00b8de5c75f453ffe58cd4c5f5e7895a5b2d18f670a03b9f6e9cfa067dd82f0e",
+  "modules": {
+    "run_static_audit.py": "6646ff07165e4b38bc1a6390beddfd76286f1f89944a9ddd8457384deab5f8d3",
+    "inspect_wheels.py": "b709b6e6375bcb5dae6963a726afc49a3361155f93f90115af57d682f76cb610",
+    "profile.json": "ab7be70fe439c429fa9eefd3204f40a4765ce806dac096560b0b76abb2b70ae0"
+  },
+  "execution_authorized": true,
+  "session_seconds": 600,
+  "runtime_probe_included": false,
+  "metadata": {
+    "id": "mohammadkaifsaiyad/voxshift-qwen-wheel-audit",
+    "title": "voxshift-qwen-wheel-audit",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "model_sources": [],
+    "kernel_sources": []
+  },
+  "status": "collection_verified_notice_review_open",
+  "submission_started_utc": "2026-11-23T11:46:30.523824+00:00",
+  "session_timeout_seconds": 600,
+  "local_qwen_tests_passed": 92,
+  "notebook_inventory_reconciled": true,
+  "authorization": "Owner continuation on 2026-11-23; exact CPU static scope only",
+  "response": {
+    "ref": "/code/mohammadkaifsaiyad/voxshift-qwen-wheel-audit",
+    "url": "https://www.kaggle.com/code/mohammadkaifsaiyad/voxshift-qwen-wheel-audit",
+    "versionNumber": 1,
+    "kernelId": 146873053
+  },
+  "push_returned_utc": "2026-11-23T11:46:36.298194+00:00",
+  "version": 1,
+  "approval_consumed": true,
+  "resubmitted": false,
+  "verified_on": "2026-11-24",
+  "result_report": "docs/audits/2026-11-24-qwen-static-wheels.md",
+  "collector_elapsed_seconds": 2.406,
+  "output_files": 2263,
+  "output_bytes": 3002550,
+  "remote_source_verified": true,
+  "remote_privacy_verified": true,
+  "remote_inputs_empty": true,
+  "remote_gpu_enabled": false,
+  "remote_tpu_enabled": false,
+  "remote_machine_shape": "None",
+  "remote_docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "remote_last_run_time": "2026-11-21T06:57:20.158Z",
+  "remote_last_run_time_reliable": false,
+  "status_observations": [
+    {
+      "observed_utc": "2026-11-23T11:47:13.945743+00:00",
+      "response": {
+        "status": "COMPLETE"
+      }
+    }
+  ],
+  "transfer_completed_utc": "2026-11-24T06:56:48.426020+00:00",
+  "final_transfer_attempt_seconds": 196.563,
+  "submission_to_local_retrieval_seconds": 69017.902196,
+  "timing_caveat": "Final retrieval resumed next day after API listing/transfer errors and an automatic approval-review usage limit. Calendar delay includes inactive handoff time. Queue/setup not independently bracketed; API lastRunTime is inconsistent and unused. No TTS/performance claim.",
+  "platform_timeout_requested_seconds": 600,
+  "platform_timeout_readback_available": false
+}

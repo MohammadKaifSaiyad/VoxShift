@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "apple-2021",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "d38a116fe134a8cd5db18670764fdaafd39a5d4f",
+      "path": "LICENSE",
+      "git_blob_sha": "f7641a9902fdd212738d4931ed2fcefa72fa57ec",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/d38a116fe134a8cd5db18670764fdaafd39a5d4f/LICENSE",
+      "bytes": 2671,
+      "sha256": "dfff15aac30896a52e1f4640e6bb317c04c9540e874f72bff7153806155cddb5",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2021.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "apple-2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "path": "LICENSE",
+      "git_blob_sha": "0fd2f31b43a66b3cbe1e17a0af82c179e33711f5",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/LICENSE",
+      "bytes": 2671,
+      "sha256": "7690560d98748bfe784bd00847a4e7de65ab4582cb04f46e6fc5719c2e0a7ef5",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2022.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "apple-2023",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "0c0f79822f0ae6670319b5befccb7be24adca16e",
+      "path": "LICENSE",
+      "git_blob_sha": "af8c5cbfafc946baffbd21a00ae2753ddb0144bd",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/0c0f79822f0ae6670319b5befccb7be24adca16e/LICENSE",
+      "bytes": 2672,
+      "sha256": "b15175b1f030eb34604779b5a9f088da922da877c04e5a18538fdfeb44610e90",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-2023.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "apple-ack-2022",
+      "repository": "apple-aiml-research/ml-cvnets",
+      "ref": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "path": "ACKNOWLEDGEMENTS",
+      "git_blob_sha": "4f1589535ce97aa6192f07475cf7dfec021e2978",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc/ACKNOWLEDGEMENTS",
+      "bytes": 29286,
+      "sha256": "fd5ee098d25015943d72751b38679435c15222893ef246235bd468927a80d9a7",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/apple-ack-2022.txt",
+      "read_on": "2026-11-27"
+    },
+    {
+      "id": "tensorflow-apache",
+      "repository": "tensorflow/models",
+      "ref": "9f901e086a9e9b5f5f26a0e2ad0e3891e7871890",
+      "path": "LICENSE",
+      "git_blob_sha": "43fcf7bf1f1f9f824a1debf05d6ced45bf5810aa",
+      "url": "https://github.com/tensorflow/models/blob/9f901e086a9e9b5f5f26a0e2ad0e3891e7871890/LICENSE",
+      "bytes": 11405,
+      "sha256": "d4c434ed1f5b4f853f32acd11f6be7c2b34763babbe9fdd71fb95ed5fd6b3d8a",
+      "local_path": "scripts/spikes/kaggle_qwen_probe/out/apple-provenance/tensorflow-apache.txt",
+      "read_on": "2026-11-27"
+    }
+  ],
+  "port_commits": [
+    {
+      "sha": "5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/commit/5f5dbc74e3fff47b07cf6b1c4c06941423bc08bc",
+      "date": "2022-05-27T18:30:12Z",
+      "title": "v0.2; releasing MobileViTv2"
+    },
+    {
+      "sha": "fbc7598babd06a49797db7142016f0029cdc41b2",
+      "url": "https://github.com/huggingface/transformers/commit/fbc7598babd06a49797db7142016f0029cdc41b2",
+      "date": "2022-06-29T20:07:51Z",
+      "title": "add MobileViT model (#17354)"
+    },
+    {
+      "sha": "954e18ab9713da83e1484f78a6f6e178b0d9fe2a",
+      "url": "https://github.com/huggingface/transformers/commit/954e18ab9713da83e1484f78a6f6e178b0d9fe2a",
+      "date": "2022-09-01T14:35:15Z",
+      "title": "TensorFlow MobileViT (#18555)"
+    },
+    {
+      "sha": "07c54413ac24f891fc37920f6c61ad8b7b035dc3",
+      "url": "https://github.com/huggingface/transformers/commit/07c54413ac24f891fc37920f6c61ad8b7b035dc3",
+      "date": "2023-06-02T09:37:02Z",
+      "title": "Add MobileViTv2 (#22820)"
+    }
+  ]
+}

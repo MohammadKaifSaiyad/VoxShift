@@ -3,8 +3,12 @@
 Prepared 2026-11-16.
 
 **Status: owner approved under D-98 on 2026-11-16.** The scoped addition is
-applied to SPEC §4.4. Runner preparation, main-agent review and preflight are
-still required before this one authorized run; nothing has been submitted yet.
+applied to SPEC §4.4. Runner preparation, main-agent review and preflight passed
+on November 18 (364 stdlib tests). The single run was submitted as private
+`voxshift-v3-longform` version 1. It passed November 18 and was independently
+verified November 19: eighty lines, RTF 1.0767, stable 3.139 GiB peak CUDA
+allocation. See [the full result](../audits/2026-11-19-d98-v3-longform.md).
+The single approval is consumed; no second submission is authorized.
 The exact profile is in
 [`2026-11-16-v3-longform-timing.json`](2026-11-16-v3-longform-timing.json).
 This is a Phase 0 experiment profile, not a production lock.
@@ -113,3 +117,7 @@ The profile JSON was derived from the D-96 profile, changing only the fixture,
 the gates that describe generation and returned files, and the status fields.
 The fixture's line count, word count, uniqueness and hash were computed locally.
 No network access, download, install or model execution was used.
+
+The approved JSON remains the immutable pre-run profile; its
+`runtime_qualified: false` field describes that snapshot. Qualification evidence
+is recorded separately in the result report and receipts.

@@ -1,0 +1,1955 @@
+{
+  "candidate_code_executed": false,
+  "distribution": "huggingface-hub",
+  "entry_points": {
+    "console_scripts": {
+      "hf": "huggingface_hub.cli.hf:main",
+      "huggingface-cli": "huggingface_hub.commands.huggingface_cli:main",
+      "tiny-agents": "huggingface_hub.inference._mcp.cli:app"
+    },
+    "fsspec.specs": {
+      "hf": "huggingface_hub.HfFileSystem"
+    }
+  },
+  "evidence": [
+    {
+      "bytes": 1813,
+      "kind": "source_header",
+      "member": "huggingface_hub/__init__.py",
+      "output_path": "source_header/568c0afe2edd5fcbb7b63ba33bc84585e44e7065811d95d535f6b52ea660d025.txt",
+      "sha256": "7843a74050eecf8c48dafcebf7816c2180091e096eb1f23ea8a36bddb917069b"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/_jobs_api.py",
+      "output_path": "source_header/ceb194602a944b19bdcf4e57b9f3ebf183af34af6ea690df8d2560775e344858.txt",
+      "sha256": "afb066c294f44b2ec01a23e50a699842b703f79de7e738c3d1041fdc9ba898a0"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/_local_folder.py",
+      "output_path": "source_header/ecd7500db2b2e4cd955c4d253b4dac874bcc379759aad8db593646d4b18bfb2a.txt",
+      "sha256": "bf55ec45c5c7865f07330138daa92066eda0276af5aaaa2f63d4fcfa532d4f3f"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/_login.py",
+      "output_path": "source_header/fda0ce4fa19bca9cbe54feab242d4d90870e1c7162694c2498f617da637d4a2b.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/_space_api.py",
+      "output_path": "source_header/32509fe8f8b1853d9e2a3bd9643c1b6b769a9bcc56ba2a3f87fb77c661da2edc.txt",
+      "sha256": "b63e27d2e98ed5e35c2a7efe1b45d716bcc5ec3207e966dc18d652dad6f1137a"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/_tensorboard_logger.py",
+      "output_path": "source_header/4f67f1b7f68b6ab5cc14f7f5e5f57536ccdf87d5b9b186b2dfe1ebb156d157ff.txt",
+      "sha256": "0f1b03d7942a494c8a9252d5506d7ebe2bdd2d730581f2124e937c714f01a343"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/_upload_large_folder.py",
+      "output_path": "source_header/bf25a3330b55f45ea68f9e74ca5efe5586e1ef9ed8f3ed6e37221bbf04deb6e2.txt",
+      "sha256": "bf55ec45c5c7865f07330138daa92066eda0276af5aaaa2f63d4fcfa532d4f3f"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/_webhooks_payload.py",
+      "output_path": "source_header/a1118b31ce207fed8ae1d57b79e632ffad76d6399860efaa2e6e332ca700f802.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/_webhooks_server.py",
+      "output_path": "source_header/ba762fbaeb4ec03110ad65905c14b5c1da2ca90efc54c87717024e1a889e1c76.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/hf_api.py",
+      "output_path": "source_header/e879cc7983fd48aa689d9af4842cf09f10acac07a06d462f4636ac2a06691a71.txt",
+      "sha256": "b63e27d2e98ed5e35c2a7efe1b45d716bcc5ec3207e966dc18d652dad6f1137a"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/lfs.py",
+      "output_path": "source_header/40c6e416b70d80ab9243ac887e9bb7fdcba288700acb930daca3b50628997314.txt",
+      "sha256": "b63e27d2e98ed5e35c2a7efe1b45d716bcc5ec3207e966dc18d652dad6f1137a"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/__init__.py",
+      "output_path": "source_header/2d78800be185ec616d8c95e908ff0157d09c64de73959638f3084a9be5f734da.txt",
+      "sha256": "1dbed0f78df74cadd2936c416081899b56659be89830d540064648c1ba8ca8a6"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/_cli_utils.py",
+      "output_path": "source_header/8b58ada5f42faa180191836bf51ad5ec2006b0d5932cf29d191ba0b95eed4585.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/auth.py",
+      "output_path": "source_header/1995569c5c07641f37a6ab736faf53a7e8fff56fcc3fab402395ca563bb22c8a.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/cache.py",
+      "output_path": "source_header/4aeefbeb71416f7109eef95c34114dc3c5d511d20db9238ea6d2f948cd39af05.txt",
+      "sha256": "afb066c294f44b2ec01a23e50a699842b703f79de7e738c3d1041fdc9ba898a0"
+    },
+    {
+      "bytes": 613,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/download.py",
+      "output_path": "source_header/b7c918352a87bf998939234812b81902ad7296394fc97904f384f8fa77196587.txt",
+      "sha256": "180b03914ad3d1a8e0f5b219a929709c7aadcbc36ba5e712bc342ddacc221a6e"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/hf.py",
+      "output_path": "source_header/2efa03baea608796d9c8b10fbc419699bb4c3e809fbe0c7a087326ebf657e8d5.txt",
+      "sha256": "2ac08e005bbd6a3f117bc5e079ee26047014ca0721bfa7e79a8b4d8f33866d43"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/jobs.py",
+      "output_path": "source_header/a2ae848f7eeab207b0e247a2b8005b1bbf49d4f69481dc7f670432968ab997aa.txt",
+      "sha256": "038ce6cee1c3d8e1e3439ce675f727b23d09782cc754fb69ce1fb00a3227ba00"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/repo.py",
+      "output_path": "source_header/636e3fef58bb2f69b0e9d67ed122ea783ec80f689957eda50c4e08d8bfabbd3c.txt",
+      "sha256": "038ce6cee1c3d8e1e3439ce675f727b23d09782cc754fb69ce1fb00a3227ba00"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/repo_files.py",
+      "output_path": "source_header/10ed16e7f03fa30f0d76b7190a7a98e82d97e90a9433b2e228c2124b60319bbf.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/system.py",
+      "output_path": "source_header/9165b06501f8b725d4c99ab98ef2508a2269384bd497ddbccb20269e834e554a.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/upload.py",
+      "output_path": "source_header/bb470540012e84eb4164e8a402759e0b52781202107455b1b1fb7fbbe8663c38.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/cli/upload_large_folder.py",
+      "output_path": "source_header/92adc43d1d1512e7bd265623fee58e23df7b88bad8909335ec38d13485b041f1.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/__init__.py",
+      "output_path": "source_header/4ee41c6d83c8df9253ee62c97c959bea70779322a3f28da0346475964f2fbc27.txt",
+      "sha256": "2ac08e005bbd6a3f117bc5e079ee26047014ca0721bfa7e79a8b4d8f33866d43"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/_cli_utils.py",
+      "output_path": "source_header/f49a2d1de371c517b2eb4b448d62bf3985b37f30d77edac8c66cd4db9d5657f2.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/delete_cache.py",
+      "output_path": "source_header/a14d958868d02c2d69fa2b061be792da2bfe86ce1f582be6d907657f2898855c.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/download.py",
+      "output_path": "source_header/f962420a7e1e84292dd1a0d8af0c178dce7b6c7307bd5e86a2d774290f8178f2.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/env.py",
+      "output_path": "source_header/c73dd657f4ce49df7312a8fdea736acf4e0e3385044f82e740c679fbee366ac0.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 607,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/huggingface_cli.py",
+      "output_path": "source_header/4c5bedae5ad78e0d86cde22c257b542a0c30e8c8e4f43a8ef33d1a1859192f22.txt",
+      "sha256": "2ac08e005bbd6a3f117bc5e079ee26047014ca0721bfa7e79a8b4d8f33866d43"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/repo.py",
+      "output_path": "source_header/bec06e60311a6443f7093377fd382718116eef130ea276731c4ba14d6bbe9afa.txt",
+      "sha256": "038ce6cee1c3d8e1e3439ce675f727b23d09782cc754fb69ce1fb00a3227ba00"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/repo_files.py",
+      "output_path": "source_header/d6b102a1e57e254ff76dea327f78d00737f5f23739a837be50795bc608267b22.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/scan_cache.py",
+      "output_path": "source_header/fa0e3f091d249b2a295b7f9fe4707ee9cbf30405fe9502ed073eb6a2ee22ced3.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 615,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/tag.py",
+      "output_path": "source_header/3a53a7980c2f81bc8653dedeed4f7873f0cb826f1c8170cf08f3862ae6e32189.txt",
+      "sha256": "62cf7f8b30ba3576b73b7fb30335482902cb62c589f38fa02d0cb4df8d88129c"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/upload.py",
+      "output_path": "source_header/78575d19435a9ba0d980aa44d41355de17cf8774eef7bfad273439d9bd1fab06.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/upload_large_folder.py",
+      "output_path": "source_header/9e350d6811fb6c5ede5caff5d092efc03250171a5345095a439cc6b4d1a4c1e3.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/user.py",
+      "output_path": "source_header/b827b93011ebb73ecf44d7ebceb33076482383803cf7ee5140f641641b5013e7.txt",
+      "sha256": "9b53cf4c34f8ce2200bccd3e1434a020c219ebd2a89e7d76eace8bc2ecc7eaff"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/commands/version.py",
+      "output_path": "source_header/dfc6046c26be3edb7e8ae95710dc367cf2a526fc07ad5163e328bf9ad866e376.txt",
+      "sha256": "e7b5b7c35236ea7fc5afea5638c29445bda96c4e1afd2b70d4760baf17521fa2"
+    },
+    {
+      "bytes": 1805,
+      "kind": "source_header",
+      "member": "huggingface_hub/inference/_client.py",
+      "output_path": "source_header/092c09135279e451ff1f40b64fbd97892089e5473bff252556cbadf8990a82d4.txt",
+      "sha256": "0d69be13c3aab3a6417b717ce618bddfb367ca58d576df4bacd2e374d63b4a52"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/inference/_common.py",
+      "output_path": "source_header/93e0671d30f1c207acccca298cd262646dbb55919b1b4be66eaf55a4a5cf9bdb.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 943,
+      "kind": "source_header",
+      "member": "huggingface_hub/inference/_generated/_async_client.py",
+      "output_path": "source_header/e8ec3c2653bb7818fa49b3db7f0699970de38ef7096333462e42343dee2681fe.txt",
+      "sha256": "734dd9a0f4d32c5ea884d23d0180f8f3a64cb8420378b7e440644434158a3b89"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/inference/_generated/types/base.py",
+      "output_path": "source_header/c07c12bcc320c09a4957b62063811d7b53c7086bdc62fbe350688360e29f2dfa.txt",
+      "sha256": "a844eca82c1acaee989a3fc9e3f03f7a2c2268c4474349e858a337e6769a9f37"
+    },
+    {
+      "bytes": 625,
+      "kind": "source_header",
+      "member": "huggingface_hub/serialization/__init__.py",
+      "output_path": "source_header/c3ce36f286c45d89864f33641289aae0e9a4eeba1298094d484415be8e2acd78.txt",
+      "sha256": "a4a7ca101f7d5f1a983ed3b40778a9f1d70db2bdb6dba37221940d6bf5280db0"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/serialization/_base.py",
+      "output_path": "source_header/231cee254b81b969ffc7e16e7c3ff830946f97ff0ed9b43b6c07de09583a6e46.txt",
+      "sha256": "a844eca82c1acaee989a3fc9e3f03f7a2c2268c4474349e858a337e6769a9f37"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/serialization/_tensorflow.py",
+      "output_path": "source_header/3d4c71b937e85ab4d0b029cfa663feceb68edbe75594c0907e0ee7d744ed8ace.txt",
+      "sha256": "a844eca82c1acaee989a3fc9e3f03f7a2c2268c4474349e858a337e6769a9f37"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/serialization/_torch.py",
+      "output_path": "source_header/5b6e16532bf576a54dd53cd6e4f1b2590e14ffd4a5f4c7df5cc1805519fabfb1.txt",
+      "sha256": "a844eca82c1acaee989a3fc9e3f03f7a2c2268c4474349e858a337e6769a9f37"
+    },
+    {
+      "bytes": 645,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/__init__.py",
+      "output_path": "source_header/a7c93b0751ab4812031820e88652d594ef83e5a65194f96a9ae51ff365067ab4.txt",
+      "sha256": "f82ed74dda07078d9b01bf6b35f8d5559beaed23ff1b3bad6671046e506cf28a"
+    },
+    {
+      "bytes": 606,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_auth.py",
+      "output_path": "source_header/19882afa86618c1f88017e3394a62ddb08b185f63896fad6d98270197c7b1984.txt",
+      "sha256": "0f1b03d7942a494c8a9252d5506d7ebe2bdd2d730581f2124e937c714f01a343"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_cache_assets.py",
+      "output_path": "source_header/41be5d8bf09792efee28b9a5505c717243e81efea875580c8b56c1950fbe166a.txt",
+      "sha256": "b63e27d2e98ed5e35c2a7efe1b45d716bcc5ec3207e966dc18d652dad6f1137a"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_cache_manager.py",
+      "output_path": "source_header/4bba0075146f38ad2393187dcbe94d653513390dd23ee9b98b3dfa9f2c9c96ed.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_chunk_utils.py",
+      "output_path": "source_header/05973c5f924638f48ea3e0aa020109ad330fc8042bf4007147698f854da2b3c2.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_datetime.py",
+      "output_path": "source_header/5f265788f8f737627b9c6bc2b18aa56356a8513026b586f4a8a33ccea867e531.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_experimental.py",
+      "output_path": "source_header/ec33db585a31bcebe4373b458d78520208f52536763b5081700763f86f5b732a.txt",
+      "sha256": "d5b3163afb3e28e5797adfbf429d670f0836f24777ef7c4a75db7375fbf5ff22"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_git_credential.py",
+      "output_path": "source_header/bdf47e61684eeef89be0fd6a80aebee7e1d15736e418f920260fc57486d38c0f.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_headers.py",
+      "output_path": "source_header/1881bf589abbf60f3deb708d62c658079e0152f95f69725b83e0c3623740aa86.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_hf_folder.py",
+      "output_path": "source_header/8b0ca3f288a50befb78d09f39f2303b160efb723a240ce59108bc3ed360e3cf6.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_http.py",
+      "output_path": "source_header/36d8a6bcf0f7e6bb5f4181b5cd535464fa62c2e07badca169e87791980fb54a4.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_lfs.py",
+      "output_path": "source_header/6de411dac90d05fedb00042c8cae756360f5071dfe1260b0b1f6c371941a8349.txt",
+      "sha256": "b63e27d2e98ed5e35c2a7efe1b45d716bcc5ec3207e966dc18d652dad6f1137a"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_pagination.py",
+      "output_path": "source_header/aec08ca9d29cdac27359200f6345a3a27298e290406712a88ecf6f8d8bbaef7e.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_paths.py",
+      "output_path": "source_header/2ea9caf713270018ce18c9784ac189bc75c81f8bfb3b158867c1be4870b5c1cf.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_runtime.py",
+      "output_path": "source_header/2bff1b5a01e3760ec28fa32ab1237d4d3905cd033ac24ad4786ba02015a29e89.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 625,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_subprocess.py",
+      "output_path": "source_header/40c7433cf0cb9a01a503a7b7dc6ffb53774107a47251ff94cbfe2dbef6b44cff.txt",
+      "sha256": "51b89ecbf838da7d240a9c0dacde66bac50d42e64259560d60d8b1e5a15a0f9f"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_typing.py",
+      "output_path": "source_header/2c7e3523edf8221d7fecd89a1a6f926b36efa47f22292ca5a70e23e504959687.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 614,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/_validators.py",
+      "output_path": "source_header/ebb8d4ab2c0ecf4351b246027fb1ce142710e1ac9d1196ebc4a743c7c924d24c.txt",
+      "sha256": "4745ea62f998c4d6b87cbe04f8c66306245d01da326afaca9d52e94cdf3b07cc"
+    },
+    {
+      "bytes": 544,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/endpoint_helpers.py",
+      "output_path": "source_header/0b6d57d5abd7c725fbb050557e9488d97a1de91ffccfb781e090dbbb7cd6c416.txt",
+      "sha256": "2b7b4412fdcfb7aeeaf74d14ff1903acd622f3d1a5ef4b23577b9ea289f4163a"
+    },
+    {
+      "bytes": 599,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/logging.py",
+      "output_path": "source_header/9f047d32b2bacc6f2c3465e7af550fd8614bb44b40b0d07acc260f38f5741857.txt",
+      "sha256": "c1d36b9db3a40218f9f6fc1e33d8b835e918588ab520119fd9b00b233ab45f45"
+    },
+    {
+      "bytes": 625,
+      "kind": "source_header",
+      "member": "huggingface_hub/utils/tqdm.py",
+      "output_path": "source_header/3aebe0ed9ceca1ee6350f6c547639eade71b4bc175e46b0064754044b3da4b82.txt",
+      "sha256": "51b89ecbf838da7d240a9c0dacde66bac50d42e64259560d60d8b1e5a15a0f9f"
+    },
+    {
+      "bytes": 11357,
+      "kind": "license_or_notice",
+      "member": "huggingface_hub-0.36.0.dist-info/LICENSE",
+      "output_path": "license_or_notice/6f342f92d4e39ebeaa7646bd0cde044c5924288bd9847cba5c20788d852ad7d3.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ],
+  "evidence_bytes": 54415,
+  "expanded_bytes": 2254952,
+  "license_cleared": false,
+  "limitations": [
+    "RECORD and classifiers are not license clearance.",
+    "Only leading comment notices are exported; embedded or later notices need main review.",
+    "No dependency resolution, native environment audit or candidate execution was performed."
+  ],
+  "limits": {
+    "max_header_bytes": 16384,
+    "max_member_bytes": 8388608,
+    "max_members": 20000,
+    "max_output_bytes": 16777216,
+    "max_ratio": 200,
+    "max_text_bytes": 262144,
+    "max_total_bytes": 134217728,
+    "max_wheel_bytes": 16777216
+  },
+  "member_count": 170,
+  "members": [
+    {
+      "bytes": 11357,
+      "compressed_bytes": 3948,
+      "kind": "file",
+      "path": "huggingface_hub-0.36.0.dist-info/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "bytes": 14822,
+      "compressed_bytes": 4011,
+      "kind": "file",
+      "path": "huggingface_hub-0.36.0.dist-info/METADATA",
+      "sha256": "26ce80563d3402f2935b7d881835b9b1a64d897dc2f986f52bf4114642de71ad"
+    },
+    {
+      "bytes": 16845,
+      "compressed_bytes": 7854,
+      "kind": "file",
+      "path": "huggingface_hub-0.36.0.dist-info/RECORD",
+      "sha256": "b87a99e4be510cdbe1f80945fe96a355121d2ee4b79712e06b3267dcfc0f0edb"
+    },
+    {
+      "bytes": 92,
+      "compressed_bytes": 92,
+      "kind": "file",
+      "path": "huggingface_hub-0.36.0.dist-info/WHEEL",
+      "sha256": "b59a1e1a3b56c5645f769944ec4ddde3954f94b3509ef6ca8989f1ee0c00cbc0"
+    },
+    {
+      "bytes": 217,
+      "compressed_bytes": 130,
+      "kind": "file",
+      "path": "huggingface_hub-0.36.0.dist-info/entry_points.txt",
+      "sha256": "1c8ccb863c0f4ceed4fe77295b80249b302e69a76bd5a8e661a816e6675be533"
+    },
+    {
+      "bytes": 16,
+      "compressed_bytes": 18,
+      "kind": "file",
+      "path": "huggingface_hub-0.36.0.dist-info/top_level.txt",
+      "sha256": "f0ace5409018e26894be302cb0e009a1da8a3b0de16ab373ba2c0643da8b4929"
+    },
+    {
+      "bytes": 52675,
+      "compressed_bytes": 8463,
+      "kind": "file",
+      "path": "huggingface_hub/__init__.py",
+      "sha256": "017af8861f5bde565c6ce9f231457f63a2579f643588c09560f9ead4560f84e4"
+    },
+    {
+      "bytes": 41010,
+      "compressed_bytes": 10215,
+      "kind": "file",
+      "path": "huggingface_hub/_commit_api.py",
+      "sha256": "a461120ec89ca5631e66772dfbbd7adf92a04dfbd4a32a24fe13e5f598082162"
+    },
+    {
+      "bytes": 14660,
+      "compressed_bytes": 4667,
+      "kind": "file",
+      "path": "huggingface_hub/_commit_scheduler.py",
+      "sha256": "3fae29a0b6684c99d2c91dfd48deb0e6cf5b2f29e02acb5679ed377e9a151134"
+    },
+    {
+      "bytes": 17598,
+      "compressed_bytes": 4028,
+      "kind": "file",
+      "path": "huggingface_hub/_inference_endpoints.py",
+      "sha256": "6a199b3dc117b09fc970c6fd4c381d903f19db3f6ecad9051b7ff5a3a7539bc8"
+    },
+    {
+      "bytes": 10883,
+      "compressed_bytes": 3015,
+      "kind": "file",
+      "path": "huggingface_hub/_jobs_api.py",
+      "sha256": "38571b0a1717b0bbda5f8a06ba6b07b1c64a033b2e79822187467a638c9ca62a"
+    },
+    {
+      "bytes": 17305,
+      "compressed_bytes": 3992,
+      "kind": "file",
+      "path": "huggingface_hub/_local_folder.py",
+      "sha256": "da21d7360213dd4752b763ef0a8bddd0dce05714d1ca929bfabbc014b2be8195"
+    },
+    {
+      "bytes": 20248,
+      "compressed_bytes": 5630,
+      "kind": "file",
+      "path": "huggingface_hub/_login.py",
+      "sha256": "4d636466930f903badb50dfaba88bea332d0d4871756c678dad6dc43e6fe8744"
+    },
+    {
+      "bytes": 18714,
+      "compressed_bytes": 5047,
+      "kind": "file",
+      "path": "huggingface_hub/_oauth.py",
+      "sha256": "ef9c9af6da07c42d1644ab0b380236d760abb2c4634d2c6cd7a98759634c6f7c"
+    },
+    {
+      "bytes": 16166,
+      "compressed_bytes": 4992,
+      "kind": "file",
+      "path": "huggingface_hub/_snapshot_download.py",
+      "sha256": "6fe37361072f92db008ab21f1902a0cd0c2ef30d12ea58414ef9c9e52eac6b0f"
+    },
+    {
+      "bytes": 5470,
+      "compressed_bytes": 1950,
+      "kind": "file",
+      "path": "huggingface_hub/_space_api.py",
+      "sha256": "8dbeab17ca8bb6368d535d83fbcca000f336eb10e21c2bbc0875c7a308464e68"
+    },
+    {
+      "bytes": 8420,
+      "compressed_bytes": 2885,
+      "kind": "file",
+      "path": "huggingface_hub/_tensorboard_logger.py",
+      "sha256": "b54750cf1fb05c5e328e81891b68b3a99ae7f883cc7e530158c925d6c298ce8d"
+    },
+    {
+      "bytes": 30066,
+      "compressed_bytes": 7672,
+      "kind": "file",
+      "path": "huggingface_hub/_upload_large_folder.py",
+      "sha256": "9766162d9b6d3b0ebd106762853df2fcd86be66c1e2c6a28646f4bf2c98da076"
+    },
+    {
+      "bytes": 3617,
+      "compressed_bytes": 1399,
+      "kind": "file",
+      "path": "huggingface_hub/_webhooks_payload.py",
+      "sha256": "5e6dca68aeed08e18195792e66f6f29bace31d7ad3d570ab6d4156b9788198d6"
+    },
+    {
+      "bytes": 15672,
+      "compressed_bytes": 4958,
+      "kind": "file",
+      "path": "huggingface_hub/_webhooks_server.py",
+      "sha256": "44bad0b821e50c7fea5102503a6d757ca143121214476231c1acee2b2f93f54a"
+    },
+    {
+      "bytes": 928,
+      "compressed_bytes": 518,
+      "kind": "file",
+      "path": "huggingface_hub/cli/__init__.py",
+      "sha256": "c735f5aa002faed017e203f9f56acf96f39914bbb3b9381c8ef6a742f7298077"
+    },
+    {
+      "bytes": 2095,
+      "compressed_bytes": 959,
+      "kind": "file",
+      "path": "huggingface_hub/cli/_cli_utils.py",
+      "sha256": "36de828db918a90411ba1ef46d45d503aad9a5b66dfd26b55aa054c6340bbba8"
+    },
+    {
+      "bytes": 7317,
+      "compressed_bytes": 2249,
+      "kind": "file",
+      "path": "huggingface_hub/cli/auth.py",
+      "sha256": "5d2b1b53bfbf4d2e485dd0129205027507a85d51bcd95532198bce4b8a0b2d1b"
+    },
+    {
+      "bytes": 15855,
+      "compressed_bytes": 4606,
+      "kind": "file",
+      "path": "huggingface_hub/cli/cache.py",
+      "sha256": "7d08d87db4546a9787b0ad7463ac3f231bbd24acae67233ba49cc4c4919dff67"
+    },
+    {
+      "bytes": 7141,
+      "compressed_bytes": 2137,
+      "kind": "file",
+      "path": "huggingface_hub/cli/download.py",
+      "sha256": "f1be70aa13188375fdb5aafd10479674f664f6e9b59194c8fd6801ab289ab6ab"
+    },
+    {
+      "bytes": 2328,
+      "compressed_bytes": 845,
+      "kind": "file",
+      "path": "huggingface_hub/cli/hf.py",
+      "sha256": "490ef7fd25c442759526484a4ffe9bc0d4011d05c639d239aaa9534ed2345c7d"
+    },
+    {
+      "bytes": 44317,
+      "compressed_bytes": 6255,
+      "kind": "file",
+      "path": "huggingface_hub/cli/jobs.py",
+      "sha256": "780e90ee2cbffbbbe35384a360fbe7ef56f6695a36aaddeafa95712f25c25aa8"
+    },
+    {
+      "bytes": 7230,
+      "compressed_bytes": 2493,
+      "kind": "file",
+      "path": "huggingface_hub/cli/lfs.py",
+      "sha256": "27d32428e1945ba1a306b2acdb365408e6801b1a5ab71b04a126c18ee843255f"
+    },
+    {
+      "bytes": 10618,
+      "compressed_bytes": 2581,
+      "kind": "file",
+      "path": "huggingface_hub/cli/repo.py",
+      "sha256": "0ae3aa419ed610b2e4f5169fded9f25c82edf5ef773ab952f03cb1c7706a7500"
+    },
+    {
+      "bytes": 4844,
+      "compressed_bytes": 1658,
+      "kind": "file",
+      "path": "huggingface_hub/cli/repo_files.py",
+      "sha256": "f6879e409c7c674ca06d3125c35a394fa746b516dea2571710db7fa2e101be39"
+    },
+    {
+      "bytes": 1707,
+      "compressed_bytes": 712,
+      "kind": "file",
+      "path": "huggingface_hub/cli/system.py",
+      "sha256": "78b498304ef2c2de407b7b584274b8dd36a2da947624bb40d4a1889b33ede693"
+    },
+    {
+      "bytes": 14362,
+      "compressed_bytes": 3842,
+      "kind": "file",
+      "path": "huggingface_hub/cli/upload.py",
+      "sha256": "94e1d1fc9cdf3365cbfe960add9d479469da008f9fc3bc46638e8b71cbdbb32e"
+    },
+    {
+      "bytes": 6164,
+      "compressed_bytes": 2174,
+      "kind": "file",
+      "path": "huggingface_hub/cli/upload_large_folder.py",
+      "sha256": "c384485b4c992939cd9e10ce07ac884a7228fe1fc7cb5dcac16573ac5cdcce96"
+    },
+    {
+      "bytes": 928,
+      "compressed_bytes": 516,
+      "kind": "file",
+      "path": "huggingface_hub/commands/__init__.py",
+      "sha256": "0246ccd9afa21a1d15abfc405a12b79aedee678e249bcf97e6e5a329cbdcad44"
+    },
+    {
+      "bytes": 2329,
+      "compressed_bytes": 1080,
+      "kind": "file",
+      "path": "huggingface_hub/commands/_cli_utils.py",
+      "sha256": "78f6132045a753aefb9cfbdd342e40758704075e34d0beaa604531324554ccc1"
+    },
+    {
+      "bytes": 17738,
+      "compressed_bytes": 5798,
+      "kind": "file",
+      "path": "huggingface_hub/commands/delete_cache.py",
+      "sha256": "d37e7200252d554206f2d12d739bdec43a05169873764e485e4153943e16322c"
+    },
+    {
+      "bytes": 8310,
+      "compressed_bytes": 2392,
+      "kind": "file",
+      "path": "huggingface_hub/commands/download.py",
+      "sha256": "d1063d868ede8803ef1677413edb46b47eaf5cd937afd022a25b4dc1cf21d59e"
+    },
+    {
+      "bytes": 1342,
+      "compressed_bytes": 676,
+      "kind": "file",
+      "path": "huggingface_hub/commands/env.py",
+      "sha256": "aafe129a3bb3533f5ec68e110cc6361ea69b2c2284d6845be7970103a2cdf51e"
+    },
+    {
+      "bytes": 2654,
+      "compressed_bytes": 881,
+      "kind": "file",
+      "path": "huggingface_hub/commands/huggingface_cli.py",
+      "sha256": "8038bb26e7b288b0f46c67254c461f1cf416a4063f58174f7c74fbbe4a9ae6fd"
+    },
+    {
+      "bytes": 7342,
+      "compressed_bytes": 2527,
+      "kind": "file",
+      "path": "huggingface_hub/commands/lfs.py",
+      "sha256": "c5d6e73513b4e14b907a61215064fcd3d8c58109fd463f929f24ffd0f87e5588"
+    },
+    {
+      "bytes": 6042,
+      "compressed_bytes": 1825,
+      "kind": "file",
+      "path": "huggingface_hub/commands/repo.py",
+      "sha256": "59c44316a518281d0acf4cc5a297a0886eb5e28b7a54e61301fea386dd0132cb"
+    },
+    {
+      "bytes": 5054,
+      "compressed_bytes": 1702,
+      "kind": "file",
+      "path": "huggingface_hub/commands/repo_files.py",
+      "sha256": "7ed8cb082dd7098f803268988993c875132622a65ba95670f814a304b719ba9e"
+    },
+    {
+      "bytes": 8675,
+      "compressed_bytes": 2363,
+      "kind": "file",
+      "path": "huggingface_hub/commands/scan_cache.py",
+      "sha256": "810961059816914cc7e30ac8627be057b080e02eebbd5d92b98d31d89081ee0d"
+    },
+    {
+      "bytes": 6382,
+      "compressed_bytes": 1883,
+      "kind": "file",
+      "path": "huggingface_hub/commands/tag.py",
+      "sha256": "e1f810b972471b9f654d5c8e8c85198f17490cbe09656e2ad745c33d2a3e82cb"
+    },
+    {
+      "bytes": 14576,
+      "compressed_bytes": 3873,
+      "kind": "file",
+      "path": "huggingface_hub/commands/upload.py",
+      "sha256": "7802488a0e258ed3bd151c868e2cfa1db1d2f90e0c390ce2460ce342b9792a8a"
+    },
+    {
+      "bytes": 6254,
+      "compressed_bytes": 2193,
+      "kind": "file",
+      "path": "huggingface_hub/commands/upload_large_folder.py",
+      "sha256": "ff589df38045b5b2fc1e0151299f9e97fb8fae28da9b3d6a5a5cced7a29b5007"
+    },
+    {
+      "bytes": 7516,
+      "compressed_bytes": 2268,
+      "kind": "file",
+      "path": "huggingface_hub/commands/user.py",
+      "sha256": "743a62d262d8bd37987f47e13d5432109b27ed6ae4ea05af4796070ba46079b5"
+    },
+    {
+      "bytes": 1390,
+      "compressed_bytes": 688,
+      "kind": "file",
+      "path": "huggingface_hub/commands/version.py",
+      "sha256": "ac6a426efc48998f5e42a5ebb2162deb4f48c2cdbb47be5601198a42b228e8e9"
+    },
+    {
+      "bytes": 12365,
+      "compressed_bytes": 2330,
+      "kind": "file",
+      "path": "huggingface_hub/community.py",
+      "sha256": "7b1271af24a75d44408a391539cadebb0339240baecf62f5c5348391ddb6df09"
+    },
+    {
+      "bytes": 10313,
+      "compressed_bytes": 3742,
+      "kind": "file",
+      "path": "huggingface_hub/constants.py",
+      "sha256": "9c82ec780a78aea2eefca413643a4f18e85ea5500f6a70fb6b36e8980be8be3d"
+    },
+    {
+      "bytes": 17337,
+      "compressed_bytes": 4534,
+      "kind": "file",
+      "path": "huggingface_hub/dataclasses.py",
+      "sha256": "ae341fb97f4c7935d942b0900bc26f923a404437a13a24a5b84ecacf52fb51e8"
+    },
+    {
+      "bytes": 11201,
+      "compressed_bytes": 3381,
+      "kind": "file",
+      "path": "huggingface_hub/errors.py",
+      "sha256": "0fb2f0d098eb7fcbdf983d01dba2c4be0f895a453c66ad0a0cf24ecc563840bc"
+    },
+    {
+      "bytes": 16755,
+      "compressed_bytes": 4687,
+      "kind": "file",
+      "path": "huggingface_hub/fastai_utils.py",
+      "sha256": "9bbc305a4f93761201d4224c8a0033cd404fe1e2d000bbad133c2359ff448fea"
+    },
+    {
+      "bytes": 78957,
+      "compressed_bytes": 20408,
+      "kind": "file",
+      "path": "huggingface_hub/file_download.py",
+      "sha256": "faf5105a43c6973c4da9ebf05383b394639ad1982f4b553f4469ee3bf3f0a8df"
+    },
+    {
+      "bytes": 487935,
+      "compressed_bytes": 76222,
+      "kind": "file",
+      "path": "huggingface_hub/hf_api.py",
+      "sha256": "444326f4016052dca2cc8ead904cba8255f601aefe4c7efeb96865865d2ad1f1"
+    },
+    {
+      "bytes": 48338,
+      "compressed_bytes": 10088,
+      "kind": "file",
+      "path": "huggingface_hub/hf_file_system.py",
+      "sha256": "b8b7ae6e5059856778df4f5f1377851c837c1bb442ad7dbfebf82bd01623bb34"
+    },
+    {
+      "bytes": 38208,
+      "compressed_bytes": 8923,
+      "kind": "file",
+      "path": "huggingface_hub/hub_mixin.py",
+      "sha256": "222df0f68ed78066e3e9434f9e2796e480df68277c3842a9207d614649dc4434"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "kind": "file",
+      "path": "huggingface_hub/inference/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 157536,
+      "compressed_bytes": 28357,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_client.py",
+      "sha256": "f5c00890116ecc50b97fa8d5a7ad8c24d0d251c3eac6c165ba140b8ba16a5dd7"
+    },
+    {
+      "bytes": 15778,
+      "compressed_bytes": 4721,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_common.py",
+      "sha256": "748dce3e0d37db438e074151cbf92a7ed5bd1778211270550391a2e1569272d8"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 163445,
+      "compressed_bytes": 29193,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/_async_client.py",
+      "sha256": "0d23805c9fd3c51b9b3e2b169d52b37a95da94303b3dc13e346de8733a3c88cc"
+    },
+    {
+      "bytes": 6557,
+      "compressed_bytes": 1278,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/__init__.py",
+      "sha256": "f56beb190f1a4e1b4a48dcd9174ea3f82204d99b88b677bc1459de6b5a75bb7f"
+    },
+    {
+      "bytes": 1573,
+      "compressed_bytes": 607,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/audio_classification.py",
+      "sha256": "260de6cdf1a10921fa09fbd5be0252885a64cfabf89cd0341b82c95da70480d7"
+    },
+    {
+      "bytes": 891,
+      "compressed_bytes": 367,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/audio_to_audio.py",
+      "sha256": "d84a785a478f2fba09c1ca799d126a029c2f8ae9861db7edf4785713d5cb1e3e"
+    },
+    {
+      "bytes": 5515,
+      "compressed_bytes": 1750,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/automatic_speech_recognition.py",
+      "sha256": "f0212986beabbd11e0ab52f931ddedab5e15d2d1009b32647a6875ffb812b30a"
+    },
+    {
+      "bytes": 6751,
+      "compressed_bytes": 2285,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/base.py",
+      "sha256": "e171b8f6ad3ed9239fb5843c1d742758bc62264b68bbe6bb2281b791d3affa48"
+    },
+    {
+      "bytes": 11254,
+      "compressed_bytes": 2691,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/chat_completion.py",
+      "sha256": "8f563c1b8839c86b3883b378b1759b8a917c4f09101b427e7ed2fd3b17a3901c"
+    },
+    {
+      "bytes": 929,
+      "compressed_bytes": 385,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/depth_estimation.py",
+      "sha256": "adca5ef4c85831e2e37e53b006cdca3193ebe968ce1f7158113852b46f852773"
+    },
+    {
+      "bytes": 3202,
+      "compressed_bytes": 1139,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/document_question_answering.py",
+      "sha256": "e811181b025ca8695a87844124302f5854c45e43b49a8b0188ccbcdb8df69c03"
+    },
+    {
+      "bytes": 1537,
+      "compressed_bytes": 669,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/feature_extraction.py",
+      "sha256": "34c5952ff4cb486e524b96ddb75f9f7e5919ef950c94c29e4ccb667675130037"
+    },
+    {
+      "bytes": 1708,
+      "compressed_bytes": 672,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/fill_mask.py",
+      "sha256": "3ab4e043b35d9f4fdd58ae6d850859c133876d09e2f23d2225cc7d965ca145db"
+    },
+    {
+      "bytes": 1585,
+      "compressed_bytes": 619,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/image_classification.py",
+      "sha256": "03e634db8a3cef6dff9fc986568b384f07409152fad8c70678bd62228e15ccdb"
+    },
+    {
+      "bytes": 1950,
+      "compressed_bytes": 727,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/image_segmentation.py",
+      "sha256": "beb908e12b8fd48abf88b5dcfb6a50858637487378833bc506866a6d41f153ba"
+    },
+    {
+      "bytes": 2290,
+      "compressed_bytes": 802,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/image_to_image.py",
+      "sha256": "b27bc66e609da9c87119e7f6e4c71e0fb2d2280995908827a17e6def5add9404"
+    },
+    {
+      "bytes": 4810,
+      "compressed_bytes": 1554,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/image_to_text.py",
+      "sha256": "39a1440407e04fe7ce57327bc557ab9867fb54e0e1adcf7e260dfc5ab33bfb6a"
+    },
+    {
+      "bytes": 2240,
+      "compressed_bytes": 804,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/image_to_video.py",
+      "sha256": "6c2f8bfdc36c0e1938b3f21d4a2a6b27d77535e30678f2dc529ed43e9728db5c"
+    },
+    {
+      "bytes": 2000,
+      "compressed_bytes": 641,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/object_detection.py",
+      "sha256": "56e1656f5dbcd6a4d7a128090e6aae1b3f9535f1192e8d87d1187f17a305eadb"
+    },
+    {
+      "bytes": 2898,
+      "compressed_bytes": 1025,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/question_answering.py",
+      "sha256": "cf0dfc6bdffd97693589f61979f8e48a8a99e1ab1f49133d3389d4de04829804"
+    },
+    {
+      "bytes": 1052,
+      "compressed_bytes": 470,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/sentence_similarity.py",
+      "sha256": "c39363d60d7c781ce8a59c31b832c8f9f12cc9a08ad8aac7039c9ffd77d28e0a"
+    },
+    {
+      "bytes": 1487,
+      "compressed_bytes": 556,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/summarization.py",
+      "sha256": "5861abf2e0cbad983c250805f593143fd7aec3ab99a3acf091567e21fbc2148d"
+    },
+    {
+      "bytes": 2293,
+      "compressed_bytes": 827,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/table_question_answering.py",
+      "sha256": "7099c83c0d9f21b40fd848e7ed7fdeb18e3ca865a85e0df47e734ea825e23954"
+    },
+    {
+      "bytes": 1609,
+      "compressed_bytes": 582,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/text2text_generation.py",
+      "sha256": "bfee35f30d4934d499dadb96f43525e9adfa4d04020036b8dfc037b9fbdc6cec"
+    },
+    {
+      "bytes": 1445,
+      "compressed_bytes": 553,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/text_classification.py",
+      "sha256": "15aac08f280b11f3e87cb7ca79a6f327b3ca10122d9471a850d50ecf22d1a4be"
+    },
+    {
+      "bytes": 5922,
+      "compressed_bytes": 1494,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/text_generation.py",
+      "sha256": "dbcbbed7353b7a5936b5e3f7cb8bb5540b430c7cd8d096762841097b9779baf8"
+    },
+    {
+      "bytes": 4741,
+      "compressed_bytes": 1549,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/text_to_audio.py",
+      "sha256": "d4747d43ab3d317aad2864ef1cf2c654cba6e7e7a0ecef8f82fe8d774bfcfc75"
+    },
+    {
+      "bytes": 1903,
+      "compressed_bytes": 729,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/text_to_image.py",
+      "sha256": "b061a2d456b49f93e677a1b723e17648125c27533b1a6aa79e0eac7e2d00573b"
+    },
+    {
+      "bytes": 4760,
+      "compressed_bytes": 1548,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/text_to_speech.py",
+      "sha256": "44e16e477da28d13827aa6eff35268b34966680f12456c8852c5ab743e325a8c"
+    },
+    {
+      "bytes": 1790,
+      "compressed_bytes": 708,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/text_to_video.py",
+      "sha256": "c875d536cdede9a60eeef8acac1941e5c1fb923a32b3117de75d1aa1f71fff5f"
+    },
+    {
+      "bytes": 1915,
+      "compressed_bytes": 687,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/token_classification.py",
+      "sha256": "89b9407207f15de68b609d7835d8a208c210b8195aad49272e45d492586f70b2"
+    },
+    {
+      "bytes": 1763,
+      "compressed_bytes": 632,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/translation.py",
+      "sha256": "c70c385f971f098bff174a083562f0a8944f093e92577541009b8f8d3b3f8fba"
+    },
+    {
+      "bytes": 1680,
+      "compressed_bytes": 626,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/video_classification.py",
+      "sha256": "4f2c9d8d0c363512caf6c0c6cc95159e40dea3ce3c79b982c79f3c52bf08f6ad"
+    },
+    {
+      "bytes": 1673,
+      "compressed_bytes": 589,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/visual_question_answering.py",
+      "sha256": "016ad0eaaa388196b73c679d68da730c5ab1e72398ca3867501ea2b99123feea"
+    },
+    {
+      "bytes": 1738,
+      "compressed_bytes": 668,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/zero_shot_classification.py",
+      "sha256": "04089e6cf8ecaa835af04537e43c74a5f22ff16d9ce064a5f9325c915d4c6b14"
+    },
+    {
+      "bytes": 1487,
+      "compressed_bytes": 556,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/zero_shot_image_classification.py",
+      "sha256": "f09f67e95a85011916bcf7c064d5841bbd0096b30695d53de441904309f4eb32"
+    },
+    {
+      "bytes": 1630,
+      "compressed_bytes": 553,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_generated/types/zero_shot_object_detection.py",
+      "sha256": "19477cd4b215ee811b4566b20e50158322e6639f7aaf5337016d235c3a75c930"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3284,
+      "compressed_bytes": 1275,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/_cli_hacks.py",
+      "sha256": "297f476493dad69f27818de6b581869555177e0e2f61b6c146cfbc1cb4e83f4e"
+    },
+    {
+      "bytes": 4262,
+      "compressed_bytes": 1603,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/agent.py",
+      "sha256": "8eabd0c0e6a3638d512210ad0fe5e055fb966d3a2e498090908589d601d1ac94"
+    },
+    {
+      "bytes": 9640,
+      "compressed_bytes": 2785,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/cli.py",
+      "sha256": "0264944fac17944e845a623449f4204d66272f4ef7db6cc6c30936c8c6599417"
+    },
+    {
+      "bytes": 2511,
+      "compressed_bytes": 1051,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/constants.py",
+      "sha256": "9257517da89d5cc772325fe32e8b1a4289a0583bf8b21be715eddd9d03705d25"
+    },
+    {
+      "bytes": 16784,
+      "compressed_bytes": 4428,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/mcp_client.py",
+      "sha256": "f6b73038eecbd88874a062e4798f68e606e4c04066b0390729fe17026a7832f7"
+    },
+    {
+      "bytes": 941,
+      "compressed_bytes": 334,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/types.py",
+      "sha256": "de0abe3ff9ab9af3c8e8a581aa30b16afb4c3e21b3d74617a20ef0838a09600a"
+    },
+    {
+      "bytes": 4188,
+      "compressed_bytes": 1468,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_mcp/utils.py",
+      "sha256": "285b06382f1dcad4b75606ae801ce26ddb5e59ab19f42027a7cdd4d92c8894cc"
+    },
+    {
+      "bytes": 9019,
+      "compressed_bytes": 2011,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/__init__.py",
+      "sha256": "5313e7cce75570982ba0f11ab6e6a16f87ec1da39b5183ebc140b3bf900309ae"
+    },
+    {
+      "bytes": 12373,
+      "compressed_bytes": 3193,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/_common.py",
+      "sha256": "6eb649d425310caa283dd995966e1cb8a8ef696feb79f558d18ec26c641eedee"
+    },
+    {
+      "bytes": 2852,
+      "compressed_bytes": 1103,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/black_forest_labs.py",
+      "sha256": "148ba4668205b7f143ad34c37e917e564a39b179e61f442f548b0cb55d89ce6f"
+    },
+    {
+      "bytes": 210,
+      "compressed_bytes": 134,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/cerebras.py",
+      "sha256": "40e27ed54fa8b3bb84ee9e9e5279ff3ff00fabec90871dbc6deedcdd3ab612e0"
+    },
+    {
+      "bytes": 380,
+      "compressed_bytes": 238,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/clarifai.py",
+      "sha256": "d5c1174308469380d12a23c24146b9cbe2faa244e8e3bf351089900bcc8954ec"
+    },
+    {
+      "bytes": 1253,
+      "compressed_bytes": 522,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/cohere.py",
+      "sha256": "3b7b42faa2142fdd66c7f984f1b3870ad0d6710b8a3946ae854a17494054099f"
+    },
+    {
+      "bytes": 9989,
+      "compressed_bytes": 2194,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/fal_ai.py",
+      "sha256": "a42af9a8fe91d56d42ac4c3efe729d36e3f752ab148b9f322f5f30e2bee65d1a"
+    },
+    {
+      "bytes": 1382,
+      "compressed_bytes": 567,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/featherless_ai.py",
+      "sha256": "431073fb7d8ee0fcedc62c6b223adf2ae4cecef7eac948be715b30d077ffce56"
+    },
+    {
+      "bytes": 1215,
+      "compressed_bytes": 493,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/fireworks_ai.py",
+      "sha256": "21ddb6e884df3e439c14c173972dcc5bd97e75997d978aa2ccbe091075a40459"
+    },
+    {
+      "bytes": 315,
+      "compressed_bytes": 200,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/groq.py",
+      "sha256": "253936255e193a56a8861a3bccb00542d93dda4195b0f98b275866cdcc2caaf4"
+    },
+    {
+      "bytes": 9540,
+      "compressed_bytes": 2618,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/hf_inference.py",
+      "sha256": "d328b7711f842781d8c77992cceb0c393566bd506469a8d3cd37ca07c2574299"
+    },
+    {
+      "bytes": 1985,
+      "compressed_bytes": 742,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/hyperbolic.py",
+      "sha256": "3902018b68f768dbee69243c0542b52b53d57915ddaf173cd06fba62605afa7b"
+    },
+    {
+      "bytes": 3580,
+      "compressed_bytes": 935,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/nebius.py",
+      "sha256": "549a53176259e7caf39dcf70c5d93ee7bbf017cb15daf112c3f5a45e35ea0a1a"
+    },
+    {
+      "bytes": 2514,
+      "compressed_bytes": 806,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/novita.py",
+      "sha256": "1c6542f303eb691414b88e6e068c9ed58e16a9ee17d75e81ef51a185b5b2e723"
+    },
+    {
+      "bytes": 1802,
+      "compressed_bytes": 679,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/nscale.py",
+      "sha256": "a9652c5a29d09946cd52a7a1c8a9f7e2d56859e86ef2077e399d85e2e8f64963"
+    },
+    {
+      "bytes": 1089,
+      "compressed_bytes": 468,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/openai.py",
+      "sha256": "18255878d763588829410ec4fd7bfc21e6e67614e2d12e967c5a2ccf79cbb69b"
+    },
+    {
+      "bytes": 210,
+      "compressed_bytes": 139,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/publicai.py",
+      "sha256": "d48d96eab3919680794074af932e278d93b65ca2d3c00fa43dd3686aea13e6b8"
+    },
+    {
+      "bytes": 3820,
+      "compressed_bytes": 1073,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/replicate.py",
+      "sha256": "a2d55f3e47c1b655aba6342e6f857ffedee0ff0f04c1ced953779f88e6ae5be2"
+    },
+    {
+      "bytes": 2037,
+      "compressed_bytes": 677,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/sambanova.py",
+      "sha256": "527b771f78ebfe4808f6fcd18e6996d43172a04b8f90a09c808225a223a3de3f"
+    },
+    {
+      "bytes": 1209,
+      "compressed_bytes": 502,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/scaleway.py",
+      "sha256": "272f3591759b5c21c1a71eb19b2cdd11f5c64b28547e328e2c7b834af847586a"
+    },
+    {
+      "bytes": 3439,
+      "compressed_bytes": 1047,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/together.py",
+      "sha256": "287175f424b7a974bb1b5f82c1c3220fc679c333ca10a8b81760f3a80b616c11"
+    },
+    {
+      "bytes": 646,
+      "compressed_bytes": 329,
+      "kind": "file",
+      "path": "huggingface_hub/inference/_providers/zai_org.py",
+      "sha256": "a651b3319b8bac2859be0a52dc208fa88e889a8b5967134b81fc6747bbfab70f"
+    },
+    {
+      "bytes": 8323,
+      "compressed_bytes": 3044,
+      "kind": "file",
+      "path": "huggingface_hub/inference_api.py",
+      "sha256": "6f8f8d84f4a7f5be389d8295f2d0ca5e8766138255744ca63162f80951a4ce51"
+    },
+    {
+      "bytes": 19547,
+      "compressed_bytes": 5930,
+      "kind": "file",
+      "path": "huggingface_hub/keras_mixin.py",
+      "sha256": "8039bc3c1713a9885fac4be1bb5fe9b71cf16d5385de1d30000ae7f74532cd10"
+    },
+    {
+      "bytes": 17020,
+      "compressed_bytes": 5202,
+      "kind": "file",
+      "path": "huggingface_hub/lfs.py",
+      "sha256": "bf49934e19d42d3985bfc31559fae4404c248855f3596c7bc72a7654b7fe10fa"
+    },
+    {
+      "bytes": 0,
+      "compressed_bytes": 2,
+      "kind": "file",
+      "path": "huggingface_hub/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34865,
+      "compressed_bytes": 7979,
+      "kind": "file",
+      "path": "huggingface_hub/repocard.py",
+      "sha256": "f2d991ed2615419e2204560298e8f4ca5e8e85cf55bf5dfab3e2902a4c41abb5"
+    },
+    {
+      "bytes": 34082,
+      "compressed_bytes": 7778,
+      "kind": "file",
+      "path": "huggingface_hub/repocard_data.py",
+      "sha256": "86be11785a4440c35d87ff43c7e2fe209a08d44947ca4fa1fbc651ab055860e1"
+    },
+    {
+      "bytes": 54541,
+      "compressed_bytes": 12876,
+      "kind": "file",
+      "path": "huggingface_hub/repository.py",
+      "sha256": "6b165c6c0878b9f5c468c80f6eb4b559682fb2177e985bd89d164067fc989634"
+    },
+    {
+      "bytes": 1041,
+      "compressed_bytes": 559,
+      "kind": "file",
+      "path": "huggingface_hub/serialization/__init__.py",
+      "sha256": "927f856be9b817332737c94db05f92c0571fcee8380ae71ec726c62b2bd9f12d"
+    },
+    {
+      "bytes": 8109,
+      "compressed_bytes": 2988,
+      "kind": "file",
+      "path": "huggingface_hub/serialization/_base.py",
+      "sha256": "54643867d01b83682c2ffd6b4c6492f69fb7b64906f5e6844639730532c691d5"
+    },
+    {
+      "bytes": 15424,
+      "compressed_bytes": 4337,
+      "kind": "file",
+      "path": "huggingface_hub/serialization/_dduf.py",
+      "sha256": "b38db6dfdacb887c1a244dfa4031264b9187ec34a643ffc17df88724ee518c88"
+    },
+    {
+      "bytes": 3608,
+      "compressed_bytes": 1691,
+      "kind": "file",
+      "path": "huggingface_hub/serialization/_tensorflow.py",
+      "sha256": "11adf03756ca8326fff68a63f85b47f96a48a74a6d928bca8a6ae864eb9d5f97"
+    },
+    {
+      "bytes": 45143,
+      "compressed_bytes": 10164,
+      "kind": "file",
+      "path": "huggingface_hub/serialization/_torch.py",
+      "sha256": "770dd1324af409802bfd3c0f1bfae66beb9e1c14535e97c426dad5280befb4de"
+    },
+    {
+      "bytes": 5503,
+      "compressed_bytes": 1709,
+      "kind": "file",
+      "path": "huggingface_hub/templates/datasetcard_template.md",
+      "sha256": "5be10ca91eb09dd6eb9d9a2b915bf9e944563c6e3d97b3004c6788d35e644efb"
+    },
+    {
+      "bytes": 6870,
+      "compressed_bytes": 2088,
+      "kind": "file",
+      "path": "huggingface_hub/templates/modelcard_template.md",
+      "sha256": "e00a80ad2ddca9db5b8ade41a3e0e18dc9c3151fa9cdae6112b2cb4cf33862e7"
+    },
+    {
+      "bytes": 3722,
+      "compressed_bytes": 1476,
+      "kind": "file",
+      "path": "huggingface_hub/utils/__init__.py",
+      "sha256": "3917d5927e43d30b8b22ad768e3853ce7e7f73817c7d13f107b4c6fa279d9ee4"
+    },
+    {
+      "bytes": 8286,
+      "compressed_bytes": 2793,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_auth.py",
+      "sha256": "231bdedafc5d7ed1d75e4d91daf7f22f3955a034f7f5392af87ae8bbd28252fc"
+    },
+    {
+      "bytes": 5728,
+      "compressed_bytes": 2205,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_cache_assets.py",
+      "sha256": "91a8bbec73d031f62944ea2e301402aff81d04269e4e6f7de92aa3d1d1316cd8"
+    },
+    {
+      "bytes": 34364,
+      "compressed_bytes": 8453,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_cache_manager.py",
+      "sha256": "5db798a19323f3f24297a7aa46f8873ba0f11924b6f6be4f8f7f312e56a8f7a6"
+    },
+    {
+      "bytes": 2109,
+      "compressed_bytes": 1054,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_chunk_utils.py",
+      "sha256": "307efee85c020d9f27a15e9d191cad08e24649f71998306fb2f568b5d23c4ef4"
+    },
+    {
+      "bytes": 2770,
+      "compressed_bytes": 1276,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_datetime.py",
+      "sha256": "9024b98da295db990e9dc5f5c6e8db5eccf98832dc8cb70bc3ce6c7a618dcf14"
+    },
+    {
+      "bytes": 4872,
+      "compressed_bytes": 1332,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_deprecation.py",
+      "sha256": "1d9851186517fd030a0410701c795f7cbb660922b4d533a97971de7d96cf7f02"
+    },
+    {
+      "bytes": 2017,
+      "compressed_bytes": 795,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_dotenv.py",
+      "sha256": "4731ea0bc1e0cd5c44f8de031417277a6bd7d0d1e65dc574332d8048ad14d4e4"
+    },
+    {
+      "bytes": 2470,
+      "compressed_bytes": 1061,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_experimental.py",
+      "sha256": "dfe73c8ab6e7f6c26bd82c166f3846908add5ca83cff1ec189f847172df67a2f"
+    },
+    {
+      "bytes": 4437,
+      "compressed_bytes": 1753,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_fixes.py",
+      "sha256": "c50575424527d96a4ba8b8ed5cd8b29fd821fb8e782ba005f90de4c24600403f"
+    },
+    {
+      "bytes": 4619,
+      "compressed_bytes": 1657,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_git_credential.py",
+      "sha256": "6a8f6babead51e7f258214956448c3017e24224362edb6b2637eb54c34a04a98"
+    },
+    {
+      "bytes": 8868,
+      "compressed_bytes": 2839,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_headers.py",
+      "sha256": "c386b2ab884b19a67707b9f07448b966edb74a6983b8ec2fe7c22defcc246a49"
+    },
+    {
+      "bytes": 2487,
+      "compressed_bytes": 1068,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_hf_folder.py",
+      "sha256": "58d8d39eed10eeda9c492f44b0fe2cb0226bac931c0af02df0fffe2c4b66394f"
+    },
+    {
+      "bytes": 25581,
+      "compressed_bytes": 7709,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_http.py",
+      "sha256": "43b5b56284f6938eddb8f6fd89bfc518f117c27f01dc1b6bc0dbe31796585bfc"
+    },
+    {
+      "bytes": 3957,
+      "compressed_bytes": 1535,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_lfs.py",
+      "sha256": "102d0ecfa5a2c25f1fa1136450eceb1135f301695b8299e9c68e5ae35d28bc56"
+    },
+    {
+      "bytes": 1906,
+      "compressed_bytes": 968,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_pagination.py",
+      "sha256": "117e6d45ab12b900da29b5ee1986c89c12b6a1d9d258d1e0cf0dad4a0a9e0512"
+    },
+    {
+      "bytes": 5042,
+      "compressed_bytes": 1831,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_paths.py",
+      "sha256": "c35661166983e729168e9fe102f863b4ea1ad9951c39726b1786ba3b7429016a"
+    },
+    {
+      "bytes": 11634,
+      "compressed_bytes": 3470,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_runtime.py",
+      "sha256": "2fb48e61ecddc4a7307780e8bc0634506637aaddbbb685cef908dc7880f01319"
+    },
+    {
+      "bytes": 4458,
+      "compressed_bytes": 1255,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_safetensors.py",
+      "sha256": "196de7cafef141cbb039b298798a13f55854455cc6d436536ca04a868f016e8b"
+    },
+    {
+      "bytes": 4625,
+      "compressed_bytes": 1675,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_subprocess.py",
+      "sha256": "bbd14550313b4ebcd04e2b84ce55271f1ed2d8fe7b19b61157cbb5e86270ac5c"
+    },
+    {
+      "bytes": 4890,
+      "compressed_bytes": 1876,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_telemetry.py",
+      "sha256": "e782d7788254e691068213c0874ea0a8d011f94a313a354bbcaa8042c730a99b"
+    },
+    {
+      "bytes": 3628,
+      "compressed_bytes": 1581,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_typing.py",
+      "sha256": "cfed77e3e1c6fea25cd1c8dd4979260e6def211c85e5a11f6d9809081fd0a766"
+    },
+    {
+      "bytes": 9190,
+      "compressed_bytes": 3314,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_validators.py",
+      "sha256": "bbc01a72603dc420b27abf1e7e6ce5d44a505164dedf3573b164894afdeec535"
+    },
+    {
+      "bytes": 7312,
+      "compressed_bytes": 1904,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_xet.py",
+      "sha256": "7fca9f93c60a78f01e1942fa950890d70ff76dcb3bf285b06de00261d51e8399"
+    },
+    {
+      "bytes": 6169,
+      "compressed_bytes": 1895,
+      "kind": "file",
+      "path": "huggingface_hub/utils/_xet_progress_reporting.py",
+      "sha256": "24aeb886ff28ac005f367935fd67746320ffe457dec95781bde94aa6368d22fb"
+    },
+    {
+      "bytes": 2366,
+      "compressed_bytes": 1012,
+      "kind": "file",
+      "path": "huggingface_hub/utils/endpoint_helpers.py",
+      "sha256": "f55b48025c50e47ff8cb7d2c8c20206eeed70aa02d34b0bb69163168d9f484b2"
+    },
+    {
+      "bytes": 1142,
+      "compressed_bytes": 467,
+      "kind": "file",
+      "path": "huggingface_hub/utils/insecure_hashlib.py",
+      "sha256": "88069ea5abc56790e17dae67f0aa3345f429aca9af7234a7b775f9f0e525f5f4"
+    },
+    {
+      "bytes": 4916,
+      "compressed_bytes": 1633,
+      "kind": "file",
+      "path": "huggingface_hub/utils/logging.py",
+      "sha256": "37a35768271b3db65217e39ef936376679a4a667455724ce57c012a3ec955cb1"
+    },
+    {
+      "bytes": 2134,
+      "compressed_bytes": 998,
+      "kind": "file",
+      "path": "huggingface_hub/utils/sha.py",
+      "sha256": "3859cd1826dad2c35c4f6814c1a54226795dc6596dac71ded034bf3c2a55dc2e"
+    },
+    {
+      "bytes": 10671,
+      "compressed_bytes": 3336,
+      "kind": "file",
+      "path": "huggingface_hub/utils/tqdm.py",
+      "sha256": "c4029cc9f9cd1ec67b2f4f56b84339130e7e3038626a12c009b6cddb332670bb"
+    }
+  ],
+  "metadata": {
+    "bytes": 14822,
+    "license": "Apache",
+    "license_classifiers": [
+      "License :: OSI Approved :: Apache Software License"
+    ],
+    "license_expression": null,
+    "license_files": [
+      "LICENSE"
+    ],
+    "name": "huggingface-hub",
+    "requires_dist": [
+      "filelock",
+      "fsspec>=2023.5.0",
+      "packaging>=20.9",
+      "pyyaml>=5.1",
+      "requests",
+      "tqdm>=4.42.1",
+      "typing-extensions>=3.7.4.3",
+      "hf-xet<2.0.0,>=1.1.3; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\"",
+      "InquirerPy==0.3.4; extra == \"all\"",
+      "aiohttp; extra == \"all\"",
+      "authlib>=1.3.2; extra == \"all\"",
+      "fastapi; extra == \"all\"",
+      "httpx; extra == \"all\"",
+      "itsdangerous; extra == \"all\"",
+      "jedi; extra == \"all\"",
+      "Jinja2; extra == \"all\"",
+      "pytest<8.2.2,>=8.1.1; extra == \"all\"",
+      "pytest-cov; extra == \"all\"",
+      "pytest-env; extra == \"all\"",
+      "pytest-xdist; extra == \"all\"",
+      "pytest-vcr; extra == \"all\"",
+      "pytest-asyncio; extra == \"all\"",
+      "pytest-rerunfailures<16.0; extra == \"all\"",
+      "pytest-mock; extra == \"all\"",
+      "urllib3<2.0; extra == \"all\"",
+      "soundfile; extra == \"all\"",
+      "Pillow; extra == \"all\"",
+      "gradio>=4.0.0; extra == \"all\"",
+      "numpy; extra == \"all\"",
+      "ruff>=0.9.0; extra == \"all\"",
+      "libcst>=1.4.0; extra == \"all\"",
+      "ty; extra == \"all\"",
+      "typing-extensions>=4.8.0; extra == \"all\"",
+      "types-PyYAML; extra == \"all\"",
+      "types-requests; extra == \"all\"",
+      "types-simplejson; extra == \"all\"",
+      "types-toml; extra == \"all\"",
+      "types-tqdm; extra == \"all\"",
+      "types-urllib3; extra == \"all\"",
+      "mypy<1.15.0,>=1.14.1; python_version == \"3.8\" and extra == \"all\"",
+      "mypy==1.15.0; python_version >= \"3.9\" and extra == \"all\"",
+      "InquirerPy==0.3.4; extra == \"cli\"",
+      "InquirerPy==0.3.4; extra == \"dev\"",
+      "aiohttp; extra == \"dev\"",
+      "authlib>=1.3.2; extra == \"dev\"",
+      "fastapi; extra == \"dev\"",
+      "httpx; extra == \"dev\"",
+      "itsdangerous; extra == \"dev\"",
+      "jedi; extra == \"dev\"",
+      "Jinja2; extra == \"dev\"",
+      "pytest<8.2.2,>=8.1.1; extra == \"dev\"",
+      "pytest-cov; extra == \"dev\"",
+      "pytest-env; extra == \"dev\"",
+      "pytest-xdist; extra == \"dev\"",
+      "pytest-vcr; extra == \"dev\"",
+      "pytest-asyncio; extra == \"dev\"",
+      "pytest-rerunfailures<16.0; extra == \"dev\"",
+      "pytest-mock; extra == \"dev\"",
+      "urllib3<2.0; extra == \"dev\"",
+      "soundfile; extra == \"dev\"",
+      "Pillow; extra == \"dev\"",
+      "gradio>=4.0.0; extra == \"dev\"",
+      "numpy; extra == \"dev\"",
+      "ruff>=0.9.0; extra == \"dev\"",
+      "libcst>=1.4.0; extra == \"dev\"",
+      "ty; extra == \"dev\"",
+      "typing-extensions>=4.8.0; extra == \"dev\"",
+      "types-PyYAML; extra == \"dev\"",
+      "types-requests; extra == \"dev\"",
+      "types-simplejson; extra == \"dev\"",
+      "types-toml; extra == \"dev\"",
+      "types-tqdm; extra == \"dev\"",
+      "types-urllib3; extra == \"dev\"",
+      "mypy<1.15.0,>=1.14.1; python_version == \"3.8\" and extra == \"dev\"",
+      "mypy==1.15.0; python_version >= \"3.9\" and extra == \"dev\"",
+      "toml; extra == \"fastai\"",
+      "fastai>=2.4; extra == \"fastai\"",
+      "fastcore>=1.3.27; extra == \"fastai\"",
+      "hf-transfer>=0.1.4; extra == \"hf-transfer\"",
+      "hf-xet<2.0.0,>=1.1.2; extra == \"hf-xet\"",
+      "aiohttp; extra == \"inference\"",
+      "mcp>=1.8.0; extra == \"mcp\"",
+      "typer; extra == \"mcp\"",
+      "aiohttp; extra == \"mcp\"",
+      "authlib>=1.3.2; extra == \"oauth\"",
+      "fastapi; extra == \"oauth\"",
+      "httpx; extra == \"oauth\"",
+      "itsdangerous; extra == \"oauth\"",
+      "ruff>=0.9.0; extra == \"quality\"",
+      "libcst>=1.4.0; extra == \"quality\"",
+      "ty; extra == \"quality\"",
+      "mypy<1.15.0,>=1.14.1; python_version == \"3.8\" and extra == \"quality\"",
+      "mypy==1.15.0; python_version >= \"3.9\" and extra == \"quality\"",
+      "tensorflow; extra == \"tensorflow\"",
+      "pydot; extra == \"tensorflow\"",
+      "graphviz; extra == \"tensorflow\"",
+      "tensorflow; extra == \"tensorflow-testing\"",
+      "keras<3.0; extra == \"tensorflow-testing\"",
+      "InquirerPy==0.3.4; extra == \"testing\"",
+      "aiohttp; extra == \"testing\"",
+      "authlib>=1.3.2; extra == \"testing\"",
+      "fastapi; extra == \"testing\"",
+      "httpx; extra == \"testing\"",
+      "itsdangerous; extra == \"testing\"",
+      "jedi; extra == \"testing\"",
+      "Jinja2; extra == \"testing\"",
+      "pytest<8.2.2,>=8.1.1; extra == \"testing\"",
+      "pytest-cov; extra == \"testing\"",
+      "pytest-env; extra == \"testing\"",
+      "pytest-xdist; extra == \"testing\"",
+      "pytest-vcr; extra == \"testing\"",
+      "pytest-asyncio; extra == \"testing\"",
+      "pytest-rerunfailures<16.0; extra == \"testing\"",
+      "pytest-mock; extra == \"testing\"",
+      "urllib3<2.0; extra == \"testing\"",
+      "soundfile; extra == \"testing\"",
+      "Pillow; extra == \"testing\"",
+      "gradio>=4.0.0; extra == \"testing\"",
+      "numpy; extra == \"testing\"",
+      "torch; extra == \"torch\"",
+      "safetensors[torch]; extra == \"torch\"",
+      "typing-extensions>=4.8.0; extra == \"typing\"",
+      "types-PyYAML; extra == \"typing\"",
+      "types-requests; extra == \"typing\"",
+      "types-simplejson; extra == \"typing\"",
+      "types-toml; extra == \"typing\"",
+      "types-tqdm; extra == \"typing\"",
+      "types-urllib3; extra == \"typing\""
+    ],
+    "requires_python": ">=3.8.0",
+    "sha256": "26ce80563d3402f2935b7d881835b9b1a64d897dc2f986f52bf4114642de71ad",
+    "version": "0.36.0"
+  },
+  "record_validation": "verified",
+  "schema_version": 1,
+  "sources_without_header_notice": [
+    "huggingface_hub/_commit_api.py",
+    "huggingface_hub/_commit_scheduler.py",
+    "huggingface_hub/_inference_endpoints.py",
+    "huggingface_hub/_oauth.py",
+    "huggingface_hub/_snapshot_download.py",
+    "huggingface_hub/cli/lfs.py",
+    "huggingface_hub/commands/lfs.py",
+    "huggingface_hub/community.py",
+    "huggingface_hub/constants.py",
+    "huggingface_hub/dataclasses.py",
+    "huggingface_hub/errors.py",
+    "huggingface_hub/fastai_utils.py",
+    "huggingface_hub/file_download.py",
+    "huggingface_hub/hf_file_system.py",
+    "huggingface_hub/hub_mixin.py",
+    "huggingface_hub/inference/__init__.py",
+    "huggingface_hub/inference/_generated/__init__.py",
+    "huggingface_hub/inference/_generated/types/__init__.py",
+    "huggingface_hub/inference/_generated/types/audio_classification.py",
+    "huggingface_hub/inference/_generated/types/audio_to_audio.py",
+    "huggingface_hub/inference/_generated/types/automatic_speech_recognition.py",
+    "huggingface_hub/inference/_generated/types/chat_completion.py",
+    "huggingface_hub/inference/_generated/types/depth_estimation.py",
+    "huggingface_hub/inference/_generated/types/document_question_answering.py",
+    "huggingface_hub/inference/_generated/types/feature_extraction.py",
+    "huggingface_hub/inference/_generated/types/fill_mask.py",
+    "huggingface_hub/inference/_generated/types/image_classification.py",
+    "huggingface_hub/inference/_generated/types/image_segmentation.py",
+    "huggingface_hub/inference/_generated/types/image_to_image.py",
+    "huggingface_hub/inference/_generated/types/image_to_text.py",
+    "huggingface_hub/inference/_generated/types/image_to_video.py",
+    "huggingface_hub/inference/_generated/types/object_detection.py",
+    "huggingface_hub/inference/_generated/types/question_answering.py",
+    "huggingface_hub/inference/_generated/types/sentence_similarity.py",
+    "huggingface_hub/inference/_generated/types/summarization.py",
+    "huggingface_hub/inference/_generated/types/table_question_answering.py",
+    "huggingface_hub/inference/_generated/types/text2text_generation.py",
+    "huggingface_hub/inference/_generated/types/text_classification.py",
+    "huggingface_hub/inference/_generated/types/text_generation.py",
+    "huggingface_hub/inference/_generated/types/text_to_audio.py",
+    "huggingface_hub/inference/_generated/types/text_to_image.py",
+    "huggingface_hub/inference/_generated/types/text_to_speech.py",
+    "huggingface_hub/inference/_generated/types/text_to_video.py",
+    "huggingface_hub/inference/_generated/types/token_classification.py",
+    "huggingface_hub/inference/_generated/types/translation.py",
+    "huggingface_hub/inference/_generated/types/video_classification.py",
+    "huggingface_hub/inference/_generated/types/visual_question_answering.py",
+    "huggingface_hub/inference/_generated/types/zero_shot_classification.py",
+    "huggingface_hub/inference/_generated/types/zero_shot_image_classification.py",
+    "huggingface_hub/inference/_generated/types/zero_shot_object_detection.py",
+    "huggingface_hub/inference/_mcp/__init__.py",
+    "huggingface_hub/inference/_mcp/_cli_hacks.py",
+    "huggingface_hub/inference/_mcp/agent.py",
+    "huggingface_hub/inference/_mcp/cli.py",
+    "huggingface_hub/inference/_mcp/constants.py",
+    "huggingface_hub/inference/_mcp/mcp_client.py",
+    "huggingface_hub/inference/_mcp/types.py",
+    "huggingface_hub/inference/_mcp/utils.py",
+    "huggingface_hub/inference/_providers/__init__.py",
+    "huggingface_hub/inference/_providers/_common.py",
+    "huggingface_hub/inference/_providers/black_forest_labs.py",
+    "huggingface_hub/inference/_providers/cerebras.py",
+    "huggingface_hub/inference/_providers/clarifai.py",
+    "huggingface_hub/inference/_providers/cohere.py",
+    "huggingface_hub/inference/_providers/fal_ai.py",
+    "huggingface_hub/inference/_providers/featherless_ai.py",
+    "huggingface_hub/inference/_providers/fireworks_ai.py",
+    "huggingface_hub/inference/_providers/groq.py",
+    "huggingface_hub/inference/_providers/hf_inference.py",
+    "huggingface_hub/inference/_providers/hyperbolic.py",
+    "huggingface_hub/inference/_providers/nebius.py",
+    "huggingface_hub/inference/_providers/novita.py",
+    "huggingface_hub/inference/_providers/nscale.py",
+    "huggingface_hub/inference/_providers/openai.py",
+    "huggingface_hub/inference/_providers/publicai.py",
+    "huggingface_hub/inference/_providers/replicate.py",
+    "huggingface_hub/inference/_providers/sambanova.py",
+    "huggingface_hub/inference/_providers/scaleway.py",
+    "huggingface_hub/inference/_providers/together.py",
+    "huggingface_hub/inference/_providers/zai_org.py",
+    "huggingface_hub/inference_api.py",
+    "huggingface_hub/keras_mixin.py",
+    "huggingface_hub/repocard.py",
+    "huggingface_hub/repocard_data.py",
+    "huggingface_hub/repository.py",
+    "huggingface_hub/serialization/_dduf.py",
+    "huggingface_hub/utils/_deprecation.py",
+    "huggingface_hub/utils/_dotenv.py",
+    "huggingface_hub/utils/_fixes.py",
+    "huggingface_hub/utils/_safetensors.py",
+    "huggingface_hub/utils/_telemetry.py",
+    "huggingface_hub/utils/_xet.py",
+    "huggingface_hub/utils/_xet_progress_reporting.py",
+    "huggingface_hub/utils/insecure_hashlib.py",
+    "huggingface_hub/utils/sha.py"
+  ],
+  "status": "requires_main_review",
+  "version": "0.36.0",
+  "wheel": {
+    "bytes": 566094,
+    "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+    "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d"
+  },
+  "wheel_metadata": {
+    "generator": "bdist_wheel (0.45.1)",
+    "root_is_purelib": true,
+    "tags": [
+      "py3-none-any"
+    ],
+    "wheel_version": "1.0"
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "notebook": "mohammadkaifsaiyad/voxshift-v3-longform",
+  "decision": "D-98",
+  "source_sha256": "7a39c9648ed30a3a29aeadefaefd5e6ece0685c3bd3b8512504a6ffd6df72cba",
+  "modules": {
+    "run_trial.py": "e8d4bd3728612296b851ff9a39882a345fbfa68eab4bf817c5578b3b96d42561",
+    "worker.py": "d927567a8864203f179fb7a1a253522ea920c10db31b0d2932dbf2e3c51a8f59",
+    "runtime-profile.json": "b2d4ffdd0cecff1df339c2d25c60370f080ec082b5faee6a9e861f0f9b7b496d",
+    "interpreter.json": "466b4ba852023f97885403a694c580c9e49c853943c531b4586003810c482b40",
+    "source-manifest.json": "e6c1cfc9e3bdb205f3f8b3fa178ceab7add594eb35d1f713408e3edb7d546cd2",
+    "supplemental-notices.json": "a0319e16953da8173bbe334313dec5ebdd03c824ec609b1e262fb2f4a35e4cae",
+    "collect_env.py": "20ad48207fc43a78c703dff59051e72e03688ceb6e6bfb108a2f19bcb38ac3bf",
+    "profile.json": "198e633e30a59f4db58849ff08e8d931a1b01c8b4fea850663f4ccbab3ec06ec",
+    "fixture_en.txt": "d13bf8a39af9d58dc167fa90a531a62ab5f1ccd93332ad175589e3a1a509889c",
+    "tokenizer_overlay.py": "e58b75739d9e11474688944f2d182dd2d3e061835d76185df7e314fc392394c2",
+    "chatterbox-LICENSE.txt": "4248e910a928849fe5815a0f9236e17fa07768d95b9193212752c464b93d6caa"
+  },
+  "prepared_on": "2026-11-18",
+  "submission_started_utc": "2026-11-18T14:19:14.269804+00:00",
+  "live_gpu_quota_remaining_hours": 29.87,
+  "local_tests_passed": 364,
+  "notebook_inventory_reconciled": true,
+  "notebook_previously_absent": true,
+  "metadata": {
+    "id": "mohammadkaifsaiyad/voxshift-v3-longform",
+    "title": "voxshift-v3-longform",
+    "code_file": "run.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": true,
+    "dataset_sources": [],
+    "competition_sources": [],
+    "model_sources": [],
+    "kernel_sources": []
+  },
+  "git_head_at_preparation": "fc7d85f",
+  "status": "verified",
+  "resubmitted": false,
+  "version": 1,
+  "push_succeeded": true,
+  "status_observations": [
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:20:12.499254+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:21:01.105581+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:21:31.560190+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:22:02.078068+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:22:33.356494+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:23:03.860547+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:23:34.333068+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:24:04.801655+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:24:35.390955+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:25:05.875540+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:25:36.397002+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:26:06.863546+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:26:37.331123+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:27:07.845404+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:27:38.357093+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:28:09.675980+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:28:40.209024+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:29:10.654723+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:29:41.141553+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:30:11.591505+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:30:42.097436+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:31:12.680200+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:31:43.103785+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:32:14.402180+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:32:44.878306+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:33:15.331797+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:33:45.796501+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:34:16.275157+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:34:46.707256+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:35:17.173550+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:35:48.486398+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:36:19.869981+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:36:51.140572+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:37:21.605072+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:37:52.086463+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:38:23.393036+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:38:53.856976+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:39:24.346111+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:39:55.748757+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:40:27.029499+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:40:57.703849+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:41:29.032622+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:41:59.481650+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:42:29.955097+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:43:01.263594+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:43:32.540968+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:44:02.993526+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:44:34.280448+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:45:04.718089+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:45:35.312189+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:46:05.789351+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:46:37.119430+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:47:07.585480+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:47:38.044432+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:48:08.494899+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:48:39.792580+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:49:10.275636+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:49:40.820088+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:50:11.387917+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:50:42.694777+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:51:13.165472+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:51:43.610386+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:52:14.094220+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:52:44.698918+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:53:15.195892+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:53:45.713087+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:54:16.206407+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:54:46.743045+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:55:17.233008+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:55:47.703217+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:56:19.008029+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:56:49.684438+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:57:20.154179+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:57:51.589242+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:58:22.074569+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:58:52.555679+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:59:23.025436+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T14:59:54.330704+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:00:25.676916+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:00:56.184248+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:01:26.729742+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:01:58.069943+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:02:29.358518+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:03:00.688133+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:03:31.159519+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:04:01.630152+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:04:32.104887+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:05:03.429106+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:05:33.880927+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:06:05.213855+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:06:36.516095+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:07:07.921216+00:00"
+    },
+    {
+      "status": "QUEUED",
+      "observed_utc": "2026-11-18T15:07:38.443254+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:08:08.920194+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:08:39.401182+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:09:09.951796+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:09:40.472547+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:10:10.962673+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:10:41.432578+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:11:11.913019+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:11:42.370808+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:12:13.678274+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:12:45.006896+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:13:15.449439+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:13:46.739124+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:14:18.014892+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:14:49.399991+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:15:19.865310+00:00"
+    },
+    {
+      "status": "RUNNING",
+      "observed_utc": "2026-11-18T15:15:50.339726+00:00"
+    },
+    {
+      "status": "COMPLETE",
+      "observed_utc": "2026-11-18T15:30:35.213828+00:00"
+    }
+  ],
+  "remote_source_verified": true,
+  "remote_privacy_verified": true,
+  "remote_inputs_empty": true,
+  "remote_verified_utc": "2026-11-18T14:20:27.747902+00:00",
+  "running_first_observed_utc": "2026-11-18T15:08:08.920194+00:00",
+  "terminal_status": "COMPLETE",
+  "terminal_observed_utc": "2026-11-18T15:30:35.213828+00:00",
+  "result_verified_on": "2026-11-19",
+  "runner_status": "completed",
+  "runner_seconds": 548.717,
+  "lines_completed": 80,
+  "partial": false,
+  "post_run_gpu_quota_remaining_hours": 29.71,
+  "queue_and_launch_observed_seconds": {
+    "lower_bound": 2904.17345,
+    "upper_bound": 2934.65039
+  },
+  "transfer_seconds": 26.689663375000237,
+  "transfer_started_utc": "2026-11-19T04:51:04.675169+00:00",
+  "transfer_completed_utc": "2026-11-19T04:51:31.364777+00:00",
+  "submission_to_local_retrieval_seconds": 52337.094973,
+  "post_run_source_privacy_inputs_verified": true,
+  "remote_machine_shape": "NvidiaTeslaT4",
+  "result_report": "docs/audits/2026-11-19-d98-v3-longform.md",
+  "timing_caveat": "Queue/launch bracket is polling-based. Next-day retrieval gap is calendar/handoff delay, not compute or queue time; do not present sum of measured active components as total elapsed time.",
+  "remote_current_version_verified": 1,
+  "remote_last_run_time": "2026-11-16T04:55:52.087000",
+  "post_run_identity_verified_utc": "2026-11-19T04:55:52.682812+00:00",
+  "remote_last_run_time_reliable": false,
+  "remote_last_run_time_caveat": "The metadata endpoint returned November 16, predating the recorded November 18 submission. Not used for timing; source hash, version/privacy and returned launcher identities matched."
+}

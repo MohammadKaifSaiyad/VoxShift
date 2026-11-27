@@ -1,0 +1,151 @@
+{
+  "checked_on": "2026-11-27",
+  "files": [
+    {
+      "bytes": 1141,
+      "modified_date": "2021-06-01T23:58:15Z",
+      "name": "graphormer",
+      "path": "licenses/graphormer-LICENSE.txt",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "url": "https://github.com/microsoft/Graphormer/blob/dec51598/LICENSE"
+    },
+    {
+      "bytes": 1482,
+      "modified_date": "2022-01-28T12:29:39Z",
+      "name": "blip",
+      "path": "licenses/blip-LICENSE.txt",
+      "sha256": "7d5df2d28b2bf297ecec0b51eb23f6d8d0c39338dae8d92f6d61d9441f77b856",
+      "url": "https://github.com/salesforce/BLIP/blob/d664364/LICENSE.txt"
+    },
+    {
+      "bytes": 1066,
+      "modified_date": "2022-04-28T15:47:34Z",
+      "name": "flamingo",
+      "path": "licenses/flamingo-LICENSE.txt",
+      "sha256": "c590e42ada471364cf0807aa29ed5f8dda4a7ab9e5d585be774d63ff596d9005",
+      "url": "https://github.com/lucidrains/flamingo-pytorch/blob/27981f3/LICENSE"
+    },
+    {
+      "bytes": 11357,
+      "modified_date": "2022-09-14T13:51:52Z",
+      "name": "rwkv",
+      "path": "licenses/rwkv-LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://github.com/BlinkDL/RWKV-LM/blob/5163323/LICENSE"
+    },
+    {
+      "bytes": 1513,
+      "modified_date": "2018-04-23T16:45:09Z",
+      "name": "fsspec-47b445",
+      "path": "licenses/fsspec-47b445-LICENSE.txt",
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+      "url": "https://github.com/fsspec/filesystem_spec/blob/47b445ae4c284a82dd15e0287b1ffc410e8fc470/LICENSE"
+    },
+    {
+      "bytes": 1513,
+      "modified_date": "2018-04-23T16:45:09Z",
+      "name": "fsspec-3fbb6f",
+      "path": "licenses/fsspec-3fbb6f-LICENSE.txt",
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+      "url": "https://github.com/fsspec/filesystem_spec/blob/3fbb6fee33b46cccb015607630843dea049d3243/LICENSE"
+    },
+    {
+      "bytes": 12657,
+      "modified_date": "2023-01-18T14:29:18Z",
+      "name": "typeshed",
+      "path": "licenses/typeshed-LICENSE.txt",
+      "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe",
+      "url": "https://github.com/python/typeshed/blob/9f28171658b9ca6c32a7cb93fbb99fc92b17858b/LICENSE"
+    },
+    {
+      "bytes": 1064,
+      "modified_date": "2021-01-05T19:06:12Z",
+      "name": "clip",
+      "path": "licenses/clip-LICENSE.txt",
+      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db",
+      "url": "https://github.com/openai/CLIP/blob/cfcffb90e69f37bf2ff1e988237a0fbe41f33c04/LICENSE"
+    },
+    {
+      "bytes": 11324,
+      "modified_date": "2021-05-13T17:32:59Z",
+      "name": "dino",
+      "path": "licenses/dino-LICENSE.txt",
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "url": "https://github.com/facebookresearch/dino/blob/de9ee3df6cf39fac952ab558447af1fa1365362a/LICENSE"
+    },
+    {
+      "bytes": 11359,
+      "modified_date": "2023-08-31T12:41:52Z",
+      "name": "dinov2",
+      "path": "licenses/dinov2-LICENSE.txt",
+      "sha256": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+      "url": "https://github.com/facebookresearch/dinov2/blob/e1277af2ba9496fbadf7aec6eba56e8d882d1e35/LICENSE"
+    },
+    {
+      "bytes": 1522,
+      "modified_date": "2018-07-19T09:10:53Z",
+      "name": "panopticapi",
+      "path": "licenses/panopticapi-LICENSE.txt",
+      "sha256": "f7a02588d6199e6bf040747098928e2eee1e11276478c0a808a6ccaa7cca7f25",
+      "url": "https://github.com/cocodataset/panopticapi/blob/master/license.txt"
+    },
+    {
+      "bytes": 11357,
+      "modified_date": "2017-01-12T15:43:31Z",
+      "name": "git-lfs-agent",
+      "path": "licenses/git-lfs-agent-LICENSE.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "url": "https://github.com/cbartz/git-lfs-swift-transfer-agent/blob/master/LICENSE"
+    },
+    {
+      "bytes": 11382,
+      "modified_date": "2018-06-08T23:32:41Z",
+      "name": "mlflow",
+      "path": "licenses/mlflow-LICENSE.txt",
+      "sha256": "6395355de6f391afff35996a30fb41b189b4991a4cb54993ace35ab69a0bfa28",
+      "url": "https://github.com/mlflow/mlflow/blob/v2.9.0/LICENSE.txt"
+    },
+    {
+      "bytes": 10142,
+      "modified_date": "2020-08-27T16:44:27Z",
+      "name": "requests",
+      "path": "licenses/requests-LICENSE.txt",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "url": "https://github.com/psf/requests/blob/v2.32.5/LICENSE"
+    },
+    {
+      "bytes": 11418,
+      "modified_date": "2020-12-07T23:36:34Z",
+      "name": "transformers",
+      "path": "licenses/transformers-LICENSE.txt",
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/LICENSE"
+    },
+    {
+      "bytes": 11357,
+      "modified_date": "2020-12-22T10:20:30Z",
+      "name": "hub",
+      "path": "licenses/hub-LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/LICENSE"
+    },
+    {
+      "bytes": 1474,
+      "modified_date": "2024-02-21T16:21:27Z",
+      "name": "torchtune",
+      "path": "licenses/torchtune-LICENSE.txt",
+      "sha256": "8ef78c2d6e787b103a0548e73ba2cfe68bc469b5b0e6f5e7db649f1312f4f2a6",
+      "url": "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/LICENSE"
+    },
+    {
+      "bytes": 1069,
+      "modified_date": "2023-03-04T00:22:31Z",
+      "name": "hf-js",
+      "path": "licenses/hf-js-LICENSE.txt",
+      "sha256": "d6e7b19451c1b3d1d66353bb4b1274138953b3bfd9ae60c56e77b1f548796982",
+      "url": "https://github.com/huggingface/huggingface.js/blob/main/LICENSE"
+    }
+  ],
+  "schema_version": 1,
+  "source_access": "GitHub connector; decoded public UTF-8 text retained without adding a newline"
+}

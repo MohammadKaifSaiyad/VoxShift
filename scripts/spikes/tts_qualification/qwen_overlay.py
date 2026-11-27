@@ -6,8 +6,9 @@ Stdlib only. Imports no ML library, runs no model and touches no network.
 source by anchored text replacements. ``preflight_snapshot`` checks a local model
 snapshot against the pinned file catalog.
 
-It also emits one VoxShift-authored file, ``qwen_tts/voxshift_watermark.py``: a
-fail-closed wrapper that applies the real Perth watermark to voice-clone output.
+It emits standalone stdlib snapshot guards and ``qwen_tts/voxshift_watermark.py``,
+the intended experiment entry point for watermarked voice-clone output. Raw
+upstream generation APIs remain callable; they do not apply this watermark.
 
 This is not a qualified runtime. The wrapper has never run against real Perth or
 a real model, so the receipt still records ``watermark_integrated: false`` and
@@ -15,6 +16,7 @@ a real model, so the receipt still records ``watermark_integrated: false`` and
 """
 import ast
 import hashlib
+import inspect
 import json
 import os
 from pathlib import Path
@@ -54,7 +56,6 @@ EXCLUDED_FROM_OUTPUT = ('pyproject.toml',)
 RECEIPT_NAME = 'OVERLAY_RECEIPT.json'
 CHUNK = 1024 * 1024
 
-_LOCAL_ONLY = 'Qwen3-TTS overlay loads only from a local snapshot directory'
 _URL_DISABLED = 'URL audio references are disabled'
 
 _URL_OLD = (
@@ -71,7 +72,12 @@ _URL_NEW = (
     '        elif self._is_probably_base64(x):\n'
 )
 _IMPORT_OLD = 'import io\nimport urllib.request\n'
-_IMPORT_NEW = 'import io\nimport os\n'
+_IMPORT_NEW = (
+    'import io\n'
+    'from qwen_tts.voxshift_snapshot import (\n'
+    '    preflight_snapshot, preflight_tokenizer, validate_load_options,\n'
+    ')\n'
+)
 
 # Each edit is (start, end, replacement). ``end`` None: ``start`` is the whole
 # anchor. Otherwise the span from ``start`` up to (not including) ``end`` is
@@ -89,23 +95,35 @@ EDITS = {
         (
             'import huggingface_hub\nimport torch\nfrom huggingface_hub import snapshot_download\n',
             None,
-            'import torch\n',
+            'import torch\n'
+            'from qwen_tts.voxshift_snapshot import preflight_snapshot, validate_load_options\n',
         ),
         ('from transformers.utils.hub import cached_file\n', None, ''),
         ('def download_weights_from_hf_specific(\n', 'class Res2NetBlock(torch.nn.Module):\n', ''),
         (
+            '        # Hotfix to enable passing the correct attn implementation which is stored in the config but not in kwargs\n',
+            None,
+            '        # Internal AutoModel handoff only; public callers use Qwen3TTSModel.\n'
+            '        if config is not None and type(config) is not Qwen3TTSConfig:\n'
+            '            raise ValueError("core config must be the resolved Qwen3TTSConfig object")\n'
+            '        # Hotfix to enable passing the correct attn implementation which is stored in the config but not in kwargs\n',
+        ),
+        (
             '        model = super().from_pretrained(\n',
             None,
-            '        if not os.path.isdir(pretrained_model_name_or_path):\n'
-            '            raise ValueError("' + _LOCAL_ONLY + '")\n'
+            '        validate_load_options(kwargs, core=True)\n'
+            '        if model_args or force_download or ignore_mismatched_sizes or use_safetensors is False or not weights_only:\n'
+            '            raise ValueError("unsupported core loader options")\n'
+            '        pretrained_model_name_or_path = preflight_snapshot(pretrained_model_name_or_path, revision)\n'
             '        local_files_only = True\n'
             '        model = super().from_pretrained(\n',
         ),
         (
             '        if not local_files_only and not os.path.isdir(pretrained_model_name_or_path):\n',
             '        with open(generate_config_path, "r", encoding="utf-8") as f:\n',
-            '        for _hub_only in ("subfolder", "proxies", "resume_download", "use_auth_token"):\n'
-            '            kwargs.pop(_hub_only, None)\n'
+            '        # Transformers supplies these internal values to the core loader only.\n'
+            '        for _internal in ("_from_auto", "_commit_hash", "adapter_kwargs", "trust_remote_code"):\n'
+            '            kwargs.pop(_internal, None)\n'
             '        speech_tokenizer_dir = os.path.join(pretrained_model_name_or_path, "speech_tokenizer")\n'
             '        if not os.path.isfile(os.path.join(speech_tokenizer_dir, "config.json")):\n'
             '            raise ValueError(f"""{speech_tokenizer_dir}/config.json not exists""")\n'
@@ -126,17 +144,16 @@ EDITS = {
         (
             '        model = AutoModel.from_pretrained(pretrained_model_name_or_path, **kwargs)\n',
             None,
-            '        if not os.path.isdir(pretrained_model_name_or_path):\n'
-            '            raise ValueError("' + _LOCAL_ONLY + '")\n'
+            '        validate_load_options(kwargs)\n'
             '        revision = kwargs.get("revision", None)\n'
-            '        if not revision:\n'
-            '            raise ValueError("Qwen3-TTS overlay requires an explicit pinned revision")\n'
+            '        pretrained_model_name_or_path = preflight_snapshot(pretrained_model_name_or_path, revision)\n'
             '        kwargs["local_files_only"] = True\n'
             '        model = AutoModel.from_pretrained(pretrained_model_name_or_path, **kwargs)\n',
         ),
         (
             '        processor = AutoProcessor.from_pretrained(pretrained_model_name_or_path, fix_mistral_regex=True,)\n',
             None,
+            '        preflight_snapshot(pretrained_model_name_or_path, revision)\n'
             '        processor = AutoProcessor.from_pretrained(\n'
             '            pretrained_model_name_or_path, fix_mistral_regex=True, revision=revision, local_files_only=True,\n'
             '        )\n',
@@ -156,12 +173,20 @@ EDITS = {
         (
             '        inst.feature_extractor = AutoFeatureExtractor.from_pretrained(pretrained_model_name_or_path)\n',
             None,
-            '        if not os.path.isdir(pretrained_model_name_or_path):\n'
-            '            raise ValueError("' + _LOCAL_ONLY + '")\n'
+            '        validate_load_options(kwargs)\n'
+            '        pretrained_model_name_or_path = preflight_tokenizer(\n'
+            '            pretrained_model_name_or_path, kwargs.get("revision", None),\n'
+            '        )\n'
             '        kwargs["local_files_only"] = True\n'
             '        inst.feature_extractor = AutoFeatureExtractor.from_pretrained(\n'
             '            pretrained_model_name_or_path, revision=kwargs.get("revision", None), local_files_only=True,\n'
             '        )\n',
+        ),
+        (
+            '        inst.model = AutoModel.from_pretrained(pretrained_model_name_or_path, **kwargs)\n',
+            None,
+            '        preflight_tokenizer(pretrained_model_name_or_path, kwargs.get("revision", None))\n'
+            '        inst.model = AutoModel.from_pretrained(pretrained_model_name_or_path, **kwargs)\n',
         ),
         (_URL_OLD, None, _URL_NEW),
     ],
@@ -190,11 +215,14 @@ misbehaves, an exception is raised and no audio is returned.
 
 No third-party import happens at module level; ``perth`` is imported inside
 functions. Audio is checked through array attributes only (``ndim``, ``size``,
-``min()``, ``max()``), so numpy is not imported here.
+``dtype.kind``, ``min()``, ``max()``), so numpy is not imported here. Class identity
+checks are not an environment audit; the Perth installation must be verified
+separately before this module is used.
 """
 import math
 
 _PERTH_CLASS = 'PerthImplicitWatermarker'
+_PERTH_MODULE = 'perth.perth_net.perth_net_implicit.perth_watermarker'
 
 
 class WatermarkError(RuntimeError):
@@ -211,8 +239,8 @@ def _real_class():
     if not isinstance(real, type):
         raise WatermarkError('real_perth_required: perth.%s is not a class' % _PERTH_CLASS)
     module = getattr(real, '__module__', None)
-    if not isinstance(module, str) or not (module == 'perth' or module.startswith('perth.')):
-        raise WatermarkError('real_perth_required: class is not defined inside perth')
+    if module != _PERTH_MODULE or real.__name__ != _PERTH_CLASS:
+        raise WatermarkError('real_perth_required: unexpected class definition')
     return real
 
 
@@ -235,16 +263,20 @@ def _is_mono(audio):
     return type(ndim) is int and ndim == 1 and type(size) is int and size > 0
 
 
-def _all_finite(audio):
-    """Vectorised: numpy min/max propagate NaN, and any infinity is the min or the max."""
-    return math.isfinite(float(audio.min())) and math.isfinite(float(audio.max()))
+def _valid_audio(audio):
+    """Nonempty mono, finite and nonsilent; this is not a perceptual quality test."""
+    if not _is_mono(audio) or getattr(getattr(audio, 'dtype', None), 'kind', None) != 'f':
+        return False
+    low, high = float(audio.min()), float(audio.max())
+    return math.isfinite(low) and math.isfinite(high) and low <= high and (low != 0 or high != 0)
 
 
 def _watermark_result(watermarker, result):
     """Return (None, (marked, fs, scores)) or (failure text, None).
 
-    Failures come back as text rather than exceptions so the error raised by the
-    caller carries no cause, context or frame that still references audio.
+    Failures come back as fixed text, discarding exceptions from watermarking.
+    Caller frames, model and kwargs may still hold private inputs; never log
+    their locals or upstream generation exception text/tracebacks.
     """
     if type(result) is not tuple or len(result) != 2:
         return 'generation_result_invalid', None
@@ -257,15 +289,15 @@ def _watermark_result(watermarker, result):
     for index, wav in enumerate(wavs):
         step = 'input_audio_invalid'
         try:
-            if not _is_mono(wav):
+            if not _valid_audio(wav):
                 return 'item %d: %s' % (index, step), None
             step = 'watermark_apply_failed'
             marked = watermarker.apply_watermark(wav, sample_rate=fs)
             step = 'watermarked_audio_invalid'
-            if not _is_mono(marked) or not _all_finite(marked):
+            if not _valid_audio(marked):
                 return 'item %d: %s' % (index, step), None
             step = 'watermark_detect_failed'
-            raw = watermarker.get_watermark(marked, sample_rate=fs)
+            raw = watermarker.get_watermark(marked, sample_rate=fs, round=False)
             step = 'watermark_score_invalid'
             if raw is None or isinstance(raw, (bool, str, bytes, bytearray)):
                 return 'item %d: %s' % (index, step), None
@@ -293,7 +325,10 @@ def generate_voice_clone_watermarked(model, watermarker, **kwargs):
 
     Fails closed: any problem raises (``WatermarkError`` for watermark and
     result-shape problems; generation errors propagate unchanged) and nothing is
-    returned. Unwatermarked audio is never returned or attached to the error.
+    returned. Watermark errors contain fixed text without the output array.
+    Upstream generation exceptions are unchanged; callers must not log private
+    inputs, exception text or traceback locals. This wrapper does not disable
+    raw upstream generation methods, which remain unwatermarked.
     """
     real = _real_class()
     if type(watermarker) is not real:
@@ -304,7 +339,8 @@ def generate_voice_clone_watermarked(model, watermarker, **kwargs):
         raise WatermarkError(failure)
     return value
 '''
-ADDED_FILES = {WATERMARK_FILE: lambda: WATERMARK_SOURCE}
+SNAPSHOT_FILE = 'qwen_tts/voxshift_snapshot.py'
+ADDED_FILES = {WATERMARK_FILE: lambda: WATERMARK_SOURCE, SNAPSHOT_FILE: lambda: _snapshot_source()}
 
 
 def _sha256_bytes(data):
@@ -394,7 +430,7 @@ def _apply_edits(rel, text):
             if stop <= begin:
                 raise ValueError('anchor order wrong in %s' % rel)
         text = text[:begin] + replacement + text[stop:]
-    return text
+    return '# Modified by VoxShift, 2026-11-20: offline pinned 12Hz qualification overlay.\n' + text
 
 
 def _generate():
@@ -485,6 +521,8 @@ def preflight_snapshot(path, revision):
     text = os.fspath(path)
     if not isinstance(text, str) or '://' in text or not os.path.isabs(text):
         raise ValueError('snapshot must be an absolute local directory, not a repo id or URL')
+    if '..' in text.split(os.sep) or os.path.realpath(text) != os.path.abspath(text):
+        raise ValueError('snapshot path must not contain symlinks or parent traversal')
     if not isinstance(revision, str) or revision not in REVISIONS or revision not in MODEL_FILES:
         raise ValueError('revision is not in the pinned catalog')
     expected = {}
@@ -507,4 +545,46 @@ def preflight_snapshot(path, revision):
         want = lfs if lfs is not None else item['git_blob_sha1']
         if _hash_file(files[rel], size, lfs) != want:
             raise ValueError('snapshot hash mismatch: %s' % rel)
-    return str(path)
+    return os.path.abspath(text)
+
+
+def preflight_tokenizer(path, revision):
+    """Only the embedded 12Hz tokenizer in a complete pinned model is supported."""
+    if not isinstance(path, (str, os.PathLike)):
+        raise ValueError('tokenizer path must be a local path')
+    text = os.fspath(path)
+    if not isinstance(text, str) or os.path.basename(text) != 'speech_tokenizer':
+        raise ValueError('tokenizer must be the pinned snapshot speech_tokenizer directory')
+    root = preflight_snapshot(os.path.dirname(text), revision)
+    return os.path.join(root, 'speech_tokenizer')
+
+
+def validate_load_options(options, core=False):
+    """Restrict the experimental loader interface; no replacement files/configs."""
+    allowed = {'revision', 'local_files_only', 'dtype', 'torch_dtype', 'device_map',
+               'attn_implementation', 'low_cpu_mem_usage'}
+    if core:
+        # AutoModel legitimately resolves the verified config before calling the
+        # core class. Its config object is a separate named argument there.
+        allowed |= {'_from_auto', '_commit_hash', 'adapter_kwargs', 'trust_remote_code'}
+        if options.get('adapter_kwargs') or options.get('trust_remote_code'):
+            raise ValueError('adapters and remote code are unsupported')
+    unknown = sorted(set(options) - allowed)
+    if unknown:
+        raise ValueError('unsupported loader options: %s' % unknown)
+
+
+def _snapshot_source():
+    """Emit the shared stdlib checks and freshly verified catalog, with no repo dependency."""
+    catalog = _load_model_files()  # Never use a caller-replaced MODEL_FILES global.
+    header = (
+        '# VoxShift addition. This file is not upstream Qwen3-TTS code.\n'
+        '# Generated stdlib snapshot guards; no runtime qualification is claimed.\n'
+        '# Snapshot files must remain unchanged between verification and loading.\n'
+        'import hashlib\nimport json\nimport os\nimport stat\n\n'
+        'CHUNK = %r\nMODEL_FILES = json.loads(%r)\nREVISIONS = tuple(MODEL_FILES)\n\n'
+        % (CHUNK, json.dumps(catalog, sort_keys=True))
+    )
+    functions = (_walk_regular_files, _parent_dirs, _check_file_set, _hash_file,
+                 preflight_snapshot, preflight_tokenizer, validate_load_options)
+    return header + '\n\n'.join(inspect.getsource(fn) for fn in functions)

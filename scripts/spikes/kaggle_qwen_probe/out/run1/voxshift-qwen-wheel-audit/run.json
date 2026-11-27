@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 11993463,
+      "filename": "transformers-4.57.3-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "transformers",
+      "report": "transformers.json",
+      "sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4"
+    },
+    {
+      "bytes": 380935,
+      "filename": "accelerate-1.12.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "accelerate",
+      "report": "accelerate.json",
+      "sha256": "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11"
+    },
+    {
+      "bytes": 566094,
+      "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "huggingface-hub",
+      "report": "huggingface-hub.json",
+      "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d"
+    }
+  ],
+  "download_bytes": 12940492,
+  "elapsed_seconds": 2.406,
+  "kind": "qwen-static-wheel-audit",
+  "license_cleared": false,
+  "model_inference": false,
+  "package_import": false,
+  "package_installation": false,
+  "profile_sha256": "ab7be70fe439c429fa9eefd3204f40a4765ce806dac096560b0b76abb2b70ae0",
+  "requires_main_review": true,
+  "runtime_approved": false,
+  "schema_version": 1,
+  "scratch_cleanup_completed": true,
+  "status": "collected_requires_review"
+}

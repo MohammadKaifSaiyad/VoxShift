@@ -1,0 +1,3059 @@
+{
+  "checked_on": "2026-11-27",
+  "files": [
+    {
+      "bytes": 41010,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/_commit_api.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 94,
+          "text": "- Only LFS files can be copied. To copy a regular file, you need to download it locally and re-upload it"
+        },
+        {
+          "line": 101,
+          "text": "Relative filepath in the repo of the file to be copied, e.g. `\"checkpoints/1fec34a/weights.bin\"`."
+        },
+        {
+          "line": 105,
+          "text": "The git revision of the file to be copied. Can be any valid git revision."
+        },
+        {
+          "line": 112,
+          "text": "# set to the OID of the file to be copied if it has already been uploaded"
+        },
+        {
+          "line": 184,
+          "text": "# ^^ Inspired from: https://stackoverflow.com/questions/44584829/how-to-determine-if-file-is-opened-in-binary-or-text-mode"
+        },
+        {
+          "line": 451,
+          "text": "- LFS Batch API: https://github.com/git-lfs/git-lfs/blob/main/docs/api/batch.md"
+        }
+      ],
+      "sha256": "a461120ec89ca5631e66772dfbbd7adf92a04dfbd4a32a24fe13e5f598082162",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/_commit_api.py"
+    },
+    {
+      "bytes": 14660,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/_commit_scheduler.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "3fae29a0b6684c99d2c91dfd48deb0e6cf5b2f29e02acb5679ed377e9a151134",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/_commit_scheduler.py"
+    },
+    {
+      "bytes": 17598,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/_inference_endpoints.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "6a199b3dc117b09fc970c6fd4c381d903f19db3f6ecad9051b7ff5a3a7539bc8",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/_inference_endpoints.py"
+    },
+    {
+      "bytes": 18714,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/_oauth.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 386,
+          "text": "return RedirectResponse(url=logout_url, status_code=302)  # see https://github.com/gradio-app/gradio/pull/9659"
+        }
+      ],
+      "sha256": "ef9c9af6da07c42d1644ab0b380236d760abb2c4634d2c6cd7a98759634c6f7c",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/_oauth.py"
+    },
+    {
+      "bytes": 16166,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/_snapshot_download.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "6fe37361072f92db008ab21f1902a0cd0c2ef30d12ea58414ef9c9e52eac6b0f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/_snapshot_download.py"
+    },
+    {
+      "bytes": 7230,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/cli/lfs.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 5,
+          "text": "Inspired by:"
+        },
+        {
+          "line": 6,
+          "text": "github.com/cbartz/git-lfs-swift-transfer-agent/blob/master/git_lfs_swift_transfer.py"
+        },
+        {
+          "line": 8,
+          "text": "Spec is: github.com/git-lfs/git-lfs/blob/master/docs/custom-transfers.md"
+        },
+        {
+          "line": 41,
+          "text": "https://github.com/git-lfs/git-lfs/blob/master/docs/custom-transfers.md"
+        }
+      ],
+      "sha256": "27d32428e1945ba1a306b2acdb365408e6801b1a5ab71b04a126c18ee843255f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/cli/lfs.py"
+    },
+    {
+      "bytes": 7342,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/commands/lfs.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 5,
+          "text": "Inspired by:"
+        },
+        {
+          "line": 6,
+          "text": "github.com/cbartz/git-lfs-swift-transfer-agent/blob/master/git_lfs_swift_transfer.py"
+        },
+        {
+          "line": 8,
+          "text": "Spec is: github.com/git-lfs/git-lfs/blob/master/docs/custom-transfers.md"
+        },
+        {
+          "line": 41,
+          "text": "https://github.com/git-lfs/git-lfs/blob/master/docs/custom-transfers.md"
+        }
+      ],
+      "sha256": "c5d6e73513b4e14b907a61215064fcd3d8c58109fd463f929f24ffd0f87e5588",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/commands/lfs.py"
+    },
+    {
+      "bytes": 12365,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/community.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "7b1271af24a75d44408a391539cadebb0339240baecf62f5c5348391ddb6df09",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/community.py"
+    },
+    {
+      "bytes": 10313,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/constants.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "9c82ec780a78aea2eefca413643a4f18e85ea5500f6a70fb6b36e8980be8be3d",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/constants.py"
+    },
+    {
+      "bytes": 17337,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/dataclasses.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "ae341fb97f4c7935d942b0900bc26f923a404437a13a24a5b84ecacf52fb51e8",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/dataclasses.py"
+    },
+    {
+      "bytes": 11201,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/errors.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "0fb2f0d098eb7fcbdf983d01dba2c4be0f895a453c66ad0a0cf24ecc563840bc",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/errors.py"
+    },
+    {
+      "bytes": 16755,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/fastai_utils.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "9bbc305a4f93761201d4224c8a0033cd404fe1e2d000bbad133c2359ff448fea",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/fastai_utils.py"
+    },
+    {
+      "bytes": 78957,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/file_download.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 299,
+          "text": "# Highly inspired by `resolve_redirects` from requests library."
+        },
+        {
+          "line": 300,
+          "text": "# See https://github.com/psf/requests/blob/main/requests/sessions.py#L159"
+        },
+        {
+          "line": 1763,
+          "text": "- Thread-safety: https://stackoverflow.com/a/70343066"
+        }
+      ],
+      "sha256": "faf5105a43c6973c4da9ebf05383b394639ad1982f4b553f4469ee3bf3f0a8df",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/file_download.py"
+    },
+    {
+      "bytes": 48338,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/hf_file_system.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 872,
+          "text": "# Taken from https://github.com/fsspec/filesystem_spec/blob/47b445ae4c284a82dd15e0287b1ffc410e8fc470/fsspec/spec.py#L883"
+        },
+        {
+          "line": 922,
+          "text": "# Taken from https://github.com/fsspec/filesystem_spec/blob/3fbb6fee33b46cccb015607630843dea049d3243/fsspec/spec.py#L231"
+        },
+        {
+          "line": 928,
+          "text": "# Taken from https://github.com/fsspec/filesystem_spec/blob/3fbb6fee33b46cccb015607630843dea049d3243/fsspec/spec.py#L241"
+        }
+      ],
+      "sha256": "b8b7ae6e5059856778df4f5f1377851c837c1bb442ad7dbfebf82bd01623bb34",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/hf_file_system.py"
+    },
+    {
+      "bytes": 38208,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/hub_mixin.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 39,
+          "text": "# Type alias for dataclass instances, copied from https://github.com/python/typeshed/blob/9f28171658b9ca6c32a7cb93fbb99fc92b17858b/stdlib/_typeshed/__init__.pyi#L349"
+        },
+        {
+          "line": 103,
+          "text": "license (`str`, *optional*):"
+        },
+        {
+          "line": 104,
+          "text": "License of the library integrating ModelHubMixin. Used to generate model card."
+        },
+        {
+          "line": 106,
+          "text": "license_name (`str`, *optional*):"
+        },
+        {
+          "line": 108,
+          "text": "Only used if `license` is set to `other`."
+        },
+        {
+          "line": 109,
+          "text": "E.g: \"coqui-public-model-license\"."
+        },
+        {
+          "line": 110,
+          "text": "license_link (`str`, *optional*):"
+        },
+        {
+          "line": 111,
+          "text": "URL to the license of the library integrating ModelHubMixin. Used to generate model card."
+        },
+        {
+          "line": 112,
+          "text": "Only used if `license` is set to `other` and `license_name` is set."
+        },
+        {
+          "line": 209,
+          "text": "license: Optional[str] = None,"
+        },
+        {
+          "line": 210,
+          "text": "license_name: Optional[str] = None,"
+        },
+        {
+          "line": 211,
+          "text": "license_link: Optional[str] = None,"
+        },
+        {
+          "line": 260,
+          "text": "if license is not None:"
+        },
+        {
+          "line": 261,
+          "text": "info.model_card_data.license = license"
+        },
+        {
+          "line": 262,
+          "text": "if license_name is not None:"
+        },
+        {
+          "line": 263,
+          "text": "info.model_card_data.license_name = license_name"
+        },
+        {
+          "line": 264,
+          "text": "if license_link is not None:"
+        },
+        {
+          "line": 265,
+          "text": "info.model_card_data.license_link = license_link"
+        },
+        {
+          "line": 736,
+          "text": "...         repo_url=\"https://github.com/keras-team/keras-nlp\","
+        },
+        {
+          "line": 838,
+          "text": "\" This means that the model is loaded on 'cpu' first and then copied to the device.\""
+        }
+      ],
+      "sha256": "222df0f68ed78066e3e9434f9e2796e480df68277c3842a9207d614649dc4434",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/hub_mixin.py"
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/__init__.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_generated/__init__.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 6557,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_generated/types/__init__.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "f56beb190f1a4e1b4a48dcd9174ea3f82204d99b88b677bc1459de6b5a75bb7f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/__init__.py"
+    },
+    {
+      "bytes": 1573,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/audio_classification.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "260de6cdf1a10921fa09fbd5be0252885a64cfabf89cd0341b82c95da70480d7",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/audio_classification.py"
+    },
+    {
+      "bytes": 891,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/audio_to_audio.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "d84a785a478f2fba09c1ca799d126a029c2f8ae9861db7edf4785713d5cb1e3e",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/audio_to_audio.py"
+    },
+    {
+      "bytes": 5515,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/automatic_speech_recognition.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "f0212986beabbd11e0ab52f931ddedab5e15d2d1009b32647a6875ffb812b30a",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/automatic_speech_recognition.py"
+    },
+    {
+      "bytes": 11254,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        },
+        {
+          "line": 129,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-tgi-import.ts."
+        },
+        {
+          "line": 267,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-tgi-import.ts."
+        },
+        {
+          "line": 339,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-tgi-import.ts."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/chat_completion.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "8f563c1b8839c86b3883b378b1759b8a917c4f09101b427e7ed2fd3b17a3901c",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/chat_completion.py"
+    },
+    {
+      "bytes": 929,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/depth_estimation.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "adca5ef4c85831e2e37e53b006cdca3193ebe968ce1f7158113852b46f852773",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/depth_estimation.py"
+    },
+    {
+      "bytes": 3202,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/document_question_answering.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "e811181b025ca8695a87844124302f5854c45e43b49a8b0188ccbcdb8df69c03",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/document_question_answering.py"
+    },
+    {
+      "bytes": 1537,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        },
+        {
+          "line": 19,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-tei-import.ts."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/feature_extraction.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "34c5952ff4cb486e524b96ddb75f9f7e5919ef950c94c29e4ccb667675130037",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/feature_extraction.py"
+    },
+    {
+      "bytes": 1708,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/fill_mask.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "3ab4e043b35d9f4fdd58ae6d850859c133876d09e2f23d2225cc7d965ca145db",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/fill_mask.py"
+    },
+    {
+      "bytes": 1585,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/image_classification.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "03e634db8a3cef6dff9fc986568b384f07409152fad8c70678bd62228e15ccdb",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/image_classification.py"
+    },
+    {
+      "bytes": 1950,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/image_segmentation.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "beb908e12b8fd48abf88b5dcfb6a50858637487378833bc506866a6d41f153ba",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/image_segmentation.py"
+    },
+    {
+      "bytes": 2290,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/image_to_image.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "b27bc66e609da9c87119e7f6e4c71e0fb2d2280995908827a17e6def5add9404",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/image_to_image.py"
+    },
+    {
+      "bytes": 4810,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/image_to_text.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "39a1440407e04fe7ce57327bc557ab9867fb54e0e1adcf7e260dfc5ab33bfb6a",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/image_to_text.py"
+    },
+    {
+      "bytes": 2240,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/image_to_video.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "6c2f8bfdc36c0e1938b3f21d4a2a6b27d77535e30678f2dc529ed43e9728db5c",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/image_to_video.py"
+    },
+    {
+      "bytes": 2000,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/object_detection.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "56e1656f5dbcd6a4d7a128090e6aae1b3f9535f1192e8d87d1187f17a305eadb",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/object_detection.py"
+    },
+    {
+      "bytes": 2898,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/question_answering.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "cf0dfc6bdffd97693589f61979f8e48a8a99e1ab1f49133d3389d4de04829804",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/question_answering.py"
+    },
+    {
+      "bytes": 1052,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/sentence_similarity.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "c39363d60d7c781ce8a59c31b832c8f9f12cc9a08ad8aac7039c9ffd77d28e0a",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/sentence_similarity.py"
+    },
+    {
+      "bytes": 1487,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/summarization.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "5861abf2e0cbad983c250805f593143fd7aec3ab99a3acf091567e21fbc2148d",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/summarization.py"
+    },
+    {
+      "bytes": 2293,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/table_question_answering.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "7099c83c0d9f21b40fd848e7ed7fdeb18e3ca865a85e0df47e734ea825e23954",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/table_question_answering.py"
+    },
+    {
+      "bytes": 1609,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/text2text_generation.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "bfee35f30d4934d499dadb96f43525e9adfa4d04020036b8dfc037b9fbdc6cec",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/text2text_generation.py"
+    },
+    {
+      "bytes": 1445,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/text_classification.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "15aac08f280b11f3e87cb7ca79a6f327b3ca10122d9471a850d50ecf22d1a4be",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/text_classification.py"
+    },
+    {
+      "bytes": 5922,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        },
+        {
+          "line": 80,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-tgi-import.ts."
+        },
+        {
+          "line": 133,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-tgi-import.ts."
+        },
+        {
+          "line": 161,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-tgi-import.ts."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/text_generation.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "dbcbbed7353b7a5936b5e3f7cb8bb5540b430c7cd8d096762841097b9779baf8",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/text_generation.py"
+    },
+    {
+      "bytes": 4741,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/text_to_audio.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "d4747d43ab3d317aad2864ef1cf2c654cba6e7e7a0ecef8f82fe8d774bfcfc75",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/text_to_audio.py"
+    },
+    {
+      "bytes": 1903,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/text_to_image.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "b061a2d456b49f93e677a1b723e17648125c27533b1a6aa79e0eac7e2d00573b",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/text_to_image.py"
+    },
+    {
+      "bytes": 4760,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/text_to_speech.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "44e16e477da28d13827aa6eff35268b34966680f12456c8852c5ab743e325a8c",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/text_to_speech.py"
+    },
+    {
+      "bytes": 1790,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/text_to_video.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "c875d536cdede9a60eeef8acac1941e5c1fb923a32b3117de75d1aa1f71fff5f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/text_to_video.py"
+    },
+    {
+      "bytes": 1915,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/token_classification.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "89b9407207f15de68b609d7835d8a208c210b8195aad49272e45d492586f70b2",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/token_classification.py"
+    },
+    {
+      "bytes": 1763,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/translation.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "c70c385f971f098bff174a083562f0a8944f093e92577541009b8f8d3b3f8fba",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/translation.py"
+    },
+    {
+      "bytes": 1680,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/video_classification.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "4f2c9d8d0c363512caf6c0c6cc95159e40dea3ce3c79b982c79f3c52bf08f6ad",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/video_classification.py"
+    },
+    {
+      "bytes": 1673,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/visual_question_answering.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "016ad0eaaa388196b73c679d68da730c5ab1e72398ca3867501ea2b99123feea",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/visual_question_answering.py"
+    },
+    {
+      "bytes": 1738,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/zero_shot_classification.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "04089e6cf8ecaa835af04537e43c74a5f22ff16d9ce064a5f9325c915d4c6b14",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/zero_shot_classification.py"
+    },
+    {
+      "bytes": 1487,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/zero_shot_image_classification.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "f09f67e95a85011916bcf7c064d5841bbd0096b30695d53de441904309f4eb32",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/zero_shot_image_classification.py"
+    },
+    {
+      "bytes": 1630,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "#   - script: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/scripts/inference-codegen.ts"
+        },
+        {
+          "line": 5,
+          "text": "#   - specs:  https://github.com/huggingface/huggingface.js/tree/main/packages/tasks/src/tasks."
+        }
+      ],
+      "member": "huggingface_hub/inference/_generated/types/zero_shot_object_detection.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "19477cd4b215ee811b4566b20e50158322e6639f7aaf5337016d235c3a75c930",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_generated/types/zero_shot_object_detection.py"
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_mcp/__init__.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 3284,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_mcp/_cli_hacks.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 54,
+          "text": "Alternatively, we could use https://github.com/vxgmichel/aioconsole but that would be an additional dependency."
+        }
+      ],
+      "sha256": "297f476493dad69f27818de6b581869555177e0e2f61b6c146cfbc1cb4e83f4e",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/_cli_hacks.py"
+    },
+    {
+      "bytes": 4262,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_mcp/agent.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "8eabd0c0e6a3638d512210ad0fe5e055fb966d3a2e498090908589d601d1ac94",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/agent.py"
+    },
+    {
+      "bytes": 9640,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_mcp/cli.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "0264944fac17944e845a623449f4204d66272f4ef7db6cc6c30936c8c6599417",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/cli.py"
+    },
+    {
+      "bytes": 2511,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_mcp/constants.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "9257517da89d5cc772325fe32e8b1a4289a0583bf8b21be715eddd9d03705d25",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/constants.py"
+    },
+    {
+      "bytes": 16784,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_mcp/mcp_client.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "f6b73038eecbd88874a062e4798f68e606e4c04066b0390729fe17026a7832f7",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/mcp_client.py"
+    },
+    {
+      "bytes": 941,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_mcp/types.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "de0abe3ff9ab9af3c8e8a581aa30b16afb4c3e21b3d74617a20ef0838a09600a",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/types.py"
+    },
+    {
+      "bytes": 4188,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 4,
+          "text": "Formatting utilities taken from the JS SDK: https://github.com/huggingface/huggingface.js/blob/main/packages/mcp-client/src/ResultFormatter.ts."
+        }
+      ],
+      "member": "huggingface_hub/inference/_mcp/utils.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "285b06382f1dcad4b75606ae801ce26ddb5e59ab19f42027a7cdd4d92c8894cc",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_mcp/utils.py"
+    },
+    {
+      "bytes": 9019,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/__init__.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "5313e7cce75570982ba0f11ab6e6a16f87ec1da39b5183ebc140b3bf900309ae",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/__init__.py"
+    },
+    {
+      "bytes": 12373,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/_common.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "6eb649d425310caa283dd995966e1cb8a8ef696feb79f558d18ec26c641eedee",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/_common.py"
+    },
+    {
+      "bytes": 2852,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/black_forest_labs.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "148ba4668205b7f143ad34c37e917e564a39b179e61f442f548b0cb55d89ce6f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/black_forest_labs.py"
+    },
+    {
+      "bytes": 210,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/cerebras.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "40e27ed54fa8b3bb84ee9e9e5279ff3ff00fabec90871dbc6deedcdd3ab612e0",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/cerebras.py"
+    },
+    {
+      "bytes": 380,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/clarifai.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "d5c1174308469380d12a23c24146b9cbe2faa244e8e3bf351089900bcc8954ec",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/clarifai.py"
+    },
+    {
+      "bytes": 1253,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/cohere.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "3b7b42faa2142fdd66c7f984f1b3870ad0d6710b8a3946ae854a17494054099f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/cohere.py"
+    },
+    {
+      "bytes": 9989,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/fal_ai.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "a42af9a8fe91d56d42ac4c3efe729d36e3f752ab148b9f322f5f30e2bee65d1a",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/fal_ai.py"
+    },
+    {
+      "bytes": 1382,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/featherless_ai.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "431073fb7d8ee0fcedc62c6b223adf2ae4cecef7eac948be715b30d077ffce56",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/featherless_ai.py"
+    },
+    {
+      "bytes": 1215,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/fireworks_ai.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "21ddb6e884df3e439c14c173972dcc5bd97e75997d978aa2ccbe091075a40459",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/fireworks_ai.py"
+    },
+    {
+      "bytes": 315,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/groq.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "253936255e193a56a8861a3bccb00542d93dda4195b0f98b275866cdcc2caaf4",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/groq.py"
+    },
+    {
+      "bytes": 9540,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 222,
+          "text": "# See specs: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/tasks/feature-extraction/spec/input.json"
+        }
+      ],
+      "member": "huggingface_hub/inference/_providers/hf_inference.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "d328b7711f842781d8c77992cceb0c393566bd506469a8d3cd37ca07c2574299",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/hf_inference.py"
+    },
+    {
+      "bytes": 1985,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/hyperbolic.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "3902018b68f768dbee69243c0542b52b53d57915ddaf173cd06fba62605afa7b",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/hyperbolic.py"
+    },
+    {
+      "bytes": 3580,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/nebius.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "549a53176259e7caf39dcf70c5d93ee7bbf017cb15daf112c3f5a45e35ea0a1a",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/nebius.py"
+    },
+    {
+      "bytes": 2514,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/novita.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "1c6542f303eb691414b88e6e068c9ed58e16a9ee17d75e81ef51a185b5b2e723",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/novita.py"
+    },
+    {
+      "bytes": 1802,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/nscale.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "a9652c5a29d09946cd52a7a1c8a9f7e2d56859e86ef2077e399d85e2e8f64963",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/nscale.py"
+    },
+    {
+      "bytes": 1089,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/openai.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "18255878d763588829410ec4fd7bfc21e6e67614e2d12e967c5a2ccf79cbb69b",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/openai.py"
+    },
+    {
+      "bytes": 210,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/publicai.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "d48d96eab3919680794074af932e278d93b65ca2d3c00fa43dd3686aea13e6b8",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/publicai.py"
+    },
+    {
+      "bytes": 3820,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/replicate.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "a2d55f3e47c1b655aba6342e6f857ffedee0ff0f04c1ced953779f88e6ae5be2",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/replicate.py"
+    },
+    {
+      "bytes": 2037,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/sambanova.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "527b771f78ebfe4808f6fcd18e6996d43172a04b8f90a09c808225a223a3de3f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/sambanova.py"
+    },
+    {
+      "bytes": 1209,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/scaleway.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "272f3591759b5c21c1a71eb19b2cdd11f5c64b28547e328e2c7b834af847586a",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/scaleway.py"
+    },
+    {
+      "bytes": 3439,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/together.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "287175f424b7a974bb1b5f82c1c3220fc679c333ca10a8b81760f3a80b616c11",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/together.py"
+    },
+    {
+      "bytes": 646,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference/_providers/zai_org.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "a651b3319b8bac2859be0a52dc208fa88e889a8b5967134b81fc6747bbfab70f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference/_providers/zai_org.py"
+    },
+    {
+      "bytes": 8323,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/inference_api.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "6f8f8d84f4a7f5be389d8295f2d0ca5e8766138255744ca63162f80951a4ce51",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/inference_api.py"
+    },
+    {
+      "bytes": 19547,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/keras_mixin.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 31,
+          "text": "# See https://github.com/tensorflow/tensorflow/releases/tag/v2.16.1."
+        },
+        {
+          "line": 57,
+          "text": "Reference: https://stackoverflow.com/a/6027615/10319735"
+        }
+      ],
+      "sha256": "8039bc3c1713a9885fac4be1bb5fe9b71cf16d5385de1d30000ae7f74532cd10",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/keras_mixin.py"
+    },
+    {
+      "bytes": 34865,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/repocard.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 56,
+          "text": "... license: mit"
+        },
+        {
+          "line": 63,
+          "text": "{'language': 'en', 'license': 'mit'}"
+        },
+        {
+          "line": 371,
+          "text": "...     license='mit',"
+        },
+        {
+          "line": 452,
+          "text": "...     license='mit',"
+        },
+        {
+          "line": 467,
+          "text": "...     license='mit',"
+        }
+      ],
+      "sha256": "f2d991ed2615419e2204560298e8f4ca5e8e85cf55bf5dfab3e2902a4c41abb5",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/repocard.py"
+    },
+    {
+      "bytes": 34082,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [
+        {
+          "line": 284,
+          "text": "https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/model-libraries.ts."
+        }
+      ],
+      "member": "huggingface_hub/repocard_data.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 153,
+          "text": "# For metrics computed by Hugging Face's evaluation service, `verify_token` is derived from `metric_value`,"
+        },
+        {
+          "line": 286,
+          "text": "license (`str`, *optional*):"
+        },
+        {
+          "line": 287,
+          "text": "License of this model. Example: apache-2.0 or any license from"
+        },
+        {
+          "line": 288,
+          "text": "https://huggingface.co/docs/hub/repositories-licenses. Defaults to None."
+        },
+        {
+          "line": 289,
+          "text": "license_name (`str`, *optional*):"
+        },
+        {
+          "line": 290,
+          "text": "Name of the license of this model. Defaults to None. To be used in conjunction with `license_link`."
+        },
+        {
+          "line": 291,
+          "text": "Common licenses (Apache-2.0, MIT, CC-BY-SA-4.0) do not need a name. In that case, use `license` instead."
+        },
+        {
+          "line": 292,
+          "text": "license_link (`str`, *optional*):"
+        },
+        {
+          "line": 293,
+          "text": "Link to the license of this model. Defaults to None. To be used in conjunction with `license_name`."
+        },
+        {
+          "line": 294,
+          "text": "Common licenses (Apache-2.0, MIT, CC-BY-SA-4.0) do not need a link. In that case, use `license` instead."
+        },
+        {
+          "line": 319,
+          "text": "...     license=\"mit\","
+        },
+        {
+          "line": 324,
+          "text": "{'language': 'en', 'license': 'mit', 'library_name': 'timm', 'tags': ['image-classification', 'resnet']}"
+        },
+        {
+          "line": 337,
+          "text": "license: Optional[str] = None,"
+        },
+        {
+          "line": 338,
+          "text": "license_name: Optional[str] = None,"
+        },
+        {
+          "line": 339,
+          "text": "license_link: Optional[str] = None,"
+        },
+        {
+          "line": 352,
+          "text": "self.license = license"
+        },
+        {
+          "line": 353,
+          "text": "self.license_name = license_name"
+        },
+        {
+          "line": 354,
+          "text": "self.license_link = license_link"
+        },
+        {
+          "line": 401,
+          "text": "license (`Union[str, List[str]]`, *optional*):"
+        },
+        {
+          "line": 402,
+          "text": "License(s) of this dataset. Example: apache-2.0 or any license from"
+        },
+        {
+          "line": 403,
+          "text": "https://huggingface.co/docs/hub/repositories-licenses."
+        },
+        {
+          "line": 438,
+          "text": "license: Optional[Union[str, List[str]]] = None,"
+        },
+        {
+          "line": 456,
+          "text": "self.license = license"
+        },
+        {
+          "line": 493,
+          "text": "license (`str`, *optional*)"
+        },
+        {
+          "line": 494,
+          "text": "License of this model. Example: apache-2.0 or any license from"
+        },
+        {
+          "line": 495,
+          "text": "https://huggingface.co/docs/hub/repositories-licenses."
+        },
+        {
+          "line": 515,
+          "text": "...     license=\"mit\","
+        },
+        {
+          "line": 520,
+          "text": "{'title': 'Dreambooth Training', 'sdk': 'gradio', 'license': 'mit', 'duplicated_from': 'multimodalart/dreambooth-training'}"
+        },
+        {
+          "line": 533,
+          "text": "license: Optional[str] = None,"
+        },
+        {
+          "line": 547,
+          "text": "self.license = license"
+        },
+        {
+          "line": 661,
+          "text": "Recursively remove `None` values from a dict. Borrowed from: https://stackoverflow.com/a/20558778"
+        }
+      ],
+      "sha256": "86be11785a4440c35d87ff43c7e2fe209a08d44947ca4fa1fbc651ab055860e1",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/repocard_data.py"
+    },
+    {
+      "bytes": 54541,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/repository.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 234,
+          "text": "# https://stackoverflow.com/questions/898669/how-can-i-detect-if-a-file-is-binary-non-text-in-python/7392391#7392391"
+        },
+        {
+          "line": 593,
+          "text": "\" You can install from https://git-lfs.github.com/.\""
+        },
+        {
+          "line": 967,
+          "text": "[link](https://github.com/git-lfs/git-lfs/blob/f3d43f0428a84fc4f1e5405b76b5a73ec2437e65/docs/man/git-lfs-prune.1.ronn#recent-files)"
+        }
+      ],
+      "sha256": "6b165c6c0878b9f5c468c80f6eb4b559682fb2177e985bd89d164067fc989634",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/repository.py"
+    },
+    {
+      "bytes": 15424,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/serialization/_dduf.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "b38db6dfdacb887c1a244dfa4031264b9187ec34a643ffc17df88724ee518c88",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/serialization/_dduf.py"
+    },
+    {
+      "bytes": 4872,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/_deprecation.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "1d9851186517fd030a0410701c795f7cbb660922b4d533a97971de7d96cf7f02",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/_deprecation.py"
+    },
+    {
+      "bytes": 2017,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/_dotenv.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "4731ea0bc1e0cd5c44f8de031417277a6bd7d0d1e65dc574332d8048ad14d4e4",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/_dotenv.py"
+    },
+    {
+      "bytes": 4437,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/_fixes.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 3,
+          "text": "# More information: https://github.com/psf/requests/pull/5856"
+        }
+      ],
+      "sha256": "c50575424527d96a4ba8b8ed5cd8b29fd821fb8e782ba005f90de4c24600403f",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/_fixes.py"
+    },
+    {
+      "bytes": 4458,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/_safetensors.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 36,
+          "text": "# Taken from https://stackoverflow.com/a/13840436"
+        }
+      ],
+      "sha256": "196de7cafef141cbb039b298798a13f55854455cc6d436536ca04a868f016e8b",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/_safetensors.py"
+    },
+    {
+      "bytes": 4890,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/_telemetry.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 108,
+          "text": "See here: https://github.com/gradio-app/gradio/pull/8180"
+        }
+      ],
+      "sha256": "e782d7788254e691068213c0874ea0a8d011f94a313a354bbcaa8042c730a99b",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/_telemetry.py"
+    },
+    {
+      "bytes": 7312,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/_xet.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "7fca9f93c60a78f01e1942fa950890d70ff76dcb3bf285b06de00261d51e8399",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/_xet.py"
+    },
+    {
+      "bytes": 6169,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/_xet_progress_reporting.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [],
+      "sha256": "24aeb886ff28ac005f367935fd67746320ffe457dec95781bde94aa6368d22fb",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/_xet_progress_reporting.py"
+    },
+    {
+      "bytes": 1142,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/insecure_hashlib.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 1,
+          "text": "# Taken from https://github.com/mlflow/mlflow/pull/10119"
+        },
+        {
+          "line": 9,
+          "text": "# - https://github.com/mlflow/mlflow/issues/9905"
+        },
+        {
+          "line": 10,
+          "text": "# - https://github.com/mlflow/mlflow/pull/10119"
+        }
+      ],
+      "sha256": "88069ea5abc56790e17dae67f0aa3345f429aca9af7234a7b775f9f0e525f5f4",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/insecure_hashlib.py"
+    },
+    {
+      "bytes": 2134,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "huggingface_hub/utils/sha.py",
+      "package": "huggingface-hub",
+      "reference_marker_lines": [
+        {
+          "line": 57,
+          "text": "# Taken from https://gist.github.com/msabramo/763200"
+        }
+      ],
+      "sha256": "3859cd1826dad2c35c4f6814c1a54226795dc6596dac71ded034bf3c2a55dc2e",
+      "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/utils/sha.py"
+    },
+    {
+      "bytes": 67772,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/cache_utils.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 412,
+          "text": "# dynamo is currently bugged when doing it - see https://github.com/pytorch/pytorch/issues/159855 for more details"
+        },
+        {
+          "line": 418,
+          "text": "# (note: very important to use a tensor to index here, see https://github.com/pytorch/pytorch/issues/159855)"
+        }
+      ],
+      "sha256": "f4e11caf14c75bdefa5e3003b93ef0e8b97fb6103375705ad944b0b344d7da8a",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/cache_utils.py"
+    },
+    {
+      "bytes": 3855,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/dependency_versions_table.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "d2b53b3edb55fe773d7b843a3586b17c75beb610490f00adf38f7b9aaaa058f9",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/dependency_versions_table.py"
+    },
+    {
+      "bytes": 19697,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/generation/beam_constraints.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "f6cc53099283ca59656b97ef886771621a0db372f391f5a36642d224ce274491",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/generation/beam_constraints.py"
+    },
+    {
+      "bytes": 28930,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/generation/stopping_criteria.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "495628e4c877f667fbbd9ed4cc83b680de9eac2abc97ec3903f6e9219af3ecd2",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/generation/stopping_criteria.py"
+    },
+    {
+      "bytes": 15718,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/bitnet.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "f8043b2426bb70e72eab8b46ade560c8c13f93b8b70f9055513f4e60cfad83ec",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/bitnet.py"
+    },
+    {
+      "bytes": 23901,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/bitsandbytes.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 39,
+          "text": "function is adapted from `set_module_tensor_to_device` function from accelerate that is adapted to support the"
+        },
+        {
+          "line": 341,
+          "text": "# Copied from PEFT: https://github.com/huggingface/peft/blob/47b3712898539569c02ec5b3ed4a6c36811331a1/src/peft/utils/integrations.py#L41"
+        }
+      ],
+      "sha256": "511ec139809c9d80e08b2ae6cd7ccb4391087532bc1f1b4d943b5930da9e547a",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/bitsandbytes.py"
+    },
+    {
+      "bytes": 3103,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/eager_paged.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "83bc626a0654b90f10d8a501c7ddc668e3bd284979aed525c4ff5e7c90783059",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/eager_paged.py"
+    },
+    {
+      "bytes": 3125,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/flash_attention.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "850aa63f9473391188c357454cfb6a89339394d26f6024ccbe246f00f6344144",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/flash_attention.py"
+    },
+    {
+      "bytes": 4207,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/flash_paged.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "3ccfbf667a1a90876ddb0bc7cd3002932a5807ca1dfd5c3685e993641ca3d32c",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/flash_paged.py"
+    },
+    {
+      "bytes": 13705,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/flex_attention.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 2,
+          "text": "Partially inspired by torchtune's flex attention implementation"
+        },
+        {
+          "line": 8,
+          "text": "url = {https//github.com/pytorch/torchtune},"
+        },
+        {
+          "line": 9,
+          "text": "license = {BSD-3-Clause},"
+        },
+        {
+          "line": 15,
+          "text": "# Copyright 2025 The HuggingFace Inc. team."
+        },
+        {
+          "line": 17,
+          "text": "# Licensed under the Apache License, Version 2.0 (the \"License\");"
+        },
+        {
+          "line": 18,
+          "text": "# you may not use this file except in compliance with the License."
+        },
+        {
+          "line": 19,
+          "text": "# You may obtain a copy of the License at"
+        },
+        {
+          "line": 21,
+          "text": "#     http://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "line": 24,
+          "text": "# distributed under the License is distributed on an \"AS IS\" BASIS,"
+        },
+        {
+          "line": 26,
+          "text": "# See the License for the specific language governing permissions and"
+        },
+        {
+          "line": 27,
+          "text": "# limitations under the License."
+        },
+        {
+          "line": 72,
+          "text": "# see https://github.com/pytorch/pytorch/issues/146260 for training"
+        }
+      ],
+      "sha256": "e5201fe312ad19142f7d14cf3e256b2c82f45ae14e733fa2e47e8a73bbcf4158",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/flex_attention.py"
+    },
+    {
+      "bytes": 3970,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/mistral.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "f71a27d158e9027a0e70786c0614201222d237ba6d06435e5c1a8df662383b7b",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/mistral.py"
+    },
+    {
+      "bytes": 5163,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/sdpa_attention.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "dc5abe49a98dec3b9026739dfbf2e9a8f3e5272b2916b3c2d404727ac931a013",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/sdpa_attention.py"
+    },
+    {
+      "bytes": 2193,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/sdpa_paged.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "879f1027ee9fb5741bc345c2172d8bf3e299a49c30d1eca7bc940c933bc9f8a0",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/sdpa_paged.py"
+    },
+    {
+      "bytes": 1627,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/integrations/tiktoken.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "dacdcedffdddb00ee96eccf52eefde2c0d92ae5a0c656569834364951c4f3256",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/integrations/tiktoken.py"
+    },
+    {
+      "bytes": 20611,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/keras_callbacks.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 232,
+          "text": "# Keras REALLY doesn't like it when we pass around a BatchEncoding or other derived class"
+        }
+      ],
+      "sha256": "33d66f41a279da4efd46580ced6368a2d897a03fe1362ae688c35a3f1237b629",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/keras_callbacks.py"
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/kernels/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/kernels/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 7321,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/loss/loss_deformable_detr.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "a54c30ac05711306b6a9a9b2a1322a971a6597fac14d708e9faedb5bbdd92ae7",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/loss/loss_deformable_detr.py"
+    },
+    {
+      "bytes": 12060,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/bert/tokenization_bert_tf.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "8e6beeebc40393eb8c30633770717fd67e0fb4031ff8f2e6824df1b4c0730bdd",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/bert/tokenization_bert_tf.py"
+    },
+    {
+      "bytes": 47135,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/conditional_detr/image_processing_conditional_detr_fast.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 70,
+          "text": "# inspired by https://github.com/facebookresearch/conditional_detr/blob/master/datasets/coco.py#L33"
+        },
+        {
+          "line": 105,
+          "text": "# inspired by https://github.com/facebookresearch/conditional_detr/blob/master/datasets/coco.py#L50"
+        },
+        {
+          "line": 186,
+          "text": "# see https://github.com/pytorch/pytorch/issues/50276"
+        },
+        {
+          "line": 204,
+          "text": "# 2 functions below adapted from https://github.com/cocodataset/panopticapi/blob/master/panopticapi/utils.py"
+        },
+        {
+          "line": 205,
+          "text": "# Copyright (c) 2018, Alexander Kirillov"
+        }
+      ],
+      "sha256": "13027afc08c94138c8930c9a173a13484d5afcdf06fe2ed7e04c77bbb275d9eb",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/conditional_detr/image_processing_conditional_detr_fast.py"
+    },
+    {
+      "bytes": 6040,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/conditional_detr/modular_conditional_detr.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "3235df011cb23ccc34587570d2d4f32396626c052dde6c279f91bfaf26b38f61",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/conditional_detr/modular_conditional_detr.py"
+    },
+    {
+      "bytes": 30491,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/deepseek_v3/modeling_deepseek_v3.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "6ccc6379a1d931746ec156e67dd2a78a8c102a9c12af12e968028a03f8a00689",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deepseek_v3/modeling_deepseek_v3.py"
+    },
+    {
+      "bytes": 15832,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/deepseek_v3/modular_deepseek_v3.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "edeec8c7c1e7b17aee6cf47c62be2fb8a3e4e9fcabee70a28917dbac40c594b8",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deepseek_v3/modular_deepseek_v3.py"
+    },
+    {
+      "bytes": 35141,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/deformable_detr/image_processing_deformable_detr_fast.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 64,
+          "text": "# inspired by https://github.com/facebookresearch/deformable_detr/blob/master/datasets/coco.py#L33"
+        },
+        {
+          "line": 99,
+          "text": "# inspired by https://github.com/facebookresearch/deformable_detr/blob/master/datasets/coco.py#L50"
+        },
+        {
+          "line": 180,
+          "text": "# see https://github.com/pytorch/pytorch/issues/50276"
+        },
+        {
+          "line": 198,
+          "text": "# 2 functions below adapted from https://github.com/cocodataset/panopticapi/blob/master/panopticapi/utils.py"
+        },
+        {
+          "line": 199,
+          "text": "# Copyright (c) 2018, Alexander Kirillov"
+        }
+      ],
+      "sha256": "9aefe3c934b2e5ef1028f4391c15a1a21fe8c7c7b63a31a14cf59f13801189d3",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deformable_detr/image_processing_deformable_detr_fast.py"
+    },
+    {
+      "bytes": 6543,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/deformable_detr/modular_deformable_detr.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "90eb56fd59a9c2c9976903086a5920fc84cc3bece6f0891c797c3ff5dac5c450",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deformable_detr/modular_deformable_detr.py"
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/deprecated/bort/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deprecated/bort/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 4845,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/deprecated/nezha/configuration_nezha.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "819bdbdcd5626e22e632b4eb8f394a7028660444fa74e8720100a31450f2a746",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deprecated/nezha/configuration_nezha.py"
+    },
+    {
+      "bytes": 674,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/deprecated/tvlt/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "e64807df44c996af5612c470e9fe41b3b5383313452b3c3676f94435bf99b0f3",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/deprecated/tvlt/__init__.py"
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/dialogpt/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/dialogpt/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/dit/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/dit/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 446,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/esm/openfold_utils/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "5f2daeaaf16c2c2f00c7e38e71ee4f82804389980426024faacfffa794815946",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/esm/openfold_utils/__init__.py"
+    },
+    {
+      "bytes": 4071,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/gpt2/tokenization_gpt2_tf.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "31aed9e259170f2789793c39fb0c24270b6dbc87549c6a6dce69e19afcc25fb0",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/gpt2/tokenization_gpt2_tf.py"
+    },
+    {
+      "bytes": 34516,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/gpt_neox/modeling_gpt_neox.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "340a7b5beabde6b5531c3557a3340289f584966d99c6bf6df1a06409b66b0d98",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/gpt_neox/modeling_gpt_neox.py"
+    },
+    {
+      "bytes": 28636,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/gpt_neox/modular_gpt_neox.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "6f050b29bd1924a64fa40d24dd4319ff9a6d324201003a9915b0d4ec93f3230d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/gpt_neox/modular_gpt_neox.py"
+    },
+    {
+      "bytes": 12565,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/gpt_sw3/tokenization_gpt_sw3.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 27,
+          "text": "Construct an GPTSw3 tokenizer. Based on [SentencePiece](https://github.com/google/sentencepiece)."
+        },
+        {
+          "line": 43,
+          "text": "[SentencePiece](https://github.com/google/sentencepiece) file (generally has a *.spm* extension) that"
+        },
+        {
+          "line": 64,
+          "text": "SentencePiece](https://github.com/google/sentencepiece/tree/master/python) can be used, among other things,"
+        },
+        {
+          "line": 153,
+          "text": "# Copied from transformers.models.albert.tokenization_albert.AlbertTokenizer.__getstate__"
+        },
+        {
+          "line": 159,
+          "text": "# Copied from transformers.models.albert.tokenization_albert.AlbertTokenizer.__setstate__"
+        },
+        {
+          "line": 171,
+          "text": "# Copied from transformers.models.albert.tokenization_albert.AlbertTokenizer.vocab_size"
+        },
+        {
+          "line": 229,
+          "text": "# Copied from transformers.models.albert.tokenization_albert.AlbertTokenizer.get_vocab"
+        },
+        {
+          "line": 235,
+          "text": "# Copied from transformers.models.albert.tokenization_albert.AlbertTokenizer.save_vocabulary"
+        }
+      ],
+      "sha256": "eb3e9877d78ba8580429bfd9e28c3c9053ae8595530f47a3adba1cf5a92d3487",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/gpt_sw3/tokenization_gpt_sw3.py"
+    },
+    {
+      "bytes": 33714,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/grounding_dino/image_processing_grounding_dino_fast.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 68,
+          "text": "# inspired by https://github.com/facebookresearch/grounding_dino/blob/master/datasets/coco.py#L33"
+        },
+        {
+          "line": 103,
+          "text": "# inspired by https://github.com/facebookresearch/grounding_dino/blob/master/datasets/coco.py#L50"
+        },
+        {
+          "line": 184,
+          "text": "# see https://github.com/pytorch/pytorch/issues/50276"
+        },
+        {
+          "line": 202,
+          "text": "# 2 functions below adapted from https://github.com/cocodataset/panopticapi/blob/master/panopticapi/utils.py"
+        },
+        {
+          "line": 203,
+          "text": "# Copyright (c) 2018, Alexander Kirillov"
+        }
+      ],
+      "sha256": "58d619a3d99809cce6f8004ffba091511d2cf58ac0a6ca4f1f93b91858ae0996",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/grounding_dino/image_processing_grounding_dino_fast.py"
+    },
+    {
+      "bytes": 5261,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/grounding_dino/modular_grounding_dino.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "8f1a52177a58f46e5af1aa5213ad0ac4b14e92c490d477a366ab0efcbffa33a9",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/grounding_dino/modular_grounding_dino.py"
+    },
+    {
+      "bytes": 442,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/hunyuan_v1_dense/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "1599fbaceb6398b039bf011e1fdf5072002f791325d4b6c740ec812a1cb03d66",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/hunyuan_v1_dense/__init__.py"
+    },
+    {
+      "bytes": 396,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/hunyuan_v1_moe/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "4ab82800c2e7d74d879532ffe1f9bb0b00057854a50160ef14665c514d92ffda",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/hunyuan_v1_moe/__init__.py"
+    },
+    {
+      "bytes": 23527,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/ijepa/modeling_ijepa.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 81,
+          "text": "images. This method is also adapted to support torch.jit tracing."
+        },
+        {
+          "line": 83,
+          "text": "Adapted from:"
+        },
+        {
+          "line": 84,
+          "text": "- https://github.com/facebookresearch/dino/blob/de9ee3df6cf39fac952ab558447af1fa1365362a/vision_transformer.py#L174-L194, and"
+        },
+        {
+          "line": 85,
+          "text": "- https://github.com/facebookresearch/dinov2/blob/e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/models/vision_transformer.py#L179-L211"
+        }
+      ],
+      "sha256": "5d990baaf0818a05e7b7206e44c8b0c64ab2371742278997b391409b007eaa30",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/ijepa/modeling_ijepa.py"
+    },
+    {
+      "bytes": 7621,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/ijepa/modular_ijepa.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 25,
+          "text": "images. This method is also adapted to support torch.jit tracing."
+        },
+        {
+          "line": 27,
+          "text": "Adapted from:"
+        },
+        {
+          "line": 28,
+          "text": "- https://github.com/facebookresearch/dino/blob/de9ee3df6cf39fac952ab558447af1fa1365362a/vision_transformer.py#L174-L194, and"
+        },
+        {
+          "line": 29,
+          "text": "- https://github.com/facebookresearch/dinov2/blob/e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/models/vision_transformer.py#L179-L211"
+        }
+      ],
+      "sha256": "600f4c30040de1610c241bb023cbcde3a1d2f1ccfd3e3c8c451af2c7f893ed62",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/ijepa/modular_ijepa.py"
+    },
+    {
+      "bytes": 0,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/megatron_gpt2/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/megatron_gpt2/__init__.py",
+      "zero_byte_wheel_member_no_source_response": true
+    },
+    {
+      "bytes": 17801,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/metaclip_2/configuration_metaclip_2.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "938f6559843bafc7a6ea1afda2e3e0935076db1452dbd94b8b5d0be96e809506",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/metaclip_2/configuration_metaclip_2.py"
+    },
+    {
+      "bytes": 57677,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/metaclip_2/modeling_metaclip_2.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 97,
+          "text": "images. This method is also adapted to support torch.jit tracing."
+        },
+        {
+          "line": 99,
+          "text": "Adapted from:"
+        },
+        {
+          "line": 100,
+          "text": "- https://github.com/facebookresearch/dino/blob/de9ee3df6cf39fac952ab558447af1fa1365362a/vision_transformer.py#L174-L194, and"
+        },
+        {
+          "line": 101,
+          "text": "- https://github.com/facebookresearch/dinov2/blob/e1277af2ba9496fbadf7aec6eba56e8d882d1e35/dinov2/models/vision_transformer.py#L179-L211"
+        },
+        {
+          "line": 499,
+          "text": "# https://github.com/openai/CLIP/blob/cfcffb90e69f37bf2ff1e988237a0fbe41f33c04/clip/model.py#L324"
+        },
+        {
+          "line": 773,
+          "text": "# contrastive loss function, adapted from"
+        },
+        {
+          "line": 788,
+          "text": "model `executorch` exportable. See issue https://github.com/pytorch/executorch/issues/3566"
+        }
+      ],
+      "sha256": "d223d3ab8c49baaa8922c66da4e8e9e0e43a4aa4d502ff7e9119f3f564711ec5",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/metaclip_2/modeling_metaclip_2.py"
+    },
+    {
+      "bytes": 35628,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/metaclip_2/modular_metaclip_2.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 306,
+          "text": "# https://github.com/openai/CLIP/blob/cfcffb90e69f37bf2ff1e988237a0fbe41f33c04/clip/model.py#L324"
+        }
+      ],
+      "sha256": "5fb4dff280264ea9b44b0500fe55b39441f5dab1555735b0e3fa8401ced1016b",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/metaclip_2/modular_metaclip_2.py"
+    },
+    {
+      "bytes": 8227,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/ministral/configuration_ministral.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "4ef894f622a4bdea11f151729fb07fe2ac2cee3338d15237844d1952c1f083c1",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/ministral/configuration_ministral.py"
+    },
+    {
+      "bytes": 21594,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/ministral/modeling_ministral.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "60594ab6ac939999ab77e57910d645dc4b395e873ee30f0f37f05435a84b67a3",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/ministral/modeling_ministral.py"
+    },
+    {
+      "bytes": 11864,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/ministral/modular_ministral.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "70df76fb2ba9f868ca6d27608201204c2081e3047e9d3542ab1d923f3a749d8c",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/ministral/modular_ministral.py"
+    },
+    {
+      "bytes": 20745,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/mistral/modeling_mistral.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "68aad000f2a7d4ea3c3fcf8beb0f29218f87a188cbcf59111471cfeba4b8f65d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/mistral/modeling_mistral.py"
+    },
+    {
+      "bytes": 7659,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/mistral/modular_mistral.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "97c8818c02796c558b2f5a648748838e94887548414b4567b55286dd010794f9",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/mistral/modular_mistral.py"
+    },
+    {
+      "bytes": 19888,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/olmo/modeling_olmo.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "64fbd2a48a7fdf958a8874c52fdfa975b55f26c68746f90fed5bad5ec1964893",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/olmo/modeling_olmo.py"
+    },
+    {
+      "bytes": 7102,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/olmo/modular_olmo.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "5134bed744cd2defd90d5daa54b230eb2d37b9be086378fad368979f652ea507",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/olmo/modular_olmo.py"
+    },
+    {
+      "bytes": 9439,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/olmo2/configuration_olmo2.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "92a0639c0b3493ea59f98f3334c45643eea06aff98a4ea60ea8cbd2d9f808691",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/olmo2/configuration_olmo2.py"
+    },
+    {
+      "bytes": 20317,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/olmo2/modeling_olmo2.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "b1321ab35ac3c8e849767c147b096f53c2d0dc61b3c16a7ed8dca2b26e313c14",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/olmo2/modeling_olmo2.py"
+    },
+    {
+      "bytes": 14200,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/olmo2/modular_olmo2.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "f4ef166a153d83f6d889c8d4beecf1753eacc5d67b216b7ef145432f0edd7df6",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/olmo2/modular_olmo2.py"
+    },
+    {
+      "bytes": 22133,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/phi/modeling_phi.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "ef6d49cb1987c24370a91b2aef019dfe976f6ce71dbb006c1430e90b8a03e77c",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/phi/modeling_phi.py"
+    },
+    {
+      "bytes": 11618,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/phi/modular_phi.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 25,
+          "text": "eager_attention_forward,  # copied from Llama"
+        }
+      ],
+      "sha256": "bfd87f9b1e19e19205fdccd52c15061a09dfc0f2f7a622d1e631aa2fdece25ae",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/phi/modular_phi.py"
+    },
+    {
+      "bytes": 21623,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/qwen2/modeling_qwen2.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "08742a7c82a8713bc22f632f01c97b7eca3ef0e947180e7d6c9beec4897c4ff8",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/qwen2/modeling_qwen2.py"
+    },
+    {
+      "bytes": 9500,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/qwen2/modular_qwen2.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "5170b017d5acf6f30af1caa67b804a439cc40e17552ebb8c8b79f6e9527771d1",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/qwen2/modular_qwen2.py"
+    },
+    {
+      "bytes": 24944,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/rt_detr/image_processing_rt_detr_fast.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "853393734e9996210357d6e4b81e228a4fab06b8f67ffe94bc8a624fb35bc6a1",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/rt_detr/image_processing_rt_detr_fast.py"
+    },
+    {
+      "bytes": 14885,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/rt_detr/modular_rt_detr.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "53902ce09737e3579412655d69114691e63ab9d84c3373f31a2b1e22a11bcf27",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/rt_detr/modular_rt_detr.py"
+    },
+    {
+      "bytes": 577,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/vitpose_backbone/__init__.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "5b92233f8ed8920e4a46cf12f73b406ed7d0fff9fab1b254646e140c819d1a60",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/vitpose_backbone/__init__.py"
+    },
+    {
+      "bytes": 66073,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/wav2vec2_bert/modeling_wav2vec2_bert.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 592,
+          "text": "# Copied from transformers.models.seamless_m4t_v2.modeling_seamless_m4t_v2._compute_new_attention_mask"
+        }
+      ],
+      "sha256": "86b60587597a841fc674a17b0ff6a1d722f62f0ef1bbe5665c6bbe2c5d172b4a",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/wav2vec2_bert/modeling_wav2vec2_bert.py"
+    },
+    {
+      "bytes": 44929,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/wav2vec2_bert/modular_wav2vec2_bert.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 41,
+          "text": "# Copied from transformers.models.seamless_m4t_v2.modeling_seamless_m4t_v2._compute_new_attention_mask"
+        }
+      ],
+      "sha256": "9d541e0152fc30bce55f66b1681b78513872db31c7195a6b580616f4ba6378af",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/wav2vec2_bert/modular_wav2vec2_bert.py"
+    },
+    {
+      "bytes": 85397,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/wav2vec2_conformer/modeling_wav2vec2_conformer.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "791d19879014102501be3760f0a3d7ecf9d7335333f662af8e69da27f0125a1a",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/wav2vec2_conformer/modeling_wav2vec2_conformer.py"
+    },
+    {
+      "bytes": 30730,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/wav2vec2_conformer/modular_wav2vec2_conformer.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "93de055fba4f1cdafc457cbafda7949cff5a45cd64b0227829d0bc8e3fb3c9b2",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/wav2vec2_conformer/modular_wav2vec2_conformer.py"
+    },
+    {
+      "bytes": 72561,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/wavlm/modeling_wavlm.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 236,
+          "text": "# on PyTorch: https://github.com/pytorch/pytorch/issues/32590"
+        }
+      ],
+      "sha256": "2d876ea90e1df2e049149a248b47c9f8ab496dbf5a95ee5da9222ed439b62cdf",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/wavlm/modeling_wavlm.py"
+    },
+    {
+      "bytes": 23183,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/wavlm/modular_wavlm.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 167,
+          "text": "# on PyTorch: https://github.com/pytorch/pytorch/issues/32590"
+        }
+      ],
+      "sha256": "854b0dd4f1780214d1bebc1af6023729c2e824a74970d5388fe24f1387ba5670",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/wavlm/modular_wavlm.py"
+    },
+    {
+      "bytes": 36609,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/yolos/image_processing_yolos_fast.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 63,
+          "text": "# inspired by https://github.com/facebookresearch/yolos/blob/master/datasets/coco.py#L33"
+        },
+        {
+          "line": 98,
+          "text": "# inspired by https://github.com/facebookresearch/yolos/blob/master/datasets/coco.py#L50"
+        },
+        {
+          "line": 179,
+          "text": "# see https://github.com/pytorch/pytorch/issues/50276"
+        },
+        {
+          "line": 197,
+          "text": "# 2 functions below adapted from https://github.com/cocodataset/panopticapi/blob/master/panopticapi/utils.py"
+        },
+        {
+          "line": 198,
+          "text": "# Copyright (c) 2018, Alexander Kirillov"
+        }
+      ],
+      "sha256": "63ea9fa570446d29763e3ef9038314846d8faa89ba24ab94a1284ad8a9826f8d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/yolos/image_processing_yolos_fast.py"
+    },
+    {
+      "bytes": 8239,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/models/yolos/modular_yolos.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "79cf3501d895dc1c2b1246fcb50654fdcf4ef679ed2e3d1867d4e7b58104b136",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/yolos/modular_yolos.py"
+    },
+    {
+      "bytes": 28276,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/onnx/features.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "cd184689883330c7ef761ed4bc23bd8ffcb42fd71b55b4d22fcf1c22d93f3c18",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/onnx/features.py"
+    },
+    {
+      "bytes": 6170,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/depth_estimation.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "011c08c678784be827f4e80e7c9a5f3602a97420f485021983507ddb93a93edf",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/depth_estimation.py"
+    },
+    {
+      "bytes": 3564,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/feature_extraction.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "c7a6667d57284fd4cd59a3f23394becdea7f702813b05045c5eec1f1076b553b",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/feature_extraction.py"
+    },
+    {
+      "bytes": 12061,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/fill_mask.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "291e529b3b67c16d82fda6ebaeccf8479f22f89bbad724061935633429fbe99f",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/fill_mask.py"
+    },
+    {
+      "bytes": 4963,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/image_feature_extraction.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "db889bf9f9ac75b376657ecfc49bc0237397d73db1f345fc03621c485eb29c92",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/image_feature_extraction.py"
+    },
+    {
+      "bytes": 9976,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/image_segmentation.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "05cb303d2c97cdb0bfdc85ba118c2cd74770271a413d2f4972b95b7af0510f5d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/image_segmentation.py"
+    },
+    {
+      "bytes": 15513,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/mask_generation.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "6ad80f610abc3f385dd4117e3bb95b1876765fef68008298989f5791ebc177dd",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/mask_generation.py"
+    },
+    {
+      "bytes": 8642,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/object_detection.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "7cb080b6f8dd2ff6ad7b1ae8533902f697eeadf7f142d6e53925b958c8246a8a",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/object_detection.py"
+    },
+    {
+      "bytes": 12816,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/pt_utils.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "0ed35580ed6e7759f46d833025c94cbe7209aada0db3d69e75c5ee0af24bfd23",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/pt_utils.py"
+    },
+    {
+      "bytes": 31081,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/question_answering.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 77,
+          "text": "#  Inspired by Chen & al. (https://github.com/facebookresearch/DrQA)"
+        }
+      ],
+      "sha256": "8945cab983de991b336b2f080f6efd8e8063d608b97dbb1fbb4b7ff6a87e95a5",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/question_answering.py"
+    },
+    {
+      "bytes": 20923,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/table_question_answering.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "57a42d697523c6d61ceca11731b6b8b453313d8a99789399a5796dddf4bb89f1",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/table_question_answering.py"
+    },
+    {
+      "bytes": 18896,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/text2text_generation.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "4bd3616cbbd39b7723543f808ba00e16b8a6792b72e38ece10a11ca1e32a0b2b",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/text2text_generation.py"
+    },
+    {
+      "bytes": 11272,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/text_classification.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "2eb992d84b6991bfd00958d7a42c5361f0350ecef6b93531492519deb438c87b",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/text_classification.py"
+    },
+    {
+      "bytes": 27394,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/text_generation.py",
+      "package": "transformers",
+      "reference_marker_lines": [
+        {
+          "line": 94,
+          "text": "# in https://github.com/rusiaaman/XLNet-gen#methodology"
+        }
+      ],
+      "sha256": "8584a5572d96cc71e78bf8744feb3e77640ce228a3fe10ef63dfc129953feecb",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/text_generation.py"
+    },
+    {
+      "bytes": 30829,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/token_classification.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "10b0ac001de99cc062bb98c1f9eb888da3aff0ba601c529a0b6a17f5af590d73",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/token_classification.py"
+    },
+    {
+      "bytes": 9819,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/visual_question_answering.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "bf8ed63ecd93aa7ae632e86dfbfe3ca0eacb12e32832dbe60d49a63e10e81d53",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/visual_question_answering.py"
+    },
+    {
+      "bytes": 12539,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/zero_shot_classification.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "b2f6ed2f49ce4f708e6506bc0d45525b54022b41f1e59911e69f75102ef7af00",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/zero_shot_classification.py"
+    },
+    {
+      "bytes": 8622,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/zero_shot_image_classification.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "6024c80d25839a60a42548f9d0aa671cb6cc679d5c063a60c7fb38ed9727ae3d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/zero_shot_image_classification.py"
+    },
+    {
+      "bytes": 10740,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/pipelines/zero_shot_object_detection.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "b4936ef1f8580ac18d1dd8788e21e558e7949e17150bcc0db399ef741ecca74d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/pipelines/zero_shot_object_detection.py"
+    },
+    {
+      "bytes": 9481,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/quantizers/quantizer_finegrained_fp8.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "5afc1a5ddaae8f0fc23d1cda8d405d4918459cf0618cfbbb71e51a756555de25",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/quantizers/quantizer_finegrained_fp8.py"
+    },
+    {
+      "bytes": 4074,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/safetensors_conversion.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "2e39c54557d746c3a12077728b0ea97af0c970c76c2b073792f43a72c3ecf700",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/safetensors_conversion.py"
+    },
+    {
+      "bytes": 282,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/constants.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "b19b14c0e9c0dc26ed375b2fb3d62868d2d34ec01cf5155a213b20a5ff0ae222",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/constants.py"
+    },
+    {
+      "bytes": 340,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_detectron2_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "9fb3edffbb1b54135fa2128670e01107e65c3dc2516e31007282dddaf4d79dd5",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_detectron2_objects.py"
+    },
+    {
+      "bytes": 902,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_essentia_and_librosa_and_pretty_midi_and_scipy_and_torch_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "9faa58e2cef3088237773a3b12377446f8876bfa4c6ad7ae0c4c1b6c782c4d46",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_essentia_and_librosa_and_pretty_midi_and_scipy_and_torch_objects.py"
+    },
+    {
+      "bytes": 2652,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_flax_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "96a5bd109cdf0e6b31ed48f8726e141d453071823d4859bcf9b880a423f8d074",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_flax_objects.py"
+    },
+    {
+      "bytes": 311,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_mistral_common_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "6b8ddfd765808a45ae54c3a714f4c0d40dabbc8f608b66b83cecae04b2c5544b",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_mistral_common_objects.py"
+    },
+    {
+      "bytes": 458,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_music_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "d65c4879b61439d1c958c43f4f921080f81c3bfc29ffc60cfc719cdec92e1958",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_music_objects.py"
+    },
+    {
+      "bytes": 14933,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_pt_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "357e86c939bfb5dbdcc585290696bb2e180c70d7d11be4ae18a1e483d144e6eb",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_pt_objects.py"
+    },
+    {
+      "bytes": 286,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_sentencepiece_and_tokenizers_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "0603cbafc5b3f00fb5ecaf3ac74e0ddb508a5ed58d40b2445b1d9ce1a651a9a0",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_sentencepiece_and_tokenizers_objects.py"
+    },
+    {
+      "bytes": 6455,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_sentencepiece_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "a41ca434d83d20f0deb2154e79ac38b311ef826b776f2f57e2b210b73d0e3588",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_sentencepiece_objects.py"
+    },
+    {
+      "bytes": 465,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_speech_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "f5e166d5c8ddb1838f068033f494e03f7e4183c585d82f4067fcb5845a4a65d4",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_speech_objects.py"
+    },
+    {
+      "bytes": 306,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_tensorflow_text_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "e37574200da46fd82db8bd12d4e2f5791145c734302a0e293e3315b97501e6a8",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_tensorflow_text_objects.py"
+    },
+    {
+      "bytes": 4139,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_tf_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "f193daeb0f21f95cd10f3c0e3bdc4adbabbd7afcf74fc6e4c522e183123e94a5",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_tf_objects.py"
+    },
+    {
+      "bytes": 324,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_timm_and_torchvision_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "105b82e73e88b0a3aaaa8c28506be22772a04e3cef7534cdee0190de2b7ee2dd",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_timm_and_torchvision_objects.py"
+    },
+    {
+      "bytes": 304,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_tokenizers_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "3c5221e670439a1586d970c6bb023204695d9ba6ff8dd65d2f713cb7903c16c6",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_tokenizers_objects.py"
+    },
+    {
+      "bytes": 847,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_torchaudio_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "106d2ad0991e76835bff89edb1fe84c93384e8daf5c21bc73b31cf2b2d6def1d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_torchaudio_objects.py"
+    },
+    {
+      "bytes": 479,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_torchvision_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "05a5101ac34bd177e3f873fea4e55748a630e5415a365583fc8b28f43f26b86c",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_torchvision_objects.py"
+    },
+    {
+      "bytes": 630,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/dummy_vision_objects.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "1836d7efe1abab2904c4b63dd5232149fe74f038a74b935215f6af6de0ec08c5",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/dummy_vision_objects.py"
+    },
+    {
+      "bytes": 15402,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/metrics.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "6cbeb15bdeccfadad47f4b924999d89d9fb5feefd1c518888390496346e7877d",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/metrics.py"
+    },
+    {
+      "bytes": 6598,
+      "full_source_matches_wheel_member": true,
+      "hf_javascript_reference_lines": [],
+      "member": "transformers/utils/sentencepiece_model_pb2_new.py",
+      "package": "transformers",
+      "reference_marker_lines": [],
+      "sha256": "6a1695fbe6a684620bde75c50931ea7b3ab1b865e6f121ebfc2dd9be3eca6c06",
+      "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/utils/sentencepiece_model_pb2_new.py"
+    }
+  ],
+  "kind": "bounded-static-source-text-review",
+  "limitations": [
+    "Official tagged public source text only; no package archive download/import. Empty wheel members have no substantive source to inspect; GitHub connector returned no content for eight zero-byte members.",
+    "Reference markers include examples and API calls; presence does not imply copied code or a dependency."
+  ],
+  "schema_version": 1
+}

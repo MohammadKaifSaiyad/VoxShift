@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-24",
+  "kind": "qwen-wheel-supplemental-source-notice-evidence",
+  "source": "Official Transformers v4.57.3 raw source; each complete text byte hash matched the remotely inventoried wheel member.",
+  "files": [
+    {
+      "member": "transformers/kernels/deta/cpu/ms_deform_attn_cpu.cpp",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/cpu/ms_deform_attn_cpu.cpp",
+      "bytes": 1255,
+      "sha256": "55c0869bd22bbe056f9b266dd0ac8fd7a43e38d99b7a0e9b2b071c3fa29a74bd",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "0f7c69778719f4888be5b76660750c6dd4406ff4b266bcc9d3ec70e06b973155.txt",
+      "excerpt_bytes": 623,
+      "excerpt_sha256": "6d5109a173fc4dd9c4cb700aa047c717c61c2ce7c6befd84bb151a1bb4f4f8b2"
+    },
+    {
+      "member": "transformers/kernels/deta/cpu/ms_deform_attn_cpu.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/cpu/ms_deform_attn_cpu.h",
+      "bytes": 1138,
+      "sha256": "9ef56c2a3f6769b43b21a358e1d8b9c55c7abbed252227d0bcb836242a318a29",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "d87e94a974b23cbbb784cb9c3cf4574191cb27ca8d1c6b2fa25225de6b2496bc.txt",
+      "excerpt_bytes": 624,
+      "excerpt_sha256": "449274e230473cc49a81197b45d5b2d68393b70e093cdb2ed99a6ca2e12adf80"
+    },
+    {
+      "member": "transformers/kernels/deta/cuda/ms_deform_attn_cuda.cu",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/cuda/ms_deform_attn_cuda.cu",
+      "bytes": 7360,
+      "sha256": "339f9b5bd839cfeba94c530d3c87e7c8b02a293c463028c03ea06bd069961d7f",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "e246ba4a934c8c823946af8f697eb0d3c50721a80c6d848fe56bc77808f3d267.txt",
+      "excerpt_bytes": 642,
+      "excerpt_sha256": "0c05ce6a67399307b7e6f1e769ff2d2d379069a745e4d32d5fb7dbdf984f5d29"
+    },
+    {
+      "member": "transformers/kernels/deta/cuda/ms_deform_attn_cuda.cuh",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/cuda/ms_deform_attn_cuda.cuh",
+      "bytes": 61433,
+      "sha256": "872801db4561dd1b6d392742b93173f15d1ddc25cda7e43cf71db6ad8983db9f",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "51c68ab9180be3574118948e12d79015bd4c2de764f613582e55116bfe834c0f.txt",
+      "excerpt_bytes": 618,
+      "excerpt_sha256": "9847f5c7c36314f59794db8466f200067952b8ca91008e48e92d3f3b4097fe48"
+    },
+    {
+      "member": "transformers/kernels/deta/cuda/ms_deform_attn_cuda.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/cuda/ms_deform_attn_cuda.h",
+      "bytes": 1139,
+      "sha256": "acf58e38ca3743215d07990c89ec690292c567876746dc780a5b84006c2c7cef",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "96b3a63a1b07940037e78eb6213258e84fd7fcb891eea922b25136dfe91efee7.txt",
+      "excerpt_bytes": 624,
+      "excerpt_sha256": "449274e230473cc49a81197b45d5b2d68393b70e093cdb2ed99a6ca2e12adf80"
+    },
+    {
+      "member": "transformers/kernels/deta/cuda/ms_deform_im2col_cuda.cuh",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/cuda/ms_deform_im2col_cuda.cuh",
+      "bytes": 54695,
+      "sha256": "05137cfb27d21d8f0284b8a3f23165dbfcf62cbd0b1052ae545e81ca2f982c06",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5,
+        8
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "6f05413694598c9ecb04101d690ce172f1aeccffbf0ef9fdf8649155f317f93f.txt",
+      "excerpt_bytes": 593,
+      "excerpt_sha256": "c1473c9365892bb157da9a8f7d353b2aee6a05f8b97979abd20dc35d99053ab2"
+    },
+    {
+      "member": "transformers/kernels/deta/ms_deform_attn.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/ms_deform_attn.h",
+      "bytes": 1837,
+      "sha256": "1f66c15c6ca5d11fafd83a86573d756aca11bf16e367d89607d763a26653a606",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "7b82f9c47a00a07f55b025db00ec88465006079333ea9a788339e2f821908b8b.txt",
+      "excerpt_bytes": 631,
+      "excerpt_sha256": "8ac2e09b8e768ae1b7a164ecf15f9df8d765d241d77f407ad25e662ffdffb38b"
+    },
+    {
+      "member": "transformers/kernels/deta/vision.cpp",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/deta/vision.cpp",
+      "bytes": 798,
+      "sha256": "f11bd9cbb3ff30cc79404b33a3f33034e0dd7492d0f2629c9a631f80b602fc70",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        4,
+        5
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "4a1fe19deaafb74b28f2d0864b2b9701a174d07e65f46644a922112e7ef91f59.txt",
+      "excerpt_bytes": 653,
+      "excerpt_sha256": "9531bd4c756942d82640dab17a177ab9eae9f1dd55ebf1aee025c4799d916b7c"
+    },
+    {
+      "member": "transformers/kernels/mra/cuda_kernel.cu",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/mra/cuda_kernel.cu",
+      "bytes": 11678,
+      "sha256": "2f1c51613ca64a80444295971c0d0f333c19c29a257305fb985023c14f3e64c7",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/mra/cuda_kernel.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/mra/cuda_kernel.h",
+      "bytes": 1682,
+      "sha256": "509bd8abf303ce1729d3b6d9a5870e067f1918571ffc0c757729ee8954c1be60",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/mra/cuda_launch.cu",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/mra/cuda_launch.cu",
+      "bytes": 4072,
+      "sha256": "3b1e4c4c00ab882df4086ca7fa0d4a6f912041230065268de9fa62b77c4b1567",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/mra/cuda_launch.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/mra/cuda_launch.h",
+      "bytes": 707,
+      "sha256": "4550a437f7ae6acbe03cad33003351bd160659de1a87997d5feed41bf01c747f",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/mra/torch_extension.cpp",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/mra/torch_extension.cpp",
+      "bytes": 1405,
+      "sha256": "37461d04b557d2565a6dc909cd5fd16131d2d9ab4236f9f5dc4e08be86eddb98",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/rwkv/wkv_cuda.cu",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/rwkv/wkv_cuda.cu",
+      "bytes": 6219,
+      "sha256": "12f694ac49f0feaaf612330a3fe3eaed53f315f1a53099c585d1cd2ed9f57cf5",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/rwkv/wkv_cuda_bf16.cu",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/rwkv/wkv_cuda_bf16.cu",
+      "bytes": 6633,
+      "sha256": "0c6f614ed38096b9e90c56a18edf8c9a73b18ccba1194e7918fb26576d47b6b4",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/rwkv/wkv_op.cpp",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/rwkv/wkv_op.cpp",
+      "bytes": 4022,
+      "sha256": "a9213184a753ea9de1c9a4efe52ca90a71ff73b126697e876e14dc0a7b6f6568",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/common.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/common.h",
+      "bytes": 273,
+      "sha256": "4eadab394b44f18e0344052b4484afc08c15237bbc2417f6d568164806220e54",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/common_cuda.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/common_cuda.h",
+      "bytes": 258,
+      "sha256": "4a38bbd00b9572e652a2d2c5ec6a2d9ae9fd309b8e1e8f30124c62cca5cb46d7",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/common_cuda_device.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/common_cuda_device.h",
+      "bytes": 2063,
+      "sha256": "cba59480089aa6730aaad851312e6cf8331258d5646abfe2f20e0a3c5bea8ae9",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/fast_lsh_cumulation.cu",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/fast_lsh_cumulation.cu",
+      "bytes": 19061,
+      "sha256": "2c0e0b18d8325d3de8b08c90b4505c45a9d2c8d4169bccaa9a9cfb01e2cfedcc",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/fast_lsh_cumulation.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/fast_lsh_cumulation.h",
+      "bytes": 1575,
+      "sha256": "d5c4d66633a6ef9d471a2101e4ff943c9f1213554eed74725e6060cb1603ca32",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/fast_lsh_cumulation_cuda.cu",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/fast_lsh_cumulation_cuda.cu",
+      "bytes": 32875,
+      "sha256": "af2538b24b18661b9c965cf1513fe005894d70a6ccaf4d108200f84b8f8b98b6",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/fast_lsh_cumulation_cuda.h",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/fast_lsh_cumulation_cuda.h",
+      "bytes": 5490,
+      "sha256": "fca188f0741b545b423792807121a9ca22767e81a2dba44a7a7d77f0251cd9f6",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/kernels/yoso/fast_lsh_cumulation_torch.cpp",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/kernels/yoso/fast_lsh_cumulation_torch.cpp",
+      "bytes": 3154,
+      "sha256": "f9187ba37f59debb4e3f036710cf9ce754c2ab2c2955d2b4595680ed546b5db4",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [],
+      "license_review_complete": false
+    },
+    {
+      "member": "transformers/models/deprecated/graphormer/algos_graphormer.pyx",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v4.57.3/src/transformers/models/deprecated/graphormer/algos_graphormer.pyx",
+      "bytes": 3635,
+      "sha256": "6ff4259b584a0879c0ab1ea838b182f4b922bc05742bf0194468174fd32605ab",
+      "full_source_matches_wheel_member": true,
+      "notice_marker_lines": [
+        1,
+        2
+      ],
+      "license_review_complete": false,
+      "excerpt_path": "021472a46c01a79d70bb8f766d5ca25548f480c25cb374e6ee1038a91ff01175.txt",
+      "excerpt_bytes": 215,
+      "excerpt_sha256": "0a98835f8f2c8d7d1459bffc056ffa11819167413b280387bbe6b28f00cf6bcb"
+    }
+  ],
+  "total_source_bytes_read": 234457,
+  "package_code_executed": false,
+  "archive_downloaded_locally": false,
+  "runtime_approved": false,
+  "limitations": [
+    "Source headers/marker contexts are evidence, not blanket license clearance. No package/model installed or imported."
+  ]
+}

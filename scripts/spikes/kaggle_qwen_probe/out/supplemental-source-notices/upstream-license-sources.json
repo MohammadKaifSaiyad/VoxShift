@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "name": "graphormer",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/supplemental-source-notices/graphormer-LICENSE.txt",
+      "url": "https://github.com/microsoft/Graphormer/blob/main/LICENSE",
+      "upstream_modified_date": "2021-06-01T23:58:15Z",
+      "read_on": "2026-11-24",
+      "source_access": "GitHub connector; decoded public license text",
+      "revision_pinned": false,
+      "bytes": 1142,
+      "sha256": "c075a7fdbcff0157cf50a2c2b54c7190e36e0215ec5b9145988fdd1f9efb869b"
+    },
+    {
+      "name": "blip",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/supplemental-source-notices/blip-LICENSE.txt",
+      "url": "https://github.com/salesforce/BLIP/blob/main/LICENSE.txt",
+      "upstream_modified_date": "2022-01-28T12:29:39Z",
+      "read_on": "2026-11-24",
+      "source_access": "GitHub connector; decoded public license text",
+      "revision_pinned": false,
+      "bytes": 1483,
+      "sha256": "cca5aeef6e505a8fe15a50e2c0b48378aab25cd03a4c81b24ce1901576f392a3"
+    },
+    {
+      "name": "flamingo-pytorch",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/supplemental-source-notices/flamingo-pytorch-LICENSE.txt",
+      "url": "https://github.com/lucidrains/flamingo-pytorch/blob/main/LICENSE",
+      "upstream_modified_date": "2022-04-28T15:47:34Z",
+      "read_on": "2026-11-24",
+      "source_access": "GitHub connector; decoded public license text",
+      "revision_pinned": false,
+      "bytes": 1067,
+      "sha256": "6a5a08810b2549fa36df538e96a478087daa527dbffb7a2dab789b80a40d7dd7"
+    },
+    {
+      "name": "apple-cvnets",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/supplemental-source-notices/apple-cvnets-LICENSE.txt",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/main/LICENSE",
+      "read_on": "2026-11-24",
+      "source_access": "GitHub connector; decoded public text",
+      "revision_pinned": false,
+      "bytes": 2673,
+      "sha256": "fbe020942144a61def5ef8cc75d0fee616d8d323a620dc026fdf87ea895bec46",
+      "notice_mapping_complete": false
+    },
+    {
+      "name": "apple-cvnets-acknowledgements",
+      "path": "scripts/spikes/kaggle_qwen_probe/out/supplemental-source-notices/apple-cvnets-ACKNOWLEDGEMENTS.txt",
+      "url": "https://github.com/apple-aiml-research/ml-cvnets/blob/main/ACKNOWLEDGEMENTS",
+      "read_on": "2026-11-24",
+      "source_access": "GitHub connector; decoded public text",
+      "revision_pinned": false,
+      "bytes": 122536,
+      "sha256": "0ba7ca4bf3bb776247574fc37d79d8c78deb03b7adb0f1a03b8ae415ace97e1b",
+      "notice_mapping_complete": false
+    }
+  ],
+  "scope": "Supplemental upstream license text snapshots. Separate from authenticated wheel contents; current branch URLs, not proof of historical provenance or production clearance."
+}
