@@ -116,3 +116,11 @@ numpy 1.26.4's wheel-shipped, RECORD-verified `.pyc`. Download, offline install
 and installed audit passed; no import. The runner now accepts only recorded,
 verified bytecode and exports fixed failure codes; the profile pins it and is
 unapproved again. Report: `docs/audits/2026-11-27-d99-qwen-environment-run1.md`.
+
+## D-100 run 2, 2026-11-27
+
+Install, installed audit, installed-tree scan (22,534 files) and dependency check
+passed; the import probe exited 1 after 13.2 s. The guard raised `ProbeError` on
+Transformers 4.57.3's optional `from kernels import` (inside `except ImportError`).
+Excluded packages are now absent (`ModuleNotFoundError`, counted), and failed
+probes return their fixed code. Report: `docs/audits/2026-11-27-d100-qwen-environment-run2.md`.

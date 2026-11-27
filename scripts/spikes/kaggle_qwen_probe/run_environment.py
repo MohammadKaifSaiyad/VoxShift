@@ -472,8 +472,9 @@ def validate_probe(report, profile, inputs):
         _require(report.get(key) is False, 'probe_scope_changed')
     _require(report.get('network') == {'blocked_calls': 0}, 'probe_guard_attempt')
     execution = report.get('execution', {})
-    _require(set(execution) == {'compiler_attempts', 'model_load_attempts', 'hub_calls', 'excluded_imports', 'triton_absence_checks'}
-             and all(type(value) is int and (0 <= value <= 10000 if key == 'triton_absence_checks' else value == 0)
+    absence = ('triton_absence_checks', 'excluded_absence_checks')
+    _require(set(execution) == {'compiler_attempts', 'model_load_attempts', 'hub_calls', *absence}
+             and all(type(value) is int and (0 <= value <= 10000 if key in absence else value == 0)
                      for key, value in execution.items()), 'probe_guard_attempt')
     hardware = report.get('hardware', {})
     expected = {'gpu': 'Tesla T4', 'visible_devices': 1, 'compute_capability': [7, 5], 'dtype': 'float16',
@@ -481,6 +482,25 @@ def validate_probe(report, profile, inputs):
     _require(all(hardware.get(key) == value for key, value in expected.items()), 'probe_gpu_changed')
     seconds = report.get('total_seconds')
     _require(type(seconds) in (int, float) and math.isfinite(seconds) and 0 <= seconds <= 120, 'probe_timing_invalid')
+
+
+def return_probe_failure(probe_output, output, result):
+    """Keep a failed probe's bounded fixed-code report; never raises or masks the original error."""
+    try:
+        _require({p.name for p in Path(probe_output).iterdir()} == {'probe.json'}, 'probe_report_unavailable')
+        validate_outputs(probe_output, 65536)
+        report = read_json(Path(probe_output) / 'probe.json', 65536)
+    except Exception:
+        result['probe_error'] = 'probe_report_unavailable'
+        return
+    error = report.get('error') if isinstance(report, dict) else None
+    if (report.get('kind') == 'voxshift-qwen-environment-probe' and report.get('status') == 'failed'
+            and isinstance(error, str) and FIXED_CODE.fullmatch(error)):
+        result['probe_error'] = error
+        try: shutil.copyfile(Path(probe_output) / 'probe.json', output / 'probe-failure.json')
+        except OSError: result['probe_error_copy_failed'] = True
+    else:
+        result['probe_error'] = 'unexpected_probe_report'
 
 
 def execute_environment(args, profile, baseline, contract, session, probe_output, output, inputs, result):
@@ -526,8 +546,12 @@ def execute_environment(args, profile, baseline, contract, session, probe_output
     # -S prevents .pth/sitecustomize from running; explicit audited site path still lets
     # importlib.metadata find exactly the audited distributions. Guard before runpy.
     probe_code = SETUP_GUARD + '\nimport runpy;sys.path.insert(0,sys.argv.pop(1));p=sys.argv.pop(1);sys.argv[0]=p;runpy.run_path(p,run_name="__main__")'
-    session.run('environment_probe', [str(python), '-I', '-S', '-B', '-c', probe_code, str(site), str(args.probe),
-        '--profile', str(args.profile), '--overlay', str(args.overlay), '--output', str(probe_output)])
+    try:
+        session.run('environment_probe', [str(python), '-I', '-S', '-B', '-c', probe_code, str(site), str(args.probe),
+            '--profile', str(args.profile), '--overlay', str(args.overlay), '--output', str(probe_output)])
+    except BaseException:
+        if probe_output.is_dir(): return_probe_failure(probe_output, output, result)
+        raise
     _require({path.name for path in probe_output.iterdir()} == {'probe.json'}, 'probe_output_changed')
     validate_outputs(probe_output, 65536)
     probe = read_json(probe_output / 'probe.json', 65536)

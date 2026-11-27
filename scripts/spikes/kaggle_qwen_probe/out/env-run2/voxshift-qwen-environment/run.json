@@ -1,0 +1,715 @@
+{
+  "allocated_gpus": [
+    {
+      "driver": "580.178.04",
+      "index": 0,
+      "memory_mib": 15360,
+      "name": "Tesla T4"
+    },
+    {
+      "driver": "580.178.04",
+      "index": 1,
+      "memory_mib": 15360,
+      "name": "Tesla T4"
+    }
+  ],
+  "artifacts": [
+    {
+      "bytes": 380935,
+      "filename": "accelerate-1.12.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "accelerate",
+      "sha256": "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11",
+      "version": "1.12.0"
+    },
+    {
+      "bytes": 23143,
+      "filename": "audioread-3.1.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "audioread",
+      "sha256": "b30d1df6c5d3de5dcef0fb0e256f6ea17bdcf5f979408df0297d8a408e2971b4",
+      "version": "3.1.0"
+    },
+    {
+      "bytes": 135082,
+      "filename": "certifi-2026.10.23-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "certifi",
+      "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+      "version": "2026.10.23"
+    },
+    {
+      "bytes": 217807,
+      "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "cffi",
+      "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632",
+      "version": "2.1.1"
+    },
+    {
+      "bytes": 269972,
+      "filename": "charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "charset-normalizer",
+      "sha256": "211d5a3eb6af8f513b8d4ca19a8c1b7accab1b5f0d3175f9826b03c1a920dc1f",
+      "version": "3.5.2"
+    },
+    {
+      "bytes": 22228,
+      "filename": "cloudpickle-3.1.2-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "cloudpickle",
+      "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+      "version": "3.1.2"
+    },
+    {
+      "bytes": 10365,
+      "filename": "decorator-5.3.1-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "decorator",
+      "sha256": "f47fe6fdbd2edd623ecfe36875d37aba411624e2670dd395dddae1358689bb3c",
+      "version": "5.3.1"
+    },
+    {
+      "bytes": 65638,
+      "filename": "einops-0.8.2-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "einops",
+      "sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+      "version": "0.8.2"
+    },
+    {
+      "bytes": 164734,
+      "filename": "filelock-4.2.9-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "filelock",
+      "sha256": "a379c50a729e5b68c8519a4d26489f755d9769960a236ecd838190e2a78db2e9",
+      "version": "4.2.9"
+    },
+    {
+      "bytes": 221738,
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "fsspec",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "version": "2026.9.0"
+    },
+    {
+      "bytes": 4292483,
+      "filename": "hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "hf-xet",
+      "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d",
+      "version": "1.8.0"
+    },
+    {
+      "bytes": 566094,
+      "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "huggingface-hub",
+      "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+      "version": "0.36.0"
+    },
+    {
+      "bytes": 69583,
+      "filename": "idna-3.20-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "idna",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "version": "3.20"
+    },
+    {
+      "bytes": 134899,
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "jinja2",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "version": "3.1.6"
+    },
+    {
+      "bytes": 306115,
+      "filename": "joblib-1.6.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "joblib",
+      "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+      "version": "1.6.0"
+    },
+    {
+      "bytes": 8791,
+      "filename": "lazy_loader-0.6-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "lazy-loader",
+      "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+      "version": "0.6"
+    },
+    {
+      "bytes": 260749,
+      "filename": "librosa-0.11.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "librosa",
+      "sha256": "0b6415c4fd68bff4c29288abe67c6d80b587e0e1e2cfb0aad23e4559504a7fa1",
+      "version": "0.11.0"
+    },
+    {
+      "bytes": 59696588,
+      "filename": "llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "llvmlite",
+      "sha256": "a6ffde00d4be8772a24e3e8b3af6bf86a79e7cf066d944ef56136b3957d707dc",
+      "version": "0.50.0"
+    },
+    {
+      "bytes": 22961,
+      "filename": "markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "markupsafe",
+      "sha256": "6da83a088f8ef93b2d483a8232a4dbf4d69d3d8496b568a03c56becac43e1808",
+      "version": "3.0.4"
+    },
+    {
+      "bytes": 536198,
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "mpmath",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "version": "1.3.0"
+    },
+    {
+      "bytes": 480247,
+      "filename": "msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "msgpack",
+      "sha256": "a45ceb5f199d5e388f28b550ba881096a3740d4bda10e661d77f59d9a2e8187a",
+      "version": "1.2.4"
+    },
+    {
+      "bytes": 490591,
+      "filename": "narwhals-2.28.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "narwhals",
+      "sha256": "1f69d6385ec30e2fa6e1fdeb37c562ecabd0f713f6f3e3b58a668c5c9df9567f",
+      "version": "2.28.0"
+    },
+    {
+      "bytes": 2068504,
+      "filename": "networkx-3.6.1-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "networkx",
+      "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+      "version": "3.6.1"
+    },
+    {
+      "bytes": 3836514,
+      "filename": "numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "numba",
+      "sha256": "58fe7a3810261cf13797d8aa94c018cfe91e1e8adf634df60eb60ef834f9367b",
+      "version": "0.68.1"
+    },
+    {
+      "bytes": 18252005,
+      "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "numpy",
+      "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+      "version": "1.26.4"
+    },
+    {
+      "bytes": 363438805,
+      "filename": "nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cublas-cu12",
+      "sha256": "2fc8da60df463fdefa81e323eef2e36489e1c94335b5358bcb38360adf75ac9b",
+      "version": "12.4.5.8"
+    },
+    {
+      "bytes": 13813957,
+      "filename": "nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cuda-cupti-cu12",
+      "sha256": "9dec60f5ac126f7bb551c055072b69d85392b13311fcc1bcda2202d172df30fb",
+      "version": "12.4.127"
+    },
+    {
+      "bytes": 24640306,
+      "filename": "nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cuda-nvrtc-cu12",
+      "sha256": "a178759ebb095827bd30ef56598ec182b85547f1508941a3d560eb7ea1fbf338",
+      "version": "12.4.127"
+    },
+    {
+      "bytes": 883737,
+      "filename": "nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cuda-runtime-cu12",
+      "sha256": "64403288fa2136ee8e467cdc9c9427e0434110899d07c779f25b5c068934faa5",
+      "version": "12.4.127"
+    },
+    {
+      "bytes": 664752741,
+      "filename": "nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cudnn-cu12",
+      "sha256": "165764f44ef8c61fcdfdfdbe769d687e06374059fbb388b6c89ecb0e28793a6f",
+      "version": "9.1.0.70"
+    },
+    {
+      "bytes": 211459117,
+      "filename": "nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cufft-cu12",
+      "sha256": "f083fc24912aa410be21fa16d157fed2055dab1cc4b6934a0e03cba69eb242b9",
+      "version": "11.2.1.3"
+    },
+    {
+      "bytes": 56305206,
+      "filename": "nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-curand-cu12",
+      "sha256": "a88f583d4e0bb643c49743469964103aa59f7f708d862c3ddb0fc07f851e3b8b",
+      "version": "10.3.5.147"
+    },
+    {
+      "bytes": 127936057,
+      "filename": "nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cusolver-cu12",
+      "sha256": "19e33fa442bcfd085b3086c4ebf7e8debc07cfe01e11513cc6d332fd918ac260",
+      "version": "11.6.1.9"
+    },
+    {
+      "bytes": 207454763,
+      "filename": "nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cusparse-cu12",
+      "sha256": "ea4f11a2904e2a8dc4b1833cc1b5181cde564edd0d5cd33e3c168eff2d1863f1",
+      "version": "12.3.1.170"
+    },
+    {
+      "bytes": 150057751,
+      "filename": "nvidia_cusparselt_cu12-0.6.2-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-cusparselt-cu12",
+      "sha256": "df2c24502fd76ebafe7457dbc4716b2fec071aabaed4fb7691a201cde03704d9",
+      "version": "0.6.2"
+    },
+    {
+      "bytes": 188654414,
+      "filename": "nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-nccl-cu12",
+      "sha256": "8579076d30a8c24988834445f8d633c697d42397e92ffc3f63fa26766d25e0a0",
+      "version": "2.21.5"
+    },
+    {
+      "bytes": 21066810,
+      "filename": "nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-nvjitlink-cu12",
+      "sha256": "06b3b9b25bf3f8af351d664978ca26a16d2c5127dbd53c0497e28d1fb9611d57",
+      "version": "12.4.127"
+    },
+    {
+      "bytes": 99144,
+      "filename": "nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "nvidia-nvtx-cu12",
+      "sha256": "781e950d9b9f60d8241ccea575b32f5105a5baf4c2351cab5256a24869f12a1a",
+      "version": "12.4.127"
+    },
+    {
+      "bytes": 129956,
+      "filename": "packaging-26.3-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "packaging",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "version": "26.3"
+    },
+    {
+      "bytes": 35402,
+      "filename": "platformdirs-4.14.5-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "platformdirs",
+      "sha256": "8e778c6fa421516f4d3369449f8df3b0e1b72c0e0005fe88e3ec772d0a14e750",
+      "version": "4.14.5"
+    },
+    {
+      "bytes": 67175,
+      "filename": "pooch-1.9.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "pooch",
+      "sha256": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+      "version": "1.9.0"
+    },
+    {
+      "bytes": 155560,
+      "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "psutil",
+      "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+      "version": "7.2.2"
+    },
+    {
+      "bytes": 62600,
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "pycparser",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "version": "3.12"
+    },
+    {
+      "bytes": 806638,
+      "filename": "pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "pyyaml",
+      "sha256": "b8bb0864c5a28024fac8a632c443c87c5aa6f215c0b126c449ae1a150412f31d",
+      "version": "6.0.3"
+    },
+    {
+      "bytes": 804978,
+      "filename": "regex-2026.9.29-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "regex",
+      "sha256": "612b709381c0355b70d89cdb51b7f670591ed5cbbc0e3b5337488019dc667b65",
+      "version": "2026.9.29"
+    },
+    {
+      "bytes": 73075,
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "requests",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "version": "2.34.2"
+    },
+    {
+      "bytes": 34404578,
+      "filename": "resemble_perth-1.0.1-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "resemble-perth",
+      "sha256": "65e9c37531b1a128a4a56226b75dece4521683cf3611b0b2a5ffe234f00c9342",
+      "version": "1.0.1"
+    },
+    {
+      "bytes": 471642,
+      "filename": "safetensors-0.5.3-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "safetensors",
+      "sha256": "cead1fa41fc54b1e61089fa57452e8834f798cb1dc7a09ba3524f1eb08e0317a",
+      "version": "0.5.3"
+    },
+    {
+      "bytes": 9315422,
+      "filename": "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "scikit-learn",
+      "sha256": "52a0703bbc07ad27f560fa63fa68e4c54dd735bfbbf65b4dd3c225dc7547b6df",
+      "version": "1.9.1"
+    },
+    {
+      "bytes": 35349300,
+      "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "scipy",
+      "sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+      "version": "1.17.1"
+    },
+    {
+      "bytes": 1064234,
+      "filename": "setuptools-80.10.2-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "setuptools",
+      "sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173",
+      "version": "80.10.2"
+    },
+    {
+      "bytes": 1315963,
+      "filename": "soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "soundfile",
+      "sha256": "1e38bac1853412871318e82a1ba69a8be677619b56025bbfcccdb41b6cafe82d",
+      "version": "0.14.0"
+    },
+    {
+      "bytes": 245268,
+      "filename": "soxr-1.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "soxr",
+      "sha256": "3da87e3ffa3e41823d873b051c7ecb2acebd8d1b6b46b752f5facf10a0d84ab9",
+      "version": "1.1.0"
+    },
+    {
+      "bytes": 6189177,
+      "filename": "sympy-1.13.1-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "sympy",
+      "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+      "version": "1.13.1"
+    },
+    {
+      "bytes": 32091,
+      "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "threadpoolctl",
+      "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+      "version": "3.8.0"
+    },
+    {
+      "bytes": 3274982,
+      "filename": "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "tokenizers",
+      "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+      "version": "0.22.2"
+    },
+    {
+      "bytes": 766715424,
+      "filename": "torch-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "torch",
+      "sha256": "7979834102cd5b7a43cc64e87f2f3b14bd0e1458f06e9f88ffa386d07c7446e1",
+      "version": "2.6.0"
+    },
+    {
+      "bytes": 3382518,
+      "filename": "torchaudio-2.6.0-cp311-cp311-manylinux1_x86_64.whl",
+      "full_hash_verified": true,
+      "name": "torchaudio",
+      "sha256": "377b177a3d683a9163e4cab5a06f0346dac9ff96fa527477338fd90fc6a2a4b6",
+      "version": "2.6.0"
+    },
+    {
+      "bytes": 80199,
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "tqdm",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "version": "4.70.1"
+    },
+    {
+      "bytes": 11993463,
+      "filename": "transformers-4.57.3-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "transformers",
+      "sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4",
+      "version": "4.57.3"
+    },
+    {
+      "bytes": 45571,
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "typing-extensions",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "version": "4.16.0"
+    },
+    {
+      "bytes": 135717,
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "urllib3",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "version": "2.8.0"
+    },
+    {
+      "bytes": 1950951,
+      "filename": "pip-26.3-py3-none-any.whl",
+      "full_hash_verified": true,
+      "name": "pip",
+      "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+      "version": "26.3"
+    }
+  ],
+  "dependencies_verified": true,
+  "downloaded_bytes": 3031977435,
+  "environment_verified": true,
+  "error": "environment_run_failed",
+  "error_code": "child_stage_failed",
+  "inference_run": false,
+  "installed_audit": {
+    "distributions": 63,
+    "license_cleared": false,
+    "method": "pinned immutable files; bounded installer-generated exclusions",
+    "production_cleared": false,
+    "status": "verified"
+  },
+  "installed_tree": {
+    "direct_sources_verified": 63,
+    "recorded_bytecode_files": 1,
+    "site_file_count": 22534,
+    "site_initialization_disabled": true,
+    "unrecorded_files": 0
+  },
+  "interpreter": {
+    "executable": {
+      "bytes": 21740464,
+      "full_hash_verified": false,
+      "sha256": "1e761eb19d6f2594ab8dc64bd99ad4e1753589f3bf1ec199e4eef3aaa21e3930"
+    },
+    "extraction": {
+      "expanded_bytes": 82119687,
+      "member_count": 4906
+    },
+    "system_libraries_covered": false,
+    "version": "3.11.16"
+  },
+  "interpreter_archive": {
+    "bytes": 30778779,
+    "full_hash_verified": true,
+    "sha256": "64427febea27864d136db46c8efe968eb6fa5ca2813ce1dca4bb95aec31cb2e4"
+  },
+  "kind": "voxshift-qwen-environment-run",
+  "launcher_seconds": 138.889,
+  "model_loaded": false,
+  "probe_output_removed": true,
+  "probe_passed": false,
+  "production_cleared": false,
+  "schema_version": 1,
+  "scratch_removed": true,
+  "seconds": 137.395,
+  "stages": [
+    {
+      "exit_code": 0,
+      "seconds": 0.201,
+      "stage": "gpu_inventory"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 0.201,
+      "stage": "create_environment"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 0.201,
+      "stage": "check_python"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 62.067,
+      "stage": "install_offline_wheels"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 18.819,
+      "stage": "collect_environment"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 1.202,
+      "stage": "dependency_audit"
+    },
+    {
+      "exit_code": 1,
+      "seconds": 13.214,
+      "stage": "environment_probe"
+    }
+  ],
+  "status": "failed",
+  "supplemental_notices": {
+    "notices/apple-provenance-apple-2022.txt": {
+      "bytes": 2671,
+      "full_hash_verified": true,
+      "sha256": "7690560d98748bfe784bd00847a4e7de65ab4582cb04f46e6fc5719c2e0a7ef5"
+    },
+    "notices/apple-provenance-tensorflow-apache.txt": {
+      "bytes": 11405,
+      "full_hash_verified": true,
+      "sha256": "d4c434ed1f5b4f853f32acd11f6be7c2b34763babbe9fdd71fb95ed5fd6b3d8a"
+    },
+    "notices/apple-provenance-tensorflow-helper-NOTICE.txt": {
+      "bytes": 689,
+      "full_hash_verified": true,
+      "sha256": "60a7bd4ffcea235d2eae4a2c648a5c426a36f883425e15d32a013a998221f845"
+    },
+    "notices/vendor-blip-LICENSE.txt": {
+      "bytes": 1482,
+      "full_hash_verified": true,
+      "sha256": "7d5df2d28b2bf297ecec0b51eb23f6d8d0c39338dae8d92f6d61d9441f77b856"
+    },
+    "notices/vendor-clip-LICENSE.txt": {
+      "bytes": 1064,
+      "full_hash_verified": true,
+      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+    },
+    "notices/vendor-dino-LICENSE.txt": {
+      "bytes": 11324,
+      "full_hash_verified": true,
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"
+    },
+    "notices/vendor-dinov2-LICENSE.txt": {
+      "bytes": 11359,
+      "full_hash_verified": true,
+      "sha256": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7"
+    },
+    "notices/vendor-flamingo-LICENSE.txt": {
+      "bytes": 1066,
+      "full_hash_verified": true,
+      "sha256": "c590e42ada471364cf0807aa29ed5f8dda4a7ab9e5d585be774d63ff596d9005"
+    },
+    "notices/vendor-fsspec-3fbb6f-LICENSE.txt": {
+      "bytes": 1513,
+      "full_hash_verified": true,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    "notices/vendor-fsspec-47b445-LICENSE.txt": {
+      "bytes": 1513,
+      "full_hash_verified": true,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    "notices/vendor-git-lfs-agent-LICENSE.txt": {
+      "bytes": 11357,
+      "full_hash_verified": true,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "notices/vendor-graphormer-LICENSE.txt": {
+      "bytes": 1141,
+      "full_hash_verified": true,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    "notices/vendor-hf-js-LICENSE.txt": {
+      "bytes": 1069,
+      "full_hash_verified": true,
+      "sha256": "d6e7b19451c1b3d1d66353bb4b1274138953b3bfd9ae60c56e77b1f548796982"
+    },
+    "notices/vendor-hub-LICENSE.txt": {
+      "bytes": 11357,
+      "full_hash_verified": true,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "notices/vendor-mlflow-LICENSE.txt": {
+      "bytes": 11382,
+      "full_hash_verified": true,
+      "sha256": "6395355de6f391afff35996a30fb41b189b4991a4cb54993ace35ab69a0bfa28"
+    },
+    "notices/vendor-panopticapi-LICENSE.txt": {
+      "bytes": 1522,
+      "full_hash_verified": true,
+      "sha256": "f7a02588d6199e6bf040747098928e2eee1e11276478c0a808a6ccaa7cca7f25"
+    },
+    "notices/vendor-requests-LICENSE.txt": {
+      "bytes": 10142,
+      "full_hash_verified": true,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "notices/vendor-rwkv-LICENSE.txt": {
+      "bytes": 11357,
+      "full_hash_verified": true,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "notices/vendor-torchtune-LICENSE.txt": {
+      "bytes": 1474,
+      "full_hash_verified": true,
+      "sha256": "8ef78c2d6e787b103a0548e73ba2cfe68bc469b5b0e6f5e7db649f1312f4f2a6"
+    },
+    "notices/vendor-transformers-LICENSE.txt": {
+      "bytes": 11418,
+      "full_hash_verified": true,
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049"
+    },
+    "notices/vendor-typeshed-LICENSE.txt": {
+      "bytes": 12657,
+      "full_hash_verified": true,
+      "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe"
+    }
+  },
+  "visible_gpu_index": 0
+}

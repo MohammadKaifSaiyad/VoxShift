@@ -157,7 +157,9 @@ class EnvironmentRunnerTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(self.m.RunnerError):
                 self.m.validate_probe(changed, profile, inputs)
         for field, key, value in [('execution', 'hub_calls', 1), ('network', 'blocked_calls', 1),
-                                  ('hardware', 'visible_devices', 2)]:
+                                  ('hardware', 'visible_devices', 2), ('execution', 'excluded_imports', 0),
+                                  ('execution', 'excluded_absence_checks', 10001),
+                                  ('execution', 'excluded_absence_checks', -1)]:
             changed = copy.deepcopy(result); changed[field][key] = value
             with self.assertRaises(self.m.RunnerError): self.m.validate_probe(changed, profile, inputs)
 
@@ -173,12 +175,12 @@ class EnvironmentRunnerTests(unittest.TestCase):
                 'watermark_verified': False, 'production_cleared': False,
                 'network': {'blocked_calls': 0},
                 'execution': {'compiler_attempts': 0, 'model_load_attempts': 0, 'hub_calls': 0,
-                              'excluded_imports': 0, 'triton_absence_checks': 2},
+                              'excluded_absence_checks': 1, 'triton_absence_checks': 2},
                 'hardware': {'gpu': 'Tesla T4', 'visible_devices': 1, 'compute_capability': [7, 5],
                              'dtype': 'float16', 'sdpa_backend': 'math', 'finite_cuda_tensor': True,
                              'finite_cuda_sdpa': True}, 'total_seconds': 1.0}
 
-    def exercise_stages(self, rejected=None):
+    def exercise_stages(self, rejected=None, probe_failure=None):
         """Real coordinator flow with doubles replacing downloads, interpreter and subprocesses."""
         temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
         root = Path(temporary.name).resolve(); scratch = root / 'scratch'; scratch.mkdir()
@@ -203,7 +205,11 @@ class EnvironmentRunnerTests(unittest.TestCase):
                     'missing': [{'package': 'torch', 'dependency': 'triton'}], 'conflicts': [],
                     'invalid': [], 'direct_url_requirements': []}))
             if label == 'environment_probe':
-                probe_output.mkdir(); (probe_output / 'probe.json').write_text(json.dumps(self.good_probe(self.profile, inputs)))
+                probe_output.mkdir()
+                if probe_failure:
+                    (probe_output / 'probe.json').write_text(json.dumps(probe_failure))
+                    raise self.m.RunnerError('child_stage_failed')   # as Session.run does on exit 1
+                (probe_output / 'probe.json').write_text(json.dumps(self.good_probe(self.profile, inputs)))
             return 0
         session.run.side_effect = run
         contract = mock.Mock()
@@ -239,6 +245,39 @@ class EnvironmentRunnerTests(unittest.TestCase):
         for label, command in commands:
             if label in ('collect_environment', 'dependency_audit', 'environment_probe'):
                 self.assertIn('-S', command); self.assertIn('-I', command); self.assertIn('-B', command)
+
+    def test_probe_failure_returns_its_fixed_code_before_cleanup(self):
+        # D-100 run 1 lost the probe's own result: it was deleted with the probe directory.
+        failure = {'schema_version': 1, 'kind': 'voxshift-qwen-environment-probe', 'status': 'failed',
+                   'error': 'excluded_import_attempt', 'model_loaded': False, 'total_seconds': 3.5}
+        with self.assertRaisesRegex(self.m.RunnerError, 'child_stage_failed'):
+            self.exercise_stages(probe_failure=failure)
+        for bad, expected in ((dict(failure, error='Traceback /secret/path'), 'unexpected_probe_report'),
+                              (dict(failure, kind='other'), 'unexpected_probe_report')):
+            with self.subTest(expected=expected):
+                result = {}
+                temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
+                root = Path(temporary.name); probe = root / 'probe'; out = root / 'out'
+                probe.mkdir(); out.mkdir(); (probe / 'probe.json').write_text(json.dumps(bad))
+                self.m.return_probe_failure(probe, out, result)
+                self.assertEqual(result['probe_error'], expected)
+        result = {}
+        temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name); probe = root / 'probe'; out = root / 'out'
+        probe.mkdir(); out.mkdir(); (probe / 'probe.json').write_text(json.dumps(failure))
+        self.m.return_probe_failure(probe, out, result)
+        self.assertEqual(result['probe_error'], 'excluded_import_attempt')
+        self.assertEqual(json.loads((out / 'probe-failure.json').read_text()), failure)
+        # Absent, oversized or extra files never raise and never copy anything.
+        for prepare in (lambda p: None, lambda p: (p / 'extra.txt').write_text('x'),
+                        lambda p: (p / 'probe.json').write_text('{' + ' ' * 70000 + '}')):
+            result = {}
+            temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
+            root = Path(temporary.name); probe = root / 'probe'; out = root / 'out'; probe.mkdir(); out.mkdir()
+            if prepare is not None: prepare(probe)
+            self.m.return_probe_failure(probe, out, result)
+            self.assertFalse((out / 'probe-failure.json').exists())
+            self.assertEqual(result['probe_error'], 'probe_report_unavailable')
 
     def test_audit_or_dependency_failure_never_starts_probe(self):
         for stage in ('audit', 'dependencies'):

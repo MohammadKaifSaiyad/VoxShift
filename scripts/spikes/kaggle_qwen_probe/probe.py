@@ -213,7 +213,7 @@ CLASS_ENTRIES = {
 def execution_guard():
     """Patch inspected import paths before callers receive them; no fake providers."""
     state = {'compiler_attempts': 0, 'model_load_attempts': 0, 'hub_calls': 0,
-             'excluded_imports': 0, 'triton_absence_checks': 0}
+             'excluded_absence_checks': 0, 'triton_absence_checks': 0}
     saved, patched = [], set()
     outer_import, outer_module, outer_find = builtins.__import__, importlib.import_module, importlib.util.find_spec
     def denier(key, code):
@@ -224,7 +224,6 @@ def execution_guard():
     compiler = denier('compiler_attempts', 'compiler_execution_attempt')
     model = denier('model_load_attempts', 'model_load_attempt')
     hub = denier('hub_calls', 'hub_call_attempt')
-    excluded = denier('excluded_imports', 'excluded_import_attempt')
     def replace(owner, name, value):
         identity = (id(owner), name)
         if identity in patched or name not in vars(owner): return
@@ -249,9 +248,14 @@ def execution_guard():
             state['triton_absence_checks'] += 1
             if find: return True
             raise ModuleNotFoundError('triton is excluded from this probe', name='triton')
-        if name.split('.')[0] in ('gradio', 'pykakasi', 'spacy_pkuseg', 'pkuseg', 'flash_attn', 'kernels'):
+        top = name.split('.')[0]
+        if top in ('gradio', 'pykakasi', 'spacy_pkuseg', 'pkuseg', 'flash_attn', 'kernels'):
+            # Absent, exactly like Triton: libraries probe these optional packages inside
+            # `try ... except ImportError` (Transformers 4.57.3 hub_kernels.py does), so a
+            # non-ImportError would break their fallback. Their code is never loaded.
+            state['excluded_absence_checks'] += 1
             if find: return True
-            excluded()
+            raise ModuleNotFoundError('excluded from this probe', name=top)
         return False
     def guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
         if level == 0: check(name)
@@ -368,7 +372,8 @@ def run(args):
                 torch, imported = import_runtime(overlay, refresh)
                 result['imported_modules'] = imported
                 result['hardware'] = cuda_probe(torch)
-                if network['blocked_calls'] or any(v for k, v in execution.items() if k != 'triton_absence_checks'):
+                if network['blocked_calls'] or any(v for k, v in execution.items()
+                                                   if k not in ('triton_absence_checks', 'excluded_absence_checks')):
                     raise ProbeError('guard_attempt_detected')
             verify_overlay(overlay, profile['source']['overlay']['files'])
             result['status'] = 'completed'

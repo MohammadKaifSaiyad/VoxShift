@@ -911,3 +911,9 @@ Torch 2.6.0 without Triton). Report: `docs/audits/2026-11-27-d99-qwen-environmen
   checks stricter than the real environment; fixtures should come from a real
   installed audit where one exists.
 - **Queue:** none observed; the run started within seconds.
+- **Run 2 (D-100):** every environment check passed on the real T4 host
+  (install 62.1 s, audit 18.8 s, 22,534-file tree scan, dependencies 1.2 s). The
+  import probe then failed after 13.2 s: our guard raised a non-`ImportError` on
+  Transformers' optional `kernels` import, breaking its `except ImportError`
+  fallback. Guards must make excluded packages *absent*, not raise custom errors.
+  The probe's own result was deleted with its directory; failed probes now return it.

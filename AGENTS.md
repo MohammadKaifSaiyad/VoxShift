@@ -95,8 +95,10 @@
   D-95's GCC/Triton scope (`docs/proposals/2026-11-27-qwen-environment-only-trial.*`);
   two provenance questions stay open for production review. Its one run failed
   on a runner check before any import
-  (`docs/audits/2026-11-27-d99-qwen-environment-run1.md`); D-100 allows exactly one
-  rerun with the same scope.
+  (`docs/audits/2026-11-27-d99-qwen-environment-run1.md`); D-100's rerun passed every
+  environment check but failed in the import probe on a guard defect
+  (`docs/audits/2026-11-27-d100-qwen-environment-run2.md`); another run needs a
+  new owner decision.
   Do not infer approval for repeated or broader runs. Keep binaries out of releases, containers,
   saved notebook outputs and result bundles; no driver installation or binary
   redistribution is authorized. Review changed artifacts/terms and escalate new

@@ -148,6 +148,23 @@ class QwenProbeTests(unittest.TestCase):
             self.assertEqual(state['triton_absence_checks'], 2)
             self.assertEqual(state['compiler_attempts'], 0)
 
+    def test_optional_excluded_packages_look_absent_to_try_import_fallbacks(self):
+        # D-100 run regression: Transformers 4.57.3 integrations/hub_kernels.py does
+        # `try: from kernels import (...) except ImportError:` when Qwen imports it.
+        with self.m.execution_guard() as (state, refresh):
+            namespace = {}
+            exec('try:\n    from kernels import Device\n    available = True\n'
+                 'except ImportError:\n    available = False\n', namespace)
+            self.assertFalse(namespace['available'])
+            for name in ('flash_attn', 'gradio', 'pykakasi', 'spacy_pkuseg', 'pkuseg', 'kernels.layer'):
+                with self.subTest(name=name):
+                    with self.assertRaises(ModuleNotFoundError): importlib.import_module(name)
+                    self.assertIsNone(importlib.util.find_spec(name))
+            self.assertEqual(state['excluded_absence_checks'], 13)
+            self.assertNotIn('excluded_imports', state)
+            for key in ('compiler_attempts', 'model_load_attempts', 'hub_calls'):
+                self.assertEqual(state[key], 0)
+
     def test_lazy_compiler_is_patched_before_caller_receives_module(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); (root / 'torch').mkdir()

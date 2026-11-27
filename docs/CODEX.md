@@ -77,8 +77,12 @@ That one run was submitted and **failed after 150 s** on the runner's
 installed-tree scan, which rejected numpy 1.26.4's wheel-shipped, RECORD-verified
 `.pyc`. The install (3.03 GB, all hashes) and installed audit (63 distributions)
 passed first; nothing was imported. Fixed locally test-first; the child now
-exports fixed error codes; 478 tests pass. D-100 approves exactly one
-rerun with the same scope; the profile carries D-100. See
+exports fixed error codes; 478 tests pass. D-100's rerun (same day) passed
+every environment check (install, audit, 22,534-file tree scan, dependencies)
+and failed after 13.2 s in the import probe: the guard raised a non-ImportError
+on Transformers' optional `kernels` import. Fixed test-first; failed probes now
+return their fixed code; 480 tests pass. Profile unapproved; another run needs a
+new decision. See `docs/audits/2026-11-27-d100-qwen-environment-run2.md`. See
 `docs/audits/2026-11-27-d99-qwen-environment-run1.md`. Qwen synthesis still needs an eligible consented reference.
 
 ## Continuation, 2026-11-24
