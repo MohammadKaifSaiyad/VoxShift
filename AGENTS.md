@@ -20,7 +20,9 @@
   `scripts/spikes/`. The application, provider packages, test suite, model lock,
   and license reports described in the spec have not been created yet.
 - Work one phase at a time (SPEC §17). Phase 0 must finish and receive owner
-  approval before any production provider code. Later phases require the previous
+  approval before any production provider code. D-104 (2026-11-27) lets the owner's
+  personal-use demo start Phase 1 now with the licence/legal exit items deferred
+  and a minimal UI built alongside; D-84, D-85 and D-90 still apply. Later phases require the previous
   phase's passing automated tests and runnable application.
 - The Phase 0 completion plan is
   `docs/superpowers/plans/2026-10-07-phase-0-completion.md`. Its status tables have
