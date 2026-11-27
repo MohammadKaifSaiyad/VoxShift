@@ -85,7 +85,8 @@ return their fixed code; 480 tests pass. D-101's run passed every
 environment check again; the import probe (now returning its own report) stopped
 on `compiler_execution_attempt`, one denied guarded call after Transformers'
 `kernels` check, entry unidentified. The guard now names denied calls (entry,
-program, caller modules); 482 tests pass; profile unapproved. See
+program, caller modules); 482 tests pass. D-102 allows one diagnostic run;
+the profile carries D-102. See
 `docs/audits/2026-11-27-d101-qwen-environment-run3.md`. See `docs/audits/2026-11-27-d100-qwen-environment-run2.md`. See
 `docs/audits/2026-11-27-d99-qwen-environment-run1.md`. Qwen synthesis still needs an eligible consented reference.
 
