@@ -6,12 +6,14 @@ import sys
 from pathlib import Path
 
 import pytest
+from dubber.cli import main
 from dubber.config import Settings
-from dubber.db.models import Artifact, JobStatus
+from dubber.db.models import Artifact, Job, JobStatus
 from dubber.errors import Fatal, Retryable
 from dubber.ffmpeg import probe
 from dubber.jobs import JobRequest, create_job, stream_to_file
 from dubber.url_ingest import UrlRejected, download, fetch_metadata, validate_url
+from dubber.worker import run_worker
 from ingest_helpers import ingest, load, upload_job
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
@@ -241,3 +243,26 @@ def test_missing_upload_fails(settings: Settings, db: sessionmaker[Session], tmp
     Path(str(load(db, jid).metadata_json["upload_path"])).unlink()
     assert ingest(db, settings, jid) == JobStatus.FAILED
     assert load(db, jid).error_message == "The uploaded file is missing; please upload it again."
+
+
+def test_ec36_job_survives_client_disconnect(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    video = make_video(tmp_path / "v.mp4")
+    with db() as s:
+        job, _ = create_job(
+            s,
+            settings,
+            JobRequest(source_path=video, original_filename="v.mp4", consent_confirmed=True),
+            source_sha256="0" * 64,
+        )
+        jid = job.id
+    run_worker(settings, once=True)
+    with db() as s:
+        assert s.get(Job, jid).status == JobStatus.COMPLETED.value  # type: ignore[union-attr]
+    assert main(["jobs", "list"]) == 0
+    listing = capsys.readouterr().out
+    assert jid in listing and "COMPLETED" in listing
+    assert main(["jobs", "show", jid]) == 0
+    shown = capsys.readouterr().out
+    assert "RENDERING_VIDEO" in shown and "dubbed" in shown
