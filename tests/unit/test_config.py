@@ -17,10 +17,10 @@ def test_stage_names_and_order() -> None:
     assert set(STAGE_WEIGHTS) == set(Stage)
 
 
-def test_settings_defaults(settings) -> None:  # type: ignore[no-untyped-def]
+def test_settings_defaults(settings, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    assert settings.data_dir == tmp_path / "data"
     assert (settings.max_video_minutes, settings.quiet_lufs, settings.api_host) == (120, -40.0, "127.0.0.1")
     assert settings.mp4_copy_codecs == ["h264", "hevc", "av1", "vp9"]
-    assert settings.data_dir == Path(settings.data_dir)
     assert settings.batch_max_bytes == 4 * 1024**3
     assert settings.batch_max_uncompressed_bytes == 8 * 1024**3
     assert settings.batch_max_entries == 10000

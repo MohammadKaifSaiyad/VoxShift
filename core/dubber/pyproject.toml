@@ -3,7 +3,12 @@ name = "dubber"
 version = "0.1.0"
 description = "VoxShift dubbing core (no ML imports)"
 requires-python = ">=3.11,<3.12"
-dependencies = ["pydantic", "pydantic-settings"]
+dependencies = [
+    "alembic>=1.20.1",
+    "pydantic",
+    "pydantic-settings",
+    "sqlalchemy>=2.1.9",
+]
 
 [build-system]
 requires = ["hatchling"]
