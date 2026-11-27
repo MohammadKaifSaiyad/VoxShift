@@ -101,8 +101,8 @@
   environment again and stopped on one denied compiler-guard call during imports
   (`docs/audits/2026-11-27-d101-qwen-environment-run3.md`); D-102's diagnostic run named
   it: NumPy's import-time `lscpu` SVE check
-  (`docs/audits/2026-11-27-d102-qwen-environment-run4.md`); a guard change needs
-  a new owner decision.
+  (`docs/audits/2026-11-27-d102-qwen-environment-run4.md`); D-103 answers that exact
+  call as absent (never executed) and allows one run.
   Do not infer approval for repeated or broader runs. Keep binaries out of releases, containers,
   saved notebook outputs and result bundles; no driver installation or binary
   redistribution is authorized. Review changed artifacts/terms and escalate new
