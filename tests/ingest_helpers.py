@@ -9,6 +9,7 @@ from dubber.hashing import sha256_file
 from dubber.jobs import JobRequest, create_job, staged_upload_path
 from dubber.stages import Stage
 from dubber.stages_impl.ingest import IngestStage
+from dubber.storage import JobPaths
 from sqlalchemy.orm import Session, sessionmaker
 
 
@@ -47,3 +48,28 @@ def load(db: sessionmaker[Session], job_id: str) -> Job:
         assert job is not None
         s.expunge(job)
         return job
+
+
+def extract(db: sessionmaker[Session], settings: Settings, job_id: str) -> JobStatus:
+    from dubber.stages_impl.extract_audio import ExtractAudioStage
+
+    return run_job(
+        db,
+        job_id,
+        settings,
+        worker_id="w1",
+        stages={Stage.INGESTING: IngestStage(), Stage.EXTRACTING_AUDIO: ExtractAudioStage()},
+        pipeline=(Stage.INGESTING, Stage.EXTRACTING_AUDIO),
+        sleep=lambda _s: None,
+    )
+
+
+def artifact_path(db: sessionmaker[Session], settings: Settings, job_id: str, name: str) -> Path:
+    from dubber.db.models import Artifact
+    from sqlalchemy import select
+
+    with db() as s:
+        art = s.scalar(select(Artifact).where(Artifact.job_id == job_id, Artifact.name == name))
+        assert art is not None, name
+        rel = art.path
+    return JobPaths(settings.data_dir, job_id).root / rel
