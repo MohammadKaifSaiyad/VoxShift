@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from dubber.config import Settings
@@ -22,7 +22,7 @@ from dubber.pipeline import build_stage_registry
 from dubber.remote_doctor import remote_preflight
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
-from dubber.worker import run_worker
+from dubber.worker import claim_job, run_worker
 
 CONSENT_MESSAGE = (
     "Consent is required: pass --confirm-consent to confirm you have the rights and "
@@ -117,20 +117,24 @@ def _cmd_run(args: argparse.Namespace, settings: Settings) -> int:
             consent_confirmed=True,
         )
         sha = None
+    sf = open_db(settings)
     try:
-        sf = open_db(settings)
         with sf() as s:
             job, created = create_job(s, settings, req, source_sha256=sha)
             job_id = job.id
-        if not created:
-            early = _resume_existing(sf, settings, job_id)
-            if early is not None:
-                return early
-        status = run_job(sf, job_id, settings, worker_id="cli", stages=build_stage_registry())
-        return _report(sf, settings, job_id, status)
     except ValueError as e:
         _err(str(e))
         return 2
+    if not created:
+        early = _resume_existing(sf, settings, job_id)
+        if early is not None:
+            return early
+    with sf() as s:
+        if not claim_job(s, job_id):
+            print(f"This job is being processed by the worker (id {job_id}); see `dubber jobs show`.")
+            return 1
+    status = run_job(sf, job_id, settings, worker_id="cli", stages=build_stage_registry())
+    return _report(sf, settings, job_id, status)
 
 
 def _resume_existing(sf: sessionmaker[Session], settings: Settings, job_id: str) -> int | None:
@@ -141,10 +145,24 @@ def _resume_existing(sf: sessionmaker[Session], settings: Settings, job_id: str)
         if job.status == JobStatus.COMPLETED.value:
             return _report(sf, settings, job_id, JobStatus.COMPLETED)
         if job.status in (JobStatus.FAILED.value, JobStatus.CANCELLED.value):
-            job.status = JobStatus.QUEUED.value
-            job.error_type = None
-            job.error_message = None
+            res = s.execute(
+                update(Job)
+                .where(
+                    Job.id == job_id,
+                    Job.status.in_([JobStatus.FAILED.value, JobStatus.CANCELLED.value]),
+                )
+                .values(
+                    status=JobStatus.QUEUED.value,
+                    current_stage=None,
+                    progress=0.0,
+                    error_type=None,
+                    error_message=None,
+                )
+            )
             s.commit()
+            if res.rowcount != 1:  # type: ignore[attr-defined]
+                print(f"This job is being processed by the worker (id {job_id}); see `dubber jobs show`.")
+                return 1
             return None
         if job.status == JobStatus.RUNNING.value:
             requeued = requeue_stale_jobs(s, settings, utcnow())
