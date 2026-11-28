@@ -7,11 +7,13 @@ import logging
 import sys
 from pathlib import Path
 
-from sqlalchemy import select, update
+from sqlalchemy import select, text, update
 from sqlalchemy.orm import Session, sessionmaker
 
+from dubber.batch import ImportRejected, export_batch, import_result, record_remote_run
+from dubber.batch.manifest import read_request
 from dubber.config import Settings
-from dubber.db.models import Artifact, Job, JobStatus, StageRun, utcnow
+from dubber.db.models import Artifact, Job, JobStatus, RemoteBatch, StageRun, utcnow
 from dubber.db.session import open_db
 from dubber.doctor import run_doctor
 from dubber.engine.runner import requeue_stale_jobs, run_job
@@ -20,6 +22,7 @@ from dubber.hashing import sha256_file
 from dubber.jobs import JobRequest, create_job
 from dubber.pipeline import build_stage_registry
 from dubber.remote_doctor import remote_preflight
+from dubber.stages import Stage
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
 from dubber.worker import claim_job, run_worker
@@ -60,6 +63,25 @@ def _build_parser() -> argparse.ArgumentParser:
     doctor.add_argument("--remote", action="store_true")
 
     sub.add_parser("api", help="start the API server")
+
+    batch = sub.add_parser("batch", help="remote batch export and import (SPEC 6.7)")
+    bsub = batch.add_subparsers(dest="batch_command", required=True)
+    exp = bsub.add_parser("export", help="export a stage's input artifacts as a batch")
+    exp.add_argument("--job", required=True)
+    exp.add_argument("--stage", required=True, choices=[s.value for s in Stage])
+    exp.add_argument("--input", required=True, nargs="+", metavar="NAME", dest="inputs")
+    rr = bsub.add_parser("remote-run", help="record the remote run that executes a batch")
+    rr.add_argument("--job", required=True)
+    rr.add_argument("--batch", required=True)
+    rr.add_argument("--platform", required=True)
+    rr.add_argument("--run-id", required=True)
+    rr.add_argument("--version", required=True, type=int)
+    imp = bsub.add_parser("import", help="validate and import a result bundle")
+    imp.add_argument("--job", required=True)
+    imp.add_argument("--batch", required=True)
+    imp.add_argument("--result", required=True, metavar="FILE.zip")
+    status = bsub.add_parser("status", help="list a job's batches")
+    status.add_argument("--job", required=True)
     return p
 
 
@@ -230,6 +252,42 @@ def _cmd_doctor(args: argparse.Namespace, settings: Settings) -> int:
     return 1 if failed else 0
 
 
+def _cmd_batch(args: argparse.Namespace, settings: Settings) -> int:
+    sf = open_db(settings)
+    batches_dir = JobPaths(settings.data_dir, args.job).batches_dir
+    if args.batch_command == "export":
+        batch = export_batch(sf, settings, args.job, Stage(args.stage), args.inputs)
+        print(batch.batch_id)
+        print(batches_dir / batch.batch_id)
+        return 0
+    if args.batch_command == "remote-run":
+        record_remote_run(sf, args.job, args.batch, args.platform, args.run_id, args.version)
+        print(f"Recorded {args.platform} run {args.run_id} version {args.version} for batch {args.batch}.")
+        return 0
+    if args.batch_command == "import":
+        try:
+            outcome = import_result(sf, settings, args.job, args.batch, Path(args.result).expanduser())
+        except ImportRejected as e:
+            _err(f"{e.user_message} (code: {e.code})")
+            return 1
+        print(f"{outcome.status}: {', '.join(outcome.artifacts) or '-'}")
+        return 0
+    with sf() as s:
+        rows = s.scalars(
+            select(RemoteBatch).where(RemoteBatch.job_id == args.job).order_by(text("rowid"))
+        ).all()
+    print(f"{'BATCH':<34}{'STATUS':<12}{'STAGE':<26}{'ATTEMPT':>7}  {'HOST':<12}REMOTE RUN")
+    for b in rows:
+        try:
+            request = read_request(batches_dir / b.batch_id)
+            stage, attempt = str(request["stage"]), str(request["attempt"])
+        except DubberError:
+            stage, attempt = "-", "-"
+        run = f"{b.remote_run_id} v{b.remote_run_version}" if b.remote_run_id else "-"
+        print(f"{b.batch_id:<34}{b.status:<12}{stage:<26}{attempt:>7}  {b.execution_host:<12}{run}")
+    return 0
+
+
 def _cmd_api(settings: Settings) -> int:
     try:
         uvicorn = importlib.import_module("uvicorn")
@@ -261,6 +319,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_jobs_show(settings, args.id)
         if args.command == "doctor":
             return _cmd_doctor(args, settings)
+        if args.command == "batch":
+            return _cmd_batch(args, settings)
         return _cmd_api(settings)
     except KeyboardInterrupt:
         return 130
