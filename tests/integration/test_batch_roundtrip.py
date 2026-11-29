@@ -2,8 +2,10 @@
 
 import hashlib
 import json
+import re
 import zipfile
 from pathlib import Path
+from typing import Any
 from uuid import uuid4
 
 import pytest
@@ -352,6 +354,88 @@ def test_db_failure_removes_published_files(
     assert import_result(db, settings, job_id, batch.batch_id, result_zip).status == "imported"
 
 
+def test_import_sets_aside_orphaned_outputs_left_by_a_crash(
+    db: sessionmaker[Session], settings: Settings, job_id: str, tmp_path: Path
+) -> None:
+    """A hard kill between linking outputs and the commit leaves unregistered files (ruling R29).
+
+    No StageRun holds the attempt, so no Artifact can point into `out/`: it is moved aside, never
+    deleted, and the new result (different bytes, as remote ML output usually is) is placed.
+    """
+    batch, bdir = _export(db, settings, job_id)
+    result_zip = make_result(bdir, tmp_path / "result.zip")
+    attempt_dir = _paths(settings, job_id).attempt_dir(STAGE, 1)
+    planted = {"echo_probe": b"different bytes from the killed import", "sub/partial.bin": b"partial"}
+    for rel, data in planted.items():
+        (attempt_dir / "out" / rel).parent.mkdir(parents=True, exist_ok=True)
+        (attempt_dir / "out" / rel).write_bytes(data)
+
+    outcome = import_result(db, settings, job_id, batch.batch_id, result_zip)
+
+    assert outcome == ImportOutcome("imported", ["echo_probe", "echo_source_16k_mono"])
+    out = attempt_dir / "out"
+    assert {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()} == {
+        "echo_probe",
+        "echo_source_16k_mono",
+    }
+    assert (out / "echo_probe").read_bytes() == INPUTS["probe"]
+    aside = sorted(attempt_dir.glob("orphaned-*"))
+    assert len(aside) == 1 and re.fullmatch(r"orphaned-[0-9a-f]{32}", aside[0].name)
+    for rel, data in planted.items():
+        assert (aside[0] / rel).read_bytes() == data
+    aside_rel = aside[0].relative_to(_paths(settings, job_id).root).as_posix() + "/"
+    with db() as s:
+        paths = set(s.scalars(select(Artifact.path).where(Artifact.job_id == job_id)))
+    assert not any(p.startswith(aside_rel) for p in paths)
+
+
+def test_stale_attempt_leaves_existing_outputs_in_place(
+    db: sessionmaker[Session], settings: Settings, job_id: str, tmp_path: Path
+) -> None:
+    """When a StageRun holds the attempt its `out/` files may be registered: never move them (R29)."""
+    batch, bdir = _export(db, settings, job_id)
+    result_zip = make_result(bdir, tmp_path / "result.zip")
+    with db() as s:
+        s.add(StageRun(job_id=job_id, stage=STAGE.value, attempt=1, status=StageRunStatus.SUCCEEDED.value))
+        s.commit()
+    out = _paths(settings, job_id).attempt_dir(STAGE, 1) / "out"
+    out.mkdir(parents=True)
+    (out / "echo_probe").write_bytes(b"owned by the local run")
+    _assert_rejected(db, settings, job_id, batch.batch_id, result_zip, "stale_attempt")
+    assert (out / "echo_probe").read_bytes() == b"owned by the local run"
+    assert not list(out.parent.glob("orphaned-*"))
+
+
+def test_rejects_snapshot_edited_just_before_commit(
+    db: sessionmaker[Session],
+    settings: Settings,
+    job_id: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The snapshot is checked again inside the commit transaction, after the StageRun INSERT."""
+    import dubber.batch.importer as importer
+
+    batch, bdir = _export(db, settings, job_id)
+    result_zip = make_result(bdir, tmp_path / "result.zip")
+    real_check = importer._check_current
+
+    def check_then_edit(*args: Any, **kwargs: Any) -> None:
+        real_check(*args, **kwargs)  # passes: nothing was edited yet
+        with db() as s:  # a local edit lands after the earlier check, before the commit
+            seg = Segment(job_id=job_id, idx=0, src_start=0.0, src_end=1.0)
+            s.add(seg)
+            s.flush()
+            s.add(SegmentOverride(job_id=job_id, segment_id=seg.id, seq=1, field="tgt_text", value="edited"))
+            s.commit()
+
+    monkeypatch.setattr(importer, "_check_current", check_then_edit)
+    _assert_rejected(db, settings, job_id, batch.batch_id, result_zip, "stale_snapshot")
+    assert _batch_row(db, batch.batch_id).status == "EXPORTED"
+    assert not (_paths(settings, job_id).attempt_dir(STAGE, 1) / "out").exists()
+    assert not (bdir / "result.zip").exists() and not (bdir / "result-manifest.json").exists()
+
+
 # --- rejections: batch state ---------------------------------------------------------------------
 
 
@@ -484,6 +568,68 @@ def test_rejects_oversized_central_directory_before_parsing_it(
     result_zip = make_result(bdir, tmp_path / "result.zip", mutate="big_central_directory")
     monkeypatch.setattr(importer.zipfile, "ZipFile", no_parse)  # after building the bundle
     _assert_rejected(db, few, job_id, batch.batch_id, result_zip, "bundle_too_large")
+
+
+def test_reimport_bounds_the_central_directory_before_parsing_it(
+    db: sessionmaker[Session],
+    settings: Settings,
+    job_id: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An IMPORTED batch reads the user's file directly; that read must be bounded the same way."""
+    import dubber.batch.importer as importer
+
+    def no_parse(*_args: object, **_kwargs: object) -> None:
+        raise AssertionError("the central directory was parsed")
+
+    few = settings.model_copy(update={"batch_max_entries": 10})
+    batch, bdir = _export(db, few, job_id)
+    first = make_result(bdir, tmp_path / "a.zip")
+    assert import_result(db, few, job_id, batch.batch_id, first).status == "imported"
+    hostile = make_result(bdir, tmp_path / "b.zip", mutate="big_central_directory")
+    monkeypatch.setattr(importer.zipfile, "ZipFile", no_parse)  # after building the bundle
+    _assert_rejected(db, few, job_id, batch.batch_id, hostile, "bundle_too_large")
+    assert _batch_row(db, batch.batch_id).status == "IMPORTED"
+
+
+@pytest.mark.parametrize(
+    "change", ["no_end_rec_data", "no_ecd_size", "short_record", "dict_record", "str_fields"]
+)
+def test_changed_zipfile_internals_fail_closed(
+    db: sessionmaker[Session],
+    settings: Settings,
+    job_id: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    change: str,
+) -> None:
+    """The pre-check uses zipfile's private end-record reader; if it changes, refuse readably."""
+    import dubber.batch.importer as importer
+
+    batch, bdir = _export(db, settings, job_id)
+    result_zip = make_result(bdir, tmp_path / "result.zip")
+    zf_module = importer.zipfile  # patched after building the bundle
+    if change == "no_end_rec_data":
+        monkeypatch.delattr(zf_module, "_EndRecData")
+    elif change == "no_ecd_size":
+        monkeypatch.delattr(zf_module, "_ECD_SIZE")
+    elif change == "short_record":
+        monkeypatch.setattr(zf_module, "_EndRecData", lambda _f: [])
+    elif change == "dict_record":
+        monkeypatch.setattr(zf_module, "_EndRecData", lambda _f: {})
+    else:
+        monkeypatch.setattr(zf_module, "_EndRecData", lambda _f: ["?"] * 10)
+    before = _state(db, settings, job_id)
+
+    with pytest.raises(Fatal) as ei:
+        import_result(db, settings, job_id, batch.batch_id, result_zip)
+
+    assert not isinstance(ei.value, ImportRejected)
+    assert ei.value.user_message == importer.ZIP_SUPPORT_CHANGED
+    assert _state(db, settings, job_id) == before
+    assert not list(bdir.glob("staging-*"))
+    assert _batch_row(db, batch.batch_id).status == "EXPORTED"
 
 
 @pytest.mark.parametrize(

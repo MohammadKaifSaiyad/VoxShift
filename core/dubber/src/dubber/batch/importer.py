@@ -17,7 +17,7 @@ import stat
 import zipfile
 import zlib
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -29,6 +29,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from dubber.batch.manifest import (
+    _DAMAGED,
     ARTIFACT_KINDS,
     IDENTITY_FIELDS,
     OPEN_STATUSES,
@@ -82,6 +83,10 @@ REJECT_MESSAGES: dict[RejectCode, str] = {
     "stale_attempt": "This stage ran again after the batch was exported; export a new batch.",
     "conflicting_reimport": "This batch was already imported with a different result.",
 }
+
+ZIP_SUPPORT_CHANGED = (
+    "This Python version's zip support cannot be checked safely, so results cannot be imported."
+)
 
 JSON_CAP = 1024 * 1024  # result-manifest.json and result.json are read with this bound
 _CHUNK = 1024 * 1024
@@ -163,11 +168,12 @@ def _bounded_copy(src: Path, dest: Path, limit: int) -> None:
             out.write(chunk)
 
 
-def _open_zip(bundle: Path, max_entries: int) -> zipfile.ZipFile:
-    """Open the bundle, first bounding its central directory from the end record.
+def _directory_too_large(bundle: Path, max_entries: int) -> bool:
+    """Whether the end record declares more entries or central-directory bytes than allowed.
 
-    zipfile reads and parses the whole central directory before infolist() can be counted, so a
-    bundle that is mostly central directory would otherwise cost gigabytes of memory.
+    The central directory itself is not parsed. This uses zipfile's private end-record reader; if a
+    Python update removes or reshapes it, the import refuses with a fixed message (fails closed)
+    rather than skipping the bound.
     """
     try:
         with bundle.open("rb") as f:
@@ -176,7 +182,21 @@ def _open_zip(bundle: Path, max_entries: int) -> zipfile.ZipFile:
             raise ImportRejected("missing_entry")
         total = end[zipfile._ECD_ENTRIES_TOTAL]  # type: ignore[attr-defined]
         cd_size = end[zipfile._ECD_SIZE]  # type: ignore[attr-defined]
-        if total > max_entries or cd_size > max_entries * _CD_BYTES_PER_ENTRY:
+        if type(total) is not int or type(cd_size) is not int:
+            raise Fatal(ZIP_SUPPORT_CHANGED)
+        return total > max_entries or cd_size > max_entries * _CD_BYTES_PER_ENTRY
+    except (AttributeError, TypeError, LookupError):
+        raise Fatal(ZIP_SUPPORT_CHANGED) from None
+
+
+def _open_zip(bundle: Path, max_entries: int) -> zipfile.ZipFile:
+    """Open the bundle, first bounding its central directory from the end record.
+
+    zipfile reads and parses the whole central directory before infolist() can be counted, so a
+    bundle that is mostly central directory would otherwise cost gigabytes of memory.
+    """
+    try:
+        if _directory_too_large(bundle, max_entries):
             raise ImportRejected("bundle_too_large")
         return zipfile.ZipFile(bundle)
     except UnicodeDecodeError:  # a name flagged UTF-8 that is not
@@ -422,10 +442,13 @@ def _imported_outcome(
     return ImportOutcome("already_imported", sorted(names))
 
 
-def _manifest_sha(result_zip: Path) -> str | None:
-    """sha256 of the bundle's single result-manifest.json (bounded read), or None."""
+def _manifest_sha(result_zip: Path, max_entries: int) -> str | None:
+    """sha256 of the bundle's single result-manifest.json (bounded read), or None.
+
+    The user's file is opened through `_open_zip`, so its central directory is bounded first too.
+    """
     try:
-        with zipfile.ZipFile(result_zip) as zf:
+        with _open_zip(result_zip, max_entries) as zf:
             infos = [i for i in zf.infolist() if i.orig_filename == RESULT_MANIFEST]
             if len(infos) != 1:
                 return None
@@ -489,6 +512,24 @@ class _Undo:
                 d = d.parent
 
 
+def _set_aside_orphans(
+    sf: sessionmaker[Session], batch: RemoteBatch, stage: Stage, attempt: int, attempt_dir: Path
+) -> None:
+    """Move an unregistered `out/` aside before placing outputs (ruling R29).
+
+    A hard kill between placing outputs and the commit leaves files no StageRun owns, and the next
+    export gets the same attempt number. With no StageRun holding the attempt, no Artifact can point
+    into `out/`, so it is moved to `orphaned-<id>/` (never deleted). Imports of a job are serialised.
+    """
+    with sf() as s:
+        taken = _attempt_taken(s, batch.job_id, stage, attempt)
+    if taken:
+        _supersede(sf, batch.batch_id)
+        raise ImportRejected("stale_attempt")
+    with suppress(FileNotFoundError):  # usually there is nothing to set aside
+        (attempt_dir / "out").rename(attempt_dir / f"orphaned-{uuid4().hex}")
+
+
 def _place_outputs(
     outputs: list[_Output], declared: dict[str, _Declared], files_dir: Path, out_root: Path, undo: _Undo
 ) -> None:
@@ -540,6 +581,9 @@ def _commit(
             )
             s.add(run)
             s.flush()  # IntegrityError if a local run took this attempt meanwhile
+            # The INSERT holds SQLite's write lock until commit, so no local edit can land after this.
+            if snapshot_hash(s, batch.job_id, stage) != batch.snapshot_hash:
+                raise ImportRejected("stale_snapshot")
             res = s.execute(
                 update(RemoteBatch)
                 .where(RemoteBatch.batch_id == batch.batch_id, RemoteBatch.status.in_(OPEN_STATUSES))
@@ -584,7 +628,7 @@ def _job_import_lock(batches_dir: Path) -> Iterator[None]:
     try:
         fd = os.open(batches_dir, os.O_RDONLY)
     except OSError:
-        raise Fatal("The local files for this batch are missing or damaged; export a new batch.") from None
+        raise Fatal(_DAMAGED) from None
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
         yield
@@ -616,12 +660,12 @@ def _import_locked(
         raise ImportRejected("batch_cancelled")
     _check_size(result_zip, settings.batch_max_bytes)
     if batch.status == BatchStatus.IMPORTED.value:
-        return _imported_outcome(sf, batch, _manifest_sha(result_zip))
+        return _imported_outcome(sf, batch, _manifest_sha(result_zip, settings.batch_max_entries))
 
     bdir = paths.batches_dir / batch.batch_id
     request = read_request(bdir)
     if request["batch_id"] != batch.batch_id or request["job_id"] != job_id:
-        raise Fatal("The local files for this batch are missing or damaged; export a new batch.")
+        raise Fatal(_DAMAGED)
     stage, attempt = Stage(request["stage"]), int(request["attempt"])
     for leftover in bdir.glob("staging-*"):  # from a killed import; imports of a job are serialised
         shutil.rmtree(leftover, ignore_errors=True)
@@ -638,6 +682,7 @@ def _import_locked(
         attempt_dir = paths.attempt_dir(stage, attempt)
         out_root = attempt_dir / "out"
         rels = {o.name: out_root.joinpath(*o.parts[1:]).relative_to(paths.root).as_posix() for o in outputs}
+        _set_aside_orphans(sf, batch, stage, attempt, attempt_dir)
         undo = _Undo(attempt_dir)
         try:
             _place_outputs(outputs, declared, files_dir, out_root, undo)
