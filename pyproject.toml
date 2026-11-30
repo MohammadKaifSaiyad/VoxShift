@@ -17,6 +17,10 @@ dev = ["pytest", "httpx", "ruff", "mypy", "dubber", "voxshift-api"]
 
 [tool.pytest.ini_options]
 addopts = "--ignore=tests/spikes"
+filterwarnings = [
+    # starlette.testclient prefers httpx2; httpx2 is not an approved package (R2)
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
 testpaths = ["tests"]
 markers = [
     "models: tests that need real ML models (never run in Phase 1)",
