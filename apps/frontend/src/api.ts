@@ -75,8 +75,11 @@ export function createJob(form: FormData, onProgress?: (fraction: number) => voi
         reject(new Error(detailOf(xhr.responseText)));
       }
     };
-    xhr.onerror = () =>
+    const closed = () =>
       reject(new Error("Upload failed — the connection closed (the file may be over the upload size limit)."));
+    xhr.onerror = closed;
+    xhr.onabort = closed;
+    xhr.ontimeout = closed;
     xhr.send(form);
   });
 }

@@ -115,7 +115,7 @@ export default function JobPage({ id }: { id: string }) {
               <ul>
                 {artifacts.map((a) => (
                   <li key={a.name}>
-                    <a href={`/api/jobs/${id}/download/${a.name}`}>{a.name}</a> ({a.kind}, {(a.size / 1048576).toFixed(1)} MB)
+                    <a href={`/api/jobs/${id}/download/${encodeURIComponent(a.name)}`}>{a.name}</a> ({a.kind}, {(a.size / 1048576).toFixed(1)} MB)
                   </li>
                 ))}
               </ul>

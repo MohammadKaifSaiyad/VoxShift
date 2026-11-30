@@ -30,7 +30,7 @@ beforeEach(() => {
       calls.push(url);
       let body: unknown;
       if (url.endsWith("/stages")) body = [{ stage: "INGESTING", attempt: 1, status: "RUNNING", started_at: null, finished_at: null, error_message: null }];
-      else if (url.endsWith("/artifacts")) body = [{ name: "dubbed", kind: "video", size: 10 }, { name: "source_48k", kind: "audio", size: 5 }];
+      else if (url.endsWith("/artifacts")) body = [{ name: "dubbed", kind: "video", size: 10 }, { name: "source_48k", kind: "audio", size: 5 }, { name: "my file#1.txt", kind: "text", size: 1 }];
       else body = job(status);
       return new Response(JSON.stringify(body), { status: 200 });
     }),
@@ -66,6 +66,11 @@ describe("JobPage", () => {
     const video = document.querySelector("video")!;
     expect(video).toHaveAttribute("src", "/api/jobs/j1/download");
     expect(screen.getByRole("link", { name: /source_48k/ })).toHaveAttribute("href", "/api/jobs/j1/download/source_48k");
+
+    expect(screen.getByRole("link", { name: /my file#1/ })).toHaveAttribute(
+      "href",
+      "/api/jobs/j1/download/my%20file%231.txt",
+    );
 
     const after = calls.length;
     await act(async () => {

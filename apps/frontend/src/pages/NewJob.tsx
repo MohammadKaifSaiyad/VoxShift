@@ -38,7 +38,7 @@ export default function NewJob() {
     form.append("pause_after_translation", pause ? "true" : "false");
     setBusy(true);
     setError(null);
-    setProgress(file ? 0 : null);
+    setProgress(null);
     try {
       const job = await createJob(form, setProgress);
       window.location.hash = `#/jobs/${job.id}`;
@@ -85,9 +85,15 @@ export default function NewJob() {
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         I have the rights to this video and consent to processing it.
       </label>
-      {progress !== null && <progress value={progress} max={1} aria-label="Upload progress" />}
+      {busy && file && (
+        <>
+          <progress {...(progress === null ? {} : { value: progress })} max={1} aria-label="Upload progress" />
+          {progress !== null && progress >= 1 && <p className="hint">Processing upload…</p>}
+        </>
+      )}
       {error && <p role="alert" className="error">{error}</p>}
       <button type="submit" disabled={!ready}>Start dubbing job</button>
+      {file !== null && hasUrl && <p className="hint">Choose a file or a link, not both.</p>}
     </form>
   );
 }

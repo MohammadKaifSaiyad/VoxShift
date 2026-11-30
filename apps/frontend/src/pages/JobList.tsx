@@ -21,6 +21,7 @@ export default function JobList() {
       } catch (e) {
         if (cancelled) return;
         setError(e instanceof Error ? e.message : "The request failed.");
+        active = true; // keep retrying so the list recovers without a reload
       }
       if (active && !cancelled) timer = setTimeout(tick, 2000);
     }
