@@ -929,3 +929,29 @@ Torch 2.6.0 without Triton). Report: `docs/audits/2026-11-27-d99-qwen-environmen
   queued. Zero denied calls; 5 excluded-package and 4 Triton absence checks, 1
   NumPy `lscpu` absence. FP16 math SDPA on T4 finite. Five runs and 0.21 GPU-h to
   get here, every failure in our own runner/probe code.
+
+## Phase 1 pass-through acceptance (D-104) (2026-11-30)
+
+Apple M1 Pro Mac. API and worker run headless on 127.0.0.1, default `data/`, no ML,
+nothing uploaded anywhere. Input: a 60-minute H.264 1080p chunk of the owner's sample
+episode (3600.04 s, 771 MB; no title). Job `a28aecdef82a41ffabc016e296f7733e`.
+
+- **Upload (curl, streaming multipart, loopback):** 1 s.
+- **Stages:** INGESTING 0.55 s (link, no copy), EXTRACTING_AUDIO 9.4 s, RENDERING_VIDEO
+  48.4 s (stream copy plus 192 kb/s AAC mix). Total job wall time 58.4 s (queued to
+  COMPLETED); with upload about one minute.
+- **Output:** `output/dubbed.1706f9235860.mp4`, 859,224,998 bytes (819 MiB), h264,
+  3600.04 s; audio track 0 AAC stereo `eng` (default), track 1 AAC stereo `tur`.
+  `Range: bytes=0-99` on `/download` returned 206.
+- **Disk under `data/jobs/<id>`:** 2.9 GB (audio 1.4 GB, output 832 MB, source 745 MB).
+  The audio intermediates (48 kHz stereo plus 16 kHz WAVs) are the biggest cost.
+- **Cancel/retry:** a 5-minute job cancelled while queued (CANCELLED), retried (QUEUED),
+  completed in about 5 s.
+- **5-minute long test** (`tests/integration/test_long_passthrough.py`, real CLI path,
+  tmp data dir): passed in 5.3 s wall. Codec, duration (0.1 s), tracks, languages and
+  per-track durations (0.5 s) all checked.
+- **Gates:** 233 unit/integration passed, ruff and mypy clean, 484 spike tests OK,
+  16 frontend tests passed, frontend build OK.
+- **Surprises:** none in the pipeline. `dubber doctor` warns yt-dlp is not installed
+  (optional). The owner's browser click-through and player track-switching were not done
+  here (R33); the UI was only checked to serve `index.html` at `/`.

@@ -1,5 +1,7 @@
 # Phase 0 Completion Plan
 
+**Status (2026-11-30):** Under D-104, Phase 1 (skeleton plus minimal UI) was built on branch `phase-1-skeleton-and-ui` while the Phase 0 licence and legal exit items remain deferred.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Finish Phase 0 (SPEC §17): every §19 item is measured, decided or moved to `docs/OPEN_QUESTIONS.md`, and the exit files exist, so the owner can approve Phase 1.
