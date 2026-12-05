@@ -22,8 +22,10 @@
 - Work one phase at a time (SPEC §17). Phase 0 must finish and receive owner
   approval before any production provider code. D-104 (2026-11-27) lets the owner's
   personal-use demo start Phase 1 now with the licence/legal exit items deferred
-  and a minimal UI built alongside; D-84, D-85 and D-90 still apply. Later phases require the previous
-  phase's passing automated tests and runnable application.
+  and a minimal UI built alongside; D-84, D-85 and D-90 still apply. D-105 (2026-12-05)
+  sets aside the one-phase-at-a-time order for that demo: a thin end-to-end dubbing
+  slice comes first, then each stage is deepened to SPEC quality. Each step still
+  needs passing automated tests and a runnable application.
 - The Phase 0 completion plan is
   `docs/superpowers/plans/2026-10-07-phase-0-completion.md`. Its status tables have
   stale entries; use the latest decisions, open questions, and measured results.
