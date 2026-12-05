@@ -39,7 +39,9 @@ uv run dubber worker
 uv run dubber api
 ```
 
-Then open http://127.0.0.1:8000, upload a video and tick the consent box.
+Then open the address `dubber api` prints (http://127.0.0.1:8000 by default), upload a video and tick the consent box. Use `127.0.0.1`, not `localhost`.
+
+If another program already uses port 8000 (a Docker container, for example), `dubber api` refuses to start and says so. Pick a free port, `API_PORT=8010 uv run dubber api`, and open http://127.0.0.1:8010. The worker needs no change. (The frontend dev server, `npm run dev`, still proxies to 8000.)
 
 Run one worker at a time, and don't start `dubber run` on a video the worker is already processing. Two processes running the same job at once is not fully guarded yet (Q-55).
 

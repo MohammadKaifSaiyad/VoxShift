@@ -2,8 +2,10 @@
 
 import argparse
 import importlib
+import ipaddress
 import json
 import logging
+import socket
 import sys
 from pathlib import Path
 
@@ -288,12 +290,49 @@ def _cmd_batch(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def _port_answering(host: str, port: int) -> bool:
+    """True if another program already accepts connections on `port`.
+
+    Checks 127.0.0.1, ::1 (where "localhost" usually goes first) and a numeric `host`, by
+    connecting directly, so no name lookup happens. Another listener on the same port would
+    otherwise answer the browser instead of VoxShift (for example a Docker container that
+    publishes the port on every address).
+    """
+    candidates = {(socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")}
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        pass
+    else:
+        if not ip.is_unspecified:
+            candidates.add((socket.AF_INET6 if ip.version == 6 else socket.AF_INET, host))
+    for family, address in sorted(candidates):
+        try:
+            with socket.socket(family, socket.SOCK_STREAM) as s:
+                s.settimeout(0.5)
+                s.connect((address, port))
+                return True
+        except OSError:
+            continue
+    return False
+
+
 def _cmd_api(settings: Settings) -> int:
     try:
         uvicorn = importlib.import_module("uvicorn")
     except ImportError:
         _err("The API is not installed in this environment (uv sync).")
         return 1
+    host, port = settings.api_host, settings.api_port
+    if _port_answering(host, port):
+        _err(
+            f"Port {port} is already in use by another program, so the browser would reach that "
+            "program instead of VoxShift. Start VoxShift on a free port, for example:\n"
+            "  API_PORT=8010 uv run dubber api\n"
+            "then open http://127.0.0.1:8010"
+        )
+        return 1
+    print(f"VoxShift: open http://{host}:{port} in your browser (Ctrl-C to stop).", flush=True)
     uvicorn.run(
         "voxshift_api.app:create_app", factory=True, host=settings.api_host, port=settings.api_port
     )
