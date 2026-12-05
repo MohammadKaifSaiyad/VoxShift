@@ -249,7 +249,13 @@ def test_record_remote_run(db: sessionmaker[Session], settings: Settings, job_id
     with db() as s:
         copies = s.scalars(select(RemoteCopy).where(RemoteCopy.batch_id == batch.batch_id)).all()
     assert sorted(c.kind for c in copies) == ["notebook", "output_version"]
-    assert all(c.cleanup_status == "pending" and c.platform == "kaggle" for c in copies)
+    assert all(c.cleanup_status == "PENDING" and c.platform == "kaggle" for c in copies)
+    with db() as s:  # the model default is the same single canonical value
+        s.add(
+            RemoteCopy(batch_id=batch.batch_id, platform="kaggle", remote_object_id="x", kind="input_dataset")
+        )
+        s.commit()
+        assert set(s.scalars(select(RemoteCopy.cleanup_status))) == {"PENDING"}
     assert all(c.remote_object_id == "owner/voxshift-echo" for c in copies)
 
 

@@ -1,5 +1,7 @@
 """HTTP API (SPEC section 13 subset) against a real database, real FFmpeg and the in-process worker."""
 
+import errno
+import socket
 import uuid
 from collections.abc import Iterator
 from pathlib import Path
@@ -8,6 +10,7 @@ from typing import Any
 import pytest
 from dubber.config import Settings
 from dubber.db.models import Job, JobStatus
+from dubber.jobs import UploadSink
 from dubber.worker import run_worker
 from fastapi.testclient import TestClient
 from sqlalchemy import update
@@ -15,6 +18,12 @@ from sqlalchemy.orm import Session, sessionmaker
 from voxshift_api.app import create_app
 
 from media import make_video
+
+
+@pytest.fixture
+def settings(settings: Settings) -> Settings:
+    """TestClient sends Host: testserver, so allow it next to the defaults."""
+    return settings.model_copy(update={"api_allowed_hosts": [*settings.api_allowed_hosts, "testserver"]})
 
 
 @pytest.fixture
@@ -36,6 +45,11 @@ def _post_file(client: TestClient, path: Path, name: str | None = None, **over: 
             data=_form(**over),
             files={"file": (name or path.name, f, "video/mp4")},
         )
+
+
+def _post_fields(client: TestClient, **over: str) -> Any:
+    """A multipart form with no file chosen, as the browser's FormData sends it."""
+    return client.post("/api/jobs", data=_form(**over), files={"file": ("", b"", "application/octet-stream")})
 
 
 def _uploads(settings: Settings) -> list[Path]:
@@ -76,14 +90,40 @@ def test_consent_required_422(client: TestClient, settings: Settings, tmp_path: 
     assert _uploads(settings) == []
 
 
-def test_bad_language_and_missing_source_422(client: TestClient, settings: Settings, tmp_path: Path) -> None:
+def _fake_resolver(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Answer the API's URL check with a public address; never a real DNS lookup."""
+    import voxshift_api.app as app_mod
+
+    asked: list[str] = []
+
+    def resolve(host: str, port: int, type: int = socket.SOCK_STREAM) -> list[Any]:
+        asked.append(host)
+        return [(socket.AF_INET, type, 6, "", ("142.250.1.1", port))]
+
+    real = app_mod.validate_url
+    monkeypatch.setattr(app_mod, "validate_url", lambda url, st: real(url, st, resolve))
+    return asked
+
+
+def test_bad_language_and_missing_source_422(
+    client: TestClient, settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    asked = _fake_resolver(monkeypatch)
     r = _post_file(client, make_video(tmp_path / "v.mp4"), target_language="English")
     assert r.status_code == 422
     assert _uploads(settings) == []
-    r = client.post("/api/jobs", data=_form())
-    assert r.status_code == 422
-    r = client.post("/api/jobs", data=_form(source_url="https://www.youtube.com/watch?v=abc"))
-    assert r.status_code in (201, 422)  # DNS may be unavailable offline; never a 500
+    r = _post_fields(client)
+    assert (r.status_code, r.json()) == (
+        422,
+        {"detail": "Provide exactly one of a video file or a source URL."},
+    )
+    r = _post_fields(client, source_url="https://www.youtube.com/watch?v=abc")
+    assert r.status_code == 201, r.text
+    assert (r.json()["status"], r.json()["original_filename"]) == (
+        "QUEUED",
+        "https://www.youtube.com/watch?v=abc",
+    )
+    assert asked == ["www.youtube.com"]
 
 
 def test_invalid_url_422_readable(client: TestClient) -> None:
@@ -137,6 +177,23 @@ def test_chunked_upload_without_content_length_over_limit_413(settings: Settings
         assert r.status_code == 413
         assert c.get("/api/jobs").json() == []
     assert _uploads(tiny) == []
+
+
+def test_upload_disk_full_507_removes_partial(
+    client: TestClient, settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_write = UploadSink.write
+
+    def full(self: UploadSink, chunk: bytes) -> None:
+        real_write(self, chunk[: len(chunk) // 2])  # part of the upload reached the disk
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    monkeypatch.setattr(UploadSink, "write", full)
+    r = _post_file(client, make_video(tmp_path / "v.mp4"))
+    assert r.status_code == 507
+    assert r.json() == {"detail": "The disk is full; free some space and try again."}
+    assert _uploads(settings) == []
+    assert client.get("/api/jobs").json() == []
 
 
 def test_oversized_text_field_rejected(client: TestClient, settings: Settings) -> None:
@@ -248,6 +305,78 @@ def test_cancel_completed_409(client: TestClient, settings: Settings, tmp_path: 
     r = client.post(f"/api/jobs/{jid}/cancel")
     assert r.status_code == 409
     assert r.json() == {"detail": "The job cannot be cancelled in its current state."}
+
+
+@pytest.mark.parametrize("host", ["evil.example", "evil.example:8000", "127.0.0.1.evil.example"])
+def test_foreign_host_rejected_400(client: TestClient, settings: Settings, tmp_path: Path, host: str) -> None:
+    """DNS rebinding: a page on another site resolves its own name to 127.0.0.1."""
+    assert client.get("/api/health", headers={"Host": host}).status_code == 400
+    assert client.get("/api/jobs", headers={"Host": host}).status_code == 400
+    with make_video(tmp_path / "v.mp4").open("rb") as f:
+        r = client.post(
+            "/api/jobs", data=_form(), files={"file": ("v.mp4", f, "video/mp4")}, headers={"Host": host}
+        )
+    assert r.status_code == 400
+    assert _uploads(settings) == []
+
+
+def test_default_allowed_hosts_are_local(settings: Settings) -> None:
+    allowed = [h for h in settings.api_allowed_hosts if h != "testserver"]
+    assert allowed == ["127.0.0.1", "localhost"]
+    with TestClient(create_app(settings), base_url="http://127.0.0.1:8000") as c:
+        assert c.get("/api/health").status_code == 200
+    with TestClient(create_app(settings), base_url="http://localhost:8000") as c:
+        assert c.get("/api/health").status_code == 200
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "http://evil.example",
+        "null",
+        "http://127.0.0.1:9999",
+        "https://localhost:5174",
+        "http://testserver.evil",
+    ],
+)
+def test_cross_site_post_refused_403(
+    client: TestClient, settings: Settings, tmp_path: Path, origin: str
+) -> None:
+    """A form on another site can POST here without a CORS preflight; refuse it before reading the body."""
+    r = _post_file(client, make_video(tmp_path / "v.mp4"))
+    assert r.status_code == 201
+    jid = r.json()["id"]
+    refused = {"detail": "Cross-site request refused."}
+    with make_video(tmp_path / "w.mp4", seconds=3.0).open("rb") as f:
+        r2 = client.post(
+            "/api/jobs", data=_form(), files={"file": ("w.mp4", f, "video/mp4")}, headers={"Origin": origin}
+        )
+    assert (r2.status_code, r2.json()) == (403, refused)
+    r3 = client.post(f"/api/jobs/{jid}/cancel", headers={"Origin": origin})
+    assert (r3.status_code, r3.json()) == (403, refused)
+    assert client.get(f"/api/jobs/{jid}").json()["status"] == "QUEUED"
+    assert len(_uploads(settings)) == 1 and len(client.get("/api/jobs").json()) == 1
+
+
+@pytest.mark.parametrize(
+    "origin",
+    ["http://127.0.0.1:8000", "http://localhost:8000", "http://127.0.0.1:5173", "http://localhost:5173"],
+)
+def test_same_origin_and_dev_server_posts_allowed(client: TestClient, tmp_path: Path, origin: str) -> None:
+    with make_video(tmp_path / "v.mp4").open("rb") as f:
+        r = client.post(
+            "/api/jobs", data=_form(), files={"file": ("v.mp4", f, "video/mp4")}, headers={"Origin": origin}
+        )
+    assert r.status_code == 201, r.text
+    assert client.post(f"/api/jobs/{r.json()['id']}/cancel", headers={"Origin": origin}).status_code == 200
+
+
+def test_requests_without_origin_and_cross_site_reads_allowed(client: TestClient, tmp_path: Path) -> None:
+    r = _post_file(client, make_video(tmp_path / "v.mp4"))  # no Origin: curl, the CLI
+    assert r.status_code == 201
+    got = client.get("/api/jobs", headers={"Origin": "http://evil.example"})
+    assert got.status_code == 200
+    assert "access-control-allow-origin" not in got.headers  # reads stay unreadable to other sites
 
 
 def test_frontend_dist_mounted_after_api(

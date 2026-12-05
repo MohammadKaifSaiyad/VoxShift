@@ -1,5 +1,6 @@
 """FastAPI app: reads and writes the database and files only; the worker runs stages."""
 
+import errno
 import os
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,10 @@ from fastapi.staticfiles import StaticFiles
 from python_multipart.multipart import MultipartParser, parse_options_header
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session, sessionmaker
+from starlette.datastructures import Headers
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 from voxshift_api.schemas import ArtifactOut, JobOut, JobSummary, StageRunOut
 
@@ -30,6 +34,45 @@ _FILENAME_MAX = 255
 _TRUE = {"true", "1", "on"}
 _STAGE_ORDER = {s.value: i for i, s in enumerate(Stage)}
 _NO_JOB = "No such job."
+_DISK_FULL = "The disk is full; free some space and try again."
+_SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+_VITE_DEV_ORIGINS = ("http://127.0.0.1:5173", "http://localhost:5173")
+
+
+def _allowed_origins(settings: Settings) -> frozenset[str]:
+    """Origins whose pages may change state: this API's own address(es) and the Vite dev server."""
+    port = settings.api_port
+    origins = set(_VITE_DEV_ORIGINS)
+    for name in settings.api_allowed_hosts:
+        host = name.lower()
+        origins |= {f"http://{host}:{port}", f"https://{host}:{port}"}
+        if port == 80:
+            origins.add(f"http://{host}")
+        if port == 443:
+            origins.add(f"https://{host}")
+    return frozenset(origins)
+
+
+class _RefuseCrossSiteWrites:
+    """403 for a state-changing request sent by a page on another origin.
+
+    The API has no authentication, and a form on any website can POST here without a CORS preflight.
+    Browsers always send Origin with such requests; tools such as curl send none, so a missing Origin
+    passes. Runs before the body is read, so a refused upload never touches the disk.
+    """
+
+    def __init__(self, app: ASGIApp, allowed: frozenset[str]) -> None:
+        self.app = app
+        self.allowed = allowed
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["method"] not in _SAFE_METHODS:
+            origin = Headers(scope=scope).get("origin")
+            if origin is not None and origin.strip().lower().rstrip("/") not in self.allowed:
+                response = JSONResponse({"detail": "Cross-site request refused."}, status_code=403)
+                await response(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
 
 
 class _Rejected(Exception):
@@ -166,6 +209,11 @@ async def _read_form(request: Request, settings: Settings) -> _FormReader:
     except UploadTooLarge as e:
         reader.discard()
         raise _Rejected(413, str(e)) from None
+    except OSError as e:
+        reader.discard()
+        if e.errno == errno.ENOSPC:
+            raise _Rejected(507, _DISK_FULL) from None
+        raise
     except BaseException:
         reader.discard()
         raise
@@ -192,6 +240,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="VoxShift", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
     app.state.sessionmaker = sf
+    # The last middleware added runs first: unknown Host names (DNS rebinding) are refused with 400,
+    # then cross-site writes with 403.
+    app.add_middleware(_RefuseCrossSiteWrites, allowed=_allowed_origins(settings))
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.api_allowed_hosts))
 
     @app.exception_handler(StarletteHTTPException)
     async def _http_error(_request: Request, exc: StarletteHTTPException) -> JSONResponse:

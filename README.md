@@ -26,7 +26,7 @@ Run `uv run dubber doctor` to check the environment.
 
 ```
 uv sync
-npm --prefix apps/frontend install
+npm --prefix apps/frontend ci
 npm --prefix apps/frontend run build
 ```
 

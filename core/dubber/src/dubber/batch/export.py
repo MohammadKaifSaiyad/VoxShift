@@ -25,7 +25,7 @@ from dubber.batch.manifest import (
     write_json,
 )
 from dubber.config import Settings
-from dubber.db.models import Artifact, Job, RemoteBatch, RemoteCopy, StageRun, utcnow
+from dubber.db.models import Artifact, CleanupStatus, Job, RemoteBatch, RemoteCopy, StageRun, utcnow
 from dubber.errors import Fatal
 from dubber.hashing import code_identity, input_hash
 from dubber.stages import Stage
@@ -187,7 +187,7 @@ def record_remote_run(
                         remote_object_id=run_id,
                         remote_object_version=obj_version,
                         kind=kind,
-                        cleanup_status="pending",
+                        cleanup_status=CleanupStatus.PENDING.value,
                     )
                 )
         s.commit()

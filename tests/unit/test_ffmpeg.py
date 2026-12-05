@@ -97,6 +97,41 @@ def test_run_ffmpeg_success_writes_file(settings: Settings, tmp_path: Path) -> N
     assert out.stat().st_size > 0
 
 
+def test_run_ffmpeg_appends_every_run_to_the_stage_log(settings: Settings, tmp_path: Path) -> None:
+    """A stage runs FFmpeg several times against one stderr.log; an earlier run's output must survive."""
+    log = tmp_path / "stderr.log"
+    for name in ("first_missing.mp4", "second_missing.mp4"):
+        with pytest.raises(FFmpegError):
+            run_ffmpeg(["-i", str(tmp_path / name), str(tmp_path / "out.wav")], settings, log)
+    text = log.read_text(errors="replace")
+    assert "first_missing" in text and "second_missing" in text
+
+
+def test_probe_tolerates_output_that_is_not_utf8(settings: Settings, tmp_path: Path) -> None:
+    """Tags in old files are often Latin-1; one bad byte must not crash ingest."""
+    payload = (
+        b'{"format": {"format_name": "mov,mp4", "duration": "4.0", "tags": {"title": "Kud\xfcs"}},'
+        b' "streams": [{"index": 0, "codec_type": "audio", "codec_name": "aac",'
+        b' "tags": {"language": "tur", "title": "B\xf6l\xfcm \xff"}}]}'
+    )
+    fake = tmp_path / "ffprobe"
+    fake.write_text(f"#!{sys.executable}\nimport sys\nsys.stdout.buffer.write({payload!r})\n")
+    fake.chmod(0o755)
+    res = probe(tmp_path / "any.mp4", settings.model_copy(update={"ffprobe_bin": str(fake)}))
+    assert res.format_name == "mov,mp4" and res.duration_s == 4.0
+    assert [(s.codec_type, s.language) for s in res.streams] == [("audio", "tur")]
+
+
+def test_integrated_lufs_tolerates_stderr_that_is_not_utf8(settings: Settings, tmp_path: Path) -> None:
+    """FFmpeg echoes the input's metadata tags on stderr before the ebur128 summary."""
+    stderr = b"Input #0, mov,mp4:\n  Metadata:\n    title : Kud\xfcs \xff\n  Summary:\n    I:  -23.0 LUFS\n"
+    fake = tmp_path / "ffmpeg"
+    fake.write_text(f"#!{sys.executable}\nimport sys\nsys.stderr.buffer.write({stderr!r})\n")
+    fake.chmod(0o755)
+    cfg = settings.model_copy(update={"ffmpeg_bin": str(fake)})
+    assert integrated_lufs(tmp_path / "any.wav", cfg) == -23.0
+
+
 def test_doctor_all_green_with_real_tools(settings: Settings) -> None:
     checks = {c.name: c for c in run_doctor(settings)}
     for name in ("ffmpeg", "ffprobe", "aac encoder", "data dir writable", "free disk", "database migrated"):

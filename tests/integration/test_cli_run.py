@@ -172,7 +172,7 @@ def test_cli_run_requeues_stale_running_duplicate(
     with db() as s:
         j = s.get(Job, jid)
         assert j is not None
-        j.status = "RUNNING"
+        j.status, j.updated_at = "RUNNING", old  # a dead worker's job row is as old as its heartbeat
         s.add(
             StageRun(
                 job_id=jid, stage="INGESTING", attempt=1, status="RUNNING", started_at=old, heartbeat_at=old

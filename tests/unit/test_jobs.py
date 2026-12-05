@@ -1,3 +1,4 @@
+import errno
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -168,6 +169,25 @@ def test_upload_sink_semantics(tmp_path: Path) -> None:
         s2.write(b"abc")
         raise RuntimeError("boom")
     assert not (tmp_path / "b.part").exists()
+
+
+def test_upload_sink_abort_removes_partial_when_the_disk_is_full(tmp_path: Path) -> None:
+    """On ENOSPC the final flush in close() fails too; the partial must still go."""
+
+    class _FullDisk:
+        def __init__(self, real: object) -> None:
+            self.real = real
+
+        def close(self) -> None:
+            self.real.close()  # type: ignore[attr-defined]
+            raise OSError(errno.ENOSPC, "No space left on device")
+
+    dest = tmp_path / "a.part"
+    sink = UploadSink(dest, 100)
+    sink.write(b"abc")
+    sink._f = _FullDisk(sink._f)  # type: ignore[assignment]
+    sink.abort()
+    assert not dest.exists()
 
 
 def test_staged_upload_path(settings: Settings) -> None:

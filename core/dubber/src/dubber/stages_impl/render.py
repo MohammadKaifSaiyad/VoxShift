@@ -12,6 +12,7 @@ from dubber.ffmpeg import ProbeResult, run_ffmpeg
 from dubber.stages import Stage
 
 _MP4_AUDIO_COPY = frozenset({"aac", "mp3", "ac3", "eac3", "alac", "opus", "flac"})
+_DUB_BYTES_PER_S = 192000 // 8  # the 192 kb/s AAC dub track
 _DUB_TITLE = "Pass-through (not dubbed)"
 _LANG_639_2 = {
     "en": "eng", "tr": "tur", "de": "deu", "fr": "fra", "es": "spa", "it": "ita",
@@ -73,6 +74,12 @@ class RenderStage:
             "source_language": job.source_language,
             "target_language": job.target_language,
         }
+
+    def estimate_bytes(self, ctx: StageContext) -> int:
+        """Copied video and original audio (at most the source) plus the new dub track."""
+        arts = _artifacts(ctx)
+        info = ProbeResult.model_validate_json((ctx.paths.root / arts["probe"].path).read_text("utf-8"))
+        return arts["source"].size + int(info.duration_s * _DUB_BYTES_PER_S)
 
     def run(self, ctx: StageContext) -> list[StageOutput]:
         job = ctx.job

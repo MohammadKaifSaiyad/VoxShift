@@ -15,7 +15,7 @@ from dubber.errors import Fatal, Retryable
 from dubber.hashing import sha256_file
 from dubber.stages import Stage
 from dubber.storage import JobPaths
-from sqlalchemy import select
+from sqlalchemy import event, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 S1, S2 = Stage.INGESTING, Stage.EXTRACTING_AUDIO
@@ -448,9 +448,10 @@ def test_stale_running_job_is_requeued(settings: Settings, db: sessionmaker[Sess
     with db() as s:
         s.add(StageRun(job_id=stale, stage=S1.value, status="RUNNING", started_at=old, heartbeat_at=old))
         s.add(StageRun(job_id=fresh, stage=S1.value, status="RUNNING", started_at=now, heartbeat_at=now))
-        bj = s.get(Job, bare)
-        assert bj
-        bj.updated_at = old
+        for j in (stale, fresh, bare):
+            row = s.get(Job, j)
+            assert row
+            row.updated_at = old
         s.commit()
         assert sorted(requeue_stale_jobs(s, settings, now)) == sorted([stale, bare])
         s.commit()
@@ -569,3 +570,142 @@ def test_data_dir_forms_work_for_move_aside(
         assert orphan.read_bytes() == b"new"
     finally:
         get_settings.cache_clear()
+
+
+def retry_via_api(db: sessionmaker[Session], job_id: str) -> None:
+    """What POST /api/jobs/{id}/retry does."""
+    with db() as s:
+        s.execute(
+            update(Job)
+            .where(Job.id == job_id, Job.status.in_(["FAILED", "CANCELLED"]))
+            .values(status="QUEUED", current_stage=None, progress=0.0, error_type=None, error_message=None)
+        )
+        s.commit()
+
+
+def test_cancel_then_retry_mid_stage_stops_the_old_run(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+
+    def cancel_and_retry(ctx: StageContext, n: int) -> None:
+        cancel_via_api(db, jid)
+        retry_via_api(db, jid)
+
+    second = Fake(S2)
+    assert go(db, settings, jid, [Fake(S1, behaviour=cancel_and_retry), second]) == JobStatus.QUEUED
+    assert second.calls == 0
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and (job.status, job.current_stage, job.progress) == ("QUEUED", None, 0.0)
+    assert [r.status for r in runs(db, jid, S1)] == ["SUCCEEDED"]  # kept, so the retried run reuses it
+
+
+def test_retry_mid_stage_stops_before_backoff(settings: Settings, db: sessionmaker[Session]) -> None:
+    jid = make_job(db)
+
+    def retry_then_fail(ctx: StageContext, n: int) -> None:
+        cancel_via_api(db, jid)
+        retry_via_api(db, jid)
+        raise Retryable("temporary")
+
+    a = Fake(S1, behaviour=retry_then_fail)
+    sleeps: list[float] = []
+    assert go(db, settings, jid, [a, Fake(S2)], sleeps) == JobStatus.QUEUED
+    assert sleeps == [] and a.calls == 1
+
+
+def test_attempt_taken_by_another_process_does_not_fail_the_job(
+    settings: Settings, db: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import dubber.engine.runner as runner_mod
+
+    jid = make_job(db)
+    now = utcnow()
+    with db() as s:
+        s.add(StageRun(job_id=jid, stage=S1.value, attempt=1, status="RUNNING", worker_id="w2",
+                       started_at=now, heartbeat_at=now))  # fmt: skip
+        s.commit()
+    # both processes computed the same next attempt number; the other one inserted first
+    monkeypatch.setattr(runner_mod, "_next_attempt", lambda s, job_id, stage: 1)
+    a = Fake(S1)
+    assert go(db, settings, jid, [a, Fake(S2)]) == JobStatus.RUNNING
+    assert a.calls == 0
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.status == "RUNNING" and job.error_type is None
+    ((r),) = runs(db, jid)
+    assert (r.worker_id, r.status) == ("w2", "RUNNING")
+
+
+def test_fresh_job_row_keeps_a_just_claimed_job_alive(settings: Settings, db: sessionmaker[Session]) -> None:
+    """A retried job claimed a moment ago still has its old, long-dead StageRuns."""
+    jid = make_job(db, JobStatus.RUNNING)  # updated_at = now (the claim)
+    old = utcnow() - timedelta(seconds=settings.lease_timeout_s * 10)
+    with db() as s:
+        s.add(StageRun(job_id=jid, stage=S1.value, status="FAILED", started_at=old, heartbeat_at=old))
+        s.commit()
+        assert requeue_stale_jobs(s, settings, utcnow()) == []
+        s.commit()
+    with db() as s:
+        assert s.get(Job, jid).status == "RUNNING"  # type: ignore[union-attr]
+
+
+@pytest.mark.parametrize("race", ["cancelled", "reclaimed"])
+def test_requeue_is_conditional(settings: Settings, db: sessionmaker[Session], race: str) -> None:
+    """Between reading the stale job and requeueing it, the job is cancelled or claimed again."""
+    jid = make_job(db, JobStatus.RUNNING)
+    old = utcnow() - timedelta(seconds=settings.lease_timeout_s * 10)
+    with db() as s:
+        s.add(StageRun(job_id=jid, stage=S1.value, status="RUNNING", started_at=old, heartbeat_at=old))
+        row = s.get(Job, jid)
+        assert row
+        row.updated_at = old
+        s.commit()
+
+    def interfere() -> None:
+        with db() as other:
+            if race == "cancelled":
+                other.execute(update(Job).where(Job.id == jid).values(status="CANCELLED"))
+            else:
+                other.execute(update(Job).where(Job.id == jid).values(updated_at=utcnow()))
+            other.commit()
+
+    engine = db.kw["bind"]
+    fired: list[str] = []
+
+    def before(conn, cursor, statement, params, context, executemany):  # type: ignore[no-untyped-def]
+        if statement.startswith("UPDATE jobs") and not fired:
+            fired.append(statement)
+            interfere()
+
+    event.listen(engine, "before_cursor_execute", before)
+    try:
+        with db() as s:
+            assert requeue_stale_jobs(s, settings, utcnow()) == []
+            s.commit()
+    finally:
+        event.remove(engine, "before_cursor_execute", before)
+    assert fired
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.status == ("CANCELLED" if race == "cancelled" else "RUNNING")
+    assert runs(db, jid)[0].status == "RUNNING"  # untouched: the job was not requeued
+
+
+@pytest.mark.parametrize("exc", [Fatal("nope"), Retryable("later"), RuntimeError("secret transcript text")])
+def test_ec32_failed_attempt_removes_tmp_but_keeps_stderr_log(
+    settings: Settings, db: sessionmaker[Session], exc: Exception
+) -> None:
+    def fail(ctx: StageContext, n: int) -> None:
+        (ctx.tmp_dir / "partial.wav").write_bytes(b"x" * 1000)
+        log = ctx.paths.attempt_dir(S1, ctx.attempt) / "stderr.log"
+        log.write_text(f"tool output {n}\n")
+        raise exc
+
+    jid = make_job(db)
+    assert go(db, settings, jid, [Fake(S1, behaviour=fail), Fake(S2)]) == JobStatus.FAILED
+    paths = JobPaths(settings.data_dir, jid)
+    attempts = [r.attempt for r in runs(db, jid, S1)]
+    assert attempts == ([1, 2, 3] if isinstance(exc, Retryable) else [1])
+    for n in attempts:
+        assert not paths.tmp_dir(S1, n).exists()
+        assert (paths.attempt_dir(S1, n) / "stderr.log").read_text().startswith(f"tool output {n}\n")

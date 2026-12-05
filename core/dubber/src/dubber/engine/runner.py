@@ -6,6 +6,7 @@ before the stage runs, and everything a successful stage did is committed in one
 
 import json
 import logging
+import shutil
 import threading
 import time
 import traceback
@@ -15,14 +16,15 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path, PurePosixPath
 
-from sqlalchemy import event, func, select, update
+from sqlalchemy import and_, event, exists, func, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
-from dubber.config import Settings
+from dubber.config import GIB, Settings
 from dubber.db.models import Artifact, Job, JobStatus, StageRun, StageRunStatus, utcnow
 from dubber.engine.base import StageContext, StageImpl, StageOutput
 from dubber.engine.manifest import export_manifest
-from dubber.errors import DubberError, Retryable
+from dubber.errors import DubberError, Fatal, Retryable
 from dubber.hashing import code_identity, input_hash, sha256_file, short
 from dubber.stages import PIPELINE_PHASE1, STAGE_WEIGHTS, Stage
 from dubber.storage import JobPaths, publish
@@ -33,6 +35,10 @@ _log = logging.getLogger(__name__)
 
 class StageContractError(Exception):
     """A stage broke the engine contract (bad output path, flush during run); reported as InternalError."""
+
+
+class _AttemptTaken(Exception):
+    """Another process recorded this attempt number first, so it owns the job now (I5)."""
 
 
 @dataclass(frozen=True)
@@ -59,6 +65,25 @@ def _next_attempt(s: Session, job_id: str, stage: Stage) -> int:
         select(func.max(StageRun.attempt)).where(StageRun.job_id == job_id, StageRun.stage == stage.value)
     )
     return (top or 0) + 1
+
+
+def _commit_new_run(s: Session) -> None:
+    """Commit a freshly added StageRun; a unique-key clash means another process owns this attempt."""
+    try:
+        s.commit()
+    except IntegrityError:
+        s.rollback()
+        raise _AttemptTaken from None
+
+
+def _set_progress(s: Session, job_id: str, progress: float) -> None:
+    """Progress only for a job this run still owns: a Retry's reset must not be overwritten."""
+    s.execute(
+        update(Job)
+        .where(Job.id == job_id, Job.status == JobStatus.RUNNING.value)
+        .values(progress=progress)
+        .execution_options(synchronize_session=False)
+    )
 
 
 def _status(sf: sessionmaker[Session], job_id: str) -> JobStatus:
@@ -224,6 +249,22 @@ def _heartbeat(sf: sessionmaker[Session], run_id: str, interval_s: float) -> Ite
         thread.join()
 
 
+def _check_disk(impl: StageImpl, ctx: StageContext) -> None:
+    """Disk guard (SPEC 6.4, edge case 37): fail early unless free space covers the estimate + reserve."""
+    estimate = getattr(impl, "estimate_bytes", None)  # optional hook; absent means 0
+    need = max(int(estimate(ctx)), 0) if estimate is not None else 0
+    reserve_gb = ctx.settings.disk_reserve_gb
+    where = ctx.paths.root
+    while not where.exists() and where != where.parent:
+        where = where.parent  # the job dir may not exist before its first stage
+    free = shutil.disk_usage(where).free
+    if free < need + reserve_gb * GIB:
+        raise Fatal(
+            f"Not enough free disk space: this step needs about {need / GIB:.1f} GB plus the "
+            f"{reserve_gb:g} GB reserve (DISK_RESERVE_GB); {free / GIB:.1f} GB is free."
+        )
+
+
 def _run_guarded(s: Session, impl: StageImpl, ctx: StageContext) -> list[StageOutput]:
     """Run the stage; any flush while it runs would hold the SQLite write lock, so it is an error."""
 
@@ -281,7 +322,7 @@ def _attempt(
                     stderr_path=stderr_rel,
                 )
             )
-            s.commit()
+            _commit_new_run(s)
             return failure
 
         now = utcnow()
@@ -300,7 +341,8 @@ def _attempt(
                     heartbeat_at=now,
                 )
             )
-            job.progress = progress_after
+            _commit_new_run(s)
+            _set_progress(s, job_id, progress_after)
             s.commit()
             return None
 
@@ -317,11 +359,13 @@ def _attempt(
             stderr_path=stderr_rel,
         )
         s.add(run)
-        s.commit()  # visible to other processes before the stage starts
+        _commit_new_run(s)  # visible to other processes before the stage starts
         run_id = run.id
         interval = max(settings.lease_timeout_s / 3, 0.01)
         with _heartbeat(sf, run_id, interval):
             try:
+                with s.no_autoflush:
+                    _check_disk(impl, ctx)
                 _quarantine(reuse.quarantine, paths, stage, attempt)
                 ctx.tmp_dir.mkdir(parents=True, exist_ok=True)
                 with s.no_autoflush:
@@ -332,13 +376,14 @@ def _attempt(
                 _upsert_artifacts(s, job_id, run_id, planned)
                 run.status = StageRunStatus.SUCCEEDED.value
                 run.finished_at = run.heartbeat_at = utcnow()
-                job.progress = progress_after
                 job.warnings = list(dict.fromkeys([*job.warnings, *ctx.warnings]))
+                _set_progress(s, job_id, progress_after)
                 s.commit()
                 return None
             except Exception as exc:
                 s.rollback()
                 failure = _classify(exc, stage, stderr_rel, paths.root / stderr_rel)
+                shutil.rmtree(ctx.tmp_dir, ignore_errors=True)  # partial outputs go; stderr.log stays
                 failed = s.get(StageRun, run_id)
                 assert failed is not None
                 failed.status = StageRunStatus.FAILED.value
@@ -396,7 +441,8 @@ def run_job(
     total = sum(STAGE_WEIGHTS[st] for st in pipeline)
     done = 0.0
     for stage in pipeline:
-        if (status := _status(sf, job_id)) == JobStatus.CANCELLED:
+        # Anything but RUNNING means this run lost the job (cancel, cancel+retry, another owner): stop.
+        if (status := _status(sf, job_id)) != JobStatus.RUNNING:
             return status
         with sf() as s:
             s.execute(update(Job).where(Job.id == job_id).values(current_stage=stage.value))
@@ -405,15 +451,19 @@ def run_job(
         progress = min(done / total, 1.0)
         failures = 0
         while True:
-            failure = _attempt(sf, job_id, stage, stages[stage], settings, paths, worker_id, progress)
+            try:
+                failure = _attempt(sf, job_id, stage, stages[stage], settings, paths, worker_id, progress)
+            except _AttemptTaken:
+                _log.info("job %s: another process owns %s; stopping", job_id, stage.value)
+                return _status(sf, job_id)
             if failure is None:
                 break
             failures += 1
             if failure.retryable and failures < settings.stage_max_attempts:
-                if (status := _status(sf, job_id)) == JobStatus.CANCELLED:
+                if (status := _status(sf, job_id)) != JobStatus.RUNNING:
                     return status
                 sleep(settings.retry_base_s * 2 ** (failures - 1))
-                if (status := _status(sf, job_id)) == JobStatus.CANCELLED:
+                if (status := _status(sf, job_id)) != JobStatus.RUNNING:
                     return status
                 continue
             _fail_job(sf, job_id, failure)
@@ -432,30 +482,99 @@ def run_job(
 
 
 def requeue_stale_jobs(session: Session, settings: Settings, now: datetime) -> list[str]:
-    """Requeue RUNNING jobs whose latest heartbeat is older than the lease. The caller commits."""
+    """Requeue RUNNING jobs that show no sign of life within the lease. The caller commits.
+
+    Alive means the job row changed (claim, stage start or commit) or any of its StageRuns heartbeated
+    after the cutoff, i.e. max(heartbeat, Job.updated_at) is the lease clock (R6, I5). Each requeue is a
+    conditional UPDATE that re-checks all of this, so a job cancelled, finished or claimed again since it
+    was read is left alone.
+    """
     cutoff = now - timedelta(seconds=settings.lease_timeout_s)
+    alive_run = exists().where(
+        StageRun.job_id == Job.id,
+        func.coalesce(StageRun.heartbeat_at, StageRun.started_at) >= cutoff,
+    )
+    stale = and_(Job.status == JobStatus.RUNNING.value, Job.updated_at < cutoff, ~alive_run)
     requeued: list[str] = []
-    for job in session.scalars(select(Job).where(Job.status == JobStatus.RUNNING.value)).all():
-        latest = session.scalars(
-            select(StageRun)
-            .where(StageRun.job_id == job.id)
-            .order_by(StageRun.started_at.desc(), StageRun.attempt.desc())
-        ).first()
-        if latest is None:
-            beat = job.updated_at
-        else:
-            beat = latest.heartbeat_at or latest.started_at or job.updated_at
-        if beat >= cutoff:
+    for job_id in session.scalars(select(Job.id).where(stale)).all():
+        res = session.execute(
+            update(Job)
+            .where(Job.id == job_id, stale)
+            .values(status=JobStatus.QUEUED.value, updated_at=now)
+            .execution_options(synchronize_session=False)
+        )
+        if res.rowcount != 1:  # type: ignore[attr-defined]
             continue
-        if latest is not None and latest.status == StageRunStatus.RUNNING.value:
-            latest.status = StageRunStatus.FAILED.value
-            latest.finished_at = now
-            latest.error_type = "Interrupted"
-            latest.error_message = INTERRUPTED_MESSAGE
-        job.status = JobStatus.QUEUED.value
-        requeued.append(job.id)
-    session.flush()
+        session.execute(
+            update(StageRun)
+            .where(StageRun.job_id == job_id, StageRun.status == StageRunStatus.RUNNING.value)
+            .values(
+                status=StageRunStatus.FAILED.value,
+                finished_at=now,
+                error_type="Interrupted",
+                error_message=INTERRUPTED_MESSAGE,
+            )
+            .execution_options(synchronize_session=False)
+        )
+        requeued.append(job_id)
     return requeued
 
 
-__all__ = ["INTERRUPTED_MESSAGE", "requeue_stale_jobs", "run_job"]
+def abandon_job(
+    sf: sessionmaker[Session],
+    settings: Settings,
+    job_id: str,
+    worker_id: str,
+    *,
+    requeue: bool,
+    message: str = INTERRUPTED_MESSAGE,
+) -> None:
+    """Best effort after a worker lost control of `job_id` mid-run (interrupt or crash, I1).
+
+    Marks this worker's RUNNING StageRuns FAILED/"Interrupted" and deletes their tmp dirs (stderr.log
+    stays). With `requeue`, the job goes back to QUEUED only while it is still RUNNING and no other worker
+    holds a RUNNING StageRun for it (Cancel, Retry and a new claim may have happened meanwhile).
+    """
+    now = utcnow()
+    paths = JobPaths(Path(settings.data_dir).resolve(), job_id)
+    with sf() as s:
+        mine = s.execute(
+            select(StageRun.id, StageRun.stage, StageRun.attempt).where(
+                StageRun.job_id == job_id,
+                StageRun.status == StageRunStatus.RUNNING.value,
+                StageRun.worker_id == worker_id,
+            )
+        ).all()
+        if mine:
+            s.execute(
+                update(StageRun)
+                .where(
+                    StageRun.id.in_([m.id for m in mine]),
+                    StageRun.status == StageRunStatus.RUNNING.value,
+                )
+                .values(
+                    status=StageRunStatus.FAILED.value,
+                    finished_at=now,
+                    error_type="Interrupted",
+                    error_message=message,
+                )
+                .execution_options(synchronize_session=False)
+            )
+        if requeue:
+            other_owner = exists().where(
+                StageRun.job_id == Job.id,
+                StageRun.status == StageRunStatus.RUNNING.value,
+                StageRun.worker_id != worker_id,
+            )
+            s.execute(
+                update(Job)
+                .where(Job.id == job_id, Job.status == JobStatus.RUNNING.value, ~other_owner)
+                .values(status=JobStatus.QUEUED.value, updated_at=now)
+                .execution_options(synchronize_session=False)
+            )
+        s.commit()
+    for m in mine:
+        shutil.rmtree(paths.tmp_dir(Stage(m.stage), m.attempt), ignore_errors=True)
+
+
+__all__ = ["INTERRUPTED_MESSAGE", "abandon_job", "requeue_stale_jobs", "run_job"]

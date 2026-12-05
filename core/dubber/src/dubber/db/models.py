@@ -33,6 +33,12 @@ class StageRunStatus(StrEnum):
     CANCELLED = "CANCELLED"
 
 
+class CleanupStatus(StrEnum):
+    """RemoteCopy.cleanup_status (SPEC 6.7 item 5); the column default is Python-side only."""
+
+    PENDING = "PENDING"
+
+
 class DubStatus(StrEnum):
     PENDING = "PENDING"
     TRANSLATED = "TRANSLATED"
@@ -182,7 +188,7 @@ class RemoteCopy(Base):
     remote_object_id: Mapped[str] = mapped_column(String(256))
     remote_object_version: Mapped[str | None] = mapped_column(String(64), default=None)
     kind: Mapped[str] = mapped_column(String(32))
-    cleanup_status: Mapped[str] = mapped_column(String(32), default="PENDING")
+    cleanup_status: Mapped[str] = mapped_column(String(32), default=CleanupStatus.PENDING.value)
     cleanup_requested_at: Mapped[datetime | None] = mapped_column(default=None)
     deletion_confirmed_at: Mapped[datetime | None] = mapped_column(default=None)
     retention_note: Mapped[str | None] = mapped_column(Text, default=None)

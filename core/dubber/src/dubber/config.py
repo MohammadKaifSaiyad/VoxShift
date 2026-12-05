@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     url_extractors: list[str] = ["youtube"]
     api_host: str = "127.0.0.1"
     api_port: int = 8000
+    # Host names the API answers to (DNS-rebinding guard); POSTs from other origins are refused.
+    api_allowed_hosts: list[str] = ["127.0.0.1", "localhost"]
     ffmpeg_bin: str = "ffmpeg"
     ffprobe_bin: str = "ffprobe"
     ytdlp_command: list[str] = ["yt-dlp"]

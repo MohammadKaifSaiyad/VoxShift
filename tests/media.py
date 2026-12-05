@@ -12,7 +12,12 @@ _CACHE_DIR = Path(tempfile.mkdtemp(prefix="voxshift-media-"))
 atexit.register(shutil.rmtree, _CACHE_DIR, ignore_errors=True)
 _BUILT: dict[tuple[object, ...], Path] = {}
 
-_LAYOUT_5_1 = ["FL", "FR", "FC", "LFE", "BL", "BR"]
+_LAYOUTS = {
+    "5.1": ["FL", "FR", "FC", "LFE", "BL", "BR"],
+    "7.1": ["FL", "FR", "FC", "LFE", "BL", "BR", "SL", "SR"],
+    "7.1-unlabelled": ["FL", "FR", "FC", "LFE", "BL", "BR", "SL", "SR"],  # PCM in MKV drops the layout
+    "quad": ["FL", "FR", "BL", "BR"],
+}
 
 
 def _audio_input(
@@ -24,9 +29,9 @@ def _audio_input(
     if offset:
         args += ["-itsoffset", str(offset)]
     args += ["-f", "lavfi", "-i", src]
-    if kind == "5.1":
-        pan = "pan=5.1|" + "|".join(
-            f"{ch}={'c0' if ch == (tone_channel or 'FL') else '0*c0'}" for ch in _LAYOUT_5_1
+    if kind in _LAYOUTS:
+        pan = f"pan={kind.removesuffix('-unlabelled')}|" + "|".join(
+            f"{ch}={'c0' if ch == (tone_channel or 'FL') else '0*c0'}" for ch in _LAYOUTS[kind]
         )
         return args, f"{pan},volume={volume_db}dB"
     if kind == "stereo":
@@ -39,7 +44,7 @@ def make_video(
     *,
     seconds: float = 4.0,
     vcodec: str = "libx264",
-    audio: Literal["stereo", "5.1", "none"] = "stereo",
+    audio: Literal["stereo", "5.1", "7.1", "7.1-unlabelled", "quad", "none"] = "stereo",
     tracks: list[tuple[str, bool]] | None = None,
     audio_offset_s: float = 0.0,
     volume_db: float = 0.0,
@@ -90,6 +95,8 @@ def _build(
         cmd += ["-b:v", "500k"]
     if n_audio:
         acodec = "libopus" if out.suffix == ".mkv" and vcodec == "libvpx" else "aac"
+        if audio == "7.1-unlabelled":
+            acodec = "pcm_s16le"
         cmd += ["-c:a", acodec]
         for i, (lang, default) in enumerate(tracks[:n_audio]):
             cmd += [f"-metadata:s:a:{i}", f"language={lang}"]

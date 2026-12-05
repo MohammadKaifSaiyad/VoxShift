@@ -51,7 +51,7 @@ def _float(value: object, default: float = 0.0) -> float:
 def probe(path: Path, settings: Settings) -> ProbeResult:
     cmd = [settings.ffprobe_bin, "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=60)
     except FileNotFoundError:
         raise Fatal(_MISSING) from None
     except subprocess.TimeoutExpired:
@@ -88,7 +88,7 @@ def run_ffmpeg(args: list[str], settings: Settings, stderr_log: Path) -> None:
     stderr_log.parent.mkdir(parents=True, exist_ok=True)
     cmd = [settings.ffmpeg_bin, "-hide_banner", "-nostdin", "-n", *args]
     try:
-        with stderr_log.open("wb") as fh:
+        with stderr_log.open("ab") as fh:  # a stage may run FFmpeg several times into one log
             proc = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=fh)
     except FileNotFoundError:
         raise Fatal(_MISSING) from None
@@ -105,7 +105,7 @@ def integrated_lufs(path: Path, settings: Settings) -> float:
         "-vn", "-af", "ebur128", "-f", "null", "-",
     ]  # fmt: skip
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        proc = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=600)
     except FileNotFoundError:
         raise Fatal(_MISSING) from None
     except subprocess.TimeoutExpired:

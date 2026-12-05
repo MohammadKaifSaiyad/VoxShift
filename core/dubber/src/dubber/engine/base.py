@@ -43,6 +43,13 @@ class StageContext:
 
 
 class StageImpl(Protocol):
+    """A pipeline stage.
+
+    Optional hook, looked up with getattr (absent means 0): `estimate_bytes(ctx) -> int`, the disk space
+    the stage needs. Before running the stage the engine requires that much free space plus
+    DISK_RESERVE_GB (SPEC 6.4 disk guard). It must only read, like `inputs`.
+    """
+
     stage: Stage
     version: int
     config_keys: tuple[str, ...]

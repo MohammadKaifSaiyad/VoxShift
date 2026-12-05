@@ -1,5 +1,6 @@
 """Job creation and upload streaming (SPEC section 7.2). Never deletes or moves files in `create_job`."""
 
+import contextlib
 import hashlib
 import os
 import re
@@ -71,8 +72,9 @@ class UploadSink:
 
     def abort(self) -> None:
         if not self._closed:
-            self._f.close()
             self._closed = True
+            with contextlib.suppress(OSError):  # on a full disk the final flush fails; the file goes anyway
+                self._f.close()
         self._dest.unlink(missing_ok=True)
 
     def __enter__(self) -> Self:

@@ -73,6 +73,11 @@ class IngestStage:
             "audio_override": job.config_snapshot.get("audio_stream_index"),
         }
 
+    def estimate_bytes(self, ctx: StageContext) -> int:
+        """Uploads are hard-linked (no new space); a URL's size is unknown before download. The guard
+        still enforces DISK_RESERVE_GB."""
+        return 0
+
     def _check_duration(self, minutes: float, ctx: StageContext) -> None:
         limit = ctx.settings.max_video_minutes
         if minutes > limit:

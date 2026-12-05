@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 from dubber.config import Settings
 from dubber.db.models import JobStatus
-from dubber.errors import Fatal
 from dubber.ffmpeg import probe
 from dubber.stages_impl.extract_audio import downmix_filter, offset_filter
 from dubber.stages_impl.ingest import select_audio_track
@@ -114,10 +113,69 @@ def test_downmix_filter() -> None:
     assert downmix_filter(None, 1) is None
     back = "pan=stereo|FL=FL+0.7071*FC+0.7071*BL|FR=FR+0.7071*FC+0.7071*BR"
     side = "pan=stereo|FL=FL+0.7071*FC+0.7071*SL|FR=FR+0.7071*FC+0.7071*SR"
-    assert downmix_filter("5.1", 6) == back
+    assert downmix_filter("5.1", 6) == back  # byte-identical to the original 5.1 strings
     assert downmix_filter("5.1(side)", 6) == side
-    assert downmix_filter(None, 6) == back
-    with pytest.raises(Fatal, match="Unsupported channel layout: 7.1"):
-        downmix_filter("7.1", 8)
-    with pytest.raises(Fatal, match="Unsupported channel layout: 4 channels"):
-        downmix_filter(None, 4)
+    assert downmix_filter(None, 6) == back  # assumed_5_1_layout
+    assert downmix_filter("7.1", 8) == (
+        "pan=stereo|FL=FL+0.7071*FC+0.7071*BL+0.7071*SL|FR=FR+0.7071*FC+0.7071*BR+0.7071*SR"
+    )
+    assert downmix_filter("7.1(wide)", 8) == (
+        "pan=stereo|FL=FL+0.7071*FC+0.7071*BL+0.7071*FLC|FR=FR+0.7071*FC+0.7071*BR+0.7071*FRC"
+    )
+    assert downmix_filter("quad", 4) == "pan=stereo|FL=FL+0.7071*BL|FR=FR+0.7071*BR"
+    assert downmix_filter("2.1", 3) == "pan=stereo|FL=FL|FR=FR"  # LFE dropped
+    assert downmix_filter("3.0", 3) == "pan=stereo|FL=FL+0.7071*FC|FR=FR+0.7071*FC"
+    assert downmix_filter("4.0", 4) == "pan=stereo|FL=FL+0.7071*FC+0.5*BC|FR=FR+0.7071*FC+0.5*BC"
+    assert downmix_filter("5.0", 5) == "pan=stereo|FL=FL+0.7071*FC+0.7071*BL|FR=FR+0.7071*FC+0.7071*BR"
+    assert downmix_filter("5.0(side)", 5) == side
+    assert downmix_filter("6.1", 7) == (
+        "pan=stereo|FL=FL+0.7071*FC+0.5*BC+0.7071*SL|FR=FR+0.7071*FC+0.5*BC+0.7071*SR"
+    )
+    # FFmpeg's description of a non-standard layout
+    assert downmix_filter("4 channels (FL+FR+LFE+BC)", 4) == "pan=stereo|FL=FL+0.5*BC|FR=FR+0.5*BC"
+
+
+@pytest.mark.parametrize(
+    ("layout", "channels"),
+    [(None, 4), (None, 8), ("ambisonic 1", 4), ("7.1", 6), ("4 channels (FL+FR+USR7+BC)", 4), ("4.0", 5)],
+)
+def test_downmix_filter_unknown_layout_falls_back(layout: str | None, channels: int) -> None:
+    assert downmix_filter(layout, channels) is None  # the stage then relies on -ac 2 and warns
+
+
+def test_ec50_downmix_71_itu(settings: Settings, db: sessionmaker[Session], tmp_path: Path) -> None:
+    ref = _channel_rms_db(make_video(tmp_path / "ref.mp4", audio="stereo", volume_db=-10.0), settings)[0]
+    fc = make_video(tmp_path / "fc.mkv", audio="7.1", tone_channel="FC", volume_db=-10.0)
+    jid = upload_job(db, settings, fc)
+    assert extract(db, settings, jid) == JobStatus.COMPLETED
+    job = load(db, jid)
+    assert job.metadata_json["source_channel_layout"] == "7.1" and "downmix_fallback" not in job.warnings
+    left, right = _channel_rms_db(artifact_path(db, settings, jid, "source_48k"), settings)
+    assert ref - left == pytest.approx(3.0, abs=0.5)
+    assert ref - right == pytest.approx(3.0, abs=0.5)
+
+
+def test_ec50_downmix_quad_surround_stays_on_its_side(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    ref = _channel_rms_db(make_video(tmp_path / "ref.mp4", audio="stereo", volume_db=-10.0), settings)[0]
+    bl = make_video(tmp_path / "bl.mkv", audio="quad", tone_channel="BL", volume_db=-10.0)
+    jid = upload_job(db, settings, bl)
+    assert extract(db, settings, jid) == JobStatus.COMPLETED
+    assert load(db, jid).metadata_json["source_channel_layout"] == "quad"
+    left, right = _channel_rms_db(artifact_path(db, settings, jid, "source_48k"), settings)
+    assert ref - left == pytest.approx(3.0, abs=0.5)
+    assert right < -60
+
+
+def test_ec50_unknown_layout_falls_back_with_warning(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    media = make_video(tmp_path / "u.mkv", audio="7.1-unlabelled", tone_channel="FL", volume_db=-10.0)
+    jid = upload_job(db, settings, media)
+    assert extract(db, settings, jid) == JobStatus.COMPLETED
+    job = load(db, jid)
+    assert job.metadata_json["source_channel_layout"] is None
+    assert "downmix_fallback" in job.warnings and "assumed_5_1_layout" not in job.warnings
+    levels = _channel_rms_db(artifact_path(db, settings, jid, "source_48k"), settings)
+    assert len(levels) == 2 and levels[0] > -40  # FFmpeg's own -ac 2 downmix kept the tone
