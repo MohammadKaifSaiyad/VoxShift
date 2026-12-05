@@ -41,6 +41,8 @@ uv run dubber api
 
 Then open http://127.0.0.1:8000, upload a video and tick the consent box.
 
+Run one worker at a time, and don't start `dubber run` on a video the worker is already processing. Two processes running the same job at once is not fully guarded yet (Q-55).
+
 CLI alternative, no server needed:
 
 ```
