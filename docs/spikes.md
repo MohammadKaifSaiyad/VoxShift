@@ -955,3 +955,38 @@ episode (3600.04 s, 771 MB; no title). Job `a28aecdef82a41ffabc016e296f7733e`.
 - **Surprises:** none in the pipeline. `dubber doctor` warns yt-dlp is not installed
   (optional). The owner's browser click-through and player track-switching were not done
   here (R33); the UI was only checked to serve `index.html` at `/`.
+
+## Kaggle CLI capability probe (2026-12-07)
+
+`uvx --python 3.12 --from kaggle==2.2.5 kaggle <group> --help` only; no command that talks to
+Kaggle was run, and no `~/.kaggle` file was read.
+
+- **Surprise: the pinned CLI does not start as published.** Plain
+  `uvx --from kaggle==2.2.5 kaggle ...` fails with `ModuleNotFoundError: No module named 'six'`
+  (`kaggle/models/upload_file.py` imports it; it is not a declared dependency). Adding
+  `--with six` made every `--help` below work. `Settings.kaggle_cli` is unchanged; the owner or
+  controller must decide how to supply it before Task 11 (the wrapper's `check()` reports
+  `cli_ok=False` while it is broken).
+- **Exist (flags):**
+  - `datasets create [-p FOLDER] [-u/--public] [-q] [-t] [-r skip|zip|tar] [--ignore-patterns]`
+    (private by default; metadata file is `dataset-metadata.json`).
+  - `datasets version -m MSG [-p FOLDER] [-q] [-t] [-r] [-d] [--ignore-patterns]`.
+  - `datasets delete [-y] <owner>/<slug>`.
+  - `datasets status [--format FORMAT] [dataset]` (plain text status, or json).
+  - `kernels push [-p FOLDER] [-t TIMEOUT] [--accelerator ACC] [--no-run]` (alias `update`).
+  - `kernels status <owner>/<slug>[/<version>]`.
+  - `kernels output <kernel> [-p PATH] [-w] [-o/--force] [-q] [--file-pattern] [--page-size] [--page-token]`:
+    downloads the kernel's output files into the directory PATH and also writes `<slug>.log`
+    there. It does not produce a zip itself.
+  - `kernels delete [-y] <kernel>` (whole kernel only; versions are refused).
+  - `config view` (also `set`, `unset`): prints `Configuration values from <dir>` then
+    `- username: <name or None>` and other keys.
+- **`kernels status` output (from source):** `<ref> has status "<enum>"`, where the enum prints as
+  `KernelWorkerStatus.<NAME>`; names are QUEUED, RUNNING, COMPLETE, ERROR, CANCEL_REQUESTED,
+  CANCEL_ACKNOWLEDGED, NEW_SCRIPT. Errors add `Failure message: "..."`. The wrapper takes the text
+  after the last `.`, maps cancel-* to CANCELLED and NEW_SCRIPT to QUEUED, and anything else to UNKNOWN.
+- **Session duration:** no command reports it; `session_seconds()` returns None.
+- **Stdout errors:** `push` and `create` print `Kernel push error: ...` / `Dataset creation error: ...`
+  on stdout; the wrapper treats those as failures even at exit 0.
+- **Dataset creation is asynchronous** on Kaggle; `datasets status` exists for polling readiness
+  (wrapper: `dataset_status`).
