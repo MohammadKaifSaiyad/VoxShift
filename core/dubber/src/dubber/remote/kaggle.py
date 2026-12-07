@@ -22,6 +22,7 @@ UPLOAD_TIMEOUT_S = 1800.0
 PUSH_TIMEOUT_S = 1800.0
 DOWNLOAD_TIMEOUT_S = 1800.0
 KILL_GRACE_S = 5.0
+KILL_WAIT_S = 10.0
 ACCELERATOR = "NvidiaTeslaT4"
 # `datasets status` prints the lower-cased DatabundleVersionStatus name; this is the ready one.
 DATASET_READY = "ready"
@@ -43,6 +44,8 @@ _TRANSIENT_PHRASES = (
 )
 _NOT_FOUND_RE = re.compile(r"\b404\b")
 _DENIED = "permission 'kernels.get' was denied"
+_INVALID_SOURCES_RE = re.compile(r"not valid dataset sources[^\[]*\[([^\]]*)\]")
+_REF_RE = re.compile(r"[\w.-]+/[\w.-]+")
 _STATUS_RE = re.compile(r'has status "([^"]*)"')
 _USERNAME_RE = re.compile(r"^\s*-?\s*username\s*:\s*(\S+)\s*$", re.MULTILINE | re.IGNORECASE)
 _PUSH_URL_RE = re.compile(r"kaggle\.com/code/([\w.-]+/[\w.-]+)")
@@ -66,6 +69,10 @@ class KaggleNotSetUp(Fatal):
 
 class KaggleTransient(Retryable):
     """Network or server hiccup; safe to retry."""
+
+
+class KaggleNotFound(Fatal):
+    """Kaggle answered 404 / not found for the requested object."""
 
 
 class KaggleDatasetNotReady(Retryable):
@@ -163,6 +170,9 @@ class KaggleClient:
             raise KaggleNotSetUp("the Kaggle CLI is not installed or cannot run") from None
         try:
             out, err = proc.communicate(timeout=limit)
+        except KeyboardInterrupt:
+            _kill_group(proc)
+            raise
         except subprocess.TimeoutExpired:
             out, err = _kill_group(proc)
             _append(log_path, f"$ kaggle {label}\n{out}{err}\n[timed out]\n")
@@ -186,6 +196,8 @@ class KaggleClient:
             k in low for k in _RATE_PHRASES + _SERVER_PHRASES + _TRANSIENT_PHRASES
         ):
             return KaggleTransient("Kaggle is unreachable right now; will retry.")
+        if _NOT_FOUND_RE.search(low) or "not found" in low:
+            return KaggleNotFound(self._failed(args).user_message)
         return self._failed(args)
 
     def _run(
@@ -260,13 +272,20 @@ class KaggleClient:
         )
         args = ["datasets", "create", "-p", str(folder), "-q"]
         res = self._exec(args, log_path=log_path, timeout_s=UPLOAD_TIMEOUT_S)
-        if res.returncode == 0 and "already in use" in res.stdout.lower():
-            return ref
         if res.returncode != 0:
             raise self._map_failure(res, args)
-        if "creation error" in res.stdout.lower():
-            raise self._failed(args)
-        return ref
+        low = res.stdout.lower()
+        if "creation error" not in low:
+            return ref
+        if f'requested slug "{slug.lower()}" is already in use' in low:
+            try:
+                self.dataset_status(ref, log_path=log_path)
+            except KaggleNotFound:
+                raise Fatal("The Kaggle dataset name is taken but the dataset is not visible.") from None
+            return ref
+        if "already in use" in low:
+            raise Fatal("A Kaggle dataset with this title already exists.")
+        raise self._failed(args)
 
     def dataset_status(self, ref: str, *, log_path: Path | None = None) -> str:
         """Plain status text from `datasets status` (lower-case, "ready" when usable)."""
@@ -279,12 +298,8 @@ class KaggleClient:
         while True:
             try:
                 state = self.dataset_status(ref, log_path=log_path)
-            except KaggleTransient:
-                state = ""
-            except Fatal as exc:
-                if isinstance(exc, KaggleNotSetUp):
-                    raise
-                state = ""  # not visible yet (404); keep polling until the deadline
+            except (KaggleTransient, KaggleNotFound):
+                state = ""  # not reachable or not visible yet; keep polling until the deadline
             if state == DATASET_READY:
                 return
             if state in _DATASET_DEAD:
@@ -326,9 +341,23 @@ class KaggleClient:
         if "push error" in low:
             raise self._failed(args)
         if "not valid dataset sources" in low:
-            raise KaggleDatasetNotReady()
+            self._explain_invalid_sources(res.stdout, meta, log_path)
         m = _PUSH_URL_RE.search(res.stdout)
         return m.group(1) if m else ref
+
+    def _explain_invalid_sources(self, stdout: str, meta: dict[str, object], log_path: Path | None) -> None:
+        """Raise NotReady if every listed source exists and is ready or processing; Fatal otherwise."""
+        m = _INVALID_SOURCES_RE.search(stdout)
+        listed = _REF_RE.findall(m.group(1)) if m else []
+        sources = listed or [str(d) for d in meta.get("dataset_sources") or []]  # type: ignore[attr-defined]
+        for ref in sources:
+            try:
+                state = self.dataset_status(ref, log_path=log_path)
+            except KaggleNotFound:
+                raise Fatal("The Kaggle dataset for this run is missing or failed.") from None
+            if state in _DATASET_DEAD:
+                raise Fatal("The Kaggle dataset for this run is missing or failed.")
+        raise KaggleDatasetNotReady()
 
     def status(self, ref: str, *, log_path: Path | None = None) -> KernelState:
         return parse_kernel_state(self._run(["kernels", "status", ref], log_path=log_path))
@@ -356,14 +385,15 @@ class KaggleClient:
         low = (res.stderr + "\n" + res.stdout).lower()
         if res.returncode == 2 and "invalid choice" in low:
             return False
-        if _NOT_FOUND_RE.search(low) or "not found" in low:
+        exc = self._map_failure(res, args)
+        if isinstance(exc, KaggleNotFound):
             return True  # already gone
-        raise self._map_failure(res, args)
+        raise exc
 
 
 def _kill_group(proc: "subprocess.Popen[str]") -> tuple[str, str]:
     """Stop the CLI and everything it started: SIGTERM, then SIGKILL after a short grace."""
-    for sig, wait in ((signal.SIGTERM, KILL_GRACE_S), (signal.SIGKILL, None)):
+    for sig, wait in ((signal.SIGTERM, KILL_GRACE_S), (signal.SIGKILL, KILL_WAIT_S)):
         try:
             os.killpg(proc.pid, sig)
         except ProcessLookupError:

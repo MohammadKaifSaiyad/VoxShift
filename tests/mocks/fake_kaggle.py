@@ -3,7 +3,8 @@
 State lives under FAKE_KAGGLE_DIR (state.json, calls.jsonl). FAKE_KAGGLE_MODE is one of:
 ok, queued_then_complete, error, flaky, no_delete, unauthorized (auth help on stdout), error_exit,
 weird_status, rate_limited, server_error, denied, push_error (exit-0 "Kernel push error"),
-dataset_slow (status not ready for two polls), dataset_never, hang.
+dataset_slow (status not ready for two polls), dataset_never, dataset_race (push says invalid source
+while the dataset is ready), dataset_failed, usage_error, title_conflict, slug_phantom, hang.
 FAKE_KAGGLE_RESULT_FACTORY="module:function" builds `kernels output`'s result.zip as
 factory(dataset_dir, out_zip). FAKE_KAGGLE_USER sets the username `config view` prints.
 """
@@ -113,7 +114,7 @@ def _parser(mode: str) -> argparse.ArgumentParser:
     return top
 
 
-def _cmd_dataset_create(a: argparse.Namespace, state: dict) -> int:
+def _cmd_dataset_create(a: argparse.Namespace, state: dict, mode: str) -> int:
     folder = Path(a.path or ".").resolve()
     meta_path = folder / "dataset-metadata.json"
     if not meta_path.is_file():
@@ -128,6 +129,12 @@ def _cmd_dataset_create(a: argparse.Namespace, state: dict) -> int:
         return _fail("ValueError: The dataset slug must be between 6 and 50 characters")
     if not 6 <= len(title) <= 50:
         return _fail("ValueError: The dataset title must be between 6 and 50 characters")
+    if mode == "title_conflict":
+        print(f'Dataset creation error: The requested title "{title}" is already in use by a dataset.')
+        return 0
+    if mode == "slug_phantom":
+        print(f'Dataset creation error: The requested slug "{slug}" is already in use by a dataset.')
+        return 0
     if ref in state["datasets"]:
         print(
             "Dataset creation error: "
@@ -162,7 +169,9 @@ def _cmd_kernel_push(a: argparse.Namespace, state: dict, mode: str) -> int:
         print(
             "Your kernel title does not resolve to the specified id. This may result in surprising behavior."
         )
-    invalid = [d for d in meta.get("dataset_sources") or [] if d not in state["datasets"]]
+    sources = meta.get("dataset_sources") or []
+    attach_fails = mode in ("dataset_race", "dataset_slow", "dataset_never", "dataset_failed")
+    invalid = [d for d in sources if d not in state["datasets"] or attach_fails]
     if invalid:
         print(f"The following are not valid dataset sources and could not be added to the kernel: {invalid}")
     state["kernels"][meta["id"]] = {
@@ -186,7 +195,7 @@ def _cmd_kernel_status(a: argparse.Namespace, state: dict, mode: str) -> int:
         return _fail("ConnectionResetError: [Errno 54] Connection reset by peer")
     if mode == "error_exit":
         _save(state)
-        return _fail("SECRETLINE internal failure with transcript-like text")
+        return _fail(f"SECRETLINE internal failure for kernel '{a.kernel}' with transcript-like text")
     if mode == "rate_limited":
         _save(state)
         return _fail("429 Client Error: Too Many Requests. You have been rate limited")
@@ -261,10 +270,17 @@ def main(argv: list[str]) -> int:
         return 0
     if group == "datasets":
         if cmd == "create":
-            return _cmd_dataset_create(a, state)
+            return _cmd_dataset_create(a, state, mode)
         if cmd == "status":
             if a.dataset not in state["datasets"]:
                 return _fail("404 Client Error: Not Found for url: https://www.kaggle.com/api")
+            if mode == "usage_error":
+                return _fail(
+                    "usage: kaggle datasets status [-h]\nkaggle datasets status: error: argument dataset", 2
+                )
+            if mode == "dataset_failed":
+                print("failed")
+                return 0
             state["ds_polls"] = state.get("ds_polls", 0) + 1
             _save(state)
             slow = mode == "dataset_never" or (mode == "dataset_slow" and state["ds_polls"] < 3)

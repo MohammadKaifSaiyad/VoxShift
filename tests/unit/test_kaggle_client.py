@@ -1,6 +1,8 @@
 import json
 import os
+import subprocess
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -11,6 +13,7 @@ from dubber.errors import Fatal
 from dubber.remote.kaggle import (
     KaggleClient,
     KaggleDatasetNotReady,
+    KaggleNotFound,
     KaggleNotSetUp,
     KagglePushUnknown,
     KaggleTransient,
@@ -322,12 +325,11 @@ def test_status_of_unknown_kernel_is_fatal_not_found(client: KaggleClient) -> No
         client.status("fakeuser/never-pushed")
 
 
-def test_push_with_invalid_dataset_source_raises_not_ready(
-    client: KaggleClient, tmp_path: Path, fake_dir: Path
+def test_push_not_ready_message_is_fixed(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    with pytest.raises(KaggleDatasetNotReady) as ei:
-        client.push_kernel(_kernel_folder(tmp_path, dataset="fakeuser/never-created"), 3600)
-    assert ei.value.user_message == "The Kaggle dataset is not ready yet."
+    exc = _push_expecting(client, tmp_path, monkeypatch, "dataset_race", create=True)
+    assert exc.user_message == "The Kaggle dataset is not ready yet."  # type: ignore[attr-defined]
 
 
 def test_push_error_on_stdout_exit_zero_is_fatal(
@@ -463,3 +465,136 @@ def test_stdout_error_heuristic_scoped_to_create_and_push(
     ref = client.push_kernel(_kernel_folder(tmp_path, dataset=ds), 3600)
     # Words like "push error" in status output must not be treated as a failure.
     assert client.status(ref) is KernelState.COMPLETE
+
+
+# ---- fix round 2 -----------------------------------------------------------------------------
+
+
+def test_error_exit_echoes_ref_so_word_boundaries_matter(
+    client: KaggleClient, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "error_exit")
+    log = tmp_path / "k.log"
+    with pytest.raises(Fatal) as ei:
+        client.status("fakeuser/a4013b403c-line-512", log_path=log)
+    assert not isinstance(ei.value, KaggleNotSetUp | KaggleTransient)
+    assert "a4013b403c-line-512" in log.read_text()  # the ref really was echoed by the fake
+
+
+def _push_expecting(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str, create: bool
+) -> BaseException:
+    folder_ds = tmp_path / "ds"
+    folder_ds.mkdir(exist_ok=True)
+    (folder_ds / "a.wav").write_bytes(b"RIFF")
+    ref = "fakeuser/dataset-one"
+    if create:
+        ref = client.create_dataset(folder_ds, "dataset-one", "Dataset One")
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", mode)
+    with pytest.raises(BaseException) as ei:
+        client.push_kernel(_kernel_folder(tmp_path, dataset=ref), 3600)
+    return ei.value
+
+
+def test_invalid_source_but_dataset_ready_is_not_ready(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    exc = _push_expecting(client, tmp_path, monkeypatch, "dataset_race", create=True)
+    assert isinstance(exc, KaggleDatasetNotReady)
+
+
+def test_invalid_source_while_processing_is_not_ready(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    exc = _push_expecting(client, tmp_path, monkeypatch, "dataset_never", create=True)
+    assert isinstance(exc, KaggleDatasetNotReady)
+
+
+@pytest.mark.parametrize(("mode", "create"), [("ok", False), ("dataset_failed", True)])
+def test_invalid_source_missing_or_failed_is_fatal(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str, create: bool
+) -> None:
+    exc = _push_expecting(client, tmp_path, monkeypatch, mode, create=create)
+    assert isinstance(exc, Fatal) and not isinstance(exc, KaggleNotSetUp)
+    assert exc.user_message == "The Kaggle dataset for this run is missing or failed."
+
+
+def test_wait_dataset_ready_keeps_polling_on_404_only(client: KaggleClient) -> None:
+    t0 = time.monotonic()
+    with pytest.raises(KaggleTransient):
+        client.wait_dataset_ready("fakeuser/not-created-yet", timeout_s=0.3, poll_s=0.05)
+    assert time.monotonic() - t0 >= 0.25
+
+
+def test_wait_dataset_ready_propagates_usage_error_at_once(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ds = _dataset(client, tmp_path)
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "usage_error")
+    t0 = time.monotonic()
+    with pytest.raises(Fatal) as ei:
+        client.wait_dataset_ready(ds, timeout_s=30, poll_s=5)
+    assert not isinstance(ei.value, KaggleNotFound | KaggleTransient)
+    assert time.monotonic() - t0 < 4
+
+
+def test_create_dataset_title_conflict_is_fatal(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "title_conflict")
+    folder = tmp_path / "ds"
+    folder.mkdir()
+    with pytest.raises(Fatal) as ei:
+        client.create_dataset(folder, "dataset-one", "Dataset One")
+    assert "already exists" in ei.value.user_message
+
+
+def test_create_dataset_slug_in_use_but_missing_is_fatal(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "slug_phantom")
+    folder = tmp_path / "ds"
+    folder.mkdir()
+    with pytest.raises(Fatal):
+        client.create_dataset(folder, "dataset-one", "Dataset One")
+
+
+class _StuckProc:
+    pid = 2**22 + 12345
+    timeouts: list[float | None]
+
+    def __init__(self) -> None:
+        self.timeouts = []
+
+    def communicate(self, timeout: float | None = None) -> tuple[str, str]:
+        self.timeouts.append(timeout)
+        raise subprocess.TimeoutExpired(cmd="x", timeout=timeout or 0)
+
+
+def test_kill_group_wait_after_sigkill_is_bounded(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(os, "killpg", lambda *a: None)
+    proc = _StuckProc()
+    assert kaggle_mod._kill_group(proc) == ("", "")  # type: ignore[arg-type]
+    assert proc.timeouts == [kaggle_mod.KILL_GRACE_S, 10.0]
+
+
+def test_keyboard_interrupt_kills_the_group(
+    client: KaggleClient, fake_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "hang")
+    real = subprocess.Popen.communicate
+    state = {"first": True}
+
+    def interrupting(self: "subprocess.Popen[str]", *a: object, **k: object):  # type: ignore[no-untyped-def]
+        if state["first"]:
+            state["first"] = False
+            time.sleep(0.5)  # let the fake write its pid
+            raise KeyboardInterrupt
+        return real(self, *a, **k)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(subprocess.Popen, "communicate", interrupting)
+    with pytest.raises(KeyboardInterrupt):
+        client.status("fakeuser/kernel-one")
+    pid = int((fake_dir / "hang.pid").read_text())
+    with pytest.raises(ProcessLookupError):
+        os.kill(pid, 0)
