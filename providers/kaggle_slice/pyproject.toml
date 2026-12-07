@@ -1,0 +1,6 @@
+[project]
+name = "voxshift-kaggle-slice"
+version = "0.1.0"
+description = "VoxShift demo slice: remote runner core (stdlib only; ML code is added by the notebook runner)"
+requires-python = ">=3.11"
+dependencies = []
