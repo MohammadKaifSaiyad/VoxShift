@@ -36,7 +36,7 @@ SOURCE_NAME = "source_16k_mono"
 
 _CHUNK = 1024 * 1024
 _TURKISH_CHARS = frozenset("çğıöşüÇĞİÖŞÜ")
-_BAD_TARGET_MARKERS = ("translation:", "here is")
+_COMMENTARY_STARTS = ("here is", "here's", "translation:")
 _BULLETS = ("-", "*", "•", "–", "—")
 
 
@@ -127,7 +127,7 @@ def valid_translation(src: str, tgt: str) -> bool:
     if any(c in _TURKISH_CHARS for c in t) or t.startswith(_BULLETS):
         return False
     low = t.lower()
-    return not any(marker in low for marker in _BAD_TARGET_MARKERS)
+    return not (low.startswith(_COMMENTARY_STARTS) or "translation:" in low)
 
 
 # --- inputs ----------------------------------------------------------------------------------------
@@ -187,9 +187,8 @@ def verify_inputs(dataset_dir: Path, work: Path) -> tuple[dict[str, Any], Path]:
         finally:
             if zf is not None:
                 zf.close()
-    except ValueError:
-        raise
-    except (OSError, KeyError, TypeError, zipfile.BadZipFile, zlib.error):
+    except (ValueError, OSError, KeyError, TypeError, AttributeError, zipfile.BadZipFile, zlib.error):
+        # ValueError covers our own failure plus JSON and UTF-8 decode errors: one fixed message for all
         raise _fail() from None
     if not found:
         raise _fail()
@@ -258,7 +257,8 @@ def write_result(
     add("translations", "translations", "outputs/translations.json")
     tts = [s for s in segs if s.tts_file]
     for s in tts:
-        assert s.tts_file is not None
+        if s.tts_file is None:
+            raise ValueError("segment has no TTS file")
         label = f"{s.idx:06d}"
         shutil.copyfile(s.tts_file, stage / "outputs" / "tts" / f"segment_{label}.wav")
         add(f"tts_{label}", "tts_segment", f"outputs/tts/segment_{label}.wav")

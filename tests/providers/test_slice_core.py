@@ -103,6 +103,19 @@ def test_valid_translation_accepts() -> None:
     assert slice_core.valid_translation("Merhaba dünya", "Hello world")
 
 
+@pytest.mark.parametrize("tgt", ["There is a cat.", "Where is it?", "Somewhere is the key."])
+def test_valid_translation_accepts_here_is_inside_words(tgt: str) -> None:
+    assert slice_core.valid_translation("Kedi var", tgt)
+
+
+@pytest.mark.parametrize(
+    "tgt",
+    ["Here is the translation: hi", "Translation: Hello", "here's the text", "Sure. Translation: Hello"],
+)
+def test_valid_translation_rejects_commentary(tgt: str) -> None:
+    assert not slice_core.valid_translation("Kedi var", tgt)
+
+
 def _dataset(tmp_path: Path, *, extracted: bool = False) -> Path:
     ds = tmp_path / ("ds_x" if extracted else "ds_z")
     ds.mkdir()
@@ -140,6 +153,25 @@ def test_verify_inputs_detects_tamper(tmp_path: Path, extracted: bool) -> None:
     raw = target.read_bytes()
     target.write_bytes(raw.replace(b"\x01" * 50, b"\x02" * 50))
     with pytest.raises(ValueError, match="Input verification failed"):
+        slice_core.verify_inputs(ds, tmp_path / "work")
+
+
+@pytest.mark.parametrize("rel", ["../x", "other/x", "inputs/../x", "/abs/x"])
+def test_verify_inputs_rejects_escaping_rel_path(tmp_path: Path, rel: str) -> None:
+    ds = _dataset(tmp_path)
+    manifest = json.loads((ds / "input-manifest.json").read_text())
+    manifest["entries"][0]["rel_path"] = rel
+    (ds / "input-manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="Input verification failed"):
+        slice_core.verify_inputs(ds, tmp_path / "work")
+
+
+@pytest.mark.parametrize("which", ["request.json", "input-manifest.json"])
+@pytest.mark.parametrize("raw", [b"{not json", b"\xff\xfe\x00", b"[]", b'"x"'])
+def test_verify_inputs_malformed_files_give_fixed_message(tmp_path: Path, which: str, raw: bytes) -> None:
+    ds = _dataset(tmp_path)
+    (ds / which).write_bytes(raw)
+    with pytest.raises(ValueError, match="^Input verification failed: the uploaded dataset"):
         slice_core.verify_inputs(ds, tmp_path / "work")
 
 
