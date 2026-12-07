@@ -1,6 +1,7 @@
 """Export a stage's declared inputs as a remote batch, and record its remote run (SPEC section 6.7)."""
 
 import hashlib
+import re
 import shutil
 import stat
 import zipfile
@@ -27,11 +28,13 @@ from dubber.batch.manifest import (
 from dubber.config import Settings
 from dubber.db.models import Artifact, CleanupStatus, Job, RemoteBatch, RemoteCopy, StageRun, utcnow
 from dubber.errors import Fatal
-from dubber.hashing import code_identity, input_hash
+from dubber.hashing import code_identity
+from dubber.hashing import input_hash as compute_input_hash
 from dubber.stages import Stage
 from dubber.storage import JobPaths
 
 _CHUNK = 1024 * 1024
+_HASH = re.compile(r"[0-9a-f]{64}")
 
 
 def _next_attempt(s: Session, job_id: str, stage: Stage) -> int:
@@ -76,7 +79,15 @@ def export_batch(
     inputs: list[str],
     *,
     stage_version: int = 1,
+    input_hash: str | None = None,
+    attempt: int | None = None,
 ) -> RemoteBatch:
+    if (input_hash is None) != (attempt is None):
+        raise Fatal("Give both the input hash and the attempt, or neither.")
+    if input_hash is not None and (
+        _HASH.fullmatch(input_hash) is None or attempt is None or type(attempt) is not int or attempt < 1
+    ):
+        raise Fatal("The input hash must be 64 lowercase hex characters and the attempt at least 1.")
     names = list(inputs)
     if len(set(names)) != len(names) or not all(safe_name(n) for n in names):
         raise Fatal("Batch inputs must be distinct artifact names.")
@@ -94,7 +105,8 @@ def export_batch(
             if n not in found:
                 raise Fatal(f"Unknown input artifact {n}.")
         snap = snapshot_hash(s, job_id, stage)
-        attempt = _next_attempt(s, job_id, stage)
+        if attempt is None:
+            attempt = _next_attempt(s, job_id, stage)
         config = dict(job.config_snapshot)
         sources = [(n, found[n].path, found[n].sha256, found[n].size) for n in names]
 
@@ -104,7 +116,7 @@ def export_batch(
     try:
         entries = _write_input_zip(bdir / INPUT_ZIP, root, sources)
         identity = code_identity()
-        ih = input_hash(
+        ih = input_hash or compute_input_hash(
             stage.value,
             stage_version,
             {e["name"]: e["sha256"] for e in entries},

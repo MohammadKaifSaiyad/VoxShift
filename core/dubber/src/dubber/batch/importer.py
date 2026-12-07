@@ -376,6 +376,66 @@ def _validate_bundle(
     return manifest_raw, declared, outputs
 
 
+# --- validate and stage (no database) --------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class StagedOutput:
+    name: str
+    kind: str
+    path: Path  # the extracted file
+
+
+@dataclass(frozen=True)
+class StagedResult:
+    outputs: list[StagedOutput]
+    manifest_sha256: str  # of the raw result-manifest.json bytes
+    result: dict[str, Any]  # the parsed result.json
+
+
+def _stage_bundle(
+    settings: Settings, request: dict[str, Any], result_zip: Path, staging: Path
+) -> tuple[Path, Path, bytes, dict[str, _Declared], list[_Output]]:
+    """Every bundle check that needs no database: size, bounded copy, central directory, entries,
+    manifest, hashes, identity echo. Leaves `staging/bundle.zip` and `staging/files/`; on any failure
+    removes what it created under `staging` before re-raising."""
+    existed = staging.exists()
+    staging.mkdir(parents=True, exist_ok=True)
+    bundle = staging / "bundle.zip"
+    files_dir = staging / "files"
+    try:
+        _check_size(result_zip, settings.batch_max_bytes)
+        _bounded_copy(result_zip, bundle, settings.batch_max_bytes)
+        manifest_raw, declared, outputs = _validate_bundle(bundle, files_dir, request, settings)
+    except BaseException:
+        if existed:
+            shutil.rmtree(files_dir, ignore_errors=True)
+            bundle.unlink(missing_ok=True)
+        else:
+            shutil.rmtree(staging, ignore_errors=True)
+        raise
+    return bundle, files_dir, manifest_raw, declared, outputs
+
+
+def validate_and_stage(
+    settings: Settings, batch_dir: Path, result_zip: Path, staging_dir: Path
+) -> StagedResult:
+    """Validate a hostile result bundle against `batch_dir/request.json` and extract it into
+    `staging_dir` (owned by the caller). Writes nothing to the database and does not check the
+    batch status or snapshot; the caller does. Raises ImportRejected, leaving `staging_dir` empty."""
+    request = read_request(batch_dir)
+    _bundle, files_dir, manifest_raw, _declared, outputs = _stage_bundle(
+        settings, request, Path(result_zip), Path(staging_dir)
+    )
+    _bundle.unlink(missing_ok=True)
+    doc = json.loads((files_dir / RESULT_JSON).read_bytes())
+    return StagedResult(
+        outputs=[StagedOutput(o.name, o.kind, files_dir.joinpath(*o.parts)) for o in outputs],
+        manifest_sha256=hashlib.sha256(manifest_raw).hexdigest(),
+        result=doc,
+    )
+
+
 # --- the database ----------------------------------------------------------------------------------
 
 
@@ -670,12 +730,10 @@ def _import_locked(
     for leftover in bdir.glob("staging-*"):  # from a killed import; imports of a job are serialised
         shutil.rmtree(leftover, ignore_errors=True)
     staging = bdir / f"staging-{uuid4().hex}"
-    staging.mkdir()
     try:
-        bundle = staging / "bundle.zip"
-        files_dir = staging / "files"
-        _bounded_copy(result_zip, bundle, settings.batch_max_bytes)
-        manifest_raw, declared, outputs = _validate_bundle(bundle, files_dir, request, settings)
+        bundle, files_dir, manifest_raw, declared, outputs = _stage_bundle(
+            settings, request, result_zip, staging
+        )
         manifest_sha = hashlib.sha256(manifest_raw).hexdigest()
         _check_current(sf, batch, stage, attempt, outputs)
 
