@@ -2,6 +2,8 @@
 
 from enum import StrEnum
 
+from dubber.config import Settings
+
 
 class Stage(StrEnum):
     INGESTING = "INGESTING"
@@ -27,6 +29,19 @@ class Stage(StrEnum):
 
 
 PIPELINE_PHASE1: tuple[Stage, ...] = (Stage.INGESTING, Stage.EXTRACTING_AUDIO, Stage.RENDERING_VIDEO)
+PIPELINE_SLICE: tuple[Stage, ...] = (
+    Stage.INGESTING,
+    Stage.EXTRACTING_AUDIO,
+    Stage.GENERATING_TTS,
+    Stage.FIT_AND_PLACE,
+    Stage.MIXING_AUDIO,
+    Stage.RENDERING_VIDEO,
+)
+
+
+def active_pipeline(settings: Settings) -> tuple[Stage, ...]:
+    return PIPELINE_SLICE if settings.pipeline == "slice" else PIPELINE_PHASE1
+
 
 # Relative progress weights (sum to 1.0); used only for progress display.
 STAGE_WEIGHTS: dict[Stage, float] = {

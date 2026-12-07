@@ -130,6 +130,7 @@ def _validate(req: JobRequest) -> None:
 
 def config_snapshot(settings: Settings, req: JobRequest) -> dict[str, Any]:
     return {
+        "pipeline": settings.pipeline,
         "max_video_minutes": settings.max_video_minutes,
         "quiet_lufs": settings.quiet_lufs,
         "asr_norm_lufs": settings.asr_norm_lufs,

@@ -20,12 +20,13 @@ from sqlalchemy import and_, event, exists, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
+from dubber import hashing
 from dubber.config import GIB, Settings
 from dubber.db.models import Artifact, Job, JobStatus, StageRun, StageRunStatus, utcnow
 from dubber.engine.base import StageContext, StageImpl, StageOutput
 from dubber.engine.manifest import export_manifest
 from dubber.errors import DubberError, Fatal, Retryable
-from dubber.hashing import code_identity, input_hash, sha256_file, short
+from dubber.hashing import input_hash, sha256_file, short
 from dubber.stages import PIPELINE_PHASE1, STAGE_WEIGHTS, Stage
 from dubber.storage import JobPaths, publish
 
@@ -299,9 +300,9 @@ def _attempt(
         ctx = StageContext(s, job, paths, settings, attempt, paths.tmp_dir(stage, attempt))
         try:
             config = _config(settings, impl)
-            ih = input_hash(
-                stage.value, impl.version, impl.inputs(ctx), config, code_identity(), impl.db_state(ctx)
-            )
+            own_identity = getattr(impl, "code_identity", None)
+            identity = own_identity() if own_identity is not None else hashing.code_identity()
+            ih = input_hash(stage.value, impl.version, impl.inputs(ctx), config, identity, impl.db_state(ctx))
             reuse = _find_reuse(s, job_id, stage, ih, paths)
         except Exception as exc:
             s.rollback()

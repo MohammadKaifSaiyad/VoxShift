@@ -24,7 +24,7 @@ from dubber.hashing import sha256_file
 from dubber.jobs import JobRequest, create_job
 from dubber.pipeline import build_stage_registry
 from dubber.remote_doctor import remote_preflight
-from dubber.stages import Stage
+from dubber.stages import Stage, active_pipeline
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
 from dubber.worker import claim_job, run_worker
@@ -157,7 +157,14 @@ def _cmd_run(args: argparse.Namespace, settings: Settings) -> int:
         if not claim_job(s, job_id):
             print(f"This job is being processed by the worker (id {job_id}); see `dubber jobs show`.")
             return 1
-    status = run_job(sf, job_id, settings, worker_id="cli", stages=build_stage_registry())
+    status = run_job(
+        sf,
+        job_id,
+        settings,
+        worker_id="cli",
+        stages=build_stage_registry(),
+        pipeline=active_pipeline(settings),
+    )
     return _report(sf, settings, job_id, status)
 
 

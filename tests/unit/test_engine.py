@@ -6,6 +6,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import pytest
+from dubber import hashing
 from dubber.config import Settings
 from dubber.db.models import Artifact, Job, JobStatus, StageRun, utcnow
 from dubber.engine.base import StageContext, StageOutput
@@ -709,3 +710,23 @@ def test_ec32_failed_attempt_removes_tmp_but_keeps_stderr_log(
     for n in attempts:
         assert not paths.tmp_dir(S1, n).exists()
         assert (paths.attempt_dir(S1, n) / "stderr.log").read_text().startswith(f"tool output {n}\n")
+
+
+class _Own(Fake):
+    def code_identity(self) -> str:
+        return "x"
+
+
+def test_stage_code_identity_hook_replaces_package_identity(
+    settings: Settings, db: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def hashes(stage_cls: type[Fake], ident: str) -> str:
+        monkeypatch.setattr(hashing, "code_identity", lambda: ident)
+        jid = make_job(db)
+        assert go(db, settings, jid, [stage_cls(S1), stage_cls(S2)]) == JobStatus.COMPLETED
+        h = runs(db, jid, S1)[0].input_hash
+        assert h
+        return h
+
+    assert hashes(_Own, "pkg-a") == hashes(_Own, "pkg-b")
+    assert hashes(Fake, "pkg-a") != hashes(Fake, "pkg-b")

@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -36,6 +37,29 @@ class Settings(BaseSettings):
     batch_max_bytes: int = 4 * GIB
     batch_max_uncompressed_bytes: int = 8 * GIB
     batch_max_entries: int = 10000
+    pipeline: Literal["slice", "passthrough"] = "passthrough"
+    kaggle_cli: list[str] = ["uvx", "--python", "3.12", "--from", "kaggle==2.2.5", "kaggle"]
+    kaggle_username: str | None = None
+    kaggle_poll_s: float = 30.0
+    kaggle_gpu_budget_hours: float = 10.0
+    kaggle_timeout_floor_s: float = 1800
+    kaggle_timeout_per_audio_s: float = 3.0
+    kaggle_timeout_cap_s: float = 43200
+    slice_asr_model: str = "large-v3"
+    slice_asr_beam_size: int = 5
+    slice_mt_model: str = "Helsinki-NLP/opus-mt-tr-en"
+    slice_tts_cfg: float = 0.5
+    slice_tts_exaggeration: float = 0.5
+    slice_tts_seed: int = 1234
+    slice_tempo_cap: float = 1.25
+    slice_tempo_cap_short: float = 1.5
+    slice_short_line_s: float = 1.0
+    slice_slot_stretch: float = 1.25
+    slice_fade_s: float = 0.15
+    slice_duck_db: float = -14.0
+    slice_ramp_s: float = 0.05
+    slice_dub_gain_clamp_db: float = 12.0
+    slice_chunk_s: float = 60.0
 
     @field_validator("data_dir")
     @classmethod

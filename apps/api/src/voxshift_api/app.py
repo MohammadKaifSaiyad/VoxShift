@@ -10,7 +10,7 @@ from dubber.db.models import Artifact, Job, JobStatus, StageRun
 from dubber.db.session import open_db
 from dubber.ffmpeg import require_ffmpeg
 from dubber.jobs import JobRequest, UploadSink, UploadTooLarge, create_job, staged_upload_path
-from dubber.stages import PIPELINE_PHASE1, Stage
+from dubber.stages import Stage, active_pipeline
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
 from fastapi import FastAPI, HTTPException, Request
@@ -220,9 +220,9 @@ async def _read_form(request: Request, settings: Settings) -> _FormReader:
     return reader
 
 
-def _job_out(job: Job) -> JobOut:
+def _job_out(job: Job, settings: Settings) -> JobOut:
     out = JobOut.model_validate(job)
-    out.pipeline = [s.value for s in PIPELINE_PHASE1]
+    out.pipeline = [s.value for s in active_pipeline(settings)]
     return out
 
 
@@ -304,7 +304,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise
         if not created:
             reader.discard()
-        body = _job_out(job).model_dump(mode="json")
+        body = _job_out(job, settings).model_dump(mode="json")
         return JSONResponse(body, status_code=201 if created else 200)
 
     @app.get("/api/jobs")
@@ -316,7 +316,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/jobs/{job_id}")
     def get_job(job_id: str) -> JobOut:
         with sf() as s:
-            return _job_out(_get_job(s, job_id))
+            return _job_out(_get_job(s, job_id), settings)
 
     @app.get("/api/jobs/{job_id}/stages")
     def get_stages(job_id: str) -> list[StageRunOut]:
@@ -376,7 +376,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             job = _get_job(s, job_id)
             if result.rowcount != 1:  # type: ignore[attr-defined]
                 raise HTTPException(409, conflict)
-            return _job_out(job)
+            return _job_out(job, settings)
 
     @app.post("/api/jobs/{job_id}/cancel")
     def cancel_job(job_id: str) -> JobOut:

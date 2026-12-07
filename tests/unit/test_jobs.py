@@ -210,3 +210,15 @@ def test_staged_upload_path(settings: Settings) -> None:
 )
 def test_youtube_url_normalization(raw: str, expected: str) -> None:
     assert normalize_url(raw) == expected
+
+
+def test_config_snapshot_includes_pipeline(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+) -> None:
+    req = JobRequest(source_path=_src(tmp_path), consent_confirmed=True)
+    other = settings.model_copy(update={"pipeline": "slice"})
+    with db() as s:
+        a, _ = create_job(s, settings, req, source_sha256="c" * 64)
+        b, _ = create_job(s, other, req, source_sha256="c" * 64)
+        assert a.config_snapshot["pipeline"] == "passthrough" and b.config_snapshot["pipeline"] == "slice"
+        assert a.idempotency_key != b.idempotency_key
