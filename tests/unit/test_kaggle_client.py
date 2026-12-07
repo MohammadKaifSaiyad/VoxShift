@@ -1,17 +1,21 @@
 import json
-import subprocess
+import os
 import sys
 import zipfile
 from pathlib import Path
 
+import dubber.remote.kaggle as kaggle_mod
 import pytest
 from dubber.config import Settings
 from dubber.errors import Fatal
 from dubber.remote.kaggle import (
     KaggleClient,
+    KaggleDatasetNotReady,
     KaggleNotSetUp,
+    KagglePushUnknown,
     KaggleTransient,
     KernelState,
+    parse_kernel_state,
 )
 
 FAKE = Path(__file__).resolve().parents[1] / "mocks" / "fake_kaggle.py"
@@ -24,7 +28,13 @@ def fake_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     d.mkdir()
     monkeypatch.setenv("FAKE_KAGGLE_DIR", str(d))
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    for var in ("FAKE_KAGGLE_MODE", "FAKE_KAGGLE_RESULT_FACTORY", "FAKE_KAGGLE_USER", "KAGGLE_API_TOKEN"):
+    for var in (
+        "FAKE_KAGGLE_MODE",
+        "FAKE_KAGGLE_RESULT_FACTORY",
+        "FAKE_KAGGLE_USER",
+        "KAGGLE_API_TOKEN",
+        "KAGGLE_CONFIG_DIR",
+    ):
         monkeypatch.delenv(var, raising=False)
     return d
 
@@ -40,10 +50,19 @@ def _calls(fake_dir: Path) -> list[list[str]]:
     return [json.loads(ln) for ln in p.read_text().splitlines()] if p.exists() else []
 
 
-def _kernel_folder(tmp_path: Path, *, private: bool | None = True, dataset: str = "fakeuser/ds1") -> Path:
+def _kernel_folder(
+    tmp_path: Path, *, private: bool | None = True, dataset: str = "fakeuser/dataset-one"
+) -> Path:
     f = tmp_path / "kernel"
     f.mkdir(exist_ok=True)
-    meta: dict[str, object] = {"id": "fakeuser/k1", "dataset_sources": [dataset]}
+    meta: dict[str, object] = {
+        "id": "fakeuser/kernel-one",
+        "title": "Kernel One",
+        "code_file": "run.py",
+        "language": "python",
+        "kernel_type": "script",
+        "dataset_sources": [dataset],
+    }
     if private is not None:
         meta["is_private"] = private
     (f / "kernel-metadata.json").write_text(json.dumps(meta))
@@ -55,7 +74,7 @@ def _dataset(client: KaggleClient, tmp_path: Path) -> str:
     folder = tmp_path / "ds"
     folder.mkdir(exist_ok=True)
     (folder / "audio.wav").write_bytes(b"RIFF")
-    return client.create_dataset(folder, "ds1", "DS One")
+    return client.create_dataset(folder, "dataset-one", "Dataset One")
 
 
 def test_status_maps_states(
@@ -64,7 +83,7 @@ def test_status_maps_states(
     monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
     _dataset(client, tmp_path)
     ref = client.push_kernel(_kernel_folder(tmp_path), 3600)
-    assert ref == "fakeuser/k1"
+    assert ref == "fakeuser/kernel-one"
     states = [client.status(ref) for _ in range(4)]
     assert states == [KernelState.QUEUED, KernelState.RUNNING, KernelState.COMPLETE, KernelState.COMPLETE]
 
@@ -101,7 +120,7 @@ def test_not_logged_in_is_not_set_up(
 ) -> None:
     monkeypatch.setenv("FAKE_KAGGLE_MODE", "unauthorized")
     with pytest.raises(KaggleNotSetUp) as ei:
-        client.status("fakeuser/k1")
+        client.status("fakeuser/kernel-one")
     assert "dubber doctor" in ei.value.user_message
 
 
@@ -116,19 +135,10 @@ def test_transient_on_connection_reset(
     assert client.status(ref) is KernelState.COMPLETE
 
 
-def test_timeout_is_transient(client: KaggleClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    def boom(*a: object, **k: object) -> None:
-        raise subprocess.TimeoutExpired(cmd="kaggle", timeout=1)
-
-    monkeypatch.setattr(subprocess, "run", boom)
-    with pytest.raises(KaggleTransient):
-        client.status("fakeuser/k1")
-
-
 def test_missing_cli_is_not_set_up(settings: Settings, fake_dir: Path) -> None:
     c = KaggleClient(settings.model_copy(update={"kaggle_cli": ["/no/such/kaggle-binary"]}))
     with pytest.raises(KaggleNotSetUp):
-        c.status("fakeuser/k1")
+        c.status("fakeuser/kernel-one")
 
 
 def test_delete_returns_false_when_unsupported(
@@ -137,7 +147,7 @@ def test_delete_returns_false_when_unsupported(
     monkeypatch.setenv("FAKE_KAGGLE_MODE", "no_delete")
     ds = _dataset(client, tmp_path)
     assert client.delete_dataset(ds) is False
-    assert client.delete_kernel("fakeuser/k1") is False
+    assert client.delete_kernel("fakeuser/kernel-one") is False
 
 
 def test_delete_returns_true_when_supported(client: KaggleClient, tmp_path: Path, fake_dir: Path) -> None:
@@ -151,11 +161,11 @@ def test_delete_returns_true_when_supported(client: KaggleClient, tmp_path: Path
 
 def test_dataset_metadata_is_private(client: KaggleClient, tmp_path: Path, fake_dir: Path) -> None:
     ref = _dataset(client, tmp_path)
-    assert ref == "fakeuser/ds1"
+    assert ref == "fakeuser/dataset-one"
     meta = json.loads((tmp_path / "ds" / "dataset-metadata.json").read_text())
     assert meta == {
-        "title": "DS One",
-        "id": "fakeuser/ds1",
+        "title": "Dataset One",
+        "id": "fakeuser/dataset-one",
         "licenses": [{"name": "unknown"}],
         "isPrivate": True,
     }
@@ -234,11 +244,222 @@ def test_cli_output_goes_to_log_not_exception(
     monkeypatch.setenv("FAKE_KAGGLE_MODE", "error_exit")
     log = tmp_path / "logs" / "kaggle.log"
     with pytest.raises(Fatal) as ei:
-        client.status("fakeuser/k1", log_path=log)
+        client.status("fakeuser/kernel-one", log_path=log)
     assert "Kaggle command failed: kernels status." == ei.value.user_message
     assert "SECRETLINE" not in ei.value.user_message and "SECRETLINE" not in str(ei.value)
     assert "SECRETLINE" in log.read_text()
 
 
 def test_session_seconds_is_none(client: KaggleClient) -> None:
-    assert client.session_seconds("fakeuser/k1") is None
+    assert client.session_seconds("fakeuser/kernel-one") is None
+
+
+# ---- fix round 1 -----------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("name", "state"),
+    [
+        ("QUEUED", KernelState.QUEUED),
+        ("RUNNING", KernelState.RUNNING),
+        ("COMPLETE", KernelState.COMPLETE),
+        ("ERROR", KernelState.ERROR),
+        ("CANCEL_REQUESTED", KernelState.CANCELLED),
+        ("CANCEL_ACKNOWLEDGED", KernelState.CANCELLED),
+        ("NEW_SCRIPT", KernelState.QUEUED),
+    ],
+)
+def test_parse_kernel_state_real_names(name: str, state: KernelState) -> None:
+    assert parse_kernel_state(f'a/b has status "KernelWorkerStatus.{name}"') is state
+    assert parse_kernel_state("garbage") is KernelState.UNKNOWN
+
+
+def test_usage_error_is_fatal_not_transient(client: KaggleClient) -> None:
+    # The push usage line contains "[-t TIMEOUT]"; an argparse exit 2 must not be retried.
+    with pytest.raises(Fatal) as ei:
+        client._run(["kernels", "push", "-t", "abc"], log_path=None)
+    assert not isinstance(ei.value, KaggleTransient | KaggleNotSetUp)
+
+
+def test_rate_limit_is_transient(client: KaggleClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "rate_limited")
+    with pytest.raises(KaggleTransient):
+        client.status("fakeuser/kernel-one")
+
+
+def test_server_error_is_transient(client: KaggleClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "server_error")
+    with pytest.raises(KaggleTransient):
+        client.status("fakeuser/kernel-one")
+
+
+def test_hex_slug_does_not_look_like_auth(client: KaggleClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "error_exit")
+    with pytest.raises(Fatal) as ei:
+        client.status("fakeuser/a4013b403c-line-512", log_path=None)
+    assert not isinstance(ei.value, KaggleNotSetUp | KaggleTransient)
+
+
+def test_unauthorized_prints_auth_help_on_stdout(
+    client: KaggleClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "unauthorized")
+    with pytest.raises(KaggleNotSetUp):
+        client.delete_kernel("fakeuser/kernel-one")
+
+
+def test_fake_rejects_bad_dataset_slug_and_title(client: KaggleClient, tmp_path: Path) -> None:
+    folder = tmp_path / "ds"
+    folder.mkdir()
+    with pytest.raises(Fatal):
+        client.create_dataset(folder, "ds1", "Dataset One")
+    with pytest.raises(Fatal):
+        client.create_dataset(folder, "dataset-one", "T1")
+
+
+def test_status_of_unknown_kernel_is_fatal_not_found(client: KaggleClient) -> None:
+    with pytest.raises(Fatal):
+        client.status("fakeuser/never-pushed")
+
+
+def test_push_with_invalid_dataset_source_raises_not_ready(
+    client: KaggleClient, tmp_path: Path, fake_dir: Path
+) -> None:
+    with pytest.raises(KaggleDatasetNotReady) as ei:
+        client.push_kernel(_kernel_folder(tmp_path, dataset="fakeuser/never-created"), 3600)
+    assert ei.value.user_message == "The Kaggle dataset is not ready yet."
+
+
+def test_push_error_on_stdout_exit_zero_is_fatal(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "push_error")
+    ds = _dataset(client, tmp_path)
+    with pytest.raises(Fatal) as ei:
+        client.push_kernel(_kernel_folder(tmp_path, dataset=ds), 3600)
+    assert "bad metadata" not in ei.value.user_message
+
+
+def test_push_returns_ref_from_url(client: KaggleClient, tmp_path: Path) -> None:
+    ds = _dataset(client, tmp_path)
+    folder = _kernel_folder(tmp_path, dataset=ds)
+    meta = json.loads((folder / "kernel-metadata.json").read_text())
+    meta["title"] = "Kernel Two"
+    meta["id"] = "fakeuser/kernel-two"
+    (folder / "kernel-metadata.json").write_text(json.dumps(meta))
+    assert client.push_kernel(folder, 3600) == "fakeuser/kernel-two"
+
+
+def test_wait_dataset_ready_polls_until_ready(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fake_dir: Path
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_slow")
+    ds = _dataset(client, tmp_path)
+    client.wait_dataset_ready(ds, timeout_s=30, poll_s=0.01)
+    assert sum(1 for c in _calls(fake_dir) if c[:2] == ["datasets", "status"]) == 3
+
+
+def test_wait_dataset_ready_times_out_as_transient(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_never")
+    ds = _dataset(client, tmp_path)
+    with pytest.raises(KaggleTransient):
+        client.wait_dataset_ready(ds, timeout_s=0.2, poll_s=0.05)
+
+
+def test_create_dataset_is_idempotent(client: KaggleClient, tmp_path: Path) -> None:
+    first = _dataset(client, tmp_path)
+    assert _dataset(client, tmp_path) == first
+
+
+def test_create_and_push_use_long_timeout(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[float] = []
+    real = client._exec
+
+    def spy(args: list[str], *, log_path: Path | None, timeout_s: float, **kw: object):  # type: ignore[no-untyped-def]
+        seen.append(timeout_s)
+        return real(args, log_path=log_path, timeout_s=timeout_s, **kw)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(client, "_exec", spy)
+    ds = _dataset(client, tmp_path)
+    client.push_kernel(_kernel_folder(tmp_path, dataset=ds), 3600)
+    assert seen[-2:] == [1800, 1800]
+
+
+def test_timeout_kills_process_group_and_is_transient(
+    client: KaggleClient, fake_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "hang")
+    monkeypatch.setattr(kaggle_mod, "DEFAULT_TIMEOUT_S", 1.0)
+    with pytest.raises(KaggleTransient):
+        client.status("fakeuser/kernel-one")
+    pid = int((fake_dir / "hang.pid").read_text())
+    with pytest.raises(ProcessLookupError):
+        os.kill(pid, 0)
+
+
+def test_push_timeout_is_push_unknown(
+    client: KaggleClient, tmp_path: Path, fake_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ds = _dataset(client, tmp_path)
+    folder = _kernel_folder(tmp_path, dataset=ds)
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "hang")
+    monkeypatch.setattr(kaggle_mod, "PUSH_TIMEOUT_S", 1.0)
+    with pytest.raises(KagglePushUnknown):
+        client.push_kernel(folder, 3600)
+
+
+def test_push_transient_failure_is_push_unknown(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ds = _dataset(client, tmp_path)
+    folder = _kernel_folder(tmp_path, dataset=ds)
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "server_error")
+    with pytest.raises(KagglePushUnknown):
+        client.push_kernel(folder, 3600)
+
+
+def test_oserror_is_not_set_up_and_check_never_raises(settings: Settings, fake_dir: Path) -> None:
+    c = KaggleClient(settings.model_copy(update={"kaggle_cli": ["/etc"], "kaggle_username": None}))
+    with pytest.raises(KaggleNotSetUp):
+        c.status("a/b")
+    res = c.check()
+    assert res.cli_ok is False
+
+
+def test_permission_denied_maps_to_access_message(
+    client: KaggleClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "denied")
+    with pytest.raises(Fatal) as ei:
+        client.status("fakeuser/kernel-one")
+    assert not isinstance(ei.value, KaggleNotSetUp)
+    assert "denied access" in ei.value.user_message
+
+
+def test_delete_not_found_is_true(client: KaggleClient) -> None:
+    assert client.delete_kernel("fakeuser/never-pushed") is True
+
+
+def test_check_honours_config_dir_and_credentials_json(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = tmp_path / "cfg"
+    cfg.mkdir()
+    monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(cfg))
+    assert not client.check().token_present
+    (cfg / "credentials.json").write_text("x")
+    assert client.check().token_present
+
+
+def test_stdout_error_heuristic_scoped_to_create_and_push(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "status_noise")
+    ds = _dataset(client, tmp_path)
+    ref = client.push_kernel(_kernel_folder(tmp_path, dataset=ds), 3600)
+    # Words like "push error" in status output must not be treated as a failure.
+    assert client.status(ref) is KernelState.COMPLETE

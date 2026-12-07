@@ -38,7 +38,16 @@ class Settings(BaseSettings):
     batch_max_uncompressed_bytes: int = 8 * GIB
     batch_max_entries: int = 10000
     pipeline: Literal["slice", "passthrough"] = "passthrough"
-    kaggle_cli: list[str] = ["uvx", "--python", "3.12", "--from", "kaggle==2.2.5", "kaggle"]
+    kaggle_cli: list[str] = [
+        "uvx",
+        "--python",
+        "3.12",
+        "--with",
+        "six==1.17.0",
+        "--from",
+        "kaggle==2.2.5",
+        "kaggle",
+    ]
     kaggle_username: str | None = None
     kaggle_poll_s: float = 30.0
     kaggle_gpu_budget_hours: float = 10.0

@@ -46,7 +46,16 @@ def test_slice_settings_defaults(settings: Settings) -> None:
     assert settings.kaggle_gpu_budget_hours == 10.0
     assert settings.slice_duck_db == -14.0
     assert settings.slice_tempo_cap == 1.25
-    assert settings.kaggle_cli == ["uvx", "--python", "3.12", "--from", "kaggle==2.2.5", "kaggle"]
+    assert settings.kaggle_cli == [
+        "uvx",
+        "--python",
+        "3.12",
+        "--with",
+        "six==1.17.0",
+        "--from",
+        "kaggle==2.2.5",
+        "kaggle",
+    ]
 
 
 def test_active_pipeline(settings: Settings) -> None:

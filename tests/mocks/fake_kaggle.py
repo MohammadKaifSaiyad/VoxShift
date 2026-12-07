@@ -1,7 +1,9 @@
 """Fake Kaggle CLI for tests, accepting the real kaggle 2.2.5 argument shapes.
 
 State lives under FAKE_KAGGLE_DIR (state.json, calls.jsonl). FAKE_KAGGLE_MODE is one of:
-ok, queued_then_complete, error, flaky, no_delete, unauthorized, error_exit, weird_status.
+ok, queued_then_complete, error, flaky, no_delete, unauthorized (auth help on stdout), error_exit,
+weird_status, rate_limited, server_error, denied, push_error (exit-0 "Kernel push error"),
+dataset_slow (status not ready for two polls), dataset_never, hang.
 FAKE_KAGGLE_RESULT_FACTORY="module:function" builds `kernels output`'s result.zip as
 factory(dataset_dir, out_zip). FAKE_KAGGLE_USER sets the username `config view` prints.
 """
@@ -10,13 +12,16 @@ import argparse
 import importlib
 import json
 import os
+import re
 import sys
+import time
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 _SEQUENCES = {
     "ok": ["COMPLETE"],
+    "status_noise": ["COMPLETE"],
     "flaky": ["COMPLETE"],
     "no_delete": ["COMPLETE"],
     "queued_then_complete": ["QUEUED", "RUNNING", "COMPLETE"],
@@ -47,6 +52,27 @@ def _fail(msg: str, code: int = 1) -> int:
     return code
 
 
+def _slugify(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def _check_kernel_meta(meta: dict, folder: Path) -> str | None:
+    if len(str(meta.get("title") or "")) < 5:
+        return "Title must be at least five characters"
+    code = meta.get("code_file")
+    if not code:
+        return "A source file must be specified in the metadata"
+    if not (folder / code).is_file():
+        return f"Source file not found: {folder / code}"
+    if not meta.get("id"):
+        return "ID or slug must be specified in the metadata"
+    if meta.get("language") not in ("python", "r", "rmarkdown"):
+        return "A valid language must be specified in the metadata"
+    if meta.get("kernel_type") not in ("script", "notebook"):
+        return "A valid kernel type must be specified in the metadata"
+    return None
+
+
 def _parser(mode: str) -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(prog="kaggle")
     top.add_argument("--version", action="store_true")
@@ -65,7 +91,7 @@ def _parser(mode: str) -> argparse.ArgumentParser:
     ker = groups.add_parser("kernels").add_subparsers(dest="cmd", required=True)
     push = ker.add_parser("push")
     push.add_argument("-p", "--path")
-    push.add_argument("-t", "--timeout")
+    push.add_argument("-t", "--timeout", type=int)
     push.add_argument("--accelerator")
     push.add_argument("--no-run", action="store_true")
     names = ["status", "output"] + ([] if mode == "no_delete" else ["delete"])
@@ -95,7 +121,20 @@ def _cmd_dataset_create(a: argparse.Namespace, state: dict) -> int:
     meta = json.loads(meta_path.read_text())
     if a.public or meta.get("isPrivate") is not True:
         return _fail("ERROR: fake only accepts private datasets")
-    state["datasets"][meta["id"]] = str(folder)
+    ref = str(meta.get("id", ""))
+    slug = ref.split("/")[-1]
+    title = str(meta.get("title", ""))
+    if not 6 <= len(slug) <= 50:
+        return _fail("ValueError: The dataset slug must be between 6 and 50 characters")
+    if not 6 <= len(title) <= 50:
+        return _fail("ValueError: The dataset title must be between 6 and 50 characters")
+    if ref in state["datasets"]:
+        print(
+            "Dataset creation error: "
+            f'The requested slug "{slug}" is already in use by a dataset. Please choose another slug.'
+        )
+        return 0
+    state["datasets"][ref] = str(folder)
     _save(state)
     print("Starting upload for file audio.wav")
     print("Your private Dataset is being created. Please check progress at https://www.kaggle.com/x")
@@ -108,6 +147,24 @@ def _cmd_kernel_push(a: argparse.Namespace, state: dict, mode: str) -> int:
     if not meta_path.is_file():
         return _fail("ERROR: kernel-metadata.json not found")
     meta = json.loads(meta_path.read_text())
+    err = _check_kernel_meta(meta, folder)
+    if err:
+        return _fail(f"ValueError: {err}")
+    if mode == "push_error":
+        print("Kernel push error: bad metadata detail")
+        return 0
+    if mode == "server_error":
+        return _fail("500 Server Error: Internal Server Error for url: https://www.kaggle.com/api")
+    if not re.fullmatch(r"[a-z0-9-]+", meta["id"].split("/")[-1]):
+        return _fail("ValueError: bad slug")
+    slug = _slugify(str(meta["title"]))
+    if meta["id"].split("/")[-1].lower() != slug:
+        print(
+            "Your kernel title does not resolve to the specified id. This may result in surprising behavior."
+        )
+    invalid = [d for d in meta.get("dataset_sources") or [] if d not in state["datasets"]]
+    if invalid:
+        print(f"The following are not valid dataset sources and could not be added to the kernel: {invalid}")
     state["kernels"][meta["id"]] = {
         "metadata": meta,
         "statuses": _SEQUENCES.get(mode, ["COMPLETE"]),
@@ -130,15 +187,27 @@ def _cmd_kernel_status(a: argparse.Namespace, state: dict, mode: str) -> int:
     if mode == "error_exit":
         _save(state)
         return _fail("SECRETLINE internal failure with transcript-like text")
+    if mode == "rate_limited":
+        _save(state)
+        return _fail("429 Client Error: Too Many Requests. You have been rate limited")
+    if mode == "server_error":
+        _save(state)
+        return _fail("500 Server Error: Internal Server Error for url: https://www.kaggle.com/api")
+    if mode == "denied":
+        _save(state)
+        return _fail(
+            "ValueError: Cannot access kernel 'x' (Permission 'kernels.get' was denied). 403 Forbidden"
+        )
     kernel = state["kernels"].get(a.kernel)
     if kernel is None:
-        # Unknown kernels behave like a not-yet-pushed fake: report a default sequence.
-        kernel = {"statuses": _SEQUENCES.get(mode, ["COMPLETE"]), "polls": 0}
-        state["kernels"][a.kernel] = kernel
+        _save(state)
+        return _fail("404 Client Error: Not Found for url: https://www.kaggle.com/api")
     seq = kernel["statuses"]
     value = seq[min(kernel["polls"], len(seq) - 1)]
     kernel["polls"] += 1
     _save(state)
+    if mode == "status_noise":
+        print("note: push error and creation error are just words here")
     print(f'{a.kernel} has status "KernelWorkerStatus.{value}"')
     if value == "ERROR":
         print('Failure message: "fake failure"')
@@ -174,8 +243,14 @@ def main(argv: list[str]) -> int:
     if argv == ["--version"]:
         print("Kaggle CLI 2.2.5")
         return 0
+    if mode == "hang":
+        (_state_dir() / "hang.pid").write_text(str(os.getpid()))
+        time.sleep(120)
+        return 0
     if mode == "unauthorized":
-        return _fail("401 Client Error: 401 - Unauthorized")
+        print("Authentication required to call the Kaggle API.")
+        print("Recommended: log in with OAuth. No token to manage; credentials are cached locally for you.")
+        return 1
     a = _parser(mode).parse_args(argv)
     state = _load()
     group, cmd = a.group, getattr(a, "cmd", None)
@@ -188,9 +263,16 @@ def main(argv: list[str]) -> int:
         if cmd == "create":
             return _cmd_dataset_create(a, state)
         if cmd == "status":
-            print("ready" if a.dataset in state["datasets"] else "")
-            return 0 if a.dataset in state["datasets"] else _fail("404 Not Found")
+            if a.dataset not in state["datasets"]:
+                return _fail("404 Client Error: Not Found for url: https://www.kaggle.com/api")
+            state["ds_polls"] = state.get("ds_polls", 0) + 1
+            _save(state)
+            slow = mode == "dataset_never" or (mode == "dataset_slow" and state["ds_polls"] < 3)
+            print("blobs_received" if slow else "ready")
+            return 0
         if cmd == "delete":
+            if a.dataset not in state["datasets"]:
+                return _fail("404 Client Error: Not Found for url: https://www.kaggle.com/api")
             state["datasets"].pop(a.dataset, None)
             _save(state)
             print("Dataset deleted")
@@ -204,6 +286,8 @@ def main(argv: list[str]) -> int:
         if cmd == "output":
             return _cmd_kernel_output(a, state)
         if cmd == "delete":
+            if a.kernel not in state["kernels"]:
+                return _fail("404 Client Error: Not Found for url: https://www.kaggle.com/api")
             state["kernels"].pop(a.kernel, None)
             _save(state)
             print("Kernel deleted")
