@@ -25,6 +25,7 @@ from dubber.db.models import (
 )
 from dubber.engine.base import StageImpl
 from dubber.engine.runner import abandon_job, run_job
+from dubber.errors import Fatal
 from dubber.hashing import short
 from dubber.remote import kaggle_batches
 from dubber.remote.kaggle import KaggleClient, KaggleNotFound, KagglePushUnknown, KaggleTransient, KernelState
@@ -1036,3 +1037,143 @@ def test_unknown_skip_reason_is_kept_as_tts_failed(
         ("KEPT_ORIGINAL", "too_short"),
     ]
     assert SkipReason("too_short") == SkipReason.TOO_SHORT
+
+
+# --- follow-up (S23) ------------------------------------------------------------------------------------
+
+
+def _stderr(ks: Settings, jid: str, attempt: int = 1) -> str:
+    p = JobPaths(ks.data_dir, jid).root / f"runs/GENERATING_TTS/{attempt}/stderr.log"
+    return p.read_text() if p.exists() else ""
+
+
+def _charged_until_stopped(db: sessionmaker[Session], ks: Settings, jid: str) -> None:
+    """A batch whose kernel version may exist: listed with URLs and charged its full timeout until a
+    sweep sees the kernel stop; then deleted and charged the real span."""
+    (batch,) = _batches(db, jid)
+    assert batch.execution_host == "kaggle" and batch.submitted_at is not None
+    assert batch.remote_finished_at is None and batch.timeout_s
+    copies = _copies(db, batch.batch_id)
+    assert copies and all(c.cleanup_status == "PENDING" and c.retention_note for c in copies)
+    with db() as s:
+        assert gpu_hours_used(s) == pytest.approx(batch.timeout_s / 3600)
+    assert sweep_remote_cleanup(db, ks) == [batch.batch_id]  # the fake kernel is COMPLETE
+    (batch,) = _batches(db, jid)
+    assert batch.remote_finished_at is not None
+    assert all(c.cleanup_status == "DELETED" for c in _copies(db, batch.batch_id))
+
+
+def test_unsaved_failure_log_keeps_copies_until_a_sweep_saves_it(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S23 #1: deleting the kernel loses its log, so copies stay until the log is saved."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "error")
+    monkeypatch.setattr(remote_tts, "LOG_GIVE_UP_S", 0.2, raising=False)
+    real = KaggleClient.download_output
+
+    def unreachable(self: KaggleClient, ref: str, dest: Path, *, log_path: Path | None = None) -> None:
+        raise KaggleTransient("Kaggle is unreachable right now; will retry.")
+
+    monkeypatch.setattr(KaggleClient, "download_output", unreachable)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert _job_row(db, jid).error_message == "The Kaggle run failed; see runs/GENERATING_TTS/1/stderr.log."
+    assert "fake log" not in _stderr(ks, jid)
+    (batch,) = _batches(db, jid)
+    assert batch.status == "FAILED"
+    assert all(c.cleanup_status == "PENDING" and c.retention_note for c in _copies(db, batch.batch_id))
+    assert _count(fake_dir, "kernels", "delete") == 0
+
+    monkeypatch.setattr(KaggleClient, "download_output", real)
+    assert sweep_remote_cleanup(db, ks) == [batch.batch_id]
+    assert "fake log" in _stderr(ks, jid)  # saved first, then deleted
+    assert all(c.cleanup_status == "DELETED" for c in _copies(db, batch.batch_id))
+    calls = [c[:2] for c in _calls(fake_dir)]
+    assert calls.index(["kernels", "output"]) < calls.index(["kernels", "delete"])
+
+
+def test_kaggle_side_cancel_saves_the_log_before_cleanup(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(KaggleClient, "status", lambda self, ref, *, log_path=None: KernelState.CANCELLED)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert _job_row(db, jid).error_message == remote_tts.KAGGLE_CANCELLED_MESSAGE
+    assert "fake log" in _stderr(ks, jid)
+    (batch,) = _batches(db, jid)
+    assert batch.status == "CANCELLED"
+    assert all(c.cleanup_status == "DELETED" for c in _copies(db, batch.batch_id))
+    calls = [c[:2] for c in _calls(fake_dir)]
+    assert calls.index(["kernels", "output"]) < calls.index(["kernels", "delete"])
+
+
+def test_cancel_during_the_adoption_grace_is_charged(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S23 #2 (New #3): a batch whose push may have reached Kaggle is charged even if it never became
+    SUBMITTED: closing it carries push_started_at into submitted_at."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
+    jid = _job(db, ks, tmp_path)
+    _crash_before_submitted(db, ks, jid, monkeypatch)
+
+    def cancel_while_invisible(self: KaggleClient, ref: str, *, log_path: Path | None = None) -> Any:
+        with db() as s:
+            s.execute(update(Job).where(Job.id == jid).values(status="CANCELLED"))
+            s.commit()
+        raise KaggleNotFound("Kaggle command failed: kernels status.")
+
+    monkeypatch.setattr(KaggleClient, "status", cancel_while_invisible)
+    assert _run(db, ks, jid) == JobStatus.CANCELLED
+    monkeypatch.undo()
+    (batch,) = _batches(db, jid)
+    assert batch.status == "CANCELLED"
+    pushed = datetime.fromisoformat(batch.setup_metrics["push_started_at"])
+    assert batch.submitted_at == pushed and batch.execution_host == "kaggle"
+    assert batch.remote_finished_at is None and batch.timeout_s
+    with db() as s:
+        assert gpu_hours_used(s) == pytest.approx(batch.timeout_s / 3600)
+
+
+def test_fatal_push_after_a_pushed_version_is_charged_until_it_stops(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S23 #3: once a push went through (here: accepted, dataset not attached), a later Fatal must not
+    delete at once; the version may run."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_race")
+    real = KaggleClient.push_kernel
+    pushes: list[int] = []
+
+    def second_push_fails(
+        self: KaggleClient, folder: Path, timeout_s: int, *, log_path: Path | None = None
+    ) -> str:
+        pushes.append(1)
+        if len(pushes) == 1:
+            return real(self, folder, timeout_s, log_path=log_path)  # NotReady: a version exists
+        raise Fatal("Kaggle command failed: kernels push.")
+
+    monkeypatch.setattr(KaggleClient, "push_kernel", second_push_fails)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert len(pushes) == 2 and _job_row(db, jid).error_message == "Kaggle command failed: kernels push."
+    assert _batches(db, jid)[0].status == "FAILED"
+    _charged_until_stopped(db, ks, jid)
+
+
+def test_push_accepted_with_a_dead_dataset_is_charged_until_it_stops(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S23 #3: Kaggle accepted the push but reports its dataset source failed: the version exists."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_race")
+    real = KaggleClient.dataset_status
+    seen: list[int] = []
+
+    def fails_after_the_push(self: KaggleClient, ref: str, *, log_path: Path | None = None) -> str:
+        seen.append(1)
+        return real(self, ref, log_path=log_path) if len(seen) == 1 else "failed"
+
+    monkeypatch.setattr(KaggleClient, "dataset_status", fails_after_the_push)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert _job_row(db, jid).error_message == "The Kaggle dataset for this run is missing or failed."
+    assert _count(fake_dir, "kernels", "push") == 1
+    _charged_until_stopped(db, ks, jid)

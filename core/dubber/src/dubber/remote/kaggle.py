@@ -75,6 +75,13 @@ class KaggleNotFound(Fatal):
     """Kaggle answered 404 / not found for the requested object."""
 
 
+class KaggleSourcesInvalid(Fatal):
+    """Kaggle accepted the push (a kernel version exists) but its dataset source is missing or failed."""
+
+    def __init__(self) -> None:
+        super().__init__("The Kaggle dataset for this run is missing or failed.")
+
+
 class KaggleDatasetNotReady(Retryable):
     """The push ran but Kaggle could not attach the dataset yet."""
 
@@ -354,9 +361,9 @@ class KaggleClient:
             try:
                 state = self.dataset_status(ref, log_path=log_path)
             except KaggleNotFound:
-                raise Fatal("The Kaggle dataset for this run is missing or failed.") from None
+                raise KaggleSourcesInvalid() from None
             if state in _DATASET_DEAD:
-                raise Fatal("The Kaggle dataset for this run is missing or failed.")
+                raise KaggleSourcesInvalid()
         raise KaggleDatasetNotReady()
 
     def status(self, ref: str, *, log_path: Path | None = None) -> KernelState:

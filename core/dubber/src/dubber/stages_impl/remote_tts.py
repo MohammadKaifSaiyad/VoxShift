@@ -60,7 +60,9 @@ from dubber.remote.kaggle import (
     KaggleClient,
     KaggleDatasetNotReady,
     KaggleNotFound,
+    KaggleNotSetUp,
     KagglePushUnknown,
+    KaggleSourcesInvalid,
     KaggleTransient,
     KernelState,
 )
@@ -76,13 +78,13 @@ SOURCE = "source_16k_mono"
 PACKAGE_PATH = Path(__file__).resolve().parents[5] / "providers" / "kaggle_slice" / "package.py"
 
 GIVE_UP_S = 24 * 3600.0  # stop waiting after this long without one successful status call
+LOG_GIVE_UP_S = 600.0  # a failed run's log: retried this long, then left for the sweep (S23)
 _BACKOFF_S = (30.0, 60.0, 120.0, 240.0, 300.0)  # scaled by kaggle_poll_s / 30
 _POLLED_EVERY_S = 30.0  # queue_metrics.polled_at at most this often (scaled by kaggle_poll_s / 30)
 _DEADLINE_MARGIN_S = 120  # S17: the runner's deadline is the kernel timeout minus this
 _MAX_PUSH_TRIES = 3
 _SOURCE_BYTES_PER_S = 16000 * 2  # 16 kHz mono s16
 _ESTIMATE_BYTES_PER_S = 48000
-_LOG_CAP = 10 * 1024 * 1024
 _DATASET_FILES = (REQUEST, INPUT_MANIFEST, INPUT_ZIP)  # D-106: nothing else is uploaded
 
 CANCELLED_MESSAGE = "Cancelled while waiting for Kaggle."
@@ -123,16 +125,6 @@ def _audio_seconds(size_bytes: int) -> float:
 def _slugs(batch_id: str) -> tuple[str, str]:
     """(dataset slug, kernel slug): lower-case, 18-19 characters, fixed per batch."""
     return f"vs-in-{batch_id[:12]}", f"vs-run-{batch_id[:12]}"
-
-
-def _copy_log(src: Path, dest: Path) -> bool:
-    """Append at most _LOG_CAP bytes of `src` (a kernel log: stage names and counts only) to `dest`."""
-    if not src.is_file():
-        return False
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with src.open("rb") as f, dest.open("ab") as out:
-        out.write(f.read(_LOG_CAP))
-    return True
 
 
 def _note(dest: Path, line: str) -> None:
@@ -179,8 +171,9 @@ class _Remote:
             time.sleep(min(left, self.poll))
             self.check_job()
 
-    def patiently(self, call: Callable[[], _T]) -> _T:
-        """Retry `call` through network trouble (backoff 30..300 s, scaled by kaggle_poll_s / 30)."""
+    def patiently(self, call: Callable[[], _T], give_up_s: float | None = None) -> _T:
+        """Retry `call` through network trouble (backoff 30..300 s, scaled by kaggle_poll_s / 30) for
+        up to `give_up_s` (default GIVE_UP_S) without one success."""
         since = time.monotonic()
         step = 0
         while True:
@@ -188,7 +181,7 @@ class _Remote:
             try:
                 return call()
             except KaggleTransient:
-                if time.monotonic() - since >= GIVE_UP_S:
+                if time.monotonic() - since >= (GIVE_UP_S if give_up_s is None else give_up_s):
                     raise Fatal(NO_ANSWER_MESSAGE) from None
                 delay = _BACKOFF_S[min(step, len(_BACKOFF_S) - 1)] * self.poll / 30.0
                 step += 1
@@ -414,25 +407,24 @@ def _push(remote: _Remote, kdir: Path, ds_ref: str, kernel_ref: str, timeout: in
     (S9): a kernel that exists is adopted; a 404 means nothing reached Kaggle, so push once more."""
     assert remote.batch_id is not None
     batch_id, client, klog = remote.batch_id, remote.client, remote.klog
-    first_push = utcnow()
     not_ready = 0
     repushed = False
+    version_may_exist = False  # Kaggle accepted a push (dataset not attached, or a dead dataset source)
     while True:
         remote.check_job()
         try:
-            with kb.fatal_fails_batch(remote.sf, batch_id, remote.clean_now):
+            try:
                 return client.push_kernel(kdir, timeout, log_path=klog)
-        except KaggleDatasetNotReady:
-            not_ready += 1
-            _log.info("job %s: batch %s: dataset not attached yet (%d)", remote.job_id, batch_id, not_ready)
-            if not_ready >= _MAX_PUSH_TRIES:  # the pushed versions may still start: the sweep cleans up
-                kb.close_batch(
-                    remote.sf, batch_id, BatchStatus.FAILED, finished=False, submitted_at=first_push
-                )
-                kb.defer_copies(remote.sf, batch_id)
-                raise Fatal(NOT_ATTACHED_MESSAGE) from None
-            with kb.fatal_fails_batch(remote.sf, batch_id, remote.clean_now):
+            except KaggleDatasetNotReady:
+                version_may_exist = True
+                not_ready += 1
+                _log.info("job %s: batch %s: dataset not attached (%d)", remote.job_id, batch_id, not_ready)
+                if not_ready >= _MAX_PUSH_TRIES:
+                    raise Fatal(NOT_ATTACHED_MESSAGE) from None
                 client.wait_dataset_ready(ds_ref, poll_s=ready_poll, log_path=klog)
+            except KaggleSourcesInvalid:
+                version_may_exist = True
+                raise
         except KagglePushUnknown as unknown:
             _log.info("job %s: batch %s: push outcome unknown; checking", remote.job_id, batch_id)
             try:
@@ -443,6 +435,15 @@ def _push(remote: _Remote, kdir: Path, ds_ref: str, kernel_ref: str, timeout: in
                 repushed = True
                 continue
             return kernel_ref
+        except Fatal as exc:
+            if isinstance(exc, KaggleNotSetUp):
+                raise
+            if version_may_exist:  # it may still start: charged and kept until the sweep sees it stop
+                kb.close_batch(remote.sf, batch_id, BatchStatus.FAILED, finished=False)
+                kb.defer_copies(remote.sf, batch_id)
+            else:  # nothing reached Kaggle: the copies can go now
+                remote.give_up(BatchStatus.FAILED)
+            raise
 
 
 def _wait(
@@ -483,7 +484,7 @@ def _wait(
         if state == KernelState.ERROR:
             _kernel_failed(remote, batch_id, ref, tmp_dir, stderr, stderr_rel)
         if state == KernelState.CANCELLED:
-            remote.give_up(BatchStatus.CANCELLED)
+            _stopped_with_log(remote, BatchStatus.CANCELLED, ref, tmp_dir, stderr, stderr_rel)
             raise Fatal(KAGGLE_CANCELLED_MESSAGE)
         remote.sleep(remote.poll)  # QUEUED, RUNNING and UNKNOWN keep polling
 
@@ -491,19 +492,33 @@ def _wait(
 def _kernel_failed(
     remote: _Remote, batch_id: str, ref: str, tmp_dir: Path, stderr: Path, stderr_rel: str
 ) -> NoReturn:
-    kb.close_batch(remote.sf, batch_id, BatchStatus.FAILED, finished=True)
-    where = tmp_dir / "remote-error"
-    saved = False
-    try:
-        remote.client.download_output(ref, where, log_path=remote.klog)
-        saved = _copy_log(where / f"{ref.rsplit('/', 1)[-1]}.log", stderr)
-    except DubberError as exc:  # best effort: the failure itself is what the owner needs to see
-        _log.info("job %s: batch %s: no kernel log (%s)", remote.job_id, batch_id, type(exc).__name__)
-    if not saved:
-        _note(stderr, "The Kaggle run's own log could not be downloaded; see kaggle.log next to this file.")
-    remote.clean_now()  # the log is saved: the kernel and dataset can go (S20)
+    _stopped_with_log(remote, BatchStatus.FAILED, ref, tmp_dir, stderr, stderr_rel)
     _log.info("job %s: batch %s: the Kaggle run failed", remote.job_id, batch_id)
     raise Fatal(FAILED_MESSAGE.format(log=stderr_rel))
+
+
+def _stopped_with_log(
+    remote: _Remote, status: BatchStatus, ref: str, tmp_dir: Path, stderr: Path, stderr_rel: str
+) -> None:
+    """The kernel stopped: close the batch and save the kernel's log into stderr.log, then delete the
+    copies. A log Kaggle cannot hand over yet keeps the copies for the sweep, which saves it first (S23)."""
+    assert remote.batch_id is not None
+    kb.close_batch(remote.sf, remote.batch_id, status, finished=True)
+    where = tmp_dir / "remote-error"
+    try:
+        remote.patiently(
+            lambda: remote.client.download_output(ref, where, log_path=remote.klog), give_up_s=LOG_GIVE_UP_S
+        )
+    except DubberError as exc:  # the failure itself is what the owner needs to see first
+        _log.info(
+            "job %s: batch %s: kernel log not saved (%s)", remote.job_id, remote.batch_id, type(exc).__name__
+        )
+        _note(stderr, "The Kaggle run's own log could not be downloaded yet; the cleanup sweep adds it here.")
+        kb.defer_copies(remote.sf, remote.batch_id, log_to=stderr_rel)
+        return
+    if not kb.append_log(where / f"{ref.rsplit('/', 1)[-1]}.log", stderr):
+        _note(stderr, "The Kaggle run left no log of its own; see kaggle.log next to this file.")
+    remote.clean_now()
 
 
 def _fetch(
@@ -525,11 +540,11 @@ def _fetch(
         kernel_log = where / f"{ref.rsplit('/', 1)[-1]}.log"
         result_zip = where / "result.zip"
         if not result_zip.is_file():
-            if not _copy_log(kernel_log, stderr):
+            if not kb.append_log(kernel_log, stderr):
                 _note(stderr, "The Kaggle run left no result and no log.")
             remote.give_up(BatchStatus.FAILED)
             raise Fatal(NO_RESULT_MESSAGE.format(log=stderr_rel))
-        _copy_log(kernel_log, adir / "kernel.log")
+        kb.append_log(kernel_log, adir / "kernel.log")
         result_bytes = result_zip.stat().st_size
         try:
             staged = validate_and_stage(remote.settings, bdir, result_zip, tmp_dir / "staged")

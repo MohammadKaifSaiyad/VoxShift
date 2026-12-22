@@ -8,6 +8,7 @@ carries ids, states and counts only; raw CLI output goes to the `log_path` the c
 import json
 import logging
 import math
+import shutil
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -47,6 +48,7 @@ NOT_FOUND_GRACE_S = 600.0  # a kernel can be invisible this long after its push;
 RETRY_DELETE_AFTER_S = 3600.0  # Minor 5: a copy that could not be deleted is tried again at most hourly
 _STOPPED = (KernelState.COMPLETE, KernelState.ERROR, KernelState.CANCELLED)
 _JSON_CAP = 64 * 1024 * 1024
+_LOG_CAP = 10 * 1024 * 1024
 
 BUDGET_MESSAGE = (
     "Kaggle GPU budget ({budget:g} h, D-107) would be exceeded: {used:.2f} h used. "
@@ -70,6 +72,16 @@ def parse_iso(value: object) -> datetime | None:
 
 def kaggle_url(target: str, ref: str) -> str:
     return f"https://www.kaggle.com/{'datasets' if target == 'dataset' else 'code'}/{ref}"
+
+
+def append_log(src: Path, dest: Path) -> bool:
+    """Append at most _LOG_CAP bytes of `src` (a kernel log: stage names and counts only) to `dest`."""
+    if not src.is_file():
+        return False
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with src.open("rb") as f, dest.open("ab") as out:
+        out.write(f.read(_LOG_CAP))
+    return True
 
 
 def _target(kind: str) -> str | None:
@@ -162,22 +174,23 @@ class OpenBatch:
         )
 
 
-def close_batch(
-    sf: sessionmaker[Session],
-    batch_id: str,
-    status: BatchStatus,
-    *,
-    finished: bool,
-    submitted_at: datetime | None = None,
-) -> None:
-    """Move an open batch to `status`; `finished` records that the kernel is known to have stopped."""
+def close_batch(sf: sessionmaker[Session], batch_id: str, status: BatchStatus, *, finished: bool) -> None:
+    """Move an open batch to `status`; `finished` records that the kernel is known to have stopped.
+
+    A batch that never became SUBMITTED but whose push started (`kernel_ref` and `push_started_at` are
+    recorded first) may have a kernel version on Kaggle: it is charged from the push like any other
+    closed batch with no known finish (S23).
+    """
     values: dict[str, Any] = {"status": status.value}
     if finished:
         values["remote_finished_at"] = func.coalesce(RemoteBatch.remote_finished_at, utcnow())
-    if submitted_at is not None:  # kernels were pushed: their (short) GPU time counts (D-107)
-        values["submitted_at"] = func.coalesce(RemoteBatch.submitted_at, submitted_at)
-        values["execution_host"] = PLATFORM
     with sf() as s:
+        batch = s.get(RemoteBatch, batch_id)
+        if batch is None or batch.status not in OPEN_STATUSES:
+            return
+        pushed = parse_iso(batch.setup_metrics.get("push_started_at"))
+        if batch.submitted_at is None and isinstance(batch.setup_metrics.get("kernel_ref"), str) and pushed:
+            values.update(submitted_at=pushed, execution_host=PLATFORM)
         s.execute(
             update(RemoteBatch)
             .where(RemoteBatch.batch_id == batch_id, RemoteBatch.status.in_(OPEN_STATUSES))
@@ -484,9 +497,15 @@ def delete_copies(
     return len(groups)
 
 
-def defer_copies(sf: sessionmaker[Session], batch_id: str) -> None:
-    """Copies kept for now (their kernel may still run): list each with its URL (S20)."""
+def defer_copies(sf: sessionmaker[Session], batch_id: str, *, log_to: str | None = None) -> None:
+    """Copies kept for now (their kernel may still run, or its log is not saved yet): list each with its
+    URL (S20). `log_to` (relative to the job directory) asks the sweep to save the kernel log there before
+    it deletes anything (S23)."""
     with sf() as s:
+        if log_to is not None:
+            batch = s.get(RemoteBatch, batch_id)
+            if batch is not None:
+                batch.setup_metrics = {**batch.setup_metrics, "log_to": log_to}
         for c in s.scalars(
             select(RemoteCopy).where(
                 RemoteCopy.batch_id == batch_id,
@@ -511,8 +530,8 @@ def clean_closed_batch(sf: sessionmaker[Session], settings: Settings, batch_id: 
         batch = s.get(RemoteBatch, batch_id)
     if batch is None or batch.status not in CLOSED_STATUSES:
         return False
+    ref = batch.remote_run_id or batch.setup_metrics.get("kernel_ref")
     if batch.remote_finished_at is None:
-        ref = batch.remote_run_id or batch.setup_metrics.get("kernel_ref")
         if isinstance(ref, str) and not _kernel_stopped(settings, batch, ref, log_path):
             defer_copies(sf, batch_id)
             return False
@@ -523,7 +542,40 @@ def clean_closed_batch(sf: sessionmaker[Session], settings: Settings, batch_id: 
                 .values(remote_finished_at=func.coalesce(RemoteBatch.remote_finished_at, utcnow()))
             )
             s.commit()
+    log_to = batch.setup_metrics.get("log_to")
+    if isinstance(log_to, str) and isinstance(ref, str):
+        if not _save_log(settings, batch, ref, log_to, log_path):
+            defer_copies(sf, batch_id)
+            return False
+        with sf() as s:
+            saved = s.get(RemoteBatch, batch_id)
+            if saved is not None:
+                saved.setup_metrics = {k: v for k, v in saved.setup_metrics.items() if k != "log_to"}
+                s.commit()
     return delete_copies(sf, settings, batch_id, log_path) > 0
+
+
+def _save_log(settings: Settings, batch: RemoteBatch, ref: str, log_to: str, log_path: Path) -> bool:
+    """Fetch the kernel's log into the job's `log_to` before the kernel is deleted (S23). False while
+    Kaggle cannot answer; True once saved, or when there is nothing left to save (404, no log)."""
+    paths = JobPaths(Path(settings.data_dir).resolve(), batch.job_id)
+    root = paths.root.resolve()
+    dest = (root / log_to).resolve()
+    if not dest.is_relative_to(root):
+        return True  # not a path of this job: nothing to write
+    where = paths.batches_dir / batch.batch_id / "log-fetch"
+    shutil.rmtree(where, ignore_errors=True)
+    try:
+        KaggleClient(settings).download_output(ref, where, log_path=log_path)
+        append_log(where / f"{ref.rsplit('/', 1)[-1]}.log", dest)
+    except KaggleNotFound:
+        return True  # the kernel and its log are gone
+    except DubberError as exc:
+        _log.info("batch %s: kernel log not saved yet (%s)", batch.batch_id, type(exc).__name__)
+        return False
+    finally:
+        shutil.rmtree(where, ignore_errors=True)
+    return True
 
 
 def _kernel_stopped(settings: Settings, batch: RemoteBatch, ref: str, log_path: Path) -> bool:
@@ -622,6 +674,7 @@ __all__ = [
     "PLATFORM",
     "OpenBatch",
     "adopt_open_batch",
+    "append_log",
     "check_budget",
     "clean_closed_batch",
     "close_batch",
