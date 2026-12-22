@@ -11,7 +11,7 @@ from dubber.audio_np import open_wav_memmap, read_wav_f32, wav_frames
 from dubber.config import Settings
 from dubber.db.models import Artifact, DubStatus, Job, JobStatus, Metric, Segment
 from dubber.db.session import open_db
-from dubber.engine.base import StageImpl
+from dubber.engine.base import StageContext, StageImpl, StageOutput
 from dubber.engine.runner import run_job
 from dubber.stages import Stage
 from dubber.stages_impl.extract_audio import ExtractAudioStage
@@ -195,3 +195,51 @@ def test_open_wav_memmap_header(tmp_path: Path) -> None:
         capture_output=True, text=True, check=True,
     )  # fmt: skip
     assert out.stdout.strip() == "pcm_f32le,48000,1"
+
+
+class _Spy(FitPlaceStage):
+    """Records the disk estimate and the clip files left in tmp_dir after run."""
+
+    def __init__(self) -> None:
+        self.estimates: list[int] = []
+        self.leftovers: list[list[str]] = []
+
+    def estimate_bytes(self, ctx: StageContext) -> int:
+        self.estimates.append(super().estimate_bytes(ctx))
+        return self.estimates[-1]
+
+    def run(self, ctx: StageContext) -> list[StageOutput]:
+        out = super().run(ctx)
+        self.leftovers.append(sorted(p.name for p in ctx.tmp_dir.glob("clip_*.f32")))
+        return out
+
+
+def test_clip_files_removed_and_estimate_covers_clips(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+) -> None:
+    job_id = _make_job(db, settings, tmp_path, [(0.5, 2.5, 1.5), (3.0, 5.0, 1.8)])
+    spy = _Spy()
+    stages = {**_stages(), FIT: spy}
+    assert (
+        run_job(db, job_id, settings, worker_id="w1", stages=stages, pipeline=PIPE, sleep=lambda _s: None)
+        == JobStatus.COMPLETED
+    )
+    assert spy.leftovers == [[]]
+    frames = wav_frames(artifact_path(db, settings, job_id, "source_48k"))[0]
+    margin = 64 * 1024 * 1024
+    assert spy.estimates
+    assert spy.estimates[0] == frames * 4 + round(1.8 * SR) * 4 + margin
+
+
+def test_zero_duration_clip_not_counted(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+) -> None:
+    job_id = _make_job(db, settings, tmp_path, [(0.5, 2.0, 1.0), (3.0, 4.0, 1.0)])
+    with db() as s:
+        seg = s.scalars(select(Segment).where(Segment.job_id == job_id, Segment.idx == 1)).one()
+        seg.gen_dur = 0.0
+        s.commit()
+    assert _fit(db, settings, job_id) == JobStatus.COMPLETED
+    with db() as s:
+        metrics = {m.name: m.value for m in s.scalars(select(Metric).where(Metric.job_id == job_id))}
+    assert metrics["fit_placed"] == 1

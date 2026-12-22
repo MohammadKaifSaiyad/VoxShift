@@ -17,6 +17,7 @@ from dubber.db.models import Artifact, DubStatus, Metric, Segment  # isort: skip
 
 SR = 48000
 _EPS = 1e-9
+_MARGIN_BYTES = 64 * 1024 * 1024
 _NOTABLE_TEMPO = 1.10  # lines sped up by more than this are reported
 
 
@@ -59,6 +60,10 @@ def _dubbed(ctx: StageContext) -> list[Segment]:
     return sorted(rows, key=lambda r: (r.src_start, r.idx))
 
 
+def _tuples(rows: list[Segment]) -> list[tuple[int, float, float, float]]:
+    return [(r.idx, r.src_start, r.src_end, r.gen_dur or 0.0) for r in rows]
+
+
 def _source(ctx: StageContext) -> Path:
     art = ctx.session.scalar(
         select(Artifact).where(Artifact.job_id == ctx.job.id, Artifact.name == "source_48k")
@@ -98,20 +103,23 @@ class FitPlaceStage:
         }
 
     def estimate_bytes(self, ctx: StageContext) -> int:
-        return int(wav_frames(_source(ctx))[0] * 4)  # the timeline file; clips are small
+        """Timeline file, the largest single raw clip (clips are deleted once swept) and a margin."""
+        total = wav_frames(_source(ctx))[0]
+        plans = plan_fit(_tuples(_dubbed(ctx)), total / SR, ctx.settings)
+        largest = max((p.out_dur for p in plans), default=0.0)
+        return total * 4 + round(largest * SR) * 4 + _MARGIN_BYTES
 
     def run(self, ctx: StageContext) -> list[StageOutput]:
         s = ctx.settings
         total, _, _ = wav_frames(_source(ctx))
         rows = _dubbed(ctx)
         by_idx = {r.idx: r for r in rows}
-        plans = plan_fit([(r.idx, r.src_start, r.src_end, r.gen_dur or 0.0) for r in rows], total / SR, s)
+        plans = plan_fit(_tuples(rows), total / SR, s)
 
         log = ctx.paths.attempt_dir(Stage.FIT_AND_PLACE, ctx.attempt) / "stderr.log"
-        clips: list[tuple[int, Path, int]] = []  # (start frame, raw f32 file, frames)
-        for n, p in enumerate(plans):
-            if p.out_dur <= 0:
-                continue
+        placed = [p for p in plans if p.out_dur > 0]
+        clips: list[tuple[int, Path, int]] = []  # (start frame, raw f32 file, frames), by start
+        for n, p in enumerate(placed):
             chain = []
             if p.tempo > 1.0 + _EPS:
                 chain.append(f"atempo={p.tempo:.9f}")
@@ -142,24 +150,37 @@ class FitPlaceStage:
         out = ctx.tmp_dir / "dialogue.wav"
         timeline = open_wav_memmap(out, total, 1, SR)
         chunk = max(int(s.slice_chunk_s * SR), 1)
+        active: list[tuple[int, Path, int]] = []
+        nxt = 0
         for c0 in range(0, total, chunk):
             c1 = min(c0 + chunk, total)
+            while nxt < len(clips) and clips[nxt][0] < c1:
+                active.append(clips[nxt])
+                nxt += 1
             buf = np.zeros(c1 - c0, dtype=np.float32)
-            for start, raw, frames in clips:
+            still: list[tuple[int, Path, int]] = []
+            for clip in active:
+                start, raw, frames = clip
                 lo, hi = max(start, c0), min(start + frames, c1)
-                if lo >= hi:
-                    continue
-                data = np.memmap(raw, dtype="<f4", mode="r", offset=(lo - start) * 4, shape=(hi - lo,))
-                buf[lo - c0 : hi - c0] += data
-                del data
+                if lo < hi:
+                    data = np.memmap(raw, dtype="<f4", mode="r", offset=(lo - start) * 4, shape=(hi - lo,))
+                    buf[lo - c0 : hi - c0] += data
+                    del data
+                if start + frames <= c1:
+                    raw.unlink(missing_ok=True)  # its last chunk is done
+                else:
+                    still.append(clip)
+            active = still
             timeline[c0:c1] = buf
+        for _start, raw, _frames in clips[nxt:] + active:  # clips beyond the timeline end
+            raw.unlink(missing_ok=True)
         if total:
             timeline.flush()
         del timeline
 
-        sped = sum(1 for p in plans if p.tempo > _NOTABLE_TEMPO)
-        cut = sum(1 for p in plans if p.truncated)
-        for name, value in (("fit_placed", len(plans)), ("fit_tempo_gt_1_10", sped), ("fit_truncated", cut)):
+        sped = sum(1 for p in placed if p.tempo > _NOTABLE_TEMPO)
+        cut = sum(1 for p in placed if p.truncated)
+        for name, value in (("fit_placed", len(placed)), ("fit_tempo_gt_1_10", sped), ("fit_truncated", cut)):
             ctx.session.add(
                 Metric(
                     job_id=ctx.job.id, stage=Stage.FIT_AND_PLACE.value, name=name, value=value, unit="count"
