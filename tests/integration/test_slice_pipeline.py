@@ -11,7 +11,7 @@ from dubber.config import Settings
 from dubber.db.models import Job, StageRun
 from dubber.ffmpeg import probe
 from dubber.pipeline import build_stage_registry
-from dubber.stages import PIPELINE_PHASE1, PIPELINE_SLICE, job_pipeline
+from dubber.stages import PIPELINE_PHASE1, PIPELINE_SLICE, job_mode, job_pipeline
 from dubber.worker import run_worker
 from ingest_helpers import artifact_path, upload_job
 from slice_fixtures import DEFAULT_SEGMENTS
@@ -56,6 +56,25 @@ def _rms_in(path: Path, stream: int, ffmpeg: str) -> float:
     return float(np.sqrt(np.mean(inside.astype(np.float64) ** 2)))
 
 
+def _check_render_hash(db: sessionmaker[Session], ks: Settings, jid: str) -> None:
+    """Slice-mode render inputs include `mixed`; switching the job's mode changes the input hash."""
+    from dubber.engine.base import StageContext
+    from dubber.engine.runner import stage_input_hash
+    from dubber.stages_impl.render import RenderStage
+    from dubber.storage import JobPaths
+
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job is not None
+        ctx = StageContext(s, job, JobPaths(ks.data_dir, jid), ks, 1, ks.data_dir / "unused-tmp")
+        impl = RenderStage()
+        assert "mixed" in impl.inputs(ctx)
+        slice_hash = stage_input_hash(impl, ctx)
+        job.config_snapshot = {**job.config_snapshot, "pipeline": "passthrough"}
+        assert stage_input_hash(impl, ctx) != slice_hash
+        s.rollback()
+
+
 @pytest.mark.slice
 def test_slice_job_end_to_end_with_fake_kaggle(
     ks: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
@@ -87,6 +106,8 @@ def test_slice_job_end_to_end_with_fake_kaggle(
     assert a[0]["tags"]["handler_name"] == "English (rough dub)"
     assert a[0]["tags"]["language"] == "eng" and a[1]["tags"]["language"] == "tur"
     assert tags["format"]["tags"]["comment"] == "Rough English dub (demo slice, D-105)"
+    assert a[0]["sample_rate"] == "48000"
+    _check_render_hash(db, ks, jid)
     assert _rms_in(out, 0, ks.ffmpeg_bin) > _rms_in(out, 1, ks.ffmpeg_bin)
     calls = [json.loads(ln) for ln in (tmp_path / "fake" / "calls.jsonl").read_text().splitlines()]
     assert sum(1 for c in calls if c[:2] == ["kernels", "push"]) == 1
@@ -106,7 +127,7 @@ def test_passthrough_job_created_before_the_flip_still_runs_three_stages(
         assert job is not None
         assert job_pipeline(job, flipped) == PIPELINE_PHASE1
         job.config_snapshot = {k: v for k, v in job.config_snapshot.items() if k != "pipeline"}
-        assert job_pipeline(job, flipped) == PIPELINE_SLICE  # fallback to settings
+        assert job_pipeline(job, flipped) == PIPELINE_PHASE1  # S29: no key means passthrough
         s.rollback()
     run_worker(settings.model_copy(update={"pipeline": "slice"}), once=True)
     with db() as s:
@@ -119,3 +140,21 @@ def test_registry_covers_all_slice_and_phase1_stages(settings: Settings) -> None
     reg = build_stage_registry(settings)
     assert set(PIPELINE_SLICE) | set(PIPELINE_PHASE1) <= set(reg)
     assert all(reg[st].stage == st for st in reg)
+
+
+def test_job_without_pipeline_key_runs_three_stages_even_when_settings_say_slice(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    """S29: jobs created before the key existed are passthrough jobs; they never reach Kaggle."""
+    jid = upload_job(db, settings, make_video(tmp_path / "v.mp4", seconds=4.0))
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job is not None
+        job.config_snapshot = {k: v for k, v in job.config_snapshot.items() if k != "pipeline"}
+        s.commit()
+        assert job_mode(job) == "passthrough"
+    run_worker(settings.model_copy(update={"pipeline": "slice"}), once=True)
+    with db() as s:
+        assert s.get(Job, jid).status == "COMPLETED"  # type: ignore[union-attr]
+        stages = {r.stage for r in s.scalars(select(StageRun).where(StageRun.job_id == jid))}
+    assert stages == {st.value for st in PIPELINE_PHASE1}

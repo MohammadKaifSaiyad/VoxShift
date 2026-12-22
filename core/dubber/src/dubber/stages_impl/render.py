@@ -13,7 +13,7 @@ from dubber.db.models import Artifact
 from dubber.engine.base import StageContext, StageOutput
 from dubber.errors import Fatal
 from dubber.ffmpeg import ProbeResult, run_ffmpeg
-from dubber.stages import Stage
+from dubber.stages import Stage, job_mode
 
 _MP4_AUDIO_COPY = frozenset({"aac", "mp3", "ac3", "eac3", "alac", "opus", "flac"})
 _DUB_BYTES_PER_S = 192000 // 8  # the 192 kb/s AAC dub track
@@ -52,11 +52,7 @@ def original_audio_args(codec: str, container: str) -> list[str]:
 
 
 def _mode(ctx: StageContext) -> str:
-    return (
-        "slice"
-        if (ctx.job.config_snapshot or {}).get("pipeline", ctx.settings.pipeline) == "slice"
-        else "passthrough"
-    )
+    return job_mode(ctx.job)
 
 
 def _artifacts(ctx: StageContext) -> dict[str, Artifact]:
@@ -123,7 +119,7 @@ class RenderStage:
         if container == "mp4" and video.codec_name == "hevc":
             args += ["-tag:v", "hvc1"]
         if slice_mode:
-            args += ["-filter:a:0", _SLICE_FILTER]
+            args += ["-filter:a:0", _SLICE_FILTER, "-ar:a:0", "48000"]  # loudnorm resamples to 192 kHz
         title = _SLICE_TITLE if slice_mode else _DUB_TITLE
         comment = _SLICE_COMMENT if slice_mode else "Pass-through (Phase 1, not dubbed)"
         args += ["-c:a:0", "aac", "-b:a:0", "192k", *original_audio_args(original.codec_name, container)]

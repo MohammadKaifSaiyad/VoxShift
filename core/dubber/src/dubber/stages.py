@@ -1,7 +1,7 @@
 """Canonical stage list (SPEC section 8.0)."""
 
 from enum import StrEnum
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from dubber.config import Settings
 
@@ -51,9 +51,16 @@ def active_pipeline(settings: Settings) -> tuple[Stage, ...]:
     return pipeline_for(settings.pipeline)
 
 
+def job_mode(job: "Job") -> Literal["slice", "passthrough"]:
+    """A job's mode from its snapshot (S29). A missing key means passthrough: jobs created before the
+    key existed are pass-through jobs and must never start uploading audio. `settings.pipeline` only
+    matters when a new job is created (through `config_snapshot`)."""
+    return "slice" if (job.config_snapshot or {}).get("pipeline") == "slice" else "passthrough"
+
+
 def job_pipeline(job: "Job", settings: Settings) -> tuple[Stage, ...]:
-    """The pipeline a job was created with (S4); jobs without a recorded mode follow the settings."""
-    return pipeline_for((job.config_snapshot or {}).get("pipeline", settings.pipeline))
+    """The pipeline a job was created with (S4, S29)."""
+    return pipeline_for(job_mode(job))
 
 
 # Relative progress weights (sum to 1.0); used only for progress display.
