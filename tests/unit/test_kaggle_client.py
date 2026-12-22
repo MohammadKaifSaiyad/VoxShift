@@ -370,6 +370,48 @@ def test_wait_dataset_ready_times_out_as_transient(
         client.wait_dataset_ready(ds, timeout_s=0.2, poll_s=0.05)
 
 
+def test_wait_dataset_ready_polls_through_403_while_a_new_dataset_processes(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fake_dir: Path
+) -> None:
+    """Real run, 2026-12-22: right after `datasets create` of the 60-minute audio, `datasets status`
+    answered 403 Forbidden, and the dataset was ready minutes later. Our own create had just succeeded,
+    so this is "not visible yet", like a 404, not rejected credentials."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_forbidden_first")
+    ds = _dataset(client, tmp_path)
+    client.wait_dataset_ready(ds, timeout_s=30, poll_s=0.01)
+    assert sum(1 for c in _calls(fake_dir) if c[:2] == ["datasets", "status"]) == 3
+
+
+def test_wait_dataset_ready_with_lasting_403_fails_as_not_set_up(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_forbidden")
+    ds = _dataset(client, tmp_path)
+    started = time.monotonic()
+    with pytest.raises(KaggleNotSetUp):
+        client.wait_dataset_ready(ds, timeout_s=0.3, poll_s=0.05)
+    assert time.monotonic() - started < 15
+
+
+def test_403_outside_the_readiness_wait_is_still_not_set_up(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_forbidden")
+    ds = _dataset(client, tmp_path)
+    with pytest.raises(KaggleNotSetUp):
+        client.dataset_status(ds)
+
+
+def test_wait_dataset_ready_fails_at_once_when_credentials_are_rejected(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fake_dir: Path
+) -> None:
+    ds = _dataset(client, tmp_path)
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "unauthorized")
+    with pytest.raises(KaggleNotSetUp):
+        client.wait_dataset_ready(ds, timeout_s=60, poll_s=0.01)
+    assert sum(1 for c in _calls(fake_dir) if c[:2] == ["datasets", "status"]) == 1
+
+
 def test_create_dataset_is_idempotent(client: KaggleClient, tmp_path: Path) -> None:
     first = _dataset(client, tmp_path)
     assert _dataset(client, tmp_path) == first

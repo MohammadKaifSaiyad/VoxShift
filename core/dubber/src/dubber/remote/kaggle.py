@@ -30,6 +30,8 @@ _DATASET_DEAD = ("failed", "deleted")
 
 _AUTH_RE = re.compile(r"\b40[13]\b")
 _AUTH_PHRASES = ("unauthorized", "credentials", "authentication required")
+_FORBIDDEN_ONLY_RE = re.compile(r"\b403\b")
+_UNAUTHORIZED_RE = re.compile(r"\b401\b")
 _RATE_RE = re.compile(r"\b429\b")
 _RATE_PHRASES = ("too many requests", "rate limited")
 _SERVER_PHRASES = ("server error", "service unavailable", "bad gateway", "gateway time-out")
@@ -65,6 +67,14 @@ class KernelState(StrEnum):
 class KaggleNotSetUp(Fatal):
     def __init__(self, reason: str) -> None:
         super().__init__(f"Kaggle is not set up: {reason}. Run `dubber doctor`.")
+
+
+class KaggleForbidden(KaggleNotSetUp):
+    """A bare 403 ("You don't have access to this resource"), with no sign of rejected credentials.
+
+    Everywhere it is a set-up failure like any KaggleNotSetUp, except while waiting for a dataset we
+    have just created: Kaggle answers 403 until a new private dataset is visible (first real 60-minute
+    run, 2026-12-22)."""
 
 
 class KaggleTransient(Retryable):
@@ -198,7 +208,12 @@ class KaggleClient:
         if _DENIED in low:
             return Fatal("Kaggle denied access to this notebook; check the account in `dubber doctor`.")
         if _AUTH_RE.search(low) or any(k in low for k in _AUTH_PHRASES):
-            return KaggleNotSetUp("Kaggle rejected the credentials")
+            bare_403 = (
+                _FORBIDDEN_ONLY_RE.search(low) is not None
+                and _UNAUTHORIZED_RE.search(low) is None
+                and not any(k in low for k in _AUTH_PHRASES)
+            )
+            return (KaggleForbidden if bare_403 else KaggleNotSetUp)("Kaggle rejected the credentials")
         if _RATE_RE.search(low) or any(
             k in low for k in _RATE_PHRASES + _SERVER_PHRASES + _TRANSIENT_PHRASES
         ):
@@ -301,17 +316,24 @@ class KaggleClient:
     def wait_dataset_ready(
         self, ref: str, timeout_s: float = 600, poll_s: float = 10, *, log_path: Path | None = None
     ) -> None:
+        """Poll a dataset we have just created until it is ready. Not visible yet (404, or a bare 403)
+        and network trouble keep polling until the deadline; a 403 still there then is raised as is."""
         deadline = time.monotonic() + timeout_s
         while True:
+            forbidden: KaggleForbidden | None = None
             try:
                 state = self.dataset_status(ref, log_path=log_path)
             except (KaggleTransient, KaggleNotFound):
                 state = ""  # not reachable or not visible yet; keep polling until the deadline
+            except KaggleForbidden as exc:
+                state, forbidden = "", exc  # a new private dataset answers 403 until it is visible
             if state == DATASET_READY:
                 return
             if state in _DATASET_DEAD:
                 raise Fatal("The Kaggle dataset failed to process.")
             if time.monotonic() >= deadline:
+                if forbidden is not None:
+                    raise forbidden
                 raise KaggleTransient("The Kaggle dataset is still processing; will retry.")
             time.sleep(poll_s)
 

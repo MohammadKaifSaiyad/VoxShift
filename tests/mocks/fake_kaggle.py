@@ -4,7 +4,9 @@ State lives under FAKE_KAGGLE_DIR (state.json, calls.jsonl). FAKE_KAGGLE_MODE is
 ok, queued_then_complete, error, flaky, no_delete, unauthorized (auth help on stdout), error_exit,
 weird_status, rate_limited, server_error, denied, push_error (exit-0 "Kernel push error"),
 dataset_slow (status not ready for two polls), dataset_never, dataset_race (push says invalid source
-while the dataset is ready), dataset_failed, usage_error, title_conflict, slug_phantom, hang.
+while the dataset is ready), dataset_failed, usage_error, title_conflict, slug_phantom, hang,
+dataset_forbidden_first (the real 403 for the first two status polls of a new dataset, then ready),
+dataset_forbidden (that 403 on every status poll).
 FAKE_KAGGLE_RESULT_FACTORY="module:function" builds `kernels output`'s result.zip as
 factory(dataset_dir, out_zip). FAKE_KAGGLE_USER sets the username `config view` prints.
 """
@@ -51,6 +53,14 @@ def _save(state: dict) -> None:
 def _fail(msg: str, code: int = 1) -> int:
     print(msg, file=sys.stderr)
     return code
+
+
+# What Kaggle answered to `datasets status` right after creating the 60-minute dataset (2026-12-22).
+FORBIDDEN_STATUS = (
+    "403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDatasetStatus"
+    "\n\nYou don't have access to this resource.\nIf this is a competition, you may need to accept its rules"
+    " first at\n  https://www.kaggle.com/competitions/<competition>/rules"
+)
 
 
 def _slugify(title: str) -> str:
@@ -283,6 +293,8 @@ def main(argv: list[str]) -> int:
                 return 0
             state["ds_polls"] = state.get("ds_polls", 0) + 1
             _save(state)
+            if mode == "dataset_forbidden" or (mode == "dataset_forbidden_first" and state["ds_polls"] < 3):
+                return _fail(FORBIDDEN_STATUS)
             slow = mode == "dataset_never" or (mode == "dataset_slow" and state["ds_polls"] < 3)
             print("blobs_received" if slow else "ready")
             return 0

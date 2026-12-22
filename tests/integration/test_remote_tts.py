@@ -147,6 +147,26 @@ def _audio_seconds(db: sessionmaker[Session], jid: str) -> float:
     return size / 32000
 
 
+@pytest.mark.parametrize("mode", ["dataset_forbidden_first"])
+def test_remote_stage_survives_what_real_kaggle_answered(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    mode: str,
+) -> None:
+    """Real run, 2026-12-22: `datasets status` answered 403 while a new dataset was processing. That must
+    not fail the job."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", mode)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 1
+    (batch,) = _batches(db, jid)
+    assert batch.status == "IMPORTED"
+    assert {c.cleanup_status for c in _copies(db, batch.batch_id)} == {"DELETED"}
+
+
 def test_remote_stage_success_imports_segments_and_cleans_up(
     db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path
 ) -> None:
