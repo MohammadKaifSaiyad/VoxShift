@@ -412,6 +412,19 @@ def test_wait_dataset_ready_fails_at_once_when_credentials_are_rejected(
     assert sum(1 for c in _calls(fake_dir) if c[:2] == ["datasets", "status"]) == 1
 
 
+def test_cli_upgrade_warning_on_stdout_is_ignored(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """kaggle 2.2.5 prints an upgrade warning on stdout before every answer once 2.2.6 exists."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "outdated_warning")
+    ds = _dataset(client, tmp_path)
+    assert client.dataset_status(ds) == "ready"
+    client.wait_dataset_ready(ds, timeout_s=5, poll_s=0.01)
+    ref = client.push_kernel(_kernel_folder(tmp_path, dataset=ds), 3600)
+    assert ref == "fakeuser/kernel-one"
+    assert client.status(ref) != KernelState.UNKNOWN
+
+
 def test_create_dataset_is_idempotent(client: KaggleClient, tmp_path: Path) -> None:
     first = _dataset(client, tmp_path)
     assert _dataset(client, tmp_path) == first

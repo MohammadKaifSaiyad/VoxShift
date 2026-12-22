@@ -147,7 +147,7 @@ def _audio_seconds(db: sessionmaker[Session], jid: str) -> float:
     return size / 32000
 
 
-@pytest.mark.parametrize("mode", ["dataset_forbidden_first"])
+@pytest.mark.parametrize("mode", ["dataset_forbidden_first", "outdated_warning"])
 def test_remote_stage_survives_what_real_kaggle_answered(
     db: sessionmaker[Session],
     ks: Settings,
@@ -156,8 +156,8 @@ def test_remote_stage_survives_what_real_kaggle_answered(
     monkeypatch: pytest.MonkeyPatch,
     mode: str,
 ) -> None:
-    """Real run, 2026-12-22: `datasets status` answered 403 while a new dataset was processing. That must
-    not fail the job."""
+    """Real runs, 2026-12-22: `datasets status` answered 403 while a new dataset was processing, and the
+    pinned CLI started printing an upgrade warning on stdout. Neither may fail the job."""
     monkeypatch.setenv("FAKE_KAGGLE_MODE", mode)
     jid = _job(db, ks, tmp_path)
     assert _run(db, ks, jid) == JobStatus.COMPLETED

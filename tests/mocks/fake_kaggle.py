@@ -6,7 +6,8 @@ weird_status, rate_limited, server_error, denied, push_error (exit-0 "Kernel pus
 dataset_slow (status not ready for two polls), dataset_never, dataset_race (push says invalid source
 while the dataset is ready), dataset_failed, usage_error, title_conflict, slug_phantom, hang,
 dataset_forbidden_first (the real 403 for the first two status polls of a new dataset, then ready),
-dataset_forbidden (that 403 on every status poll).
+dataset_forbidden (that 403 on every status poll), outdated_warning (the real upgrade warning on stdout
+before every answer, as kaggle 2.2.5 prints once 2.2.6 exists).
 FAKE_KAGGLE_RESULT_FACTORY="module:function" builds `kernels output`'s result.zip as
 factory(dataset_dir, out_zip). FAKE_KAGGLE_USER sets the username `config view` prints.
 """
@@ -60,6 +61,10 @@ FORBIDDEN_STATUS = (
     "403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDatasetStatus"
     "\n\nYou don't have access to this resource.\nIf this is a competition, you may need to accept its rules"
     " first at\n  https://www.kaggle.com/competitions/<competition>/rules"
+)
+OUTDATED_WARNING = (
+    "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.5), "
+    "please consider upgrading to the latest version (2.2.6)"
 )
 
 
@@ -266,6 +271,8 @@ def main(argv: list[str]) -> int:
         (_state_dir() / "hang.pid").write_text(str(os.getpid()))
         time.sleep(120)
         return 0
+    if mode == "outdated_warning":
+        print(OUTDATED_WARNING)
     if mode == "unauthorized":
         print("Authentication required to call the Kaggle API.")
         print("Recommended: log in with OAuth. No token to manage; credentials are cached locally for you.")

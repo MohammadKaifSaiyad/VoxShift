@@ -310,8 +310,12 @@ class KaggleClient:
         raise self._failed(args)
 
     def dataset_status(self, ref: str, *, log_path: Path | None = None) -> str:
-        """Plain status text from `datasets status` (lower-case, "ready" when usable)."""
-        return self._run(["datasets", "status", ref], log_path=log_path).strip().lower()
+        """The status word from `datasets status` (lower-case, "ready" when usable): its last line that is
+        not a CLI warning (kaggle 2.2.5 prints an upgrade warning on stdout once a newer release exists)."""
+        out = self._run(["datasets", "status", ref], log_path=log_path)
+        lines = [ln.strip() for ln in out.splitlines()]
+        kept = [ln for ln in lines if ln and not ln.lower().startswith("warning:")]
+        return kept[-1].lower() if kept else ""
 
     def wait_dataset_ready(
         self, ref: str, timeout_s: float = 600, poll_s: float = 10, *, log_path: Path | None = None
