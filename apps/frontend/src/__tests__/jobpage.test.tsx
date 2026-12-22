@@ -148,6 +148,31 @@ describe("JobPage", () => {
       expect(link).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
     });
 
+    it("renders uploading for an EXPORTED batch", async () => {
+      await show({ remote: remote({ status: "EXPORTED" }) });
+      expect(screen.getByText("Kaggle: uploading")).toBeInTheDocument();
+    });
+
+    it("renders only https://www.kaggle.com/ links as anchors", async () => {
+      const bad = "javascript:alert(1)";
+      const good = "https://www.kaggle.com/code/tester/vs-run-aaa";
+      await show({ remote: remote({ status: "IMPORTED", cleanup_pending: [bad, good] }) }, "COMPLETED");
+      expect(screen.getByRole("link", { name: good })).toHaveAttribute("href", good);
+      expect(screen.queryByRole("link", { name: bad })).toBeNull();
+      expect(screen.getByText(bad)).toBeInTheDocument();
+    });
+
+    it("does not say fetching results on a FAILED or CANCELLED job, but keeps cleanup links", async () => {
+      const url = "https://www.kaggle.com/datasets/tester/vs-in-aaa";
+      for (const st of ["FAILED", "CANCELLED"]) {
+        await show({ remote: remote({ status: "SUBMITTED", kernel_state: "COMPLETE", cleanup_pending: [url] }) }, st);
+        expect(screen.queryByText(/fetching results/)).toBeNull();
+        expect(screen.queryByText(/queued|running/)).toBeNull();
+        expect(screen.getByRole("link", { name: url })).toBeInTheDocument();
+        cleanup();
+      }
+    });
+
     it("shows no Kaggle line without a batch, or once everything is imported and clean", async () => {
       await show({ remote: null });
       expect(screen.queryByText(/Kaggle:/)).toBeNull();

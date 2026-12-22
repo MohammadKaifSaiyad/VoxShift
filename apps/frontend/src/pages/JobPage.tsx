@@ -16,13 +16,20 @@ function minutes(seconds: number | null): number {
   return Math.floor((seconds ?? 0) / 60);
 }
 
-function RemoteLine({ remote }: { remote: RemoteOut }) {
+const KAGGLE_PREFIX = "https://www.kaggle.com/";
+const FINISHED = ["FAILED", "CANCELLED"];
+
+function RemoteLine({ remote, jobStatus }: { remote: RemoteOut; jobStatus: string }) {
   let text: string | null = null;
-  if (remote.status === "SUBMITTED") {
-    const state = remote.kernel_state === "RUNNING" ? "running" : "queued";
-    text = `Kaggle: ${state} ${minutes(remote.queued_or_running_s)} min`;
-  } else if (remote.status === "COMPLETE") {
-    text = "Kaggle: fetching results";
+  if (!FINISHED.includes(jobStatus)) {
+    if (remote.status === "EXPORTED") {
+      text = "Kaggle: uploading";
+    } else if (remote.status !== "IMPORTED" && (remote.status === "COMPLETE" || remote.kernel_state === "COMPLETE")) {
+      text = "Kaggle: fetching results";
+    } else if (remote.status === "SUBMITTED") {
+      const state = remote.kernel_state === "RUNNING" ? "running" : "queued";
+      text = `Kaggle: ${state} ${minutes(remote.queued_or_running_s)} min`;
+    }
   }
   const pending = remote.cleanup_pending;
   if (text === null && pending.length === 0) return null;
@@ -35,7 +42,7 @@ function RemoteLine({ remote }: { remote: RemoteOut }) {
           {pending.map((u, i) => (
             <span key={u}>
               {i > 0 && ", "}
-              <a href={u} target="_blank" rel="noreferrer">{u}</a>
+              {u.startsWith(KAGGLE_PREFIX) ? <a href={u} target="_blank" rel="noreferrer">{u}</a> : u}
             </span>
           ))}
         </p>
@@ -118,7 +125,7 @@ export default function JobPage({ id }: { id: string }) {
       </p>
       <progress value={job.progress} max={1} aria-label="Job progress" /> {Math.round(job.progress * 100)}%
       <p className="note">{sliced ? SLICE_NOTE : PASSTHROUGH_NOTE}</p>
-      {job.remote && <RemoteLine remote={job.remote} />}
+      {job.remote && <RemoteLine remote={job.remote} jobStatus={job.status} />}
       {error && <p role="alert" className="error">{error}</p>}
       {job.error_message && <p className="error">{job.error_message}</p>}
       {job.warnings.length > 0 && (

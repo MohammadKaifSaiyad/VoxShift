@@ -487,3 +487,22 @@ def test_job_out_includes_remote_state(client: TestClient, db: sessionmaker[Sess
         s.commit()
     done = client.get(f"/api/jobs/{jid}").json()["remote"]
     assert done["status"] == "COMPLETE" and done["queued_or_running_s"] is None
+
+
+def test_latest_batch_is_the_newest_even_when_unsubmitted(
+    client: TestClient, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    from dubber.remote.kaggle_batches import latest_batch
+
+    jid = _post_file(client, make_video(tmp_path / "v.mp4")).json()["id"]
+    with db() as s:
+        s.add(_batch(jid, "SUBMITTED", submitted_at=utcnow() - timedelta(hours=1)))
+        s.flush()
+        newer = _batch(jid, "EXPORTED")
+        s.add(newer)
+        s.commit()
+        newer_id = newer.batch_id
+    with db() as s:
+        got = latest_batch(s, jid)
+        assert got is not None and got.batch_id == newer_id
+    assert client.get(f"/api/jobs/{jid}").json()["remote"]["status"] == "EXPORTED"

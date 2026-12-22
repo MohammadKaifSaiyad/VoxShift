@@ -143,11 +143,12 @@ def gpu_hours_used(session: Session, *, exclude_batch_id: str | None = None) -> 
 
 
 def latest_batch(session: Session, job_id: str) -> RemoteBatch | None:
-    """The job's newest batch: by `submitted_at`, then insertion order."""
+    """The job's newest batch: by insertion order (`rowid`), so a batch still being uploaded (EXPORTED,
+    not yet submitted) shows as the latest."""
     return session.scalars(
         select(RemoteBatch)
         .where(RemoteBatch.job_id == job_id)
-        .order_by(RemoteBatch.submitted_at.desc(), text("remote_batches.rowid DESC"))
+        .order_by(text("remote_batches.rowid DESC"))
         .limit(1)
     ).first()
 
