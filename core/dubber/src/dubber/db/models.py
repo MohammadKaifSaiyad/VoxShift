@@ -58,6 +58,7 @@ class SkipReason(StrEnum):
     TTS_FAILED = "tts_failed"
     FIT_TERMINAL = "fit_terminal"
     USER_SKIP = "user_skip"
+    TOO_SHORT = "too_short"  # S21 (Q-55): the slice runner drops lines too short to dub
 
 
 class UTCDateTime(TypeDecorator[datetime]):

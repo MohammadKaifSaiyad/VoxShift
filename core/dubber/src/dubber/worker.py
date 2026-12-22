@@ -15,8 +15,8 @@ from dubber.db.session import open_db
 from dubber.engine.runner import INTERRUPTED_MESSAGE, abandon_job, requeue_stale_jobs, run_job
 from dubber.ffmpeg import require_ffmpeg
 from dubber.pipeline import build_stage_registry
+from dubber.remote.kaggle_batches import sweep_remote_cleanup
 from dubber.stages import active_pipeline
-from dubber.stages_impl.remote_tts import sweep_remote_cleanup
 
 log = logging.getLogger("dubber.worker")
 INTERNAL_MESSAGE = "Internal error while running the job; see the worker log."

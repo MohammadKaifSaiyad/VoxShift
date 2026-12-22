@@ -173,3 +173,19 @@ def make_batch(db: "sessionmaker[Session]", settings: "Settings", tmp_path: Path
         job_id = job.id
     batch = export_batch(db, settings, job_id, Stage.TRANSCRIBING, ["source_16k_mono"])
     return JobPaths(settings.data_dir, job_id).batches_dir / batch.batch_id, job_id
+
+
+def make_odd_skip_result(dataset_dir: Path, out_zip: Path) -> Path:
+    """Two filtered segments, one with a skip reason the Mac does not know (S21: kept as tts_failed)."""
+    out_zip = Path(out_zip)
+    with tempfile.TemporaryDirectory(prefix="voxshift-slice-") as tmp:
+        work = Path(tmp)
+        request, _wav = slice_core.verify_inputs(Path(dataset_dir), work / "in")
+        common = {"no_speech_prob": 0.5, "avg_logprob": -1.2, "compression_ratio": 1.0}
+        segs = [
+            slice_core.Seg(idx=0, start=0.0, end=1.5, text="Müzik.", skip_reason="music_detected", **common),
+            slice_core.Seg(idx=1, start=2.0, end=2.4, text="Evet.", skip_reason="too_short", **common),
+        ]
+        report = {"runner": "fixture", "models": {"asr": "fixture", "mt": "fixture", "tts": "fixture"}}
+        slice_core.write_result(work, request, segs, report, out_zip)
+    return out_zip

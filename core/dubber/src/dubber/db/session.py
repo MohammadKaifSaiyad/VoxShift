@@ -14,7 +14,9 @@ MIGRATIONS_DIR = Path(__file__).parent / "migrations"
 
 
 def make_engine(db_path: Path) -> Engine:
-    engine = create_engine(f"sqlite:///{db_path}")
+    # hide_parameters: a failed statement's message would otherwise carry its bound values (segment
+    # text) into tracebacks, stderr.log and logs (CLAUDE.md rule 8).
+    engine = create_engine(f"sqlite:///{db_path}", hide_parameters=True)
 
     @event.listens_for(engine, "connect")
     def _pragmas(dbapi_conn: Any, _record: Any) -> None:
