@@ -13,6 +13,7 @@ from dubber.ffmpeg import FFmpegError
 
 _HEADER = 44  # RIFF + 16-byte fmt + data chunk header: the data region starts here
 _FORMAT_IEEE_FLOAT = 3
+_FORMAT_EXTENSIBLE = 0xFFFE
 
 
 def open_wav_memmap(
@@ -56,6 +57,37 @@ def wav_frames(path: Path) -> tuple[int, int, int]:
                 if not channels or not bits:
                     raise FFmpegError("Not a WAV file.")
                 return size // (channels * (bits // 8)), channels, sr
+            else:
+                fh.seek(size + (size & 1), 1)
+    raise FFmpegError("Not a WAV file.")
+
+
+def wav_data(path: Path) -> tuple[int, int, int, int, int]:
+    """(data offset, frames, channels, sample rate, format tag) of a float or PCM WAV.
+
+    Handles WAVE_FORMAT_EXTENSIBLE (the tag is then the sub-format's) and any extra chunks before `data`
+    (FFmpeg writes LIST). A float WAV must be 32-bit, so the data region can be memory-mapped as `<f4`.
+    """
+    with path.open("rb") as fh:
+        head = fh.read(12)
+        if len(head) < 12 or head[:4] != b"RIFF" or head[8:12] != b"WAVE":
+            raise FFmpegError("Not a WAV file.")
+        channels = sr = bits = tag = 0
+        while chunk := fh.read(8):
+            if len(chunk) < 8:
+                break
+            cid, size = chunk[:4], struct.unpack("<I", chunk[4:])[0]
+            if cid == b"fmt ":
+                fmt = fh.read(size + (size & 1))
+                tag, channels, sr, _rate, _align, bits = struct.unpack("<HHIIHH", fmt[:16])
+                if tag == _FORMAT_EXTENSIBLE and size >= 26:
+                    tag = struct.unpack("<H", fmt[24:26])[0]  # first two bytes of the sub-format GUID
+            elif cid == b"data":
+                if not channels or not bits:
+                    raise FFmpegError("Not a WAV file.")
+                if tag == _FORMAT_IEEE_FLOAT and bits != 32:
+                    raise FFmpegError("Unsupported WAV sample format.")
+                return fh.tell(), size // (channels * (bits // 8)), channels, sr, tag
             else:
                 fh.seek(size + (size & 1), 1)
     raise FFmpegError("Not a WAV file.")
