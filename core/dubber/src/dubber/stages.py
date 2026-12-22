@@ -1,8 +1,12 @@
 """Canonical stage list (SPEC section 8.0)."""
 
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from dubber.config import Settings
+
+if TYPE_CHECKING:
+    from dubber.db.models import Job
 
 
 class Stage(StrEnum):
@@ -39,8 +43,17 @@ PIPELINE_SLICE: tuple[Stage, ...] = (
 )
 
 
+def pipeline_for(mode: object) -> tuple[Stage, ...]:
+    return PIPELINE_SLICE if mode == "slice" else PIPELINE_PHASE1
+
+
 def active_pipeline(settings: Settings) -> tuple[Stage, ...]:
-    return PIPELINE_SLICE if settings.pipeline == "slice" else PIPELINE_PHASE1
+    return pipeline_for(settings.pipeline)
+
+
+def job_pipeline(job: "Job", settings: Settings) -> tuple[Stage, ...]:
+    """The pipeline a job was created with (S4); jobs without a recorded mode follow the settings."""
+    return pipeline_for((job.config_snapshot or {}).get("pipeline", settings.pipeline))
 
 
 # Relative progress weights (sum to 1.0); used only for progress display.

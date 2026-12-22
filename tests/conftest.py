@@ -37,8 +37,13 @@ def _no_dns_lookups() -> Iterator[None]:
 
 
 @pytest.fixture
-def settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Settings]:
+def settings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest
+) -> Iterator[Settings]:
     monkeypatch.setenv("DATA_DIR", str(tmp_path / "data"))
+    # S28: the shipped default is the slice; tests run pass-through unless marked slice.
+    mode = "slice" if request.node.get_closest_marker("slice") else "passthrough"
+    monkeypatch.setenv("PIPELINE", mode)
     get_settings.cache_clear()
     try:
         yield get_settings()

@@ -24,7 +24,7 @@ from dubber.hashing import sha256_file
 from dubber.jobs import JobRequest, create_job
 from dubber.pipeline import build_stage_registry
 from dubber.remote_doctor import remote_preflight
-from dubber.stages import Stage, active_pipeline
+from dubber.stages import Stage, job_pipeline
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
 from dubber.worker import claim_job, run_worker
@@ -157,13 +157,17 @@ def _cmd_run(args: argparse.Namespace, settings: Settings) -> int:
         if not claim_job(s, job_id):
             print(f"This job is being processed by the worker (id {job_id}); see `dubber jobs show`.")
             return 1
+    with sf() as s:
+        row = s.get(Job, job_id)
+        assert row is not None
+        pipeline = job_pipeline(row, settings)
     status = run_job(
         sf,
         job_id,
         settings,
         worker_id="cli",
-        stages=build_stage_registry(),
-        pipeline=active_pipeline(settings),
+        stages=build_stage_registry(settings),
+        pipeline=pipeline,
     )
     return _report(sf, settings, job_id, status)
 
@@ -340,9 +344,7 @@ def _cmd_api(settings: Settings) -> int:
         )
         return 1
     print(f"VoxShift: open http://{host}:{port} in your browser (Ctrl-C to stop).", flush=True)
-    uvicorn.run(
-        "voxshift_api.app:create_app", factory=True, host=settings.api_host, port=settings.api_port
-    )
+    uvicorn.run("voxshift_api.app:create_app", factory=True, host=settings.api_host, port=settings.api_port)
     return 0
 
 

@@ -230,8 +230,8 @@ def test_adopts_open_batch_after_restart(
     """Review Focus 1: a worker stopped mid-wait; the next worker adopts the SUBMITTED batch."""
     import dubber.worker as worker_mod
 
-    monkeypatch.setattr(worker_mod, "build_stage_registry", _stages)
-    monkeypatch.setattr(worker_mod, "active_pipeline", lambda _s: PIPE)
+    monkeypatch.setattr(worker_mod, "build_stage_registry", lambda _s: _stages())
+    monkeypatch.setattr(worker_mod, "job_pipeline", lambda _j, _s: PIPE)
     monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
     jid = _job(db, ks, tmp_path)
     real = KaggleClient.status

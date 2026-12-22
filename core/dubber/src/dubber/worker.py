@@ -16,7 +16,7 @@ from dubber.engine.runner import INTERRUPTED_MESSAGE, abandon_job, requeue_stale
 from dubber.ffmpeg import require_ffmpeg
 from dubber.pipeline import build_stage_registry
 from dubber.remote.kaggle_batches import sweep_remote_cleanup
-from dubber.stages import active_pipeline
+from dubber.stages import job_pipeline
 
 log = logging.getLogger("dubber.worker")
 INTERNAL_MESSAGE = "Internal error while running the job; see the worker log."
@@ -117,13 +117,17 @@ def run_worker(settings: Settings, *, once: bool = False, stop: threading.Event 
                 time.sleep(settings.worker_poll_s)
             continue
         try:
+            with sf() as session:
+                job = session.get(Job, job_id)
+                assert job is not None
+                pipeline = job_pipeline(job, settings)
             status = run_job(
                 sf,
                 job_id,
                 settings,
                 worker_id=worker_id,
-                stages=build_stage_registry(),
-                pipeline=active_pipeline(settings),
+                stages=build_stage_registry(settings),
+                pipeline=pipeline,
             )
         except (KeyboardInterrupt, SystemExit):
             log.info("worker stopped during job %s; releasing it", job_id)

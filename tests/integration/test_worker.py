@@ -109,7 +109,7 @@ def test_worker_interrupt_marks_the_stage_run_and_requeues_the_job(
 
     jid = _job(db)
     stage = _Stage(Stage.INGESTING, KeyboardInterrupt())
-    monkeypatch.setattr(worker_mod, "build_stage_registry", lambda: _registry(stage))
+    monkeypatch.setattr(worker_mod, "build_stage_registry", lambda _s: _registry(stage))
     with pytest.raises(KeyboardInterrupt):
         run_worker(settings, once=True)
     assert _status(db, jid) == "QUEUED"
@@ -196,7 +196,7 @@ def test_interrupted_tmp_cleanup_keeps_the_attempt_log(
             return super().run(ctx)
 
     stage = _Logging(Stage.INGESTING, KeyboardInterrupt())
-    monkeypatch.setattr(worker_mod, "build_stage_registry", lambda: _registry(stage))
+    monkeypatch.setattr(worker_mod, "build_stage_registry", lambda _s: _registry(stage))
     with pytest.raises(KeyboardInterrupt):
         run_worker(settings, once=True)
     paths = JobPaths(settings.data_dir, jid)

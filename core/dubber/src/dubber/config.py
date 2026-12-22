@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     batch_max_bytes: int = 4 * GIB
     batch_max_uncompressed_bytes: int = 8 * GIB
     batch_max_entries: int = 10000
-    pipeline: Literal["slice", "passthrough"] = "passthrough"
+    pipeline: Literal["slice", "passthrough"] = "slice"
     kaggle_cli: list[str] = [
         "uvx",
         "--python",

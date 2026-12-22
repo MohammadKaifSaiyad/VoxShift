@@ -1,4 +1,8 @@
-"""RENDERING_VIDEO (Phase 1 pass-through): copied video, processed audio in the dub slot, original audio."""
+"""RENDERING_VIDEO: copied video, the dub-slot track, original audio.
+
+Pass-through (Phase 1): the processed source in the dub slot. Slice (D-105): the mixed rough dub, loudness
+normalised. The mode is the job's snapshot pipeline (S27).
+"""
 
 from typing import Literal
 
@@ -14,6 +18,9 @@ from dubber.stages import Stage
 _MP4_AUDIO_COPY = frozenset({"aac", "mp3", "ac3", "eac3", "alac", "opus", "flac"})
 _DUB_BYTES_PER_S = 192000 // 8  # the 192 kb/s AAC dub track
 _DUB_TITLE = "Pass-through (not dubbed)"
+_SLICE_TITLE = "English (rough dub)"
+_SLICE_COMMENT = "Rough English dub (demo slice, D-105)"
+_SLICE_FILTER = "loudnorm=I=-16:TP=-1.5:LRA=11"
 _LANG_639_2 = {
     "en": "eng", "tr": "tur", "de": "deu", "fr": "fra", "es": "spa", "it": "ita",
     "pt": "por", "ru": "rus", "ar": "ara", "ja": "jpn", "ko": "kor", "zh": "zho",
@@ -44,16 +51,23 @@ def original_audio_args(codec: str, container: str) -> list[str]:
     return ["-c:a:1", "copy"]
 
 
+def _mode(ctx: StageContext) -> str:
+    return (
+        "slice"
+        if (ctx.job.config_snapshot or {}).get("pipeline", ctx.settings.pipeline) == "slice"
+        else "passthrough"
+    )
+
+
 def _artifacts(ctx: StageContext) -> dict[str, Artifact]:
+    names = ["source", "probe", "source_48k"] + (["mixed"] if _mode(ctx) == "slice" else [])
     arts = {
         a.name: a
         for a in ctx.session.scalars(
-            select(Artifact).where(
-                Artifact.job_id == ctx.job.id, Artifact.name.in_(["source", "probe", "source_48k"])
-            )
+            select(Artifact).where(Artifact.job_id == ctx.job.id, Artifact.name.in_(names))
         )
     }
-    for name in ("source", "probe", "source_48k"):
+    for name in names:
         if name not in arts:
             raise Fatal(f"Required input '{name}' is missing; run the earlier stages first.")
     return arts
@@ -62,7 +76,7 @@ def _artifacts(ctx: StageContext) -> dict[str, Artifact]:
 class RenderStage:
     stage = Stage.RENDERING_VIDEO
     version = 1
-    config_keys: tuple[str, ...] = ("mp4_copy_codecs",)
+    config_keys: tuple[str, ...] = ("mp4_copy_codecs", "pipeline")
 
     def inputs(self, ctx: StageContext) -> dict[str, str]:
         return {name: art.sha256 for name, art in _artifacts(ctx).items()}
@@ -73,6 +87,7 @@ class RenderStage:
             "audio_stream_index": job.audio_stream_index,
             "source_language": job.source_language,
             "target_language": job.target_language,
+            "mode": _mode(ctx),
         }
 
     def estimate_bytes(self, ctx: StageContext) -> int:
@@ -85,7 +100,8 @@ class RenderStage:
         job = ctx.job
         arts = _artifacts(ctx)
         source = ctx.paths.root / arts["source"].path
-        dub = ctx.paths.root / arts["source_48k"].path
+        slice_mode = _mode(ctx) == "slice"
+        dub = ctx.paths.root / arts["mixed" if slice_mode else "source_48k"].path
         info = ProbeResult.model_validate_json((ctx.paths.root / arts["probe"].path).read_text("utf-8"))
         video = next((s for s in info.streams if s.codec_type == "video"), None)
         if video is None:
@@ -106,17 +122,21 @@ class RenderStage:
         ]  # fmt: skip
         if container == "mp4" and video.codec_name == "hevc":
             args += ["-tag:v", "hvc1"]
+        if slice_mode:
+            args += ["-filter:a:0", _SLICE_FILTER]
+        title = _SLICE_TITLE if slice_mode else _DUB_TITLE
+        comment = _SLICE_COMMENT if slice_mode else "Pass-through (Phase 1, not dubbed)"
         args += ["-c:a:0", "aac", "-b:a:0", "192k", *original_audio_args(original.codec_name, container)]
         args += [
             "-metadata:s:a:0", f"language={lang3(job.target_language)}",
-            "-metadata:s:a:0", f"title={_DUB_TITLE}",
-            "-metadata:s:a:0", f"handler_name={_DUB_TITLE}",
+            "-metadata:s:a:0", f"title={title}",
+            "-metadata:s:a:0", f"handler_name={title}",
             "-disposition:a:0", "default",
             "-metadata:s:a:1", f"language={lang3(job.source_language)}",
             "-metadata:s:a:1", "title=Original",
             "-metadata:s:a:1", "handler_name=Original",
             "-disposition:a:1", "0",
-            "-metadata", "comment=Pass-through (Phase 1, not dubbed)",
+            "-metadata", f"comment={comment}",
         ]  # fmt: skip
         if container == "mp4":
             args += ["-movflags", "+faststart"]

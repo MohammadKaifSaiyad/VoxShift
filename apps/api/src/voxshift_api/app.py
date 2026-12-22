@@ -10,7 +10,7 @@ from dubber.db.models import Artifact, Job, JobStatus, StageRun
 from dubber.db.session import open_db
 from dubber.ffmpeg import require_ffmpeg
 from dubber.jobs import JobRequest, UploadSink, UploadTooLarge, create_job, staged_upload_path
-from dubber.stages import Stage, active_pipeline
+from dubber.stages import Stage, job_pipeline
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
 from fastapi import FastAPI, HTTPException, Request
@@ -222,7 +222,7 @@ async def _read_form(request: Request, settings: Settings) -> _FormReader:
 
 def _job_out(job: Job, settings: Settings) -> JobOut:
     out = JobOut.model_validate(job)
-    out.pipeline = [s.value for s in active_pipeline(settings)]
+    out.pipeline = [s.value for s in job_pipeline(job, settings)]
     return out
 
 

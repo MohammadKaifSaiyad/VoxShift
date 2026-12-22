@@ -42,6 +42,7 @@ def test_data_dir_is_made_absolute(tmp_path: Path, monkeypatch: pytest.MonkeyPat
 
 
 def test_slice_settings_defaults(settings: Settings) -> None:
+    assert Settings.model_fields["pipeline"].default == "slice"  # S1/S28; the fixture pins passthrough
     assert settings.pipeline == "passthrough"
     assert settings.kaggle_gpu_budget_hours == 10.0
     assert settings.slice_duck_db == -14.0
