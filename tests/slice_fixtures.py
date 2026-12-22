@@ -2,13 +2,20 @@
 
 Uses the real `slice_core.write_result`, so the fake and the real runner share one result writer.
 Self-contained on purpose: the fake Kaggle runs this in a subprocess where only the repo root is on
-sys.path, so it adds providers/kaggle_slice itself and shells out to `ffmpeg` on PATH.
+sys.path, so it adds providers/kaggle_slice itself and shells out to `ffmpeg` on PATH. `make_batch`
+(for tests) imports the Mac package lazily for the same reason.
 """
 
+import hashlib
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from dubber.config import Settings
+    from sqlalchemy.orm import Session, sessionmaker
 
 _PROVIDER = Path(__file__).resolve().parents[1] / "providers" / "kaggle_slice"
 if str(_PROVIDER) not in sys.path:
@@ -71,3 +78,59 @@ def make_slice_result(
         report = {"runner": "fixture", "models": {"asr": "fixture", "mt": "fixture", "tts": "fixture"}}
         slice_core.write_result(work, request, segs, report, out_zip)
     return out_zip
+
+
+def make_batch(db: "sessionmaker[Session]", settings: "Settings", tmp_path: Path) -> tuple[Path, str]:
+    """A RUNNING job with a 2 s source_16k_mono artifact, exported as a batch; returns (batch dir, job id)."""
+    from dubber.batch import export_batch
+    from dubber.db.models import Artifact, Job, JobStatus, StageRun, StageRunStatus
+    from dubber.stages import Stage
+    from dubber.storage import JobPaths
+
+    wav = tmp_path / "src.wav"
+    subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostdin", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+         "sine=frequency=300:sample_rate=16000:duration=2", "-ac", "1", str(wav)],
+        check=True,
+        timeout=60,
+    )  # fmt: skip
+    data = wav.read_bytes()
+    with db() as s:
+        job = Job(
+            status=JobStatus.RUNNING.value,
+            source_type="upload",
+            original_filename="a.mp4",
+            source_language="tr",
+            target_language="en",
+            idempotency_key="k1",
+            config_snapshot={},
+        )
+        s.add(job)
+        s.flush()
+        run = StageRun(
+            job_id=job.id,
+            stage=Stage.EXTRACTING_AUDIO.value,
+            attempt=1,
+            status=StageRunStatus.SUCCEEDED.value,
+            input_hash="0" * 64,
+        )
+        s.add(run)
+        s.flush()
+        root = JobPaths(settings.data_dir, job.id).root
+        (root / "audio").mkdir(parents=True, exist_ok=True)
+        (root / "audio" / "source_16k_mono.wav").write_bytes(data)
+        s.add(
+            Artifact(
+                job_id=job.id,
+                stage_run_id=run.id,
+                kind="audio",
+                name="source_16k_mono",
+                path="audio/source_16k_mono.wav",
+                sha256=hashlib.sha256(data).hexdigest(),
+                size=len(data),
+            )
+        )
+        s.commit()
+        job_id = job.id
+    batch = export_batch(db, settings, job_id, Stage.TRANSCRIBING, ["source_16k_mono"])
+    return JobPaths(settings.data_dir, job_id).batches_dir / batch.batch_id, job_id

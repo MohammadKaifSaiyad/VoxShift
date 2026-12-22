@@ -2,20 +2,16 @@
 
 import hashlib
 import json
-import subprocess
 import zipfile
 from pathlib import Path
 
 import pytest
 import slice_core
-from dubber.batch import export_batch, validate_and_stage
 from dubber.batch import manifest as m
+from dubber.batch import validate_and_stage
 from dubber.config import Settings
-from dubber.db.models import Artifact, Job, JobStatus, StageRun, StageRunStatus
-from dubber.stages import Stage
-from dubber.storage import JobPaths
 from slice_core import Seg
-from slice_fixtures import SECRET_SENTENCES, make_slice_result
+from slice_fixtures import SECRET_SENTENCES, make_batch, make_slice_result
 from sqlalchemy.orm import Session, sessionmaker
 
 
@@ -175,57 +171,8 @@ def test_verify_inputs_malformed_files_give_fixed_message(tmp_path: Path, which:
         slice_core.verify_inputs(ds, tmp_path / "work")
 
 
-def _batch(db: sessionmaker[Session], settings: Settings, tmp_path: Path) -> tuple[Path, str]:
-    wav = tmp_path / "src.wav"
-    subprocess.run(
-        ["ffmpeg", "-hide_banner", "-nostdin", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-         "sine=frequency=300:sample_rate=16000:duration=2", "-ac", "1", str(wav)],
-        check=True,
-    )  # fmt: skip
-    data = wav.read_bytes()
-    with db() as s:
-        job = Job(
-            status=JobStatus.RUNNING.value,
-            source_type="upload",
-            original_filename="a.mp4",
-            source_language="tr",
-            target_language="en",
-            idempotency_key="k1",
-            config_snapshot={},
-        )
-        s.add(job)
-        s.flush()
-        run = StageRun(
-            job_id=job.id,
-            stage=Stage.EXTRACTING_AUDIO.value,
-            attempt=1,
-            status=StageRunStatus.SUCCEEDED.value,
-            input_hash="0" * 64,
-        )
-        s.add(run)
-        s.flush()
-        root = JobPaths(settings.data_dir, job.id).root
-        (root / "audio").mkdir(parents=True, exist_ok=True)
-        (root / "audio" / "source_16k_mono.wav").write_bytes(data)
-        s.add(
-            Artifact(
-                job_id=job.id,
-                stage_run_id=run.id,
-                kind="audio",
-                name="source_16k_mono",
-                path="audio/source_16k_mono.wav",
-                sha256=hashlib.sha256(data).hexdigest(),
-                size=len(data),
-            )
-        )
-        s.commit()
-        job_id = job.id
-    batch = export_batch(db, settings, job_id, Stage.TRANSCRIBING, ["source_16k_mono"])
-    return JobPaths(settings.data_dir, job_id).batches_dir / batch.batch_id, job_id
-
-
 def test_write_result_imports_cleanly(db: sessionmaker[Session], settings: Settings, tmp_path: Path) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     out = make_slice_result(bdir, tmp_path / "result.zip")
     with zipfile.ZipFile(out) as zf:
         assert all(i.compress_type == zipfile.ZIP_STORED for i in zf.infolist())
@@ -240,14 +187,14 @@ def test_write_result_imports_cleanly(db: sessionmaker[Session], settings: Setti
 
 
 def test_make_slice_result_custom(db: sessionmaker[Session], settings: Settings, tmp_path: Path) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     out = make_slice_result(bdir, tmp_path / "r.zip", segments=[(0.0, 1.0, "a b", "c d")], tts_dur=0.5)
     staged = validate_and_stage(settings, bdir, out, tmp_path / "stage")
     assert sum(o.kind == "tts_segment" for o in staged.outputs) == 1
 
 
 def test_report_has_no_text(db: sessionmaker[Session], settings: Settings, tmp_path: Path) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     out = make_slice_result(
         bdir, tmp_path / "r.zip", segments=[(0.0, 2.0, SECRET_SENTENCES[0], SECRET_SENTENCES[1])]
     )

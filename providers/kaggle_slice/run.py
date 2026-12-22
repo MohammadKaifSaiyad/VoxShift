@@ -5,13 +5,18 @@ family from pins.json (D-108), runs each step script as a subprocess in its venv
 filters, and moves only result.zip into /kaggle/working (S5). Venvs, caches, step files and logs live
 under /tmp. The kernel stdout carries only stage names, counts, durations, model ids and versions; step
 output goes to files under <work>/logs, and step failures are reported as type and frames only (S13).
+Every install command and step is bounded by the run deadline, T0 + config["deadline_s"] (S17); a command
+still running then is killed with its whole process group and the run fails with nothing in
+/kaggle/working.
 """
 
 import functools
 import json
+import math
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -29,13 +34,13 @@ PINS_NAME = "pins.json"
 CONFIG_NAME = "config.json"
 BLACKLIST_NAME = "hallucination_blacklist.tr.txt"
 RESULT_ZIP = "result.zip"
-CONFIG_KEYS = ("slice_asr_beam_size", "slice_tts_cfg", "slice_tts_exaggeration", "slice_tts_seed")
+UV_REQUIREMENTS = "uv-requirements.txt"
 MT_BATCH = 16
 MT_MAX_LENGTH = 512
 TTS_SAMPLE_RATE = 24000
 TTS_TRIM_PAD_S = 0.1
-STEP_TIMEOUT_S = 12 * 3600.0
-INSTALL_TIMEOUT_S = 1800.0
+DEFAULT_DEADLINE_S = 3600.0  # used when the config carries no deadline_s
+INSTALL_TIMEOUT_S = 1800.0  # one install command at most, within the run deadline
 MAX_ITEM_ERRORS_LOGGED = 5
 
 Log = Callable[[str], None]
@@ -54,6 +59,27 @@ class StepFailed(RunnerError):
         super().__init__(f"The {step} step failed ({exc_type}).")
         self.step = step
         self.exc_type = exc_type
+
+
+class DeadlineReached(RunnerError):
+    def __init__(self) -> None:
+        super().__init__("Run deadline reached.")
+
+
+def run_deadline(t0: float, config: dict[str, Any]) -> float:
+    """T0 + config["deadline_s"] (the Mac sets it to the kernel timeout minus 120 s), or T0 + 3600 s."""
+    value = config.get("deadline_s", DEFAULT_DEADLINE_S)
+    if isinstance(value, bool) or not isinstance(value, int | float) or not 0 < value < math.inf:
+        raise RunnerError("The run config has an invalid deadline_s.")
+    return t0 + float(value)
+
+
+def time_left(deadline: float) -> float:
+    """Seconds until `deadline`; raises DeadlineReached when none are left."""
+    left = deadline - time.time()
+    if left <= 0:
+        raise DeadlineReached()
+    return left
 
 
 @dataclass(frozen=True)
@@ -126,7 +152,9 @@ def run(
 ) -> dict[str, Any]:
     """verify_inputs -> transcribe -> filter -> merge -> translate (validated) -> synthesize -> write_result.
 
-    Returns the report as written to outputs/report.json (with counts)."""
+    Returns the report as written to outputs/report.json (with counts). A partial MT or TTS failure keeps
+    those segments original (`skip_reason`); a stage that failed on every one of its N >= 1 items fails
+    the run, so no zero-dub result is written and reused."""
     t0 = time.time() if t0 is None else t0
     cfg = dict(config or {})
     work.mkdir(parents=True, exist_ok=True)
@@ -148,6 +176,8 @@ def run(
     lines = models.translate([s.text for s in todo], cfg) if todo else []
     if len(lines) != len(todo):
         raise RunnerError("The translation step returned the wrong number of lines.")
+    if todo and not any(isinstance(tgt, str) and tgt.strip() for tgt in lines):
+        raise RunnerError("The translation step translated no line.")
     for s, tgt in zip(todo, lines, strict=True):
         if isinstance(tgt, str) and slice_core.valid_translation(s.text, tgt):
             s.tgt = tgt.strip()
@@ -171,6 +201,8 @@ def run(
     tts_s = time.time() - t
     dubbed = sum(1 for s in segs if s.tts_file)
     log(f"tts: {dubbed} synthesized, {len(dub) - dubbed} failed in {tts_s:.1f} s")
+    if items and not dubbed:
+        raise RunnerError("The TTS step synthesized no segment.")
 
     report = {
         **(extra or {}),
@@ -211,10 +243,45 @@ def _where(frames: list[str]) -> str:
     return " < ".join(reversed(frames[-6:])) or "no frames"
 
 
+def _run_group(
+    argv: list[str],
+    *,
+    stdout: Any,
+    stderr: Any,
+    env: dict[str, str] | None,
+    timeout_s: float,
+    cwd: Path | None = None,
+) -> tuple[int, bytes | None]:
+    """Run `argv` as the leader of a new process group and return (exit code, captured stdout). On timeout,
+    kill the whole group (the command and anything it started) and re-raise TimeoutExpired."""
+    with subprocess.Popen(
+        argv,
+        stdin=subprocess.DEVNULL,
+        stdout=stdout,
+        stderr=stderr,
+        env=env,
+        cwd=cwd,
+        start_new_session=True,
+    ) as proc:
+        try:
+            out, _err = proc.communicate(timeout=timeout_s)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)  # the leader is not reaped yet, so its group id is ours
+            except ProcessLookupError:
+                pass
+            proc.wait()
+            raise
+        return proc.returncode, out
+
+
 def run_step(
     script: Path, python: str, work: Path, *, env: dict[str, str] | None, timeout_s: float, log: Log
 ) -> None:
-    """`<python> <script> <work>`, output to <work>/logs/<step>.log; raises StepFailed on any failure."""
+    """`<python> <script> <work>`, output to <work>/logs/<step>.log; raises StepFailed on any failure.
+
+    `timeout_s` is the time left until the run deadline: a step still running then is killed with its
+    process group and DeadlineReached is raised."""
     step = script.stem.removesuffix("_step")
     logs = work / "logs"
     logs.mkdir(parents=True, exist_ok=True)
@@ -223,20 +290,18 @@ def run_step(
     t = time.time()
     with (logs / f"{step}.log").open("ab") as out:
         try:
-            proc = subprocess.run(
+            returncode, _ = _run_group(
                 [python, str(script), str(work)],
-                stdin=subprocess.DEVNULL,
                 stdout=out,
                 stderr=subprocess.STDOUT,
                 env=env,
                 cwd=work,
-                timeout=timeout_s,
-                check=False,
+                timeout_s=timeout_s,
             )
         except subprocess.TimeoutExpired:
-            log(f"step {step}: timed out after {timeout_s:.0f} s")
-            raise StepFailed(step, "TimeoutExpired") from None
-    if proc.returncode != 0:
+            log(f"step {step}: killed at the run deadline after {time.time() - t:.0f} s")
+            raise DeadlineReached() from None
+    if returncode != 0:
         if error_json.is_file():
             try:
                 exc_type, frames = _record(step_common.read_json(error_json))
@@ -244,7 +309,7 @@ def run_step(
                 exc_type, frames = "unknown", []
             log(f"step {step} failed: {exc_type} at {_where(frames)}")
         else:
-            exc_type = f"exit code {proc.returncode}"
+            exc_type = f"exit code {returncode}"
             log(f"step {step} crashed with {exc_type} and no error record")
         raise StepFailed(step, exc_type)
     log(f"step {step}: done in {time.time() - t:.1f} s")
@@ -265,14 +330,16 @@ def real_models(
     work: Path,
     log: Log,
     env: dict[str, str] | None = None,
-    timeout_s: float = STEP_TIMEOUT_S,
+    deadline: float | None = None,
 ) -> Models:
     """Models whose calls run the step scripts in `step_dir`: ASR in the asr venv, MT and TTS in the tts
-    venv (S12)."""
+    venv (S12). Each step gets the time left until `deadline` (default: one hour from now)."""
     base_env = dict(os.environ if env is None else env)
     models = pins["models"]
+    end = time.time() + DEFAULT_DEADLINE_S if deadline is None else deadline
 
     def call(step: str, family: str, out_name: str, doc: dict[str, Any]) -> Any:
+        left = time_left(end)  # no step starts after the deadline
         work.mkdir(parents=True, exist_ok=True)
         (work / out_name).unlink(missing_ok=True)
         step_common.write_json(work / f"{step}_in.json", doc)
@@ -286,7 +353,7 @@ def real_models(
             envs[family].python,
             work,
             env=child_env,
-            timeout_s=timeout_s,
+            timeout_s=left,
             log=log,
         )
         try:
@@ -422,7 +489,13 @@ def _tail(path: Path, n: int = 40) -> list[str]:
 
 
 def _execute(
-    argv: list[str], *, env: dict[str, str], log_file: Path, capture: bool = False, log: Log = log
+    argv: list[str],
+    *,
+    env: dict[str, str],
+    log_file: Path,
+    timeout_s: float,
+    capture: bool = False,
+    log: Log = log,
 ) -> str:
     """Run one install command, output appended to `log_file`; on failure print its tail and raise.
 
@@ -430,22 +503,16 @@ def _execute(
     log_file.parent.mkdir(parents=True, exist_ok=True)
     with log_file.open("ab") as out:
         try:
-            proc = subprocess.run(
-                argv,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.PIPE if capture else out,
-                stderr=out,
-                env=env,
-                timeout=INSTALL_TIMEOUT_S,
-                check=False,
+            returncode, stdout = _run_group(
+                argv, stdout=subprocess.PIPE if capture else out, stderr=out, env=env, timeout_s=timeout_s
             )
         except subprocess.TimeoutExpired:
             raise RunnerError("An install command timed out.") from None
-    if proc.returncode != 0:
+    if returncode != 0:
         for line in _tail(log_file):
             log(f"  | {line}")
-        raise RunnerError(f"An install command failed with exit code {proc.returncode}.")
-    return proc.stdout.decode("utf-8", errors="replace") if capture else ""
+        raise RunnerError(f"An install command failed with exit code {returncode}.")
+    return (stdout or b"").decode("utf-8", errors="replace") if capture else ""
 
 
 def _uv_binary(target: Path) -> Path:
@@ -473,15 +540,49 @@ def install_envs(
     log: Log,
     *,
     execute: Callable[..., str] | None = None,
+    deadline: float | None = None,
 ) -> dict[str, Env]:
-    """Pinned uv, then one venv per family: `uv pip install --exclude-newer <cutoff> <pinned packages>`."""
-    execute = execute or functools.partial(_execute, log=log)
+    """Pinned uv, then one venv per family: `uv pip install --exclude-newer <cutoff> <pinned packages>`.
+
+    uv itself comes from one hash-pinned wheel (`pip --require-hashes --only-binary :all:`). Each command
+    gets at most INSTALL_TIMEOUT_S and never runs past `deadline` (default: one hour from now)."""
+    run_cmd = execute or functools.partial(_execute, log=log)
+    end = time.time() + DEFAULT_DEADLINE_S if deadline is None else deadline
+
+    def execute_bounded(argv: list[str], **kw: Any) -> str:
+        left = time_left(end)
+        try:
+            return run_cmd(argv, timeout_s=min(INSTALL_TIMEOUT_S, left), **kw)
+        except RunnerError:
+            if time.time() >= end:
+                raise DeadlineReached() from None
+            raise
+
+    time_left(end)
     env = _install_env(paths)
     logs = paths.work / "logs"
     target = paths.cache / "uv-tool"
+    requirements = paths.cache / UV_REQUIREMENTS
+    requirements.parent.mkdir(parents=True, exist_ok=True)
+    pinned_uv = f"uv=={pins['uv']} --hash=sha256:{pins['uv_wheel']['sha256']}\n"
+    requirements.write_text(pinned_uv, encoding="utf-8")
     t = time.time()
-    execute(
-        [sys.executable, "-m", "pip", "install", "--no-input", "--target", str(target), f"uv=={pins['uv']}"],
+    execute_bounded(
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "--no-input",
+            "--require-hashes",
+            "--no-deps",
+            "--only-binary",
+            ":all:",
+            "--target",
+            str(target),
+            "-r",
+            str(requirements),
+        ],
         env=env,
         log_file=logs / "install_uv.log",
     )
@@ -494,8 +595,10 @@ def install_envs(
         python = str(venv / "bin" / "python")
         reqs = [requirement(name, pins["packages"][name]) for name in names]
         log_file = logs / f"install_{family}.log"
-        execute([uv, "venv", "--clear", "--python", pins["python"], str(venv)], env=env, log_file=log_file)
-        execute(
+        execute_bounded(
+            [uv, "venv", "--clear", "--python", pins["python"], str(venv)], env=env, log_file=log_file
+        )
+        execute_bounded(
             [
                 uv,
                 "pip",
@@ -511,9 +614,8 @@ def install_envs(
             env=env,
             log_file=log_file,
         )
-        packages = _freeze(
-            execute([uv, "pip", "freeze", "--python", python], env=env, log_file=log_file, capture=True)
-        )
+        freeze = [uv, "pip", "freeze", "--python", python]
+        packages = _freeze(execute_bounded(freeze, env=env, log_file=log_file, capture=True))
         envs[family] = Env(python=python, packages=packages)
         log(f"install {family}: {len(packages)} packages in {time.time() - t:.1f} s")
     return envs
@@ -562,7 +664,7 @@ def main(
     t0: float | None = None,
     *,
     paths: Paths | None = None,
-    install: Callable[[dict[str, Any], Paths, Log], dict[str, Env]] | None = None,
+    install: Callable[..., dict[str, Env]] | None = None,
     models_factory: Callable[..., Models] | None = None,
     log: Log = log,
     runner_identity: str | None = None,
@@ -582,14 +684,23 @@ def main(
         pins = step_common.read_json(paths.src / PINS_NAME)
         config = step_common.read_json(paths.src / CONFIG_NAME)
         blacklist = slice_core.load_blacklist((paths.src / BLACKLIST_NAME).read_text(encoding="utf-8"))
+        deadline = run_deadline(t0, config)
+        log(f"run deadline: {deadline - t0:.0f} s after start")
         for family, model in pins["models"].items():
             log(f"model {family}: {model['repo']}@{model['revision']}")
         t = time.time()
-        envs = install(pins, paths, log)
+        envs = install(pins, paths, log, deadline=deadline)
         install_s = time.time() - t
         log(f"install: {install_s:.1f} s")
         models = models_factory(
-            pins, config, envs=envs, step_dir=paths.src, work=paths.work, log=log, env=step_env(paths)
+            pins,
+            config,
+            envs=envs,
+            step_dir=paths.src,
+            work=paths.work,
+            log=log,
+            env=step_env(paths),
+            deadline=deadline,
         )
         extra = {
             "runner_code_identity": runner_identity,

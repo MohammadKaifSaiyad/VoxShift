@@ -5,6 +5,7 @@ step-subprocess protocol (S12/S13); tmp dirs stand in for /kaggle/input and /kag
 """
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -16,17 +17,18 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import mt_step
 import package
 import pytest
 import run as runner
+import step_common
 import tts_step
 from dubber.batch import validate_and_stage
 from dubber.config import Settings
 from dubber.hashing import code_identity_of
 from slice_core import Seg
-from slice_fixtures import SECRET_SENTENCES
+from slice_fixtures import SECRET_SENTENCES, make_batch
 from sqlalchemy.orm import Session, sessionmaker
-from test_slice_core import _batch
 
 PROVIDER = Path(runner.__file__).resolve().parent
 PINS: dict[str, Any] = json.loads((PROVIDER / "pins.json").read_text(encoding="utf-8"))
@@ -100,7 +102,7 @@ def _segments(zpath: Path, name: str) -> list[dict[str, Any]]:
 def test_run_with_fake_models_produces_valid_result(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     lines: list[str] = []
     out = tmp_path / "result.zip"
     report = runner.run(bdir, tmp_path / "work", out, fake_models(), lines.append, config=CONFIG)
@@ -119,7 +121,7 @@ def test_run_with_fake_models_produces_valid_result(
 def test_translation_failure_and_tts_failure_are_kept_original(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     out = tmp_path / "result.zip"
 
     def mt(text: str) -> str:
@@ -140,7 +142,7 @@ def test_translation_failure_and_tts_failure_are_kept_original(
 def test_no_text_in_log(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     lines: list[str] = []
     asr = [(0.0, 2.0, SECRET_SENTENCES[0]), (2.5, 4.5, SECRET_SENTENCES[0])]
     runner.run(
@@ -159,7 +161,7 @@ def test_no_text_in_log(
 
 
 def test_all_filtered_yields_empty_dub(db: sessionmaker[Session], settings: Settings, tmp_path: Path) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     out = tmp_path / "result.zip"
     calls: list[str] = []
     report = runner.run(bdir, tmp_path / "work", out, fake_models(ratio=3.0, calls=calls), lambda _m: None)
@@ -174,7 +176,7 @@ def test_all_filtered_yields_empty_dub(db: sessionmaker[Session], settings: Sett
 def test_runner_elapsed_s_counts_from_t0(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     report = runner.run(
         bdir,
         tmp_path / "work",
@@ -205,6 +207,14 @@ def main(work):
     print("chatty stderr line:", plan["leak"], file=sys.stderr)
     if plan.get("asr_raise"):
         raise ValueError(plan["leak"])
+    if plan.get("asr_exit"):
+        import os
+        os._exit(plan["asr_exit"])
+    if plan.get("asr_sleep"):
+        import os, subprocess, time
+        child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        (work / "asr.pids").write_text(f"{os.getpid()} {child.pid}")
+        time.sleep(plan["asr_sleep"])
     assert Path(cfg["wav"]).is_file() and len(cfg["revision"]) == 40 and cfg["beam_size"] == 5
     write_json(work / "asr_segments.json", {"segments": plan["asr"]})
 
@@ -220,7 +230,13 @@ def main(work):
     assert cfg["batch_size"] == 16 and cfg["max_length"] == 512 and len(cfg["revision"]) == 40
     if plan.get("mt_raise"):
         raise RuntimeError(plan["leak"])
-    write_json(work / "mt_out.json", {"texts": [plan["mt"] for _ in cfg["texts"]], "errors": []})
+    fail = set(plan.get("mt_fail", []))
+    texts = ["" if i in fail else plan["mt"] for i in range(len(cfg["texts"]))]
+    errors = [
+        {"first": i, "count": 1, "error_type": "RuntimeError", "frames": ["mt_step.py:7:main"]}
+        for i in sorted(fail)
+    ]
+    write_json(work / "mt_out.json", {"texts": texts, "errors": errors})
 
 if __name__ == "__main__":
     step_main("mt", main)
@@ -232,8 +248,10 @@ def main(work):
     plan = read_json(work / "fake_plan.json")
     assert cfg["seed"] == 1234 and cfg["cfg_weight"] == 0.5 and cfg["exaggeration"] == 0.5
     items = []
-    for it in cfg["items"]:
+    for n, it in enumerate(cfg["items"]):
         print("chatty library line:", it["text"])
+        if n == plan.get("tts_raise_after"):
+            raise RuntimeError(it["text"])
         if it["idx"] in plan.get("tts_fail", []):
             try:
                 raise RuntimeError(it["text"])
@@ -303,7 +321,7 @@ def _assert_no_text(lines: list[str], capfd: pytest.CaptureFixture[str]) -> None
 def test_step_protocol_round_trip_keeps_step_output_in_log_files(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     work = tmp_path / "work"
     _plan(work)
     lines: list[str] = []
@@ -322,7 +340,7 @@ def test_step_protocol_round_trip_keeps_step_output_in_log_files(
 def test_step_item_error_maps_to_tts_failed(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     work = tmp_path / "work"
     _plan(work, tts_fail=[1])
     lines: list[str] = []
@@ -338,7 +356,7 @@ def test_step_item_error_maps_to_tts_failed(
 def test_step_error_writes_error_json_and_fails_run(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     work = tmp_path / "work"
     _plan(work, mt_raise=True)
     lines: list[str] = []
@@ -417,17 +435,17 @@ def _attach(bdir: Path, paths: runner.Paths, slug: str = "voxshift-abcdef123456"
     return ds
 
 
-def _src(paths: runner.Paths) -> None:
+def _src(paths: runner.Paths, config: dict[str, Any] | None = None) -> None:
     _fake_step_dir(paths.src)
     shutil.copyfile(PROVIDER / "pins.json", paths.src / "pins.json")
     shutil.copyfile(package.BLACKLIST_PATH, paths.src / runner.BLACKLIST_NAME)
-    (paths.src / runner.CONFIG_NAME).write_text(json.dumps(CONFIG), encoding="utf-8")
+    (paths.src / runner.CONFIG_NAME).write_text(json.dumps(config or CONFIG), encoding="utf-8")
 
 
 def test_broken_input_fails_before_any_install(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     paths = _paths(tmp_path)
     _src(paths)
     ds = _attach(bdir, paths)
@@ -473,7 +491,7 @@ def test_find_dataset_accepts_nested_mount_and_rejects_two(tmp_path: Path) -> No
 def test_main_leaves_only_result_zip_in_working(
     db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
-    bdir, _ = _batch(db, settings, tmp_path)
+    bdir, _ = make_batch(db, settings, tmp_path)
     paths = _paths(tmp_path)
     _src(paths)
     _attach(bdir, paths)
@@ -481,7 +499,9 @@ def test_main_leaves_only_result_zip_in_working(
     _plan(paths.work)
     calls: list[str] = []
 
-    def install(pins: dict[str, Any], p: runner.Paths, log: Callable[[str], None]) -> dict[str, runner.Env]:
+    def install(
+        pins: dict[str, Any], p: runner.Paths, log: Callable[[str], None], **_kw: Any
+    ) -> dict[str, runner.Env]:
         assert pins == PINS and p == paths
         assert (paths.work / "in" / "source_16k_mono.wav").is_file()  # verified before install (S8)
         calls.append("install")
@@ -507,32 +527,61 @@ def test_main_leaves_only_result_zip_in_working(
 def test_install_envs_uses_pins_and_stays_out_of_working(tmp_path: Path) -> None:
     paths = _paths(tmp_path)
     seen: list[tuple[list[str], dict[str, str]]] = []
+    requirements: list[str] = []
+    timeouts: list[float] = []
 
-    def execute(argv: list[str], *, env: dict[str, str], log_file: Path, capture: bool = False) -> str:
+    def execute(
+        argv: list[str], *, env: dict[str, str], log_file: Path, timeout_s: float, capture: bool = False
+    ) -> str:
         seen.append((argv, env))
+        timeouts.append(timeout_s)
         assert paths.working not in log_file.parents
         if "--target" in argv:  # the pinned uv wheel lands its binary in <target>/bin
+            req = Path(argv[argv.index("-r") + 1])
+            assert paths.working not in req.parents
+            requirements.append(req.read_text(encoding="utf-8"))
             uv = Path(argv[argv.index("--target") + 1]) / "bin" / "uv"
             uv.parent.mkdir(parents=True, exist_ok=True)
             uv.write_text("")
         return "faster-whisper==1.2.1\nctranslate2==4.9.1\n" if capture else ""
 
-    envs = runner.install_envs(PINS, paths, lambda _m: None, execute=execute)
+    deadline = time.time() + 600.0
+    envs = runner.install_envs(PINS, paths, lambda _m: None, execute=execute, deadline=deadline)
     assert set(envs) == {"asr", "tts"}
     assert envs["asr"].python == str(paths.venvs / "vs_venv_asr" / "bin" / "python")
     assert envs["asr"].packages == {"faster-whisper": "1.2.1", "ctranslate2": "4.9.1"}
     argvs = [a for a, _e in seen]
-    assert argvs[0][:4] == [sys.executable, "-m", "pip", "install"] and argvs[0][-1] == f"uv=={PINS['uv']}"
+    bootstrap = argvs[0]
+    assert bootstrap[:4] == [sys.executable, "-m", "pip", "install"]
+    assert {"--require-hashes", "--no-deps"} <= set(bootstrap)
+    assert bootstrap[bootstrap.index("--only-binary") + 1] == ":all:"
+    assert requirements == [f"uv=={PINS['uv']} --hash=sha256:{PINS['uv_wheel']['sha256']}\n"]
     installs = [a for a in argvs if a[1:3] == ["pip", "install"]]
     assert len(installs) == 2
     for argv in installs:
         assert argv[argv.index("--exclude-newer") + 1] == PINS["exclude_newer"]
         assert "setuptools<81" in argv
     assert "faster-whisper==1.2.1" in installs[0] and "chatterbox-tts==0.1.7" in installs[1]
+    assert "sacremoses==0.2.0" in installs[1]
     assert [a[1] for a in argvs].count("venv") == 2
     for argv, env in seen:
         for value in [*argv, env.get("UV_CACHE_DIR", ""), env.get("UV_PYTHON_INSTALL_DIR", "")]:
             assert str(paths.working) not in value
+    assert timeouts and all(0 < t <= 600.0 for t in timeouts)  # bounded by the run deadline
+
+
+def test_install_envs_stops_at_the_deadline(tmp_path: Path) -> None:
+    calls: list[list[str]] = []
+
+    def execute(argv: list[str], **_kw: Any) -> str:
+        calls.append(argv)
+        return ""
+
+    with pytest.raises(runner.DeadlineReached, match="Run deadline reached"):
+        runner.install_envs(
+            PINS, _paths(tmp_path), lambda _m: None, execute=execute, deadline=time.time() - 1
+        )
+    assert calls == []
 
 
 def test_pins_are_pinned_and_old_enough() -> None:
@@ -540,6 +589,10 @@ def test_pins_are_pinned_and_old_enough() -> None:
     assert time.mktime(cutoff) <= time.time() - 14 * 86400
     assert PINS["packages"]["chatterbox-tts"] == "0.1.7"
     assert PINS["packages"]["setuptools"] == "<81"
+    assert PINS["packages"]["sacremoses"] == "0.2.0" and "sacremoses" in PINS["families"]["tts"]
+    assert re.fullmatch(r"[0-9a-f]{64}", PINS["uv_wheel"]["sha256"])
+    wheel = f"uv-{PINS['uv']}-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    assert PINS["uv_wheel"]["filename"] == wheel
     for family, names in PINS["families"].items():
         assert family in ("asr", "tts")
         assert "setuptools" in names
@@ -636,6 +689,9 @@ def test_bundle_entry_fails_fast_without_dataset(tmp_path: Path) -> None:
         {"config": {**CONFIG, "slice_mt_model": "Helsinki-NLP/opus-mt-tr-de"}},
         {"config": {**CONFIG, "slice_asr_model": "medium"}},
         {"config": {**CONFIG, "slice_tts_cfg": float("nan")}},
+        {"config": {**CONFIG, "deadline_s": 0}},
+        {"config": {**CONFIG, "deadline_s": float("inf")}},
+        {"config": {**CONFIG, "deadline_s": "3480"}},
     ],
 )
 def test_build_kernel_rejects_bad_arguments(tmp_path: Path, kw: dict[str, Any]) -> None:
@@ -674,3 +730,230 @@ def test_runner_identity_changes_with_core(tmp_path: Path, monkeypatch: pytest.M
         seen.add(changed)
         path.write_bytes(original)
     assert package.runner_code_identity() == base
+
+
+# --- follow-up: run deadline, all-failed steps, crash paths ---------------------------------------
+
+
+def _wait_gone(pid: int, timeout_s: float = 10.0) -> None:
+    end = time.time() + timeout_s
+    while time.time() < end:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return
+        time.sleep(0.1)
+    raise AssertionError(f"process {pid} is still alive")
+
+
+def test_deadline_kills_a_running_step_and_fails_fast(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    paths = _paths(tmp_path)
+    _src(paths, {**CONFIG, "deadline_s": 3})
+    _attach(bdir, paths)
+    paths.working.mkdir(parents=True)
+    _plan(paths.work, asr_sleep=60)
+    lines: list[str] = []
+    start = time.time()
+    code = runner.main(start, paths=paths, install=lambda *a, **k: _envs(), log=lines.append)
+    assert code == 1
+    assert time.time() - start < 30
+    assert list(paths.working.iterdir()) == []
+    assert any("Run deadline reached" in line for line in lines)
+    for pid in (int(p) for p in (paths.work / "asr.pids").read_text().split()):
+        _wait_gone(pid)  # the step and its own child die with its process group
+    _assert_no_text(lines, capfd)
+
+
+def test_no_time_left_fails_before_starting_a_step(tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    _plan(work)
+    wav = tmp_path / "a.wav"
+    _wav(wav, 0.1)
+    models = runner.real_models(
+        PINS,
+        CONFIG,
+        envs=_envs(),
+        step_dir=_fake_step_dir(tmp_path / "steps"),
+        work=work,
+        log=lambda _m: None,
+        deadline=time.time() - 1,
+    )
+    with pytest.raises(runner.DeadlineReached, match="Run deadline reached"):
+        models.transcribe(wav, {})
+    assert not (work / "logs" / "asr.log").exists()
+
+
+def test_main_with_no_time_left_writes_nothing(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    paths = _paths(tmp_path)
+    _src(paths, {**CONFIG, "deadline_s": 5})
+    _attach(bdir, paths)
+    _plan(paths.work)
+    lines: list[str] = []
+    assert runner.main(time.time() - 60, paths=paths, install=lambda *a, **k: _envs(), log=lines.append) == 1
+    assert not paths.working.exists() or not any(paths.working.iterdir())
+    assert any(line.startswith("runner failed: Run deadline reached") for line in lines)
+    assert not (paths.work / "logs" / "asr.log").exists()
+
+
+def test_deadline_defaults_to_an_hour(db: sessionmaker[Session], settings: Settings, tmp_path: Path) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    paths = _paths(tmp_path)
+    _src(paths)  # CONFIG has no deadline_s
+    _attach(bdir, paths)
+    seen: dict[str, Any] = {}
+
+    def install(*_a: Any, deadline: float, **_kw: Any) -> dict[str, runner.Env]:
+        seen["install"] = deadline
+        return _envs()
+
+    def factory(_pins: dict[str, Any], _config: dict[str, Any], **kw: Any) -> runner.Models:
+        seen["models"] = kw["deadline"]
+        return fake_models()
+
+    t0 = time.time()
+    assert runner.main(t0, paths=paths, install=install, models_factory=factory, log=lambda _m: None) == 0
+    assert seen == {"install": pytest.approx(t0 + 3600), "models": pytest.approx(t0 + 3600)}
+
+
+def test_translate_batches_partial_and_all_failed() -> None:
+    def run_batch(chunk: list[str]) -> list[str]:
+        if any("bad" in t for t in chunk):
+            raise RuntimeError(chunk[0])
+        return [t.upper() for t in chunk]
+
+    cleanups: list[int] = []
+    out, errors = mt_step.translate_batches(["a", "b", "bad", "c"], 2, run_batch, lambda: cleanups.append(1))
+    assert out == ["A", "B", "", ""]
+    assert [(e["first"], e["count"], e["error_type"]) for e in errors] == [(2, 2, "RuntimeError")]
+    assert "bad" not in json.dumps(errors) and cleanups == [1]
+    with pytest.raises(step_common.ItemsFailed) as info:
+        mt_step.translate_batches(["bad1", "bad2", "bad3"], 2, run_batch)
+    assert info.value.record["error_type"] == "RuntimeError"
+    assert any(f.startswith("test_slice_run.py:") for f in info.value.record["frames"])
+    assert mt_step.translate_batches([], 2, run_batch) == ([], [])
+
+
+def test_synthesize_items_partial_and_all_failed() -> None:
+    def synth(item: dict[str, Any]) -> float:
+        if item["text"] == "bad":
+            raise RuntimeError(item["text"])
+        return 0.5
+
+    rows = tts_step.synthesize_items([{"idx": 0, "text": "ok"}, {"idx": 3, "text": "bad"}], synth)
+    assert rows[0] == {"idx": 0, "gen_dur": 0.5}
+    assert rows[1]["idx"] == 3 and rows[1]["error_type"] == "RuntimeError"
+    assert "bad" not in json.dumps(rows)
+    with pytest.raises(step_common.ItemsFailed) as info:
+        tts_step.synthesize_items([{"idx": 1, "text": "bad"}, {"idx": 2, "text": "bad"}], synth)
+    assert info.value.record["error_type"] == "RuntimeError"
+    assert tts_step.synthesize_items([], synth) == []
+
+
+def test_run_fails_when_every_mt_batch_failed(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    work = tmp_path / "work"
+    _plan(work, mt_fail=[0, 1, 2])
+    lines: list[str] = []
+    out = tmp_path / "result.zip"
+    with pytest.raises(runner.RunnerError, match="translated no line"):
+        runner.run(bdir, work, out, _real_models(tmp_path, work, lines), lines.append, config=CONFIG)
+    assert not out.exists()  # no zero-dub result to import and reuse
+    assert lines.count("mt batch failed: RuntimeError at mt_step.py:7:main") == 3
+    _assert_no_text(lines, capfd)
+
+
+def test_run_fails_when_every_tts_item_failed(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    out = tmp_path / "result.zip"
+    calls: list[str] = []
+    models = fake_models(tts_fail=frozenset({0, 1, 2}), calls=calls)
+    with pytest.raises(runner.RunnerError, match="synthesized no segment"):
+        runner.run(bdir, tmp_path / "work", out, models, lambda _m: None)
+    assert calls == ["asr", "mt", "tts"] and not out.exists()
+
+
+def test_step_main_turns_all_items_failed_into_error_json(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def main(_work: Path) -> None:
+        try:
+            raise RuntimeError(SECRET_SENTENCES[1])
+        except RuntimeError as exc:
+            record = step_common.error_fields(exc)
+        raise step_common.ItemsFailed(record)
+
+    monkeypatch.setattr(sys, "argv", ["tts_step.py", str(tmp_path)])
+    with pytest.raises(SystemExit) as info:
+        step_common.step_main("tts", main)
+    assert info.value.code == 1
+    raw = (tmp_path / "error.json").read_text(encoding="utf-8")
+    err = json.loads(raw)
+    assert set(err) == {"step", "exc_type", "frames"}
+    assert err["step"] == "tts" and err["exc_type"] == "RuntimeError"
+    assert any(re.fullmatch(r"test_slice_run\.py:\d+:main", f) for f in err["frames"])
+    assert SECRET_SENTENCES[1] not in raw
+
+
+def test_build_kernel_embeds_the_deadline(tmp_path: Path) -> None:
+    folder = _build(tmp_path, config={**CONFIG, "deadline_s": 3480})
+    ns: dict[str, Any] = {"__name__": "vs_bundle_test"}
+    exec(compile((folder / "run_slice.py").read_text(encoding="utf-8"), "run_slice.py", "exec"), ns)
+    src = ns["materialize"](tmp_path / "src")
+    assert json.loads((src / runner.CONFIG_NAME).read_text(encoding="utf-8"))["deadline_s"] == 3480
+
+
+def test_main_with_a_step_crashing_mid_run_writes_nothing(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    paths = _paths(tmp_path)
+    _src(paths)
+    _attach(bdir, paths)
+    paths.working.mkdir(parents=True)
+    _plan(paths.work, tts_raise_after=1)
+    lines: list[str] = []
+    assert runner.main(paths=paths, install=lambda *a, **k: _envs(), log=lines.append) == 1
+    assert list(paths.working.iterdir()) == []
+    failed = [line for line in lines if line.startswith("step tts failed:")]
+    assert len(failed) == 1
+    assert re.fullmatch(
+        r"step tts failed: RuntimeError at tts_step\.py:\d+:main < step_common\.py:\d+:step_main", failed[0]
+    )
+    _assert_no_text(lines, capfd)
+
+
+def test_step_exit_without_error_record(tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    _plan(work, asr_exit=3)
+    wav = tmp_path / "a.wav"
+    _wav(wav, 0.1)
+    lines: list[str] = []
+    with pytest.raises(runner.StepFailed) as info:
+        _real_models(tmp_path, work, lines).transcribe(wav, {})
+    assert info.value.step == "asr" and info.value.exc_type == "exit code 3"
+    assert "step asr crashed with exit code 3 and no error record" in lines
+
+
+def test_mt_batch_errors_are_logged_and_kept_original(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    work = tmp_path / "work"
+    _plan(work, mt_fail=[1])
+    lines: list[str] = []
+    out = tmp_path / "result.zip"
+    report = runner.run(bdir, work, out, _real_models(tmp_path, work, lines), lines.append, config=CONFIG)
+    assert [s["skip_reason"] for s in _segments(out, "translations")] == [None, "translation_failed", None]
+    assert report["dubbed"] == 2
+    assert "mt batch failed: RuntimeError at mt_step.py:7:main" in lines
+    _assert_no_text(lines, capfd)

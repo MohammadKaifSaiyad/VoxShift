@@ -3,16 +3,16 @@
 Input `tts_in.json`: {items: [{idx, text, out}], repo, revision, cfg_weight, exaggeration, seed, sample_rate,
 trim_pad_s}. Each item is seeded with `seed + idx`, trimmed to `trim_pad_s` of silence on each side and
 written as mono PCM16 at `sample_rate`. Output `tts_out.json`: {items: [{idx, gen_dur} | {idx, error_type,
-frames}], sample_rate}. A failing item is recorded without its message and the step goes on. ML libraries
-are imported inside main() only; the Perth watermark is left as is.
+frames}], sample_rate}. A failing item is recorded without its message and the step goes on; if every
+item fails, the step fails. ML libraries are imported inside main() only; the Perth watermark is left as is.
 """
 
 import wave
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
-from step_common import error_fields, read_json, step_main, write_json
+from step_common import ItemsFailed, error_fields, read_json, step_main, write_json
 
 # The files ChatterboxMultilingualTTS.from_local() reads in 0.1.7 (V2 T3 weights; conds.pt is the
 # built-in voice). from_pretrained() also fetches Cangjie5_TC.json, which only Chinese text needs.
@@ -57,6 +57,28 @@ def _write_pcm16(path: Path, samples: Any, sr: int) -> None:
         w.writeframes(pcm.tobytes())
 
 
+def synthesize_items(
+    items: list[dict[str, Any]],
+    synth: Callable[[dict[str, Any]], float],
+    on_error: Callable[[], None] | None = None,
+) -> list[dict[str, Any]]:
+    """One row per item, {idx, gen_dur} or {idx, error_type, frames} (that segment becomes `tts_failed`);
+    raises ItemsFailed when every item of a non-empty batch failed."""
+    rows: list[dict[str, Any]] = []
+    for item in items:
+        idx = int(item["idx"])
+        try:
+            rows.append({"idx": idx, "gen_dur": synth(item)})
+        except Exception as exc:  # this item only; recorded as type and frames
+            rows.append({"idx": idx, **error_fields(exc)})
+            if on_error is not None:
+                on_error()
+    failed = [row for row in rows if "error_type" in row]
+    if rows and len(failed) == len(rows):
+        raise ItemsFailed(failed[0])
+    return rows
+
+
 def _skip_chinese_setup() -> None:
     """English only. At load, 0.1.7's MTLTokenizer fetches Cangjie5_TC.json from the repo's main branch
     (unpinned) and pkuseg's model from GitHub, both used for Chinese text only. Skip both: an empty mapping
@@ -81,31 +103,29 @@ def main(work: Path) -> None:
     path = snapshot_download(repo_id=cfg["repo"], revision=cfg["revision"], allow_patterns=ALLOW)
     _skip_chinese_setup()
     model = ChatterboxMultilingualTTS.from_local(path, "cuda")
-    results: list[dict[str, Any]] = []
-    for item in cfg["items"]:
-        idx = int(item["idx"])
-        try:
-            torch.manual_seed(int(cfg["seed"]) + idx)
-            wav = model.generate(
-                item["text"],
-                language_id="en",
-                cfg_weight=float(cfg["cfg_weight"]),
-                exaggeration=float(cfg["exaggeration"]),
-            )
-            audio = wav.squeeze(0).float().cpu()
-            if model.sr != sr_out:
-                audio = torchaudio.functional.resample(audio, model.sr, sr_out)
-            raw = audio.numpy().astype(np.float32)
-            if not np.isfinite(raw).all():
-                raise ValueError("non-finite audio")
-            samples = _trim(raw, sr_out, float(cfg["trim_pad_s"]))
-            if samples.size == 0:
-                raise ValueError("silent audio")
-            _write_pcm16(Path(item["out"]), samples, sr_out)
-            results.append({"idx": idx, "gen_dur": samples.size / sr_out})
-        except Exception as exc:  # this item only (tts_failed); recorded as type and frames
-            results.append({"idx": idx, **error_fields(exc)})
-            torch.cuda.empty_cache()
+
+    def synth(item: dict[str, Any]) -> float:
+        # seed + idx per item (ruled accepted): a segment's voice does not depend on the rest of the batch
+        torch.manual_seed(int(cfg["seed"]) + int(item["idx"]))
+        wav = model.generate(
+            item["text"],
+            language_id="en",
+            cfg_weight=float(cfg["cfg_weight"]),
+            exaggeration=float(cfg["exaggeration"]),
+        )
+        audio = wav.squeeze(0).float().cpu()
+        if model.sr != sr_out:
+            audio = torchaudio.functional.resample(audio, model.sr, sr_out)
+        raw = audio.numpy().astype(np.float32)
+        if not np.isfinite(raw).all():
+            raise ValueError("non-finite audio")
+        samples = _trim(raw, sr_out, float(cfg["trim_pad_s"]))
+        if samples.size == 0:
+            raise ValueError("silent audio")
+        _write_pcm16(Path(item["out"]), samples, sr_out)
+        return float(samples.size / sr_out)
+
+    results = synthesize_items(cfg["items"], synth, torch.cuda.empty_cache)
     write_json(work / "tts_out.json", {"items": results, "sample_rate": sr_out})
 
 

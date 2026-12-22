@@ -34,7 +34,7 @@ BUNDLED = (
     "tts_step.py",
     "pins.json",
 )
-# Number-valued keys the runner reads from config (= run.CONFIG_KEYS).
+# Number-valued keys the runner reads from config (run.py reads them by name; this is the only list).
 CONFIG_KEYS = ("slice_asr_beam_size", "slice_tts_cfg", "slice_tts_exaggeration", "slice_tts_seed")
 IDENTITY_VERSION = (
     "voxshift-kaggle-slice "
@@ -78,6 +78,10 @@ def _check_config(config: dict[str, Any]) -> str:
         value = config.get(key)
         if isinstance(value, bool) or not isinstance(value, int | float) or not math.isfinite(value):
             raise ValueError(f"The slice config needs a finite number for {key}.")
+    if "deadline_s" in config:  # optional; the runner bounds every step by T0 + deadline_s (S17)
+        deadline = config["deadline_s"]
+        if isinstance(deadline, bool) or not isinstance(deadline, int | float) or not 0 < deadline < math.inf:
+            raise ValueError("deadline_s must be a positive, finite number of seconds.")
     models = _pins()["models"]
     mt = config.get("slice_mt_model")
     if mt is not None and mt != models["mt"]["repo"]:
