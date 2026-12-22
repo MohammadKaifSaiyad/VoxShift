@@ -51,6 +51,7 @@ def make_slice_result(
     *,
     segments: list[tuple[float, float, str, str]] | None = None,
     tts_dur: float | None = None,
+    report: dict[str, object] | None = None,
 ) -> Path:
     out_zip = Path(out_zip)
     with tempfile.TemporaryDirectory(prefix="voxshift-slice-") as tmp:
@@ -75,6 +76,44 @@ def make_slice_result(
                     gen_dur=dur,
                 )
             )
+        full = {"runner": "fixture", "models": {"asr": "fixture", "mt": "fixture", "tts": "fixture"}}
+        slice_core.write_result(work, request, segs, {**full, **(report or {})}, out_zip)
+    return out_zip
+
+
+# More `FAKE_KAGGLE_RESULT_FACTORY` targets (the fake calls factory(dataset_dir, out_zip)).
+
+
+def make_secret_result(dataset_dir: Path, out_zip: Path) -> Path:
+    """One dubbed segment whose source and target are SECRET_SENTENCES (no-text-in-logs tests)."""
+    return make_slice_result(dataset_dir, out_zip, segments=[(0.0, 2.0, *SECRET_SENTENCES)])
+
+
+def make_timed_result(dataset_dir: Path, out_zip: Path) -> Path:
+    """The default result with the runner's own session time in report.json (S6)."""
+    return make_slice_result(dataset_dir, out_zip, report={"runner_elapsed_s": 123.5})
+
+
+def make_empty_result(dataset_dir: Path, out_zip: Path) -> Path:
+    """Music only: the transcriber found no segment at all."""
+    return make_slice_result(dataset_dir, out_zip, segments=[])
+
+
+def make_unvoiced_result(dataset_dir: Path, out_zip: Path) -> Path:
+    """Every segment was filtered remotely, so nothing was translated or synthesized."""
+    out_zip = Path(out_zip)
+    with tempfile.TemporaryDirectory(prefix="voxshift-slice-") as tmp:
+        work = Path(tmp)
+        request, _wav = slice_core.verify_inputs(Path(dataset_dir), work / "in")
+        common = {"no_speech_prob": 0.5, "avg_logprob": -1.2, "compression_ratio": 1.0}
+        segs = [
+            slice_core.Seg(
+                idx=0, start=0.0, end=1.5, text="Altyazı M.K.", skip_reason="hallucination", **common
+            ),
+            slice_core.Seg(
+                idx=1, start=2.0, end=2.4, text="Evet.", flags=["x"], skip_reason="too_short", **common
+            ),
+        ]
         report = {"runner": "fixture", "models": {"asr": "fixture", "mt": "fixture", "tts": "fixture"}}
         slice_core.write_result(work, request, segs, report, out_zip)
     return out_zip

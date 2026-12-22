@@ -16,6 +16,7 @@ from dubber.engine.runner import INTERRUPTED_MESSAGE, abandon_job, requeue_stale
 from dubber.ffmpeg import require_ffmpeg
 from dubber.pipeline import build_stage_registry
 from dubber.stages import active_pipeline
+from dubber.stages_impl.remote_tts import sweep_remote_cleanup
 
 log = logging.getLogger("dubber.worker")
 INTERNAL_MESSAGE = "Internal error while running the job; see the worker log."
@@ -81,10 +82,22 @@ def _abandon(
         log.error("could not release job %s: %s", job_id, type(e).__name__)
 
 
+def _sweep_remote(sf: sessionmaker[Session], settings: Settings) -> None:
+    """Finish remote cleanup a crash interrupted (Kaggle copies of imported batches, D-106)."""
+    try:
+        handled = sweep_remote_cleanup(sf, settings)
+    except Exception as e:  # noqa: BLE001 - best effort; never keeps the worker from starting
+        log.error("remote cleanup sweep failed with %s", type(e).__name__)
+        return
+    if handled:
+        log.info("remote cleanup handled %d batches", len(handled))
+
+
 def run_worker(settings: Settings, *, once: bool = False, stop: threading.Event | None = None) -> None:
     require_ffmpeg(settings)
     sf = open_db(settings)
     worker_id = f"{socket.gethostname()}:{os.getpid()}"
+    _sweep_remote(sf, settings)
     # Re-check leases while running, not only at start: a worker restarted within the lease would
     # otherwise never requeue the job the previous process was killed in (I1).
     requeue_every = settings.lease_timeout_s / 3

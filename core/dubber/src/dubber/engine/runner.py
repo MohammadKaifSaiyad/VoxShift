@@ -61,6 +61,36 @@ def _config(settings: Settings, impl: StageImpl) -> dict[str, object]:
     return normalised
 
 
+def stage_input_hash(impl: StageImpl, ctx: StageContext) -> str:
+    """The input hash the engine records for `impl` in this context (SPEC 6.7). Stages that need it
+    (a remote batch names its result by it) call this instead of repeating the formula."""
+    own_identity = getattr(impl, "code_identity", None)
+    identity = own_identity() if own_identity is not None else hashing.code_identity()
+    return input_hash(
+        impl.stage.value,
+        impl.version,
+        impl.inputs(ctx),
+        _config(ctx.settings, impl),
+        identity,
+        impl.db_state(ctx),
+    )
+
+
+def _after_success(
+    impl: StageImpl, sf: sessionmaker[Session], job_id: str, run_id: str, settings: Settings
+) -> None:
+    """Optional post-commit hook; it can never change the job, so failures are only logged (by type)."""
+    hook = getattr(impl, "after_success", None)
+    if hook is None:
+        return
+    try:
+        hook(sf, job_id, run_id, settings)
+    except Exception as exc:  # noqa: BLE001 - best effort by contract
+        _log.warning(
+            "job %s: after_success of %s failed with %s", job_id, impl.stage.value, type(exc).__name__
+        )
+
+
 def _next_attempt(s: Session, job_id: str, stage: Stage) -> int:
     top = s.scalar(
         select(func.max(StageRun.attempt)).where(StageRun.job_id == job_id, StageRun.stage == stage.value)
@@ -289,7 +319,28 @@ def _attempt(
     worker_id: str,
     progress_after: float,
 ) -> _Failure | None:
-    """One attempt: reuse, or run. Returns None on success/reuse, else the failure."""
+    """One attempt: reuse, or run. Returns None on success/reuse, else the failure.
+
+    After a SUCCEEDED or REUSED run is committed (and its session closed) the stage's optional
+    `after_success` hook runs; it cannot change the outcome.
+    """
+    failure, done_run_id = _attempt_once(sf, job_id, stage, impl, settings, paths, worker_id, progress_after)
+    if done_run_id is not None:
+        _after_success(impl, sf, job_id, done_run_id, settings)
+    return failure
+
+
+def _attempt_once(
+    sf: sessionmaker[Session],
+    job_id: str,
+    stage: Stage,
+    impl: StageImpl,
+    settings: Settings,
+    paths: JobPaths,
+    worker_id: str,
+    progress_after: float,
+) -> tuple[_Failure | None, str | None]:
+    """(failure, None) or (None, id of the committed SUCCEEDED/REUSED StageRun)."""
     with sf() as s:
         job = s.get(Job, job_id)
         if job is None:
@@ -300,9 +351,7 @@ def _attempt(
         ctx = StageContext(s, job, paths, settings, attempt, paths.tmp_dir(stage, attempt))
         try:
             config = _config(settings, impl)
-            own_identity = getattr(impl, "code_identity", None)
-            identity = own_identity() if own_identity is not None else hashing.code_identity()
-            ih = input_hash(stage.value, impl.version, impl.inputs(ctx), config, identity, impl.db_state(ctx))
+            ih = stage_input_hash(impl, ctx)
             reuse = _find_reuse(s, job_id, stage, ih, paths)
         except Exception as exc:
             s.rollback()
@@ -324,28 +373,27 @@ def _attempt(
                 )
             )
             _commit_new_run(s)
-            return failure
+            return failure, None
 
         now = utcnow()
         if reuse.ok:
-            s.add(
-                StageRun(
-                    job_id=job_id,
-                    stage=stage.value,
-                    attempt=attempt,
-                    status=StageRunStatus.REUSED.value,
-                    input_hash=ih,
-                    effective_config=config,
-                    worker_id=worker_id,
-                    started_at=now,
-                    finished_at=now,
-                    heartbeat_at=now,
-                )
+            reused = StageRun(
+                job_id=job_id,
+                stage=stage.value,
+                attempt=attempt,
+                status=StageRunStatus.REUSED.value,
+                input_hash=ih,
+                effective_config=config,
+                worker_id=worker_id,
+                started_at=now,
+                finished_at=now,
+                heartbeat_at=now,
             )
+            s.add(reused)
             _commit_new_run(s)
             _set_progress(s, job_id, progress_after)
             s.commit()
-            return None
+            return None, reused.id
 
         run = StageRun(
             job_id=job_id,
@@ -380,7 +428,7 @@ def _attempt(
                 job.warnings = list(dict.fromkeys([*job.warnings, *ctx.warnings]))
                 _set_progress(s, job_id, progress_after)
                 s.commit()
-                return None
+                return None, run_id
             except Exception as exc:
                 s.rollback()
                 failure = _classify(exc, stage, stderr_rel, paths.root / stderr_rel)
@@ -392,7 +440,7 @@ def _attempt(
                 failed.error_type = failure.error_type
                 failed.error_message = failure.message
                 s.commit()
-                return failure
+                return failure, None
 
 
 def _fail_job(sf: sessionmaker[Session], job_id: str, failure: _Failure) -> None:
@@ -578,4 +626,4 @@ def abandon_job(
         shutil.rmtree(paths.tmp_dir(Stage(m.stage), m.attempt), ignore_errors=True)
 
 
-__all__ = ["INTERRUPTED_MESSAGE", "abandon_job", "requeue_stale_jobs", "run_job"]
+__all__ = ["INTERRUPTED_MESSAGE", "abandon_job", "requeue_stale_jobs", "run_job", "stage_input_hash"]

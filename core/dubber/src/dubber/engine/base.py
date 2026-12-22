@@ -52,6 +52,13 @@ class StageImpl(Protocol):
     Optional hook, looked up with getattr: `code_identity() -> str`. When present it replaces the
     whole-package `hashing.code_identity()` in this stage's input hash, so a stage that lives outside
     the dubber package (or should only react to its own code) is invalidated by its own files only.
+    `engine.runner.stage_input_hash(impl, ctx)` gives a running stage the hash the engine recorded.
+
+    Optional hook, looked up with getattr:
+    `after_success(sf: sessionmaker[Session], job_id: str, stage_run_id: str, settings: Settings) -> None`.
+    The engine calls it after it committed a SUCCEEDED run (and closed that session), and also after
+    it recorded a REUSED run; `stage_run_id` is that run. It may open its own short sessions with `sf`
+    (e.g. remote cleanup). It cannot change the outcome: any exception is logged by type only.
     """
 
     stage: Stage

@@ -1,0 +1,736 @@
+"""GENERATING_TTS remote batch stage against the fake Kaggle CLI (D-106, D-107; Review Focus 1, 2, 3, 5)."""
+
+import json
+import logging
+import sys
+import zipfile
+from datetime import timedelta
+from pathlib import Path
+from typing import Any
+
+import pytest
+from dubber import hashing
+from dubber.config import Settings
+from dubber.db.models import (
+    Artifact,
+    Job,
+    JobStatus,
+    RemoteBatch,
+    RemoteCopy,
+    Segment,
+    StageRun,
+    utcnow,
+)
+from dubber.engine.base import StageImpl
+from dubber.engine.runner import abandon_job, run_job
+from dubber.hashing import short
+from dubber.remote.kaggle import KaggleClient, KagglePushUnknown, KaggleTransient
+from dubber.stages import Stage
+from dubber.stages_impl import remote_tts
+from dubber.stages_impl.extract_audio import ExtractAudioStage
+from dubber.stages_impl.ingest import IngestStage
+from dubber.stages_impl.remote_tts import RemoteTtsStage, gpu_hours_used, sweep_remote_cleanup
+from dubber.storage import JobPaths
+from fastapi.testclient import TestClient
+from ingest_helpers import upload_job
+from slice_fixtures import DEFAULT_SEGMENTS, SECRET_SENTENCES
+from sqlalchemy import select, update
+from sqlalchemy.orm import Session, sessionmaker
+from voxshift_api.app import create_app
+
+from media import make_video
+
+FAKE = Path(__file__).resolve().parents[1] / "mocks" / "fake_kaggle.py"
+TTS = Stage.GENERATING_TTS
+PIPE = (Stage.INGESTING, Stage.EXTRACTING_AUDIO, TTS)
+FACTORY = "tests.slice_fixtures:"
+
+
+@pytest.fixture
+def fake_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    d = tmp_path / "fake"
+    d.mkdir()
+    monkeypatch.setenv("FAKE_KAGGLE_DIR", str(d))
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("FAKE_KAGGLE_RESULT_FACTORY", FACTORY + "make_slice_result")
+    for var in ("FAKE_KAGGLE_MODE", "FAKE_KAGGLE_USER", "KAGGLE_API_TOKEN", "KAGGLE_CONFIG_DIR"):
+        monkeypatch.delenv(var, raising=False)
+    return d
+
+
+@pytest.fixture
+def ks(settings: Settings, fake_dir: Path) -> Settings:
+    return settings.model_copy(
+        update={"kaggle_cli": [sys.executable, str(FAKE)], "kaggle_username": "tester", "kaggle_poll_s": 0.01}
+    )
+
+
+def _stages() -> dict[Stage, StageImpl]:
+    return {
+        Stage.INGESTING: IngestStage(),
+        Stage.EXTRACTING_AUDIO: ExtractAudioStage(),
+        TTS: RemoteTtsStage(),
+    }
+
+
+def _run(db: sessionmaker[Session], settings: Settings, jid: str) -> JobStatus:
+    return run_job(db, jid, settings, worker_id="w1", stages=_stages(), pipeline=PIPE, sleep=lambda _s: None)
+
+
+def _job(db: sessionmaker[Session], settings: Settings, tmp_path: Path) -> str:
+    return upload_job(db, settings, make_video(tmp_path / "v.mp4", seconds=4.0))
+
+
+def _calls(fake_dir: Path) -> list[list[str]]:
+    p = fake_dir / "calls.jsonl"
+    return [json.loads(ln) for ln in p.read_text().splitlines()] if p.exists() else []
+
+
+def _count(fake_dir: Path, *prefix: str) -> int:
+    return sum(1 for c in _calls(fake_dir) if c[: len(prefix)] == list(prefix))
+
+
+def _batches(db: sessionmaker[Session], jid: str) -> list[RemoteBatch]:
+    with db() as s:
+        return list(s.scalars(select(RemoteBatch).where(RemoteBatch.job_id == jid)))
+
+
+def _copies(db: sessionmaker[Session], batch_id: str) -> list[RemoteCopy]:
+    with db() as s:
+        return list(s.scalars(select(RemoteCopy).where(RemoteCopy.batch_id == batch_id)))
+
+
+def _job_row(db: sessionmaker[Session], jid: str) -> Job:
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job is not None
+        return job
+
+
+def _tts_runs(db: sessionmaker[Session], jid: str) -> list[StageRun]:
+    with db() as s:
+        q = (
+            select(StageRun)
+            .where(StageRun.job_id == jid, StageRun.stage == TTS.value)
+            .order_by(StageRun.attempt)
+        )
+        return list(s.scalars(q))
+
+
+def _segments(db: sessionmaker[Session], jid: str) -> list[Segment]:
+    with db() as s:
+        return list(s.scalars(select(Segment).where(Segment.job_id == jid).order_by(Segment.idx)))
+
+
+def _requeue(db: sessionmaker[Session], jid: str) -> None:
+    """What the API's Retry does."""
+    with db() as s:
+        s.execute(
+            update(Job)
+            .where(Job.id == jid)
+            .values(status="QUEUED", current_stage=None, progress=0.0, error_type=None, error_message=None)
+        )
+        s.commit()
+
+
+def _audio_seconds(db: sessionmaker[Session], jid: str) -> float:
+    with db() as s:
+        size = s.scalar(
+            select(Artifact.size).where(Artifact.job_id == jid, Artifact.name == "source_16k_mono")
+        )
+    assert size
+    return size / 32000
+
+
+def test_remote_stage_success_imports_segments_and_cleans_up(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path
+) -> None:
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    paths = JobPaths(ks.data_dir, jid)
+    (run,) = _tts_runs(db, jid)
+    assert run.status == "SUCCEEDED" and run.input_hash
+    h = short(run.input_hash)
+    with db() as s:
+        arts = {a.name: a for a in s.scalars(select(Artifact).where(Artifact.stage_run_id == run.id))}
+    assert {n: (a.kind, a.path) for n, a in arts.items()} == {
+        "transcription": ("transcript", f"transcription/transcription.{h}.json"),
+        "translations": ("translations", f"translation/translations.{h}.json"),
+        "report": ("report", f"output/report.{h}.json"),
+        **{f"tts_{i:06d}": ("tts_segment", f"tts/segment_{i:06d}.{h}.wav") for i in range(3)},
+    }
+    assert all((paths.root / a.path).is_file() for a in arts.values())
+
+    segs = _segments(db, jid)
+    assert [sg.dub_status for sg in segs] == ["SYNTHESIZED"] * 3
+    for sg, (start, end, tr, en) in zip(segs, DEFAULT_SEGMENTS, strict=True):
+        assert (sg.src_start, sg.src_end, sg.src_text, sg.tgt_text) == (start, end, tr, en)
+        assert sg.tts_path == f"tts/segment_{sg.idx:06d}.{h}.wav" and (paths.root / sg.tts_path).is_file()
+        assert sg.gen_dur == pytest.approx((end - start) * 0.9, abs=0.01)
+        assert sg.skip_reason is None and sg.flags == []
+    assert "no_speech_dubbed" not in _job_row(db, jid).warnings
+
+    assert _count(fake_dir, "kernels", "push") == 1
+    assert _count(fake_dir, "datasets", "delete") == 1
+    assert _count(fake_dir, "kernels", "delete") == 1
+    (batch,) = _batches(db, jid)
+    assert batch.status == "IMPORTED" and batch.stage_run_id == run.id and batch.imported_at is not None
+    assert batch.execution_host == "kaggle" and batch.remote_run_id == f"tester/vs-run-{batch.batch_id[:12]}"
+    assert batch.result_manifest_sha256 is not None and len(batch.result_manifest_sha256) == 64
+    assert isinstance(batch.transfer_metrics["session_s"], float) and batch.transfer_metrics["session_s"] >= 0
+    assert batch.queue_metrics["kernel_state"] == "complete" and batch.queue_metrics["updated_at"]
+    assert batch.setup_metrics["dataset_ref"] == f"tester/vs-in-{batch.batch_id[:12]}"
+    copies = _copies(db, batch.batch_id)
+    assert sorted(c.kind for c in copies) == ["input_dataset", "notebook", "output_version"]
+    assert all(c.cleanup_status == "DELETED" and c.deletion_confirmed_at is not None for c in copies)
+
+    timeout = int(min(ks.kaggle_timeout_cap_s, ks.kaggle_timeout_floor_s + 3.0 * _audio_seconds(db, jid)))
+    push = next(c for c in _calls(fake_dir) if c[:2] == ["kernels", "push"])
+    assert push[push.index("--timeout") + 1] == str(timeout) and batch.timeout_s == timeout
+    assert push[push.index("--accelerator") + 1] == "NvidiaTeslaT4"
+    code = (paths.batches_dir / batch.batch_id / "kernel" / "run_slice.py").read_text()
+    assert f'"deadline_s": {timeout - 120}' in code  # S17
+    assert (paths.attempt_dir(TTS, 1) / "kaggle.log").is_file()
+
+
+def test_only_16k_audio_uploaded(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path
+) -> None:
+    """D-106: the dataset holds the 16 kHz mono input and its manifests; never the video or 48 kHz audio."""
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    (batch,) = _batches(db, jid)
+    bdir = JobPaths(ks.data_dir, jid).batches_dir / batch.batch_id
+    ds = bdir / "dataset"
+    assert sorted(p.name for p in ds.iterdir()) == [
+        "dataset-metadata.json",
+        "input-manifest.json",
+        "input.zip",
+        "request.json",
+    ]
+    with zipfile.ZipFile(ds / "input.zip") as z:
+        assert z.namelist() == ["inputs/source_16k_mono"]
+    (create,) = [c for c in _calls(fake_dir) if c[:2] == ["datasets", "create"]]
+    assert create[create.index("-p") + 1] == str(ds)
+    meta = json.loads((ds / "dataset-metadata.json").read_text())
+    assert meta["isPrivate"] is True and meta["id"] == f"tester/vs-in-{batch.batch_id[:12]}"
+    kmeta = json.loads((bdir / "kernel" / "kernel-metadata.json").read_text())
+    assert kmeta["is_private"] is True and kmeta["dataset_sources"] == [meta["id"]]
+    assert kmeta["id"] == f"tester/vs-run-{batch.batch_id[:12]}"
+
+
+def test_adopts_open_batch_after_restart(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review Focus 1: a worker stopped mid-wait; the next worker adopts the SUBMITTED batch."""
+    import dubber.worker as worker_mod
+
+    monkeypatch.setattr(worker_mod, "build_stage_registry", _stages)
+    monkeypatch.setattr(worker_mod, "active_pipeline", lambda _s: PIPE)
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
+    jid = _job(db, ks, tmp_path)
+    real = KaggleClient.status
+
+    def stop_after_first_poll(self: KaggleClient, ref: str, *, log_path: Path | None = None) -> Any:
+        real(self, ref, log_path=log_path)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(KaggleClient, "status", stop_after_first_poll)
+    with pytest.raises(KeyboardInterrupt):
+        worker_mod.run_worker(ks, once=True)
+    (batch,) = _batches(db, jid)
+    assert batch.status == "SUBMITTED" and _job_row(db, jid).status == "QUEUED"
+
+    monkeypatch.setattr(KaggleClient, "status", real)
+    worker_mod.run_worker(ks, once=True)
+    assert _job_row(db, jid).status == "COMPLETED"
+    assert _count(fake_dir, "kernels", "push") == 1
+    assert _count(fake_dir, "datasets", "create") == 1
+    (batch,) = _batches(db, jid)
+    assert batch.status == "IMPORTED"
+    assert [(r.status, r.error_type) for r in _tts_runs(db, jid)] == [
+        ("FAILED", "Interrupted"),
+        ("SUCCEEDED", None),
+    ]
+
+
+def test_adopts_exported_batch_whose_push_went_through(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A crash after the push but before the batch was marked SUBMITTED must not push again."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
+    jid = _job(db, ks, tmp_path)
+    real = remote_tts.record_remote_run
+
+    def crash(*_a: object, **_k: object) -> None:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(remote_tts, "record_remote_run", crash)
+    with pytest.raises(KeyboardInterrupt):
+        _run(db, ks, jid)
+    (batch,) = _batches(db, jid)
+    assert batch.status == "EXPORTED" and _count(fake_dir, "kernels", "push") == 1
+    assert {c.kind for c in _copies(db, batch.batch_id)} == {
+        "input_dataset",
+        "notebook",
+    }  # tracked before use
+
+    monkeypatch.setattr(remote_tts, "record_remote_run", real)
+    abandon_job(db, ks, jid, "w1", requeue=True)  # what the worker does on an interrupt
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 1
+    (batch,) = _batches(db, jid)
+    assert batch.status == "IMPORTED"
+
+
+@pytest.mark.parametrize("went_through", [True, False])
+def test_push_unknown_checks_status_before_pushing_again(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    went_through: bool,
+) -> None:
+    """S9: after a push of unknown outcome an existing kernel is adopted; a 404 pushes once more."""
+    real = KaggleClient.push_kernel
+    tries: list[int] = []
+
+    def unknown_once(
+        self: KaggleClient, folder: Path, timeout_s: int, *, log_path: Path | None = None
+    ) -> str:
+        tries.append(1)
+        if len(tries) == 1:
+            if went_through:
+                real(self, folder, timeout_s, log_path=log_path)
+            raise KagglePushUnknown()
+        return real(self, folder, timeout_s, log_path=log_path)
+
+    monkeypatch.setattr(KaggleClient, "push_kernel", unknown_once)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 1
+    assert len(tries) == (1 if went_through else 2)
+
+
+def test_dataset_that_never_attaches_fails_after_three_pushes(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_race")
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert _count(fake_dir, "kernels", "push") == 3
+    job = _job_row(db, jid)
+    assert job.error_type == "Fatal"
+    assert job.error_message == "Kaggle could not attach the uploaded audio to the run; retry the job later."
+    (batch,) = _batches(db, jid)
+    assert batch.status == "FAILED"
+    # the pushed (fail-fast) kernel versions still count against the budget
+    assert batch.execution_host == "kaggle" and batch.submitted_at and batch.remote_finished_at
+    with db() as s:
+        assert 0 < gpu_hours_used(s) < 0.01
+
+
+def test_transient_errors_do_not_fail_or_resubmit(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review Focus 2: a dropped status poll and a failed download are retried inside the wait."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "flaky")  # the first status call fails with a connection reset
+    real = KaggleClient.download_output
+    downloads: list[int] = []
+
+    def flaky_download(self: KaggleClient, ref: str, dest: Path, *, log_path: Path | None = None) -> None:
+        downloads.append(1)
+        if len(downloads) == 1:
+            raise KaggleTransient("Kaggle is unreachable right now; will retry.")
+        real(self, ref, dest, log_path=log_path)
+
+    monkeypatch.setattr(KaggleClient, "download_output", flaky_download)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 1
+    assert _count(fake_dir, "kernels", "status") >= 2 and len(downloads) == 2
+    assert [r.status for r in _tts_runs(db, jid)] == ["SUCCEEDED"]  # no engine-level retry either
+
+
+def test_gives_up_after_a_day_without_answers_and_a_retry_adopts(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "rate_limited")  # every status call: 429
+    monkeypatch.setattr(remote_tts, "GIVE_UP_S", 0.3)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert _job_row(db, jid).error_message == (
+        "Kaggle has not answered for 24 hours; the run may still finish there. Retry the job to check again."
+    )
+    (batch,) = _batches(db, jid)
+    assert batch.status == "SUBMITTED"  # the kernel may still be running: keep it for adoption
+
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "ok")
+    _requeue(db, jid)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 1
+
+
+def test_kernel_error_fails_job_readably(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "error")
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    job = _job_row(db, jid)
+    assert job.error_message == "The Kaggle run failed; see runs/GENERATING_TTS/1/stderr.log."
+    log = (JobPaths(ks.data_dir, jid).root / "runs/GENERATING_TTS/1/stderr.log").read_text()
+    assert "fake log" in log  # the kernel's own log
+    (batch,) = _batches(db, jid)
+    assert batch.status == "FAILED" and batch.remote_finished_at is not None
+
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "ok")
+    _requeue(db, jid)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 2
+    assert sorted(b.status for b in _batches(db, jid)) == ["FAILED", "IMPORTED"]
+
+
+def test_cancel_while_waiting(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
+    jid = _job(db, ks, tmp_path)
+    real = KaggleClient.status
+
+    def cancel_during_poll(self: KaggleClient, ref: str, *, log_path: Path | None = None) -> Any:
+        with db() as s:
+            s.execute(update(Job).where(Job.id == jid).values(status="CANCELLED"))
+            s.commit()
+        return real(self, ref, log_path=log_path)
+
+    monkeypatch.setattr(KaggleClient, "status", cancel_during_poll)
+    assert _run(db, ks, jid) == JobStatus.CANCELLED
+    (batch,) = _batches(db, jid)
+    assert batch.status == "CANCELLED"
+    (run,) = _tts_runs(db, jid)
+    assert (run.status, run.error_message) == ("FAILED", "Cancelled while waiting for Kaggle.")
+    assert _count(fake_dir, "kernels", "output") == 0
+    assert _segments(db, jid) == []
+
+
+def test_budget_refuses_submission(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path
+) -> None:
+    low = ks.model_copy(update={"kaggle_gpu_budget_hours": 0.0001})
+    jid = _job(db, low, tmp_path)
+    assert _run(db, low, jid) == JobStatus.FAILED
+    assert _job_row(db, jid).error_message == (
+        "Kaggle GPU budget (0.0001 h, D-107) would be exceeded: 0.00 h used. "
+        "Ask the owner before raising KAGGLE_GPU_BUDGET_HOURS."
+    )
+    assert _count(fake_dir, "kernels", "push") == 0 and _count(fake_dir, "datasets", "create") == 0
+    assert _batches(db, jid) == []
+
+
+def _batch_row(job_id: str, status: str, **kw: Any) -> RemoteBatch:
+    return RemoteBatch(
+        job_id=job_id,
+        snapshot_hash="0" * 64,
+        input_manifest_sha256="0" * 64,
+        execution_host=kw.pop("execution_host", "kaggle"),
+        status=status,
+        **kw,
+    )
+
+
+def _other_job(db: sessionmaker[Session]) -> str:
+    with db() as s:
+        job = Job(
+            status="COMPLETED",
+            source_type="upload",
+            original_filename="b.mp4",
+            source_language="tr",
+            target_language="en",
+            idempotency_key="other-job",
+        )
+        s.add(job)
+        s.commit()
+        return job.id
+
+
+def test_gpu_hours_used_counts_runs_conservatively(db: sessionmaker[Session]) -> None:
+    """S6/D-107: runner time when known, the full timeout while a run may still be going, else wall time."""
+    other = _other_job(db)
+    now = utcnow()
+    ago = lambda s: now - timedelta(seconds=s)  # noqa: E731
+    with db() as s:
+        s.add_all(
+            [
+                _batch_row(
+                    other,
+                    "IMPORTED",
+                    submitted_at=ago(7200),
+                    imported_at=now,
+                    timeout_s=7200,
+                    transfer_metrics={"session_s": 1800.0},
+                ),  # 1800
+                _batch_row(
+                    other, "IMPORTED", submitted_at=ago(3600), imported_at=ago(3300), timeout_s=7200
+                ),  # 300
+                _batch_row(other, "SUBMITTED", submitted_at=now, timeout_s=3600),  # 3600
+                _batch_row(
+                    other, "FAILED", submitted_at=ago(3600), remote_finished_at=ago(3000), timeout_s=7200
+                ),  # 600
+                _batch_row(
+                    other, "FAILED", submitted_at=ago(10800), remote_finished_at=now, timeout_s=900
+                ),  # 900
+                _batch_row(other, "CANCELLED", submitted_at=ago(60), timeout_s=1800),  # 1800: may still run
+                _batch_row(other, "EXPORTED", timeout_s=9999),  # never submitted
+                _batch_row(other, "SUBMITTED", submitted_at=now, timeout_s=99999, execution_host="colab"),
+            ]
+        )
+        s.commit()
+        assert gpu_hours_used(s) == pytest.approx((1800 + 300 + 3600 + 600 + 900 + 1800) / 3600)
+
+
+def test_budget_counts_other_jobs_runs(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path
+) -> None:
+    other = _other_job(db)
+    with db() as s:
+        s.add(_batch_row(other, "SUBMITTED", submitted_at=utcnow(), timeout_s=9.9 * 3600))
+        s.commit()
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    message = _job_row(db, jid).error_message
+    assert message is not None and message.startswith(
+        "Kaggle GPU budget (10 h, D-107) would be exceeded: 9.90 h used."
+    )
+    assert _count(fake_dir, "kernels", "push") == 0
+
+
+def test_rerun_after_local_code_change_reuses_remote(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    monkeypatch.setattr(hashing, "code_identity", lambda: "edited-locally")
+    _requeue(db, jid)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    with db() as s:
+        ingest = s.scalars(
+            select(StageRun.status).where(StageRun.job_id == jid, StageRun.stage == "INGESTING")
+        )
+        assert list(ingest) == ["SUCCEEDED", "SUCCEEDED"]  # the local code change did re-run local stages
+    assert [r.status for r in _tts_runs(db, jid)] == ["SUCCEEDED", "REUSED"]
+    assert _count(fake_dir, "kernels", "push") == 1
+    assert _count(fake_dir, "datasets", "delete") == 1 and _count(fake_dir, "kernels", "delete") == 1
+    assert len(_segments(db, jid)) == 3
+
+
+def test_new_remote_result_replaces_segment_rows(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path
+) -> None:
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    first = {sg.id for sg in _segments(db, jid)}
+    _requeue(db, jid)
+    reseeded = ks.model_copy(update={"slice_tts_seed": ks.slice_tts_seed + 1})
+    assert _run(db, reseeded, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 2
+    segs = _segments(db, jid)
+    assert len(segs) == 3 and not first & {sg.id for sg in segs}
+    run = _tts_runs(db, jid)[-1]
+    assert run.input_hash and all(sg.tts_path and short(run.input_hash) in sg.tts_path for sg in segs)
+
+
+def test_no_delete_support_leaves_pending_cleanup(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "no_delete")
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    (batch,) = _batches(db, jid)
+    assert batch.status == "IMPORTED"
+    copies = _copies(db, batch.batch_id)
+    assert all(c.cleanup_status == "PENDING" and c.deletion_confirmed_at is None for c in copies)
+    assert all(c.cleanup_requested_at is not None for c in copies)
+    notes = {c.kind: c.retention_note for c in copies}
+    b12 = batch.batch_id[:12]
+    assert notes == {
+        "input_dataset": f"https://www.kaggle.com/datasets/tester/vs-in-{b12}",
+        "notebook": f"https://www.kaggle.com/code/tester/vs-run-{b12}",
+        "output_version": f"https://www.kaggle.com/code/tester/vs-run-{b12}",
+    }
+    assert sweep_remote_cleanup(db, ks) == [batch.batch_id]  # tried again later; still listed
+    assert all(c.cleanup_status == "PENDING" for c in _copies(db, batch.batch_id))
+
+
+def test_session_seconds_come_from_the_runner_report(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_KAGGLE_RESULT_FACTORY", FACTORY + "make_timed_result")
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    (batch,) = _batches(db, jid)
+    assert batch.transfer_metrics["session_s"] == 123.5
+    with db() as s:
+        assert gpu_hours_used(s) == pytest.approx(123.5 / 3600)
+
+
+def test_worker_start_sweeps_batches_left_after_a_crash(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A crash between the success commit and the cleanup leaves the batch SUBMITTED; the worker start
+    finishes it (IMPORTED) and deletes the remote copies."""
+    import dubber.worker as worker_mod
+
+    real = RemoteTtsStage.after_success
+    monkeypatch.setattr(RemoteTtsStage, "after_success", lambda *_a: None)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    (batch,) = _batches(db, jid)
+    assert batch.status == "SUBMITTED" and _count(fake_dir, "datasets", "delete") == 0
+
+    monkeypatch.setattr(RemoteTtsStage, "after_success", real)
+    worker_mod.run_worker(ks, once=True)  # nothing queued: only the startup sweep runs
+    (batch,) = _batches(db, jid)
+    (run,) = _tts_runs(db, jid)
+    assert batch.status == "IMPORTED" and batch.stage_run_id == run.id
+    assert all(c.cleanup_status == "DELETED" for c in _copies(db, batch.batch_id))
+    assert _count(fake_dir, "datasets", "delete") == 1 and _count(fake_dir, "kernels", "delete") == 1
+    assert sweep_remote_cleanup(db, ks) == []  # nothing left to do
+
+
+def test_sweep_leaves_a_newer_batch_for_the_same_input_alone(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Local result files lost: the stage runs again with the same input hash and a new batch. An old
+    SUCCEEDED run must not let the sweep mark that in-flight batch IMPORTED or delete its kernel."""
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    with db() as s:
+        rel = s.scalar(select(Artifact.path).where(Artifact.job_id == jid, Artifact.name == "tts_000001"))
+    assert rel
+    (JobPaths(ks.data_dir, jid).root / rel).unlink()
+
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
+    real = KaggleClient.status
+
+    def stop_after_first_poll(self: KaggleClient, ref: str, *, log_path: Path | None = None) -> Any:
+        real(self, ref, log_path=log_path)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(KaggleClient, "status", stop_after_first_poll)
+    _requeue(db, jid)
+    with pytest.raises(KeyboardInterrupt):
+        _run(db, ks, jid)
+    abandon_job(db, ks, jid, "w1", requeue=True)
+    monkeypatch.setattr(KaggleClient, "status", real)
+    assert sweep_remote_cleanup(db, ks) == []
+    assert sorted(b.status for b in _batches(db, jid)) == ["IMPORTED", "SUBMITTED"]
+    assert _count(fake_dir, "kernels", "delete") == 1  # only the first batch's kernel
+
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 2
+    assert sorted(b.status for b in _batches(db, jid)) == ["IMPORTED", "IMPORTED"]
+    assert _count(fake_dir, "kernels", "delete") == 2
+
+
+def test_retry_while_waiting_adopts_the_running_kernel(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review Focus 1: Cancel then Retry (or a lease requeue) while Kaggle runs leaves the job QUEUED; the
+    old run stops without closing the batch, and the new run adopts the kernel."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
+    jid = _job(db, ks, tmp_path)
+    real = KaggleClient.status
+
+    def requeue_during_poll(self: KaggleClient, ref: str, *, log_path: Path | None = None) -> Any:
+        _requeue(db, jid)
+        return real(self, ref, log_path=log_path)
+
+    monkeypatch.setattr(KaggleClient, "status", requeue_during_poll)
+    assert _run(db, ks, jid) == JobStatus.QUEUED
+    (batch,) = _batches(db, jid)
+    assert batch.status == "SUBMITTED"
+    (run,) = _tts_runs(db, jid)
+    assert run.status == "FAILED" and run.error_message == remote_tts.LOST_MESSAGE
+
+    monkeypatch.setattr(KaggleClient, "status", real)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 1
+    (batch,) = _batches(db, jid)
+    assert batch.status == "IMPORTED"
+
+
+def test_no_text_in_worker_logs(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Review Focus 3: transcript and translation text never reach logs, stderr.log or API errors."""
+    caplog.set_level(logging.DEBUG)
+    monkeypatch.setenv("FAKE_KAGGLE_RESULT_FACTORY", FACTORY + "make_secret_result")
+    api_settings = ks.model_copy(update={"api_allowed_hosts": [*ks.api_allowed_hosts, "testserver"]})
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "error")
+    jid = _job(db, ks, tmp_path)
+    bodies: list[str] = []
+    with TestClient(create_app(api_settings)) as client:
+        assert _run(db, ks, jid) == JobStatus.FAILED
+        failed = client.get(f"/api/jobs/{jid}").json()
+        assert failed["error_message"]
+        bodies.append(json.dumps({k: failed[k] for k in ("error_type", "error_message")}))
+        monkeypatch.setenv("FAKE_KAGGLE_MODE", "ok")
+        _requeue(db, jid)
+        assert _run(db, ks, jid) == JobStatus.COMPLETED
+        done = client.get(f"/api/jobs/{jid}").json()
+        bodies.append(json.dumps({k: done[k] for k in ("error_type", "error_message")}))
+    assert [(sg.src_text, sg.tgt_text) for sg in _segments(db, jid)] == [
+        SECRET_SENTENCES
+    ]  # the text did arrive
+    root = JobPaths(ks.data_dir, jid).root
+    logs = {p.relative_to(root).as_posix(): p.read_text(errors="replace") for p in root.rglob("*.log")}
+    assert "runs/GENERATING_TTS/1/stderr.log" in logs and "runs/GENERATING_TTS/2/kaggle.log" in logs
+    with db() as s:
+        messages = [m or "" for m in s.scalars(select(StageRun.error_message).where(StageRun.job_id == jid))]
+    for sentence in SECRET_SENTENCES:
+        assert sentence not in caplog.text
+        assert all(sentence not in text for text in logs.values())
+        assert all(sentence not in body for body in bodies)
+        assert all(sentence not in m for m in messages)
+
+
+@pytest.mark.parametrize(
+    ("factory", "expected"),
+    [
+        (
+            "make_unvoiced_result",
+            [("KEPT_ORIGINAL", "hallucination", []), ("KEPT_ORIGINAL", "too_short", ["x"])],
+        ),
+        ("make_empty_result", []),
+    ],
+)
+def test_no_speech_dubbed_warning(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    factory: str,
+    expected: list[tuple[str, str, list[str]]],
+) -> None:
+    """Review Focus 5: nothing dubbable still completes the stage, with the warning."""
+    monkeypatch.setenv("FAKE_KAGGLE_RESULT_FACTORY", FACTORY + factory)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert "no_speech_dubbed" in _job_row(db, jid).warnings
+    segs = _segments(db, jid)
+    assert [(sg.dub_status, sg.skip_reason, sg.flags) for sg in segs] == expected
+    assert all(sg.tts_path is None and sg.gen_dur is None and sg.tgt_text is None for sg in segs)
+    (run,) = _tts_runs(db, jid)
+    with db() as s:
+        names = set(s.scalars(select(Artifact.name).where(Artifact.stage_run_id == run.id)))
+    assert names == {"transcription", "translations", "report"}
+    (batch,) = _batches(db, jid)
+    assert batch.status == "IMPORTED"

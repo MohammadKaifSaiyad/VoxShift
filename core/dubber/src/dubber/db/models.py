@@ -37,6 +37,7 @@ class CleanupStatus(StrEnum):
     """RemoteCopy.cleanup_status (SPEC 6.7 item 5); the column default is Python-side only."""
 
     PENDING = "PENDING"
+    DELETED = "DELETED"
 
 
 class DubStatus(StrEnum):
