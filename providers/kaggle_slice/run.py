@@ -675,9 +675,14 @@ def main(
     models_factory = models_factory or real_models
     try:
         dataset_dir = find_dataset(paths.input_root)
-        verified = slice_core.verify_inputs(dataset_dir, paths.work / "in")  # before any install (S8)
-    except ValueError as exc:  # fixed messages only (find_dataset, verify_inputs)
+    except ValueError as exc:  # a fixed message
         log(str(exc))
+        return 1
+    try:
+        verified = slice_core.verify_inputs(dataset_dir, paths.work / "in")  # before any install (S8)
+    except ValueError as exc:  # a fixed message; the layout shows file names we chose and sizes only
+        log(str(exc))
+        log("dataset layout: " + "; ".join(slice_core.dataset_layout(dataset_dir)))
         return 1
     log("inputs verified")
     try:

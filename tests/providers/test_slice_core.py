@@ -152,6 +152,48 @@ def test_verify_inputs_detects_tamper(tmp_path: Path, extracted: bool) -> None:
         slice_core.verify_inputs(ds, tmp_path / "work")
 
 
+def _kaggle_layout(tmp_path: Path) -> Path:
+    """What Kaggle really mounts (first real run, 2026-12-22): it unpacks an uploaded `input.zip` into a
+    folder named after the archive and keeps no zip, so the audio is at input/inputs/source_16k_mono."""
+    ds = _dataset(tmp_path)
+    with zipfile.ZipFile(ds / "input.zip") as z:
+        z.extractall(ds / "input")
+    (ds / "input.zip").unlink()
+    return ds
+
+
+def test_verify_inputs_accepts_zip_unpacked_into_folder_named_after_it(tmp_path: Path) -> None:
+    ds = _kaggle_layout(tmp_path)
+    request, wav = slice_core.verify_inputs(ds, tmp_path / "work")
+    assert request["job_id"] == "j"
+    assert wav.read_bytes().startswith(b"RIFF")
+
+
+def test_verify_inputs_detects_tamper_in_unpacked_folder(tmp_path: Path) -> None:
+    ds = _kaggle_layout(tmp_path)
+    target = ds / "input" / "inputs" / "source_16k_mono"
+    target.write_bytes(target.read_bytes().replace(b"\x01" * 50, b"\x02" * 50))
+    with pytest.raises(ValueError, match="Input verification failed"):
+        slice_core.verify_inputs(ds, tmp_path / "work")
+
+
+def test_dataset_layout_lists_safe_names_and_sizes_only(tmp_path: Path) -> None:
+    ds = _kaggle_layout(tmp_path)
+    (ds / "input" / "Bu cümle asla loglanmamalı.txt").write_bytes(b"x")
+    deep = ds / "a" / "b" / "c" / "d"
+    deep.mkdir(parents=True)
+    (deep / "too_deep.bin").write_bytes(b"x")
+    lines = slice_core.dataset_layout(ds)
+    assert "request.json (" in " ".join(lines)
+    assert "input/" in lines
+    assert any(line.startswith("input/inputs/source_16k_mono (") for line in lines)
+    assert any(line.startswith("input/<name> (") for line in lines)  # an unexpected name is masked
+    assert not any("cümle" in line or "too_deep" in line for line in lines)
+    for i in range(60):
+        (ds / f"extra_{i:02d}").write_bytes(b"")
+    assert len(slice_core.dataset_layout(ds)) <= 41  # capped, with a final "... more" line
+
+
 @pytest.mark.parametrize("rel", ["../x", "other/x", "inputs/../x", "/abs/x"])
 def test_verify_inputs_rejects_escaping_rel_path(tmp_path: Path, rel: str) -> None:
     ds = _dataset(tmp_path)

@@ -460,6 +460,51 @@ def test_broken_input_fails_before_any_install(
     assert not paths.working.exists() or not any(paths.working.iterdir())
 
 
+def _attach_as_kaggle_does(bdir: Path, paths: runner.Paths) -> Path:
+    """Kaggle's real mount (first real run, 2026-12-22): input.zip unpacked into input/, no zip kept."""
+    ds = _attach(bdir, paths)
+    with zipfile.ZipFile(ds / "input.zip") as z:
+        z.extractall(ds / "input")
+    (ds / "input.zip").unlink()
+    return ds
+
+
+def test_main_runs_on_kaggles_unpacked_dataset_layout(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    paths = _paths(tmp_path)
+    _src(paths)
+    _attach_as_kaggle_does(bdir, paths)
+    _plan(paths.work)
+    lines: list[str] = []
+    code = runner.main(
+        paths=paths, install=lambda *a, **k: _envs(), log=lines.append, runner_identity="f" * 64
+    )
+    assert code == 0, lines
+    assert sorted(p.name for p in paths.working.iterdir()) == ["result.zip"]
+    validate_and_stage(settings, bdir, paths.working / "result.zip", tmp_path / "stage")
+    _assert_no_text(lines, capfd)
+
+
+def test_failed_input_verification_logs_the_dataset_layout(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+) -> None:
+    bdir, _ = make_batch(db, settings, tmp_path)
+    paths = _paths(tmp_path)
+    _src(paths)
+    ds = _attach_as_kaggle_does(bdir, paths)
+    (ds / "input" / "inputs" / "source_16k_mono").rename(ds / "input" / "inputs" / "moved")
+    installs: list[Any] = []
+    lines: list[str] = []
+    assert runner.main(paths=paths, install=lambda *a, **k: installs.append(a), log=lines.append) == 1
+    assert installs == []
+    assert any(line.startswith("Input verification failed") for line in lines)
+    layout = [line for line in lines if line.startswith("dataset layout:")]
+    assert len(layout) == 1
+    assert "input/inputs/moved (" in layout[0] and "request.json (" in layout[0]
+
+
 def test_missing_dataset_fails_before_any_install(tmp_path: Path) -> None:
     paths = _paths(tmp_path)
     _src(paths)

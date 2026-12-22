@@ -7,6 +7,7 @@ Segment text is written only to transcription.json and translations.json, never 
 
 import hashlib
 import json
+import re
 import shutil
 import unicodedata
 import zipfile
@@ -158,9 +159,22 @@ def _verify_stream(src: Any, size: int, sha: str, dest: Path | None) -> None:
         raise _fail()
 
 
+def _unpacked(dataset_dir: Path, rel: str) -> Path:
+    """`rel` in an unpacked input.zip: at the dataset root, or in a folder one level down. Kaggle unpacks
+    an uploaded `input.zip` into `input/` and keeps no zip (first real run, 2026-12-22). The first file
+    found is used; its bytes and sha256 are checked by the caller either way."""
+    stem = dataset_dir / Path(INPUT_ZIP).stem
+    others = sorted(d for d in dataset_dir.iterdir() if d.is_dir() and d != stem)
+    for root in (dataset_dir, stem, *others):
+        if (root / rel).is_file():
+            return root / rel
+    raise _fail()
+
+
 def verify_inputs(dataset_dir: Path, work: Path) -> tuple[dict[str, Any], Path]:
-    """Check every input-manifest entry (bytes and sha256) in either dataset layout (input.zip kept or
-    auto-extracted to inputs/); return the request and the extracted 16 kHz WAV under `work`."""
+    """Check every input-manifest entry (bytes and sha256) in any dataset layout (input.zip kept, or
+    unpacked at the root or into a folder such as Kaggle's `input/`); return the request and the
+    extracted 16 kHz WAV under `work`."""
     try:
         request = json.loads((dataset_dir / REQUEST).read_text(encoding="utf-8"))
         entries = json.loads((dataset_dir / INPUT_MANIFEST).read_text(encoding="utf-8"))["entries"]
@@ -181,7 +195,7 @@ def verify_inputs(dataset_dir: Path, work: Path) -> tuple[dict[str, Any], Path]:
                     with zf.open(rel) as src:
                         _verify_stream(src, size, sha, dest)
                 else:
-                    with (dataset_dir / rel).open("rb") as src:
+                    with _unpacked(dataset_dir, rel).open("rb") as src:
                         _verify_stream(src, size, sha, dest)
                 found = found or dest is not None
         finally:
@@ -193,6 +207,37 @@ def verify_inputs(dataset_dir: Path, work: Path) -> tuple[dict[str, Any], Path]:
     if not found:
         raise _fail()
     return request, wav
+
+
+_SAFE_NAME = re.compile(r"[A-Za-z0-9_.-]{1,64}")
+LAYOUT_MAX_DEPTH = 3
+LAYOUT_MAX_LINES = 40
+
+
+def dataset_layout(dataset_dir: Path) -> list[str]:
+    """Relative paths and sizes in the attached dataset, for the log when verification fails.
+
+    Only names this runner expects to see pass through: any name outside [A-Za-z0-9_.-] is shown as
+    `<name>`. At most LAYOUT_MAX_DEPTH levels and LAYOUT_MAX_LINES lines, then a count of the rest."""
+    lines: list[str] = []
+
+    def walk(folder: Path, prefix: str, depth: int) -> None:
+        for p in sorted(folder.iterdir()):
+            name = p.name if _SAFE_NAME.fullmatch(p.name) else "<name>"
+            if p.is_dir():
+                lines.append(f"{prefix}{name}/")
+                if depth < LAYOUT_MAX_DEPTH:
+                    walk(p, f"{prefix}{name}/", depth + 1)
+            else:
+                lines.append(f"{prefix}{name} ({p.stat().st_size} bytes)")
+
+    try:
+        walk(dataset_dir, "", 1)
+    except OSError:
+        lines.append("<unreadable>")
+    if len(lines) > LAYOUT_MAX_LINES:
+        lines = [*lines[:LAYOUT_MAX_LINES], f"... {len(lines) - LAYOUT_MAX_LINES} more"]
+    return lines
 
 
 # --- result ----------------------------------------------------------------------------------------
