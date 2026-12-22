@@ -5,6 +5,7 @@ description = "VoxShift dubbing core (no ML imports)"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "alembic>=1.20.1",
+    "numpy==2.4.6",
     "pydantic",
     "pydantic-settings",
     "sqlalchemy>=2.1.9",
