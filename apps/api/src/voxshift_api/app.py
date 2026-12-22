@@ -2,14 +2,23 @@
 
 import errno
 import os
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from dubber.config import Settings, get_settings
-from dubber.db.models import Artifact, Job, JobStatus, StageRun
+from dubber.db.models import Artifact, Job, JobStatus, StageRun, utcnow
 from dubber.db.session import open_db
 from dubber.ffmpeg import require_ffmpeg
-from dubber.jobs import JobRequest, UploadSink, UploadTooLarge, create_job, staged_upload_path
+from dubber.jobs import (
+    JobRequest,
+    UploadSink,
+    UploadTooLarge,
+    create_job,
+    requeue_for_rerun,
+    staged_upload_path,
+)
+from dubber.remote.kaggle_batches import latest_batch, pending_cleanup_urls
 from dubber.stages import Stage, job_pipeline
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
@@ -26,7 +35,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from voxshift_api.schemas import ArtifactOut, JobOut, JobSummary, StageRunOut
+from voxshift_api.schemas import ArtifactOut, JobOut, JobSummary, RemoteOut, StageRunOut
 
 _FIELD_MAX_BYTES = 64 * 1024
 _MAX_PARTS = 32
@@ -220,9 +229,34 @@ async def _read_form(request: Request, settings: Settings) -> _FormReader:
     return reader
 
 
-def _job_out(job: Job, settings: Settings) -> JobOut:
+def _aware(dt: datetime | None) -> datetime | None:
+    return dt if dt is None or dt.tzinfo is not None else dt.replace(tzinfo=UTC)
+
+
+def _remote_out(s: Session, job_id: str) -> RemoteOut | None:
+    batch = latest_batch(s, job_id)
+    if batch is None:
+        return None
+    submitted = _aware(batch.submitted_at)
+    waiting = (utcnow() - submitted).total_seconds() if submitted and batch.status == "SUBMITTED" else None
+    state = batch.queue_metrics.get("kernel_state")
+    session_s = batch.transfer_metrics.get("session_s")
+    return RemoteOut(
+        batch_id=batch.batch_id,
+        status=batch.status,
+        kernel_state=state if isinstance(state, str) else None,
+        submitted_at=submitted,
+        remote_finished_at=_aware(batch.remote_finished_at),
+        queued_or_running_s=max(0.0, waiting) if waiting is not None else None,
+        session_s=float(session_s) if isinstance(session_s, int | float) else None,
+        cleanup_pending=pending_cleanup_urls(s, job_id=job_id),
+    )
+
+
+def _job_out(job: Job, settings: Settings, s: Session) -> JobOut:
     out = JobOut.model_validate(job)
-    out.pipeline = [s.value for s in job_pipeline(job, settings)]
+    out.pipeline = [st.value for st in job_pipeline(job, settings)]
+    out.remote = _remote_out(s, job.id)
     return out
 
 
@@ -304,7 +338,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise
         if not created:
             reader.discard()
-        body = _job_out(job, settings).model_dump(mode="json")
+        with sf() as s:
+            body = _job_out(job, settings, s).model_dump(mode="json")
         return JSONResponse(body, status_code=201 if created else 200)
 
     @app.get("/api/jobs")
@@ -316,7 +351,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/jobs/{job_id}")
     def get_job(job_id: str) -> JobOut:
         with sf() as s:
-            return _job_out(_get_job(s, job_id), settings)
+            return _job_out(_get_job(s, job_id), settings, s)
 
     @app.get("/api/jobs/{job_id}/stages")
     def get_stages(job_id: str) -> list[StageRunOut]:
@@ -376,7 +411,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             job = _get_job(s, job_id)
             if result.rowcount != 1:  # type: ignore[attr-defined]
                 raise HTTPException(409, conflict)
-            return _job_out(job, settings)
+            return _job_out(job, settings, s)
 
     @app.post("/api/jobs/{job_id}/cancel")
     def cancel_job(job_id: str) -> JobOut:
@@ -389,18 +424,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/api/jobs/{job_id}/retry")
     def retry_job(job_id: str) -> JobOut:
-        return _transition(
-            job_id,
-            [JobStatus.FAILED, JobStatus.CANCELLED],
-            {
-                "status": JobStatus.QUEUED.value,
-                "current_stage": None,
-                "progress": 0.0,
-                "error_type": None,
-                "error_message": None,
-            },
-            "The job cannot be retried in its current state.",
-        )
+        """Also runs a COMPLETED job again (the same conditional reset as `dubber jobs rerun`)."""
+        with sf() as s:
+            _get_job(s, job_id)
+            if not requeue_for_rerun(s, job_id):
+                raise HTTPException(409, "The job cannot be retried in its current state.")
+            return _job_out(_get_job(s, job_id), settings, s)
 
     @app.get("/api/health")
     def health() -> dict[str, str]:

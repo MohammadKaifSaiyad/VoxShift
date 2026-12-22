@@ -4,12 +4,13 @@ import errno
 import socket
 import uuid
 from collections.abc import Iterator
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
 import pytest
 from dubber.config import Settings
-from dubber.db.models import Job, JobStatus
+from dubber.db.models import Job, JobStatus, RemoteBatch, RemoteCopy, utcnow
 from dubber.jobs import UploadSink
 from dubber.worker import run_worker
 from fastapi.testclient import TestClient
@@ -389,3 +390,100 @@ def test_frontend_dist_mounted_after_api(
     with TestClient(create_app(settings)) as c:
         assert "hello ui" in c.get("/").text
         assert c.get("/api/health").json() == {"status": "ok"}
+
+
+def test_retry_accepts_completed(client: TestClient, settings: Settings, tmp_path: Path) -> None:
+    jid = _completed(client, settings, tmp_path)
+    r = client.post(f"/api/jobs/{jid}/retry")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "QUEUED" and body["current_stage"] is None and body["progress"] == 0.0
+    assert client.post(f"/api/jobs/{jid}/retry").status_code == 409
+    assert client.post(f"/api/jobs/{jid}/retry").json() == {
+        "detail": "The job cannot be retried in its current state."
+    }
+
+
+def _batch(job_id: str, status: str, **kw: Any) -> RemoteBatch:
+    return RemoteBatch(
+        job_id=job_id,
+        snapshot_hash="0" * 64,
+        input_manifest_sha256="0" * 64,
+        execution_host="kaggle",
+        status=status,
+        **kw,
+    )
+
+
+def test_job_out_includes_remote_state(client: TestClient, db: sessionmaker[Session], tmp_path: Path) -> None:
+    jid = _post_file(client, make_video(tmp_path / "v.mp4")).json()["id"]
+    assert client.get(f"/api/jobs/{jid}").json()["remote"] is None
+    now = utcnow()
+    url_old = "https://www.kaggle.com/datasets/tester/vs-in-old"
+    url_a = "https://www.kaggle.com/datasets/tester/vs-in-aaa"
+    url_b = "https://www.kaggle.com/code/tester/vs-run-aaa"
+    with db() as s:
+        old = _batch(
+            jid, "FAILED", submitted_at=now - timedelta(hours=2), remote_finished_at=now - timedelta(hours=1)
+        )
+        new = _batch(
+            jid,
+            "SUBMITTED",
+            submitted_at=now - timedelta(minutes=12),
+            queue_metrics={"kernel_state": "QUEUED"},
+            transfer_metrics={"session_s": 33.5},
+        )
+        s.add_all([old, new])
+        s.flush()
+        s.add_all(
+            [
+                RemoteCopy(
+                    batch_id=old.batch_id,
+                    platform="kaggle",
+                    remote_object_id="o",
+                    kind="input_dataset",
+                    cleanup_status="PENDING",
+                    retention_note=url_old,
+                ),
+                RemoteCopy(
+                    batch_id=new.batch_id,
+                    platform="kaggle",
+                    remote_object_id="a",
+                    kind="input_dataset",
+                    cleanup_status="PENDING",
+                    retention_note=url_a,
+                ),
+                RemoteCopy(
+                    batch_id=new.batch_id,
+                    platform="kaggle",
+                    remote_object_id="b",
+                    kind="notebook",
+                    cleanup_status="PENDING",
+                    retention_note=url_b,
+                ),
+                RemoteCopy(
+                    batch_id=new.batch_id,
+                    platform="kaggle",
+                    remote_object_id="c",
+                    kind="output_version",
+                    cleanup_status="DELETED",
+                    retention_note="https://www.kaggle.com/code/tester/gone",
+                ),
+            ]
+        )
+        s.commit()
+        new_id = new.batch_id
+    remote = client.get(f"/api/jobs/{jid}").json()["remote"]
+    assert remote["batch_id"] == new_id and remote["status"] == "SUBMITTED"
+    assert remote["kernel_state"] == "QUEUED"
+    assert 11 * 60 < remote["queued_or_running_s"] < 14 * 60
+    assert remote["session_s"] == 33.5
+    assert remote["remote_finished_at"] is None
+    assert sorted(remote["cleanup_pending"]) == sorted([url_old, url_a, url_b])
+    with db() as s:
+        b = s.get(RemoteBatch, new_id)
+        assert b is not None
+        b.status = "COMPLETE"
+        s.commit()
+    done = client.get(f"/api/jobs/{jid}").json()["remote"]
+    assert done["status"] == "COMPLETE" and done["queued_or_running_s"] is None

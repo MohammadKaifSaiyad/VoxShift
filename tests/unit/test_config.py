@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 from dubber.config import Settings, get_settings
-from dubber.stages import PIPELINE_PHASE1, PIPELINE_SLICE, STAGE_WEIGHTS, Stage, active_pipeline
+from dubber.stages import PIPELINE_PHASE1, PIPELINE_SLICE, STAGE_WEIGHTS, Stage, pipeline_for
 
 
 def test_stage_names_and_order() -> None:
@@ -47,7 +47,7 @@ def test_slice_settings_defaults(settings: Settings) -> None:
     assert settings.kaggle_gpu_budget_hours == 10.0
     assert settings.slice_duck_db == -14.0
     assert settings.slice_tempo_cap == 1.25
-    assert settings.kaggle_cli == [
+    assert Settings.model_fields["kaggle_cli"].default == [  # the fixture points KAGGLE_CLI at the fake
         "uvx",
         "--python",
         "3.12",
@@ -59,10 +59,10 @@ def test_slice_settings_defaults(settings: Settings) -> None:
     ]
 
 
-def test_active_pipeline(settings: Settings) -> None:
+def test_pipeline_for(settings: Settings) -> None:
     assert PIPELINE_SLICE == (
         Stage.INGESTING, Stage.EXTRACTING_AUDIO, Stage.GENERATING_TTS,
         Stage.FIT_AND_PLACE, Stage.MIXING_AUDIO, Stage.RENDERING_VIDEO,
     )  # fmt: skip
-    assert active_pipeline(settings.model_copy(update={"pipeline": "slice"})) == PIPELINE_SLICE
-    assert active_pipeline(settings.model_copy(update={"pipeline": "passthrough"})) == PIPELINE_PHASE1
+    assert pipeline_for("slice") == PIPELINE_SLICE
+    assert pipeline_for("passthrough") == PIPELINE_PHASE1

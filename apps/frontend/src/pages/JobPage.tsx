@@ -1,12 +1,47 @@
 import { useCallback, useEffect, useState } from "react";
 import { cancelJob, getArtifacts, getJob, getStages, retryJob } from "../api";
-import type { ArtifactOut, JobOut, StageRunOut } from "../api";
-import { DEMO_PIPELINE, STAGES, stageLabel } from "../stages";
+import type { ArtifactOut, JobOut, RemoteOut, StageRunOut } from "../api";
+import { REMOTE_BATCH_STAGES, STAGES, stageLabel } from "../stages";
 
 const TERMINAL = ["COMPLETED", "FAILED", "CANCELLED"];
 
 function warningText(w: unknown): string {
   return typeof w === "string" ? w : JSON.stringify(w);
+}
+
+const SLICE_NOTE = "Rough English dub: one built-in voice, simple timing; quality improves in later steps.";
+const PASSTHROUGH_NOTE = "This output is a pass-through: the video with its original audio, not yet dubbed.";
+
+function minutes(seconds: number | null): number {
+  return Math.floor((seconds ?? 0) / 60);
+}
+
+function RemoteLine({ remote }: { remote: RemoteOut }) {
+  let text: string | null = null;
+  if (remote.status === "SUBMITTED") {
+    const state = remote.kernel_state === "RUNNING" ? "running" : "queued";
+    text = `Kaggle: ${state} ${minutes(remote.queued_or_running_s)} min`;
+  } else if (remote.status === "COMPLETE") {
+    text = "Kaggle: fetching results";
+  }
+  const pending = remote.cleanup_pending;
+  if (text === null && pending.length === 0) return null;
+  return (
+    <>
+      {text && <p className="remote">{text}</p>}
+      {pending.length > 0 && (
+        <p className="remote warn">
+          Kaggle: cleanup pending: delete{" "}
+          {pending.map((u, i) => (
+            <span key={u}>
+              {i > 0 && ", "}
+              <a href={u} target="_blank" rel="noreferrer">{u}</a>
+            </span>
+          ))}
+        </p>
+      )}
+    </>
+  );
 }
 
 export default function JobPage({ id }: { id: string }) {
@@ -67,9 +102,11 @@ export default function JobPage({ id }: { id: string }) {
 
   const latest = new Map<string, StageRunOut>();
   for (const r of runs) latest.set(r.stage, r);
-  const active = job.pipeline.length > 0 ? job.pipeline : DEMO_PIPELINE;
+  const active = job.pipeline;
+  const sliced = active.includes("GENERATING_TTS");
   const canCancel = ["QUEUED", "RUNNING", "PAUSED"].includes(job.status);
   const canRetry = job.status === "FAILED" || job.status === "CANCELLED";
+  const canRerun = job.status === "COMPLETED";
 
   return (
     <section>
@@ -80,7 +117,8 @@ export default function JobPage({ id }: { id: string }) {
         {job.current_stage && <>· {stageLabel(job.current_stage)}</>}
       </p>
       <progress value={job.progress} max={1} aria-label="Job progress" /> {Math.round(job.progress * 100)}%
-      <p className="note">This output is a pass-through: the video with its original audio, not yet dubbed.</p>
+      <p className="note">{sliced ? SLICE_NOTE : PASSTHROUGH_NOTE}</p>
+      {job.remote && <RemoteLine remote={job.remote} />}
       {error && <p role="alert" className="error">{error}</p>}
       {job.error_message && <p className="error">{job.error_message}</p>}
       {job.warnings.length > 0 && (
@@ -91,15 +129,17 @@ export default function JobPage({ id }: { id: string }) {
       <div className="row">
         {canCancel && <button onClick={() => void act(cancelJob)}>Cancel</button>}
         {canRetry && <button onClick={() => void act(retryJob)}>Retry</button>}
+        {canRerun && <button onClick={() => void act(retryJob)}>Run again</button>}
       </div>
       <h2>Stages</h2>
       <ol className="stages">
         {STAGES.map((s) => {
           const on = active.includes(s);
           const run = latest.get(s);
+          const remote = !on && sliced && REMOTE_BATCH_STAGES.includes(s);
           return (
             <li key={s} className={on ? "" : "off"}>
-              {stageLabel(s)} — {on ? (run ? run.status : "PENDING") : "not built yet"}
+              {stageLabel(s)} — {on ? (run ? run.status : "PENDING") : remote ? "inside the remote batch" : "not built yet"}
               {run?.error_message && <span className="error"> ({run.error_message})</span>}
             </li>
           );

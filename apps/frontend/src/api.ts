@@ -7,6 +7,17 @@ export interface JobSummary {
   created_at: string;
 }
 
+export interface RemoteOut {
+  batch_id: string;
+  status: string;
+  kernel_state: string | null;
+  submitted_at: string | null;
+  remote_finished_at: string | null;
+  queued_or_running_s: number | null;
+  session_s: number | null;
+  cleanup_pending: string[];
+}
+
 export interface JobOut extends JobSummary {
   source_language: string;
   target_language: string;
@@ -14,6 +25,7 @@ export interface JobOut extends JobSummary {
   error_message: string | null;
   warnings: unknown[];
   pipeline: string[];
+  remote: RemoteOut | null;
 }
 
 export interface StageRunOut {

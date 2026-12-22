@@ -17,6 +17,19 @@ class JobSummary(BaseModel):
     created_at: datetime
 
 
+class RemoteOut(BaseModel):
+    """The job's latest Kaggle batch, for the job page. Ids, states and times only; never text."""
+
+    batch_id: str
+    status: str
+    kernel_state: str | None
+    submitted_at: datetime | None
+    remote_finished_at: datetime | None
+    queued_or_running_s: float | None
+    session_s: float | None
+    cleanup_pending: list[str]
+
+
 class JobOut(JobSummary):
     source_language: str
     target_language: str
@@ -24,6 +37,7 @@ class JobOut(JobSummary):
     error_message: str | None
     warnings: list[Any]
     pipeline: list[str] = Field(default_factory=list)
+    remote: RemoteOut | None = None
 
 
 class StageRunOut(BaseModel):

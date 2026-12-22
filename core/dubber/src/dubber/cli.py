@@ -9,7 +9,7 @@ import socket
 import sys
 from pathlib import Path
 
-from sqlalchemy import select, text, update
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from dubber.batch import ImportRejected, export_batch, import_result, record_remote_run
@@ -21,8 +21,9 @@ from dubber.doctor import run_doctor
 from dubber.engine.runner import requeue_stale_jobs, run_job
 from dubber.errors import DubberError
 from dubber.hashing import sha256_file
-from dubber.jobs import JobRequest, create_job
+from dubber.jobs import JobRequest, create_job, requeue_for_rerun
 from dubber.pipeline import build_stage_registry
+from dubber.remote.kaggle_batches import gpu_hours_used, pending_cleanup_urls
 from dubber.remote_doctor import remote_preflight
 from dubber.stages import Stage, job_pipeline
 from dubber.storage import JobPaths
@@ -51,6 +52,7 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--tgt", default="en")
     run.add_argument("--audio-stream-index", type=int, default=None)
     run.add_argument("--confirm-consent", action="store_true")
+    run.add_argument("--again", action="store_true", help="run a COMPLETED duplicate again")
 
     worker = sub.add_parser("worker", help="run the queue worker")
     worker.add_argument("--once", action="store_true", help="drain the queue and exit")
@@ -60,6 +62,8 @@ def _build_parser() -> argparse.ArgumentParser:
     jsub.add_parser("list")
     show = jsub.add_parser("show")
     show.add_argument("id")
+    rerun = jsub.add_parser("rerun", help="queue a finished job to run again")
+    rerun.add_argument("id")
 
     doctor = sub.add_parser("doctor", help="check the environment")
     doctor.add_argument("--remote", action="store_true")
@@ -150,7 +154,7 @@ def _cmd_run(args: argparse.Namespace, settings: Settings) -> int:
         _err(str(e))
         return 2
     if not created:
-        early = _resume_existing(sf, settings, job_id)
+        early = _resume_existing(sf, settings, job_id, again=args.again)
         if early is not None:
             return early
     with sf() as s:
@@ -172,30 +176,17 @@ def _cmd_run(args: argparse.Namespace, settings: Settings) -> int:
     return _report(sf, settings, job_id, status)
 
 
-def _resume_existing(sf: sessionmaker[Session], settings: Settings, job_id: str) -> int | None:
+def _resume_existing(
+    sf: sessionmaker[Session], settings: Settings, job_id: str, *, again: bool = False
+) -> int | None:
     """Duplicate submission (R26). Returns an exit code to stop, or None to run the job."""
     with sf() as s:
         job = s.get(Job, job_id)
         assert job is not None
-        if job.status == JobStatus.COMPLETED.value:
+        if job.status == JobStatus.COMPLETED.value and not again:
             return _report(sf, settings, job_id, JobStatus.COMPLETED)
-        if job.status in (JobStatus.FAILED.value, JobStatus.CANCELLED.value):
-            res = s.execute(
-                update(Job)
-                .where(
-                    Job.id == job_id,
-                    Job.status.in_([JobStatus.FAILED.value, JobStatus.CANCELLED.value]),
-                )
-                .values(
-                    status=JobStatus.QUEUED.value,
-                    current_stage=None,
-                    progress=0.0,
-                    error_type=None,
-                    error_message=None,
-                )
-            )
-            s.commit()
-            if res.rowcount != 1:  # type: ignore[attr-defined]
+        if job.status in (JobStatus.FAILED.value, JobStatus.CANCELLED.value, JobStatus.COMPLETED.value):
+            if not requeue_for_rerun(s, job_id):
                 print(f"This job is being processed by the worker (id {job_id}); see `dubber jobs show`.")
                 return 1
             return None
@@ -207,6 +198,19 @@ def _resume_existing(sf: sessionmaker[Session], settings: Settings, job_id: str)
             print(f"This job is already running (id {job_id}).")
             return 1
     return None
+
+
+def _cmd_jobs_rerun(settings: Settings, job_id: str) -> int:
+    sf = open_db(settings)
+    with sf() as s:
+        if s.get(Job, job_id) is None:
+            print(f"No job with id {job_id}")
+            return 1
+        if not requeue_for_rerun(s, job_id):
+            print(f"Job {job_id} is not finished, so it cannot be run again; see `dubber jobs show`.")
+            return 1
+    print(f"Job {job_id} is queued; start `dubber worker` or `dubber run` to run it.")
+    return 0
 
 
 def _cmd_jobs_list(settings: Settings) -> int:
@@ -289,6 +293,9 @@ def _cmd_batch(args: argparse.Namespace, settings: Settings) -> int:
         rows = s.scalars(
             select(RemoteBatch).where(RemoteBatch.job_id == args.job).order_by(text("rowid"))
         ).all()
+        used = gpu_hours_used(s)
+        pending = pending_cleanup_urls(s)
+    print(f"GPU hours used: {used:.2f} of {settings.kaggle_gpu_budget_hours:g} h")
     print(f"{'BATCH':<34}{'STATUS':<12}{'STAGE':<26}{'ATTEMPT':>7}  {'HOST':<12}REMOTE RUN")
     for b in rows:
         try:
@@ -298,6 +305,10 @@ def _cmd_batch(args: argparse.Namespace, settings: Settings) -> int:
             stage, attempt = "-", "-"
         run = f"{b.remote_run_id} v{b.remote_run_version}" if b.remote_run_id else "-"
         print(f"{b.batch_id:<34}{b.status:<12}{stage:<26}{attempt:>7}  {b.execution_host:<12}{run}")
+    if pending:
+        print("cleanup pending (delete these in Kaggle by hand):")
+        for url in pending:
+            print(f"  {url}")
     return 0
 
 
@@ -364,6 +375,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "jobs":
             if args.jobs_command == "list":
                 return _cmd_jobs_list(settings)
+            if args.jobs_command == "rerun":
+                return _cmd_jobs_rerun(settings, args.id)
             return _cmd_jobs_show(settings, args.id)
         if args.command == "doctor":
             return _cmd_doctor(args, settings)

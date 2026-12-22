@@ -47,10 +47,6 @@ def pipeline_for(mode: object) -> tuple[Stage, ...]:
     return PIPELINE_SLICE if mode == "slice" else PIPELINE_PHASE1
 
 
-def active_pipeline(settings: Settings) -> tuple[Stage, ...]:
-    return pipeline_for(settings.pipeline)
-
-
 def job_mode(job: "Job") -> Literal["slice", "passthrough"]:
     """A job's mode from its snapshot (S29). A missing key means passthrough: jobs created before the
     key existed are pass-through jobs and must never start uploading audio. `settings.pipeline` only

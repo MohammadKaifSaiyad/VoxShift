@@ -21,7 +21,8 @@ export const STAGES = [
   "VALIDATING",
 ] as const;
 
-export const DEMO_PIPELINE: readonly string[] = ["INGESTING", "EXTRACTING_AUDIO", "RENDERING_VIDEO"];
+/** Stages the slice's one remote batch performs inside GENERATING_TTS. */
+export const REMOTE_BATCH_STAGES: readonly string[] = ["TRANSCRIBING", "TRANSLATING"];
 
 export function stageLabel(name: string): string {
   const text = name.toLowerCase().replace(/_/g, " ");

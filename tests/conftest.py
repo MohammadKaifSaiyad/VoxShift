@@ -1,3 +1,4 @@
+import json
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -44,6 +45,10 @@ def settings(
     # S28: the shipped default is the slice; tests run pass-through unless marked slice.
     mode = "slice" if request.node.get_closest_marker("slice") else "passthrough"
     monkeypatch.setenv("PIPELINE", mode)
+    # Tests never run the real Kaggle CLI (uvx): a fake answers unless a test points elsewhere.
+    fake = Path(__file__).resolve().parent / "mocks" / "fake_kaggle.py"
+    monkeypatch.setenv("KAGGLE_CLI", json.dumps([sys.executable, str(fake)]))
+    monkeypatch.setenv("FAKE_KAGGLE_DIR", str(tmp_path / "fake_kaggle_default"))
     get_settings.cache_clear()
     try:
         yield get_settings()

@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import JobPage from "../pages/JobPage";
 
@@ -90,5 +90,89 @@ describe("JobPage", () => {
       await vi.advanceTimersByTimeAsync(10000);
     });
     expect(calls.length).toBe(n);
+  });
+
+  describe("remote line and Run again", () => {
+    const slice = ["INGESTING", "EXTRACTING_AUDIO", "GENERATING_TTS", "FIT_AND_PLACE", "MIXING_AUDIO", "RENDERING_VIDEO"];
+    const remote = (over: Record<string, unknown>) => ({
+      batch_id: "b1", status: "SUBMITTED", kernel_state: null, submitted_at: "2026-11-30T10:00:00Z",
+      remote_finished_at: null, queued_or_running_s: null, session_s: null, cleanup_pending: [], ...over,
+    });
+    let body: Record<string, unknown> = {};
+    let posts: string[] = [];
+
+    beforeEach(() => {
+      posts = [];
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string, init?: RequestInit) => {
+          calls.push(url);
+          if (init?.method === "POST") {
+            posts.push(url);
+            status = "QUEUED";
+            return new Response(JSON.stringify({ ...job(status), pipeline: slice, remote: null }), { status: 200 });
+          }
+          let out: unknown;
+          if (url.endsWith("/stages")) out = [];
+          else if (url.endsWith("/artifacts")) out = [];
+          else out = { ...job(status), pipeline: slice, ...body };
+          return new Response(JSON.stringify(out), { status: 200 });
+        }),
+      );
+    });
+
+    async function show(extra: Record<string, unknown>, st = "RUNNING") {
+      status = st;
+      body = extra;
+      render(<JobPage id="j1" />);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+    }
+
+    it("renders the Kaggle line for queued, running, fetching and cleanup pending", async () => {
+      await show({ remote: remote({ kernel_state: "QUEUED", queued_or_running_s: 12 * 60 + 5 }) });
+      expect(screen.getByText("Kaggle: queued 12 min")).toBeInTheDocument();
+      cleanup();
+      await show({ remote: remote({ kernel_state: "RUNNING", queued_or_running_s: 4 * 60 }) });
+      expect(screen.getByText("Kaggle: running 4 min")).toBeInTheDocument();
+      cleanup();
+      await show({ remote: remote({ status: "COMPLETE", kernel_state: "COMPLETE" }) });
+      expect(screen.getByText("Kaggle: fetching results")).toBeInTheDocument();
+      cleanup();
+      const url = "https://www.kaggle.com/datasets/tester/vs-in-aaa";
+      await show({ remote: remote({ status: "IMPORTED", cleanup_pending: [url] }) }, "COMPLETED");
+      expect(screen.getByText(/cleanup pending: delete/)).toBeInTheDocument();
+      const link = screen.getByRole("link", { name: url });
+      expect(link).toHaveAttribute("href", url);
+      expect(link).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
+    });
+
+    it("shows no Kaggle line without a batch, or once everything is imported and clean", async () => {
+      await show({ remote: null });
+      expect(screen.queryByText(/Kaggle:/)).toBeNull();
+      cleanup();
+      await show({ remote: remote({ status: "IMPORTED" }) }, "COMPLETED");
+      expect(screen.queryByText(/Kaggle:/)).toBeNull();
+      expect(screen.queryByText(/cleanup pending/)).toBeNull();
+    });
+
+    it("shows Run again only for COMPLETED jobs, and it calls retry and restarts polling", async () => {
+      await show({ remote: null }, "RUNNING");
+      expect(screen.queryByRole("button", { name: "Run again" })).toBeNull();
+      cleanup();
+      await show({ remote: null }, "COMPLETED");
+      fireEvent.click(screen.getByRole("button", { name: "Run again" }));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(posts).toEqual(["/api/jobs/j1/retry"]);
+      const n = count();
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
+      });
+      expect(count()).toBeGreaterThan(n);
+      expect(screen.queryByRole("button", { name: "Run again" })).toBeNull();
+    });
   });
 });

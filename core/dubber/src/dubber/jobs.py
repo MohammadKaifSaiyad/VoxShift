@@ -12,7 +12,7 @@ from typing import Any, Self
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -194,3 +194,24 @@ def create_job(
             raise
         return existing, False
     return job, True
+
+
+RERUNNABLE = (JobStatus.FAILED, JobStatus.CANCELLED, JobStatus.COMPLETED)
+
+
+def requeue_for_rerun(session: Session, job_id: str) -> bool:
+    """Put a finished job (FAILED, CANCELLED or COMPLETED) back in the queue. One conditional UPDATE, so
+    a worker that already claimed the job wins: returns False when the job was not in a finished state."""
+    res = session.execute(
+        update(Job)
+        .where(Job.id == job_id, Job.status.in_([s.value for s in RERUNNABLE]))
+        .values(
+            status=JobStatus.QUEUED.value,
+            current_stage=None,
+            progress=0.0,
+            error_type=None,
+            error_message=None,
+        )
+    )
+    session.commit()
+    return bool(res.rowcount == 1)  # type: ignore[attr-defined]

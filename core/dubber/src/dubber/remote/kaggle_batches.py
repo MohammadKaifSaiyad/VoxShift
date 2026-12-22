@@ -16,7 +16,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import and_, func, or_, select, update
+from sqlalchemy import and_, func, or_, select, text, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from dubber.batch.manifest import OPEN_STATUSES, BatchStatus, read_request
@@ -140,6 +140,28 @@ def gpu_hours_used(session: Session, *, exclude_batch_id: str | None = None) -> 
         else:
             total += _bounded(b.submitted_at, b.remote_finished_at, b.timeout_s)
     return total / 3600
+
+
+def latest_batch(session: Session, job_id: str) -> RemoteBatch | None:
+    """The job's newest batch: by `submitted_at`, then insertion order."""
+    return session.scalars(
+        select(RemoteBatch)
+        .where(RemoteBatch.job_id == job_id)
+        .order_by(RemoteBatch.submitted_at.desc(), text("remote_batches.rowid DESC"))
+        .limit(1)
+    ).first()
+
+
+def pending_cleanup_urls(session: Session, *, job_id: str | None = None) -> list[str]:
+    """Kaggle URLs of copies still waiting to be deleted (`retention_note`), oldest first."""
+    q = select(RemoteCopy.retention_note).where(
+        RemoteCopy.cleanup_status == CleanupStatus.PENDING.value, RemoteCopy.retention_note.is_not(None)
+    )
+    if job_id is not None:
+        q = q.join(RemoteBatch, RemoteBatch.batch_id == RemoteCopy.batch_id).where(
+            RemoteBatch.job_id == job_id
+        )
+    return [u for u in session.scalars(q.order_by(text("remote_copies.rowid"))) if u]
 
 
 def check_budget(
