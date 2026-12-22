@@ -513,7 +513,11 @@ def _stopped_with_log(
         _log.info(
             "job %s: batch %s: kernel log not saved (%s)", remote.job_id, remote.batch_id, type(exc).__name__
         )
-        _note(stderr, "The Kaggle run's own log could not be downloaded yet; the cleanup sweep adds it here.")
+        _note(
+            stderr,
+            "The Kaggle run's own log could not be downloaded yet; "
+            "the cleanup sweep will try to add it here.",
+        )
         kb.defer_copies(remote.sf, remote.batch_id, log_to=stderr_rel)
         return
     if not kb.append_log(where / f"{ref.rsplit('/', 1)[-1]}.log", stderr):

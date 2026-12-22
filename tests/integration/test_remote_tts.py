@@ -1177,3 +1177,86 @@ def test_push_accepted_with_a_dead_dataset_is_charged_until_it_stops(
     assert _job_row(db, jid).error_message == "The Kaggle dataset for this run is missing or failed."
     assert _count(fake_dir, "kernels", "push") == 1
     _charged_until_stopped(db, ks, jid)
+
+
+# --- follow-up 2 (S24): the failure-log retry is bounded ---------------------------------------------
+
+GAVE_UP_NOTE = "The Kaggle log could not be downloaded; the remote copies were deleted without it."
+
+
+def _failed_run_without_log(
+    db: sessionmaker[Session], ks: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[str, RemoteBatch, list[int]]:
+    """A Kaggle ERROR whose output can never be downloaded; returns (job, batch, download attempts)."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "error")
+    monkeypatch.setattr(remote_tts, "LOG_GIVE_UP_S", 0.2)
+    tries: list[int] = []
+
+    def unreachable(self: KaggleClient, ref: str, dest: Path, *, log_path: Path | None = None) -> None:
+        tries.append(1)
+        raise KaggleTransient("Kaggle is unreachable right now; will retry.")
+
+    monkeypatch.setattr(KaggleClient, "download_output", unreachable)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    (batch,) = _batches(db, jid)
+    tries.clear()  # the run's own (patient) attempts do not count against the sweep's three
+    return jid, batch, tries
+
+
+def _age_batch(
+    db: sessionmaker[Session], batch_id: str, *, log_try_h: float = 0, closed_h: float = 0
+) -> None:
+    with db() as s:
+        batch = s.get(RemoteBatch, batch_id)
+        assert batch is not None and batch.remote_finished_at is not None
+        if log_try_h:
+            batch.setup_metrics = {
+                **batch.setup_metrics,
+                "log_last_try_at": (utcnow() - timedelta(hours=log_try_h)).isoformat(),
+            }
+        if closed_h:
+            batch.remote_finished_at = utcnow() - timedelta(hours=closed_h)
+        s.commit()
+
+
+def test_a_log_that_never_downloads_is_given_up_after_three_tries(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S24: D-106 minimal retention outweighs a debug log: three hourly tries, then delete without it."""
+    jid, batch, tries = _failed_run_without_log(db, ks, tmp_path, monkeypatch)
+    assert "the cleanup sweep will try to add it here" in _stderr(ks, jid)
+    for n in (1, 2, 3):
+        if n > 1:
+            _age_batch(db, batch.batch_id, log_try_h=2)  # past the hourly throttle
+        handled = sweep_remote_cleanup(db, ks)
+        assert len(tries) == n
+        if n < 3:
+            assert handled == []
+            assert all(c.cleanup_status == "PENDING" for c in _copies(db, batch.batch_id))
+    assert handled == [batch.batch_id]
+    assert all(c.cleanup_status == "DELETED" for c in _copies(db, batch.batch_id))
+    assert GAVE_UP_NOTE in _stderr(ks, jid)
+    (batch,) = _batches(db, jid)
+    assert "log_to" not in batch.setup_metrics and batch.setup_metrics["log_tries"] == 3
+    assert sweep_remote_cleanup(db, ks) == [] and len(tries) == 3  # nothing left to try
+
+
+def test_log_retries_are_throttled_to_once_an_hour(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _jid, batch, tries = _failed_run_without_log(db, ks, tmp_path, monkeypatch)
+    assert sweep_remote_cleanup(db, ks) == [] and len(tries) == 1
+    assert sweep_remote_cleanup(db, ks) == [] and len(tries) == 1  # within the hour: no `kernels output`
+    assert all(c.cleanup_status == "PENDING" and c.retention_note for c in _copies(db, batch.batch_id))
+
+
+def test_a_log_is_given_up_a_day_after_the_batch_closed(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    jid, batch, tries = _failed_run_without_log(db, ks, tmp_path, monkeypatch)
+    _age_batch(db, batch.batch_id, closed_h=25)
+    assert sweep_remote_cleanup(db, ks) == [batch.batch_id]
+    assert tries == []  # past the day: no further try
+    assert all(c.cleanup_status == "DELETED" for c in _copies(db, batch.batch_id))
+    assert GAVE_UP_NOTE in _stderr(ks, jid)

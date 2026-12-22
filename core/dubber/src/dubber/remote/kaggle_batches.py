@@ -46,6 +46,9 @@ KERNEL_KINDS = ("notebook", "output_version")
 CLOSED_STATUSES = (BatchStatus.FAILED.value, BatchStatus.CANCELLED.value, BatchStatus.SUPERSEDED.value)
 NOT_FOUND_GRACE_S = 600.0  # a kernel can be invisible this long after its push; a 404 proves nothing then
 RETRY_DELETE_AFTER_S = 3600.0  # Minor 5: a copy that could not be deleted is tried again at most hourly
+LOG_MAX_TRIES = 3  # S24: a failed run's log is tried this often (hourly), then the copies go without it
+LOG_GIVE_UP_AFTER_S = 24 * 3600.0  # S24: ... or this long after the batch closed, whichever comes first
+LOG_GAVE_UP_NOTE = "The Kaggle log could not be downloaded; the remote copies were deleted without it."
 _STOPPED = (KernelState.COMPLETE, KernelState.ERROR, KernelState.CANCELLED)
 _JSON_CAP = 64 * 1024 * 1024
 _LOG_CAP = 10 * 1024 * 1024
@@ -204,7 +207,11 @@ def fatal_fails_batch(
     sf: sessionmaker[Session], batch_id: str, cleanup: Callable[[], None] | None = None
 ) -> Iterator[None]:
     """A Kaggle answer that rules this batch out (not a set-up problem the owner can fix) fails it; no
-    kernel of it runs (a failed upload or push), so `cleanup` may delete its copies at once."""
+    kernel of it runs (a failed upload or dataset step), so `cleanup` may delete its copies at once.
+
+    Never wrap a push call in this: after a push Kaggle may hold a kernel version that can still start,
+    and its copies must wait for the sweep (charged until it stops, S23), not be deleted at once.
+    """
     try:
         yield
     except Fatal as exc:
@@ -543,27 +550,78 @@ def clean_closed_batch(sf: sessionmaker[Session], settings: Settings, batch_id: 
             )
             s.commit()
     log_to = batch.setup_metrics.get("log_to")
-    if isinstance(log_to, str) and isinstance(ref, str):
-        if not _save_log(settings, batch, ref, log_to, log_path):
-            defer_copies(sf, batch_id)
-            return False
-        with sf() as s:
-            saved = s.get(RemoteBatch, batch_id)
-            if saved is not None:
-                saved.setup_metrics = {k: v for k, v in saved.setup_metrics.items() if k != "log_to"}
-                s.commit()
+    if (
+        isinstance(log_to, str)
+        and isinstance(ref, str)
+        and not _log_settled(sf, settings, batch, ref, log_to, log_path)
+    ):
+        defer_copies(sf, batch_id)
+        return False
     return delete_copies(sf, settings, batch_id, log_path) > 0
+
+
+def _log_settled(
+    sf: sessionmaker[Session], settings: Settings, batch: RemoteBatch, ref: str, log_to: str, log_path: Path
+) -> bool:
+    """Whether the copies may go: the pending log was saved, or it is given up (S24).
+
+    At most one try an hour; after LOG_MAX_TRIES failed tries or LOG_GIVE_UP_AFTER_S after the batch
+    closed, a fixed note goes into the log file and the copies are deleted without the log.
+    """
+    meta = batch.setup_metrics
+    tries = meta.get("log_tries")
+    tries = tries if isinstance(tries, int) and not isinstance(tries, bool) else 0
+    now = utcnow()
+    closed_s = (now - (batch.remote_finished_at or now)).total_seconds()
+    if tries < LOG_MAX_TRIES and closed_s < LOG_GIVE_UP_AFTER_S:
+        last = parse_iso(meta.get("log_last_try_at"))
+        if last is not None and (now - last).total_seconds() < RETRY_DELETE_AFTER_S:
+            return False  # tried within the hour
+        saved = _save_log(settings, batch, ref, log_to, log_path)
+        tries += 1
+        _update_setup(sf, batch.batch_id, {"log_tries": tries, "log_last_try_at": iso(now)})
+        if saved:
+            _update_setup(sf, batch.batch_id, {}, drop="log_to")
+            return True
+        if tries < LOG_MAX_TRIES:
+            return False
+    dest = _log_dest(settings, batch, log_to)
+    if dest is not None:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("a", encoding="utf-8") as f:
+            f.write(LOG_GAVE_UP_NOTE + "\n")
+    _log.info("batch %s: kernel log given up after %d tries; deleting the copies", batch.batch_id, tries)
+    _update_setup(sf, batch.batch_id, {}, drop="log_to")
+    return True
+
+
+def _update_setup(
+    sf: sessionmaker[Session], batch_id: str, values: dict[str, Any], *, drop: str = ""
+) -> None:
+    with sf() as s:
+        batch = s.get(RemoteBatch, batch_id)
+        if batch is not None:
+            merged = {**batch.setup_metrics, **values}
+            batch.setup_metrics = {k: v for k, v in merged.items() if k != drop}
+            s.commit()
+
+
+def _log_dest(settings: Settings, batch: RemoteBatch, log_to: str) -> Path | None:
+    """The job file a pending log goes to; None if `log_to` would leave the job directory."""
+    root = JobPaths(Path(settings.data_dir).resolve(), batch.job_id).root.resolve()
+    dest = (root / log_to).resolve()
+    return dest if dest.is_relative_to(root) else None
 
 
 def _save_log(settings: Settings, batch: RemoteBatch, ref: str, log_to: str, log_path: Path) -> bool:
     """Fetch the kernel's log into the job's `log_to` before the kernel is deleted (S23). False while
     Kaggle cannot answer; True once saved, or when there is nothing left to save (404, no log)."""
-    paths = JobPaths(Path(settings.data_dir).resolve(), batch.job_id)
-    root = paths.root.resolve()
-    dest = (root / log_to).resolve()
-    if not dest.is_relative_to(root):
+    dest = _log_dest(settings, batch, log_to)
+    if dest is None:
         return True  # not a path of this job: nothing to write
-    where = paths.batches_dir / batch.batch_id / "log-fetch"
+    where = (
+        JobPaths(Path(settings.data_dir).resolve(), batch.job_id).batches_dir / batch.batch_id / "log-fetch"
+    )
     shutil.rmtree(where, ignore_errors=True)
     try:
         KaggleClient(settings).download_output(ref, where, log_path=log_path)
