@@ -1,5 +1,6 @@
 """GENERATING_TTS remote batch stage against the fake Kaggle CLI (D-106, D-107; Review Focus 1, 2, 3, 5)."""
 
+import functools
 import json
 import logging
 import sys
@@ -165,6 +166,49 @@ def test_remote_stage_survives_what_real_kaggle_answered(
     (batch,) = _batches(db, jid)
     assert batch.status == "IMPORTED"
     assert {c.cleanup_status for c in _copies(db, batch.batch_id)} == {"DELETED"}
+
+
+def test_setup_failure_lists_the_uploaded_dataset_until_a_retry_deletes_it(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """D-106/S20: a set-up failure after the upload keeps the batch open for a retry; meanwhile the
+    private dataset must be listed with its URL (`batch status`, the UI), not left on Kaggle unlisted."""
+    from dubber.cli import main
+
+    wait = KaggleClient.wait_dataset_ready
+    monkeypatch.setattr(KaggleClient, "wait_dataset_ready", functools.partialmethod(wait, timeout_s=0.2))
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_forbidden")  # a lasting 403 after `datasets create`
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert "Kaggle is not set up" in (_job_row(db, jid).error_message or "")
+    (batch,) = _batches(db, jid)
+    assert batch.status == "EXPORTED"  # left open so a retry adopts it
+    url = f"https://www.kaggle.com/datasets/tester/vs-in-{batch.batch_id[:12]}"
+    (copy,) = _copies(db, batch.batch_id)
+    assert (copy.kind, copy.cleanup_status, copy.retention_note) == ("input_dataset", "PENDING", url)
+    with db() as s:
+        assert kaggle_batches.pending_cleanup_urls(s, job_id=jid) == [url]
+    capsys.readouterr()
+    assert main(["batch", "status", "--job", jid]) == 0
+    out = capsys.readouterr().out
+    assert "cleanup pending" in out and url in out
+
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "ok")
+    _requeue(db, jid)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    (again,) = _batches(db, jid)
+    assert again.batch_id == batch.batch_id and again.status == "IMPORTED"
+    assert _count(fake_dir, "kernels", "push") == 1
+    copies = _copies(db, batch.batch_id)
+    assert {c.cleanup_status for c in copies} == {"DELETED"}
+    assert all(c.retention_note is None for c in copies)
+    with db() as s:
+        assert kaggle_batches.pending_cleanup_urls(s, job_id=jid) == []
 
 
 def test_remote_stage_success_imports_segments_and_cleans_up(

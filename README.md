@@ -69,13 +69,20 @@ for a 5-minute video, 3.5 hours for 60 minutes), with a message naming the budge
 uv run dubber batch status --job ID   # total GPU hours, this job's Kaggle runs, cleanup pending
 ```
 
-In the first real runs (2026-12-22, `docs/spikes.md`), a 5-minute video took 47 minutes end
-to end: 35 minutes in Kaggle's GPU queue, a 10-minute Kaggle session (6 of them installing the
-pinned environment) and under a minute on the Mac. `dubber doctor` also shows the hours left. The uploaded audio is a private Kaggle dataset,
-and the run is a private kernel. Both are deleted after the result is imported (D-106). If
-Kaggle cannot delete them at that point, `batch status` lists their URLs under "cleanup
-pending". `dubber worker` tries again when it starts, and so does the job's next Kaggle run;
-you can also delete them by hand on kaggle.com.
+`dubber doctor` also shows the hours left. In the first real runs (2026-12-22, see
+`docs/spikes.md`), a 5-minute video took 47 minutes end to end: 35 minutes in Kaggle's GPU
+queue, a 10-minute Kaggle session (6 of them installing the pinned environment) and under a
+minute on the Mac.
+
+The uploaded audio is a private Kaggle dataset, and the run is a private kernel. Both are
+deleted after the result is imported (D-106). Sometimes they stay on Kaggle for now:
+- Kaggle cannot delete them at that point.
+- A set-up problem (the account or token) stops the job after the upload. Its batch is then
+  kept for the retry, which reuses the upload.
+
+In both cases `batch status` and the job page list their URLs under "cleanup pending".
+`dubber worker` tries again when it starts, and so does the job's next Kaggle run. You can
+also delete them by hand on kaggle.com.
 
 ## What "rough dub" means
 

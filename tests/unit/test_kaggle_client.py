@@ -412,6 +412,19 @@ def test_wait_dataset_ready_fails_at_once_when_credentials_are_rejected(
     assert sum(1 for c in _calls(fake_dir) if c[:2] == ["datasets", "status"]) == 1
 
 
+def test_wait_dataset_ready_fails_at_once_on_a_403_with_an_auth_phrase(
+    client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fake_dir: Path
+) -> None:
+    """Only a bare 403 is polled through; one that also says authentication is required is a set-up
+    failure at once, never "not visible yet"."""
+    ds = _dataset(client, tmp_path)
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "dataset_forbidden_auth")
+    with pytest.raises(KaggleNotSetUp) as ei:
+        client.wait_dataset_ready(ds, timeout_s=60, poll_s=0.01)
+    assert not isinstance(ei.value, kaggle_mod.KaggleForbidden)
+    assert sum(1 for c in _calls(fake_dir) if c[:2] == ["datasets", "status"]) == 1
+
+
 def test_cli_upgrade_warning_on_stdout_is_ignored(
     client: KaggleClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

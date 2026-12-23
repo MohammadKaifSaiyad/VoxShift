@@ -6,7 +6,8 @@ weird_status, rate_limited, server_error, denied, push_error (exit-0 "Kernel pus
 dataset_slow (status not ready for two polls), dataset_never, dataset_race (push says invalid source
 while the dataset is ready), dataset_failed, usage_error, title_conflict, slug_phantom, hang,
 dataset_forbidden_first (the real 403 for the first two status polls of a new dataset, then ready),
-dataset_forbidden (that 403 on every status poll), outdated_warning (the real upgrade warning on stdout
+dataset_forbidden (that 403 on every status poll), dataset_forbidden_auth (that 403 plus the CLI's
+"Authentication required" line on every status poll), outdated_warning (the real upgrade warning on stdout
 before every answer, as kaggle 2.2.5 prints once 2.2.6 exists).
 FAKE_KAGGLE_RESULT_FACTORY="module:function" builds `kernels output`'s result.zip as
 factory(dataset_dir, out_zip). FAKE_KAGGLE_USER sets the username `config view` prints.
@@ -302,6 +303,8 @@ def main(argv: list[str]) -> int:
             _save(state)
             if mode == "dataset_forbidden" or (mode == "dataset_forbidden_first" and state["ds_polls"] < 3):
                 return _fail(FORBIDDEN_STATUS)
+            if mode == "dataset_forbidden_auth":
+                return _fail(FORBIDDEN_STATUS + "\nAuthentication required to call the Kaggle API.")
             slow = mode == "dataset_never" or (mode == "dataset_slow" and state["ds_polls"] < 3)
             print("blobs_received" if slow else "ready")
             return 0

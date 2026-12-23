@@ -245,6 +245,23 @@ def fatal_fails_batch(
         raise
 
 
+@contextmanager
+def listed_on_setup_failure(sf: sessionmaker[Session], batch_id: Callable[[], str | None]) -> Iterator[None]:
+    """A set-up failure (KaggleNotSetUp: the owner must fix the account) leaves the batch open, so a retry
+    adopts it and reuses what is already on Kaggle. Until then, every copy the batch may have there is
+    listed with its URL (D-106, S20) in `batch status` and the UI; deleting a copy clears its note."""
+    try:
+        yield
+    except KaggleNotSetUp:
+        bid = batch_id()
+        if bid is not None:
+            try:
+                defer_copies(sf, bid)
+            except Exception as exc:  # noqa: BLE001 - listing must never hide the set-up failure
+                _log.warning("batch %s: could not list its Kaggle copies (%s)", bid, type(exc).__name__)
+        raise
+
+
 def track_copy(
     sf: sessionmaker[Session],
     batch_id: str,
@@ -762,6 +779,7 @@ __all__ = [
     "defer_copies",
     "delete_copies",
     "fatal_fails_batch",
+    "listed_on_setup_failure",
     "gpu_hours_used",
     "iso",
     "kaggle_url",

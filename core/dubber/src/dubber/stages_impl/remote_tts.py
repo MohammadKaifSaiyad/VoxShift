@@ -269,30 +269,31 @@ class RemoteTtsStage:
         username = remote.client.username(log_path=remote.klog)
         timeout = kernel_timeout_s(settings, _audio_seconds(_source(ctx).size))
 
-        batch = kb.adopt_open_batch(sf, paths, job_id, ih)
-        kernel_ref: str | None = None
-        if batch is not None:
-            remote.batch_id = batch.batch_id
-            _log.info("job %s: adopting %s batch %s", job_id, batch.status, batch.batch_id)
-            kernel_ref = batch.remote_run_id if batch.status == BatchStatus.SUBMITTED.value else None
-            if kernel_ref is None:
-                kernel_ref = _pushed_before(remote, batch)
-        if kernel_ref is None:
-            kb.check_budget(sf, settings, timeout, batch_id=batch.batch_id if batch else None)
-            if batch is None:
-                exported = export_batch(
-                    sf, settings, job_id, STAGE, [SOURCE], stage_version=self.version, input_hash=ih,
-                    attempt=ctx.attempt,
-                )  # fmt: skip
-                batch = kb.OpenBatch.of(exported)
+        with kb.listed_on_setup_failure(sf, lambda: remote.batch_id):  # D-106: nothing left unlisted
+            batch = kb.adopt_open_batch(sf, paths, job_id, ih)
+            kernel_ref: str | None = None
+            if batch is not None:
                 remote.batch_id = batch.batch_id
-            kernel_ref = _submit(remote, batch.batch_id, paths, username, timeout, self.config_keys)
-        assert batch is not None
-        bdir = paths.batches_dir / batch.batch_id
-        request = read_request(bdir)
+                _log.info("job %s: adopting %s batch %s", job_id, batch.status, batch.batch_id)
+                kernel_ref = batch.remote_run_id if batch.status == BatchStatus.SUBMITTED.value else None
+                if kernel_ref is None:
+                    kernel_ref = _pushed_before(remote, batch)
+            if kernel_ref is None:
+                kb.check_budget(sf, settings, timeout, batch_id=batch.batch_id if batch else None)
+                if batch is None:
+                    exported = export_batch(
+                        sf, settings, job_id, STAGE, [SOURCE], stage_version=self.version, input_hash=ih,
+                        attempt=ctx.attempt,
+                    )  # fmt: skip
+                    batch = kb.OpenBatch.of(exported)
+                    remote.batch_id = batch.batch_id
+                kernel_ref = _submit(remote, batch.batch_id, paths, username, timeout, self.config_keys)
+            assert batch is not None
+            bdir = paths.batches_dir / batch.batch_id
+            request = read_request(bdir)
 
-        _wait(remote, batch, kernel_ref, ctx.tmp_dir, stderr, stderr_rel)
-        staged = _fetch(remote, batch.batch_id, kernel_ref, bdir, ctx.tmp_dir, adir, stderr, stderr_rel)
+            _wait(remote, batch, kernel_ref, ctx.tmp_dir, stderr, stderr_rel)
+            staged = _fetch(remote, batch.batch_id, kernel_ref, bdir, ctx.tmp_dir, adir, stderr, stderr_rel)
         with sf() as s:
             current = snapshot_hash(s, job_id, STAGE)
         if current != request["snapshot_hash"]:
