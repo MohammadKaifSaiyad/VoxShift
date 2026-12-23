@@ -12,7 +12,7 @@ import time
 import traceback
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path, PurePosixPath
 
@@ -31,6 +31,7 @@ from dubber.stages import PIPELINE_PHASE1, STAGE_WEIGHTS, Stage
 from dubber.storage import JobPaths, publish
 
 INTERRUPTED_MESSAGE = "Interrupted (worker stopped)"
+_WARNINGS_KEY = "warnings"  # StageRun.metrics: the warnings this run added to the job (M2)
 _log = logging.getLogger(__name__)
 
 
@@ -53,6 +54,7 @@ class _Failure:
 class _Reuse:
     ok: bool
     quarantine: list[Path]
+    warnings: list[str] = field(default_factory=list)  # the reused run's own (M2)
 
 
 def _config(settings: Settings, impl: StageImpl) -> dict[str, object]:
@@ -159,7 +161,9 @@ def _find_reuse(s: Session, job_id: str, stage: Stage, ih: str, paths: JobPaths)
         elif sha256_file(f) != a.sha256:
             ok = False
             changed.append(f)
-    return _Reuse(ok, changed)
+    recorded = prior.metrics.get(_WARNINGS_KEY)
+    warnings = [str(w) for w in recorded] if isinstance(recorded, list) else []
+    return _Reuse(ok, changed, warnings)
 
 
 def _move_aside(f: Path, paths: JobPaths, stage: Stage, attempt: int, bucket: str) -> None:
@@ -391,6 +395,9 @@ def _attempt_once(
             )
             s.add(reused)
             _commit_new_run(s)
+            if reuse.warnings:  # M2: a rerun starts with no warnings; the reused run's come back
+                s.refresh(job, ["warnings"])
+                job.warnings = list(dict.fromkeys([*job.warnings, *reuse.warnings]))
             _set_progress(s, job_id, progress_after)
             s.commit()
             return None, reused.id
@@ -425,7 +432,9 @@ def _attempt_once(
                 _upsert_artifacts(s, job_id, run_id, planned)
                 run.status = StageRunStatus.SUCCEEDED.value
                 run.finished_at = run.heartbeat_at = utcnow()
-                job.warnings = list(dict.fromkeys([*job.warnings, *ctx.warnings]))
+                own = list(dict.fromkeys(ctx.warnings))
+                run.metrics = {**run.metrics, _WARNINGS_KEY: own}  # for a later REUSED run (M2)
+                job.warnings = list(dict.fromkeys([*job.warnings, *own]))
                 _set_progress(s, job_id, progress_after)
                 s.commit()
                 return None, run_id

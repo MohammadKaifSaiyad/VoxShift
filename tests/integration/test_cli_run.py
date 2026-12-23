@@ -6,6 +6,7 @@ import pytest
 from dubber.cli import main
 from dubber.config import Settings
 from dubber.db.models import Job, StageRun
+from dubber.db.session import open_db
 from dubber.ffmpeg import probe
 from dubber.jobs import JobRequest, create_job
 from dubber.worker import claim_next_job, run_worker
@@ -294,7 +295,11 @@ def test_batch_status_shows_budget_and_pending_cleanup(
     job_id = _make_job(db, settings, make_video(tmp_path / "v.mp4"))
     with db() as s:
         b = RemoteBatch(
-            job_id=job_id, snapshot_hash="0" * 64, input_manifest_sha256="0" * 64, execution_host="kaggle"
+            job_id=job_id,
+            snapshot_hash="0" * 64,
+            input_manifest_sha256="0" * 64,
+            execution_host="kaggle",
+            status="FAILED",
         )
         s.add(b)
         s.flush()
@@ -302,10 +307,9 @@ def test_batch_status_shows_budget_and_pending_cleanup(
             RemoteCopy(
                 batch_id=b.batch_id,
                 platform="kaggle",
-                remote_object_id="x",
+                remote_object_id="tester/vs-in-zzz",
                 kind="input_dataset",
                 cleanup_status="PENDING",
-                retention_note="https://www.kaggle.com/datasets/tester/vs-in-zzz",
             )
         )
         s.commit()
@@ -313,3 +317,43 @@ def test_batch_status_shows_budget_and_pending_cleanup(
     out = capsys.readouterr().out
     assert "GPU hours used: 0.00 of 10 h" in out
     assert "cleanup pending" in out and "https://www.kaggle.com/datasets/tester/vs-in-zzz" in out
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_cli_run_sweeps_remote_cleanup_first_and_never_fails_on_it(
+    settings: Settings,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    fails: bool,
+) -> None:
+    """I3: `dubber run` users never start a worker, so the cross-job sweep runs at its start; best effort."""
+    import dubber.cli as cli
+
+    seen: list[str] = []
+
+    def sweep(_sf: object, _s: object) -> list[str]:
+        with open_db(settings)() as s:
+            seen.append(str(s.scalar(select(func.count()).select_from(Job))))  # before the job exists
+        if fails:
+            raise RuntimeError("boom")
+        return []
+
+    monkeypatch.setattr(cli, "sweep_remote_cleanup", sweep)
+    assert main(["run", "--input", str(make_video(tmp_path / "v.mp4")), "--confirm-consent"]) == 0
+    assert seen == ["0"]
+    assert "boom" not in capsys.readouterr().err
+
+
+def test_batch_status_sweeps_before_it_reports(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """I3: `dubber batch status` refreshes the budget and the cleanup list by sweeping first (best effort)."""
+    import dubber.cli as cli
+
+    calls: list[int] = []
+    monkeypatch.setattr(cli, "sweep_remote_cleanup", lambda _sf, _s: calls.append(1) or [])
+    assert main(["batch", "status", "--job", "nope"]) == 0
+    assert calls == [1]
+    monkeypatch.setattr(cli, "sweep_remote_cleanup", lambda _sf, _s: (_ for _ in ()).throw(RuntimeError()))
+    assert main(["batch", "status", "--job", "nope"]) == 0

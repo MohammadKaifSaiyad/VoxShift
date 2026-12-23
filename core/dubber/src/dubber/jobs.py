@@ -211,6 +211,7 @@ def requeue_for_rerun(session: Session, job_id: str) -> bool:
             progress=0.0,
             error_type=None,
             error_message=None,
+            warnings=[],  # M2: a reused stage brings its own back (engine); none pile up
         )
     )
     session.commit()

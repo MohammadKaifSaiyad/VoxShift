@@ -202,3 +202,34 @@ def test_interrupted_tmp_cleanup_keeps_the_attempt_log(
     paths = JobPaths(settings.data_dir, jid)
     assert (paths.attempt_dir(Stage.INGESTING, 1) / "stderr.log").read_text() == "tool output\n"
     assert not paths.tmp_dir(Stage.INGESTING, 1).exists()
+
+
+@pytest.mark.parametrize(("every", "at_least", "at_most"), [(0.05, 3, 1000), (3600.0, 1, 1)])
+def test_worker_sweeps_remote_cleanup_at_start_and_then_at_most_hourly(
+    settings: Settings,
+    db: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+    every: float,
+    at_least: int,
+    at_most: int,
+) -> None:
+    """I3: closed Kaggle batches are charged their full timeout until a sweep sees the kernel stop, so a
+    long-lived worker sweeps again while it runs (at most once per SWEEP_EVERY_S, an hour), not only at
+    start."""
+    import dubber.worker as worker_mod
+
+    assert worker_mod.SWEEP_EVERY_S == 3600.0
+    sweeps: list[int] = []
+    monkeypatch.setattr(worker_mod, "sweep_remote_cleanup", lambda _sf, _s: sweeps.append(1) or [])
+    monkeypatch.setattr(worker_mod, "SWEEP_EVERY_S", every)
+    fast = settings.model_copy(update={"worker_poll_s": 0.01})
+    stop = threading.Event()
+    th = threading.Thread(target=run_worker, args=(fast,), kwargs={"stop": stop})
+    th.start()
+    try:
+        time.sleep(0.4)
+    finally:
+        stop.set()
+        th.join(5)
+    assert not th.is_alive()
+    assert at_least <= len(sweeps) <= at_most

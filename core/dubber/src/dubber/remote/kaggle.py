@@ -407,10 +407,6 @@ class KaggleClient:
     def delete_kernel(self, ref: str, *, log_path: Path | None = None) -> bool:
         return self._delete(["kernels", "delete", "-y", ref], log_path)
 
-    def session_seconds(self, ref: str, *, log_path: Path | None = None) -> float | None:
-        """The CLI (2.2.5) reports no session duration, so this is always None."""
-        return None
-
     def _delete(self, args: list[str], log_path: Path | None) -> bool:
         res = self._exec(args, log_path=log_path)
         if res.returncode == 0:

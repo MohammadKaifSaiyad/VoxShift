@@ -19,6 +19,9 @@ from dubber.remote.kaggle_batches import sweep_remote_cleanup
 from dubber.stages import job_pipeline
 
 log = logging.getLogger("dubber.worker")
+# I3: a closed Kaggle batch is charged its full timeout until a sweep sees its kernel stop, so the worker
+# sweeps when it starts and then at most this often (between jobs).
+SWEEP_EVERY_S = 3600.0
 INTERNAL_MESSAGE = "Internal error while running the job; see the worker log."
 CRASHED_STAGE_MESSAGE = "Interrupted (internal error in the worker; see the worker log)"
 
@@ -83,7 +86,8 @@ def _abandon(
 
 
 def _sweep_remote(sf: sessionmaker[Session], settings: Settings) -> None:
-    """Finish remote cleanup a crash interrupted (Kaggle copies of imported batches, D-106)."""
+    """Finish remote cleanup the runs could not: Kaggle copies (D-106, S20), open batches of stopped jobs
+    (I1)."""
     try:
         handled = sweep_remote_cleanup(sf, settings)
     except Exception as e:  # noqa: BLE001 - best effort; never keeps the worker from starting
@@ -97,12 +101,15 @@ def run_worker(settings: Settings, *, once: bool = False, stop: threading.Event 
     require_ffmpeg(settings)
     sf = open_db(settings)
     worker_id = f"{socket.gethostname()}:{os.getpid()}"
-    _sweep_remote(sf, settings)
     # Re-check leases while running, not only at start: a worker restarted within the lease would
     # otherwise never requeue the job the previous process was killed in (I1).
     requeue_every = settings.lease_timeout_s / 3
     next_requeue = 0.0
+    next_sweep = 0.0
     while stop is None or not stop.is_set():
+        if time.monotonic() >= next_sweep:
+            _sweep_remote(sf, settings)
+            next_sweep = time.monotonic() + SWEEP_EVERY_S
         if time.monotonic() >= next_requeue:
             _requeue_stale(sf, settings)
             next_requeue = time.monotonic() + requeue_every

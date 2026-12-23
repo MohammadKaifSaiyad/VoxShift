@@ -18,24 +18,38 @@ function minutes(seconds: number | null): number {
 
 const KAGGLE_PREFIX = "https://www.kaggle.com/";
 const FINISHED = ["FAILED", "CANCELLED"];
+const CANCEL_NOTE = "The Kaggle run may continue until it finishes; its copies are deleted afterwards.";
+
+/** A cancelled job whose Kaggle kernel was pushed and is not known to have stopped (M9). */
+function mayStillRun(remote: RemoteOut, jobStatus: string): boolean {
+  return (
+    jobStatus === "CANCELLED" &&
+    remote.submitted_at !== null &&
+    remote.remote_finished_at === null &&
+    (remote.status === "SUBMITTED" || remote.status === "CANCELLED")
+  );
+}
 
 function RemoteLine({ remote, jobStatus }: { remote: RemoteOut; jobStatus: string }) {
   let text: string | null = null;
   if (!FINISHED.includes(jobStatus)) {
     if (remote.status === "EXPORTED") {
       text = "Kaggle: uploading";
-    } else if (remote.status !== "IMPORTED" && (remote.status === "COMPLETE" || remote.kernel_state === "COMPLETE")) {
+    } else if (remote.status === "SUBMITTED" && remote.kernel_state === "COMPLETE") {
       text = "Kaggle: fetching results";
+    } else if (remote.status === "SUBMITTED" && remote.kernel_state === "RUNNING") {
+      text = `Kaggle: running ${minutes(remote.running_s ?? remote.queued_or_running_s)} min`;
     } else if (remote.status === "SUBMITTED") {
-      const state = remote.kernel_state === "RUNNING" ? "running" : "queued";
-      text = `Kaggle: ${state} ${minutes(remote.queued_or_running_s)} min`;
+      text = `Kaggle: queued ${minutes(remote.queued_or_running_s)} min`;
     }
   }
+  const note = mayStillRun(remote, jobStatus) ? CANCEL_NOTE : null;
   const pending = remote.cleanup_pending;
-  if (text === null && pending.length === 0) return null;
+  if (text === null && note === null && pending.length === 0) return null;
   return (
     <>
       {text && <p className="remote">{text}</p>}
+      {note && <p className="remote">{note}</p>}
       {pending.length > 0 && (
         <p className="remote warn">
           Kaggle: cleanup pending: delete{" "}

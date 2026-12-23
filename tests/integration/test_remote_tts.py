@@ -447,6 +447,31 @@ def test_gives_up_after_a_day_without_answers_and_a_retry_adopts(
     assert _count(fake_dir, "kernels", "push") == 1
 
 
+@pytest.mark.parametrize("mode", ["queued_forever", "weird_status"])
+def test_gives_up_on_a_kernel_that_never_starts_and_lists_it(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    mode: str,
+) -> None:
+    """M5: answered status calls do not keep the wait going forever. A kernel still QUEUED (or in a state
+    Kaggle does not name, UNKNOWN) a day into the wait gives up like the no-answer path: the job fails,
+    the batch stays open for a Retry, and its copies are listed (I1)."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", mode)
+    monkeypatch.setattr(remote_tts, "GIVE_UP_S", 0.3)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert _job_row(db, jid).error_message == (
+        "The Kaggle run has not started in 24 hours; it may still run there. Retry the job to wait again."
+    )
+    (batch,) = _batches(db, jid)
+    assert batch.status == "SUBMITTED"
+    assert _count(fake_dir, "kernels", "push") == 1 and _count(fake_dir, "kernels", "status") >= 2
+    assert _listed(db, jid) == _urls(batch.batch_id[:12])
+
+
 def test_kernel_error_fails_job_readably(
     db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -496,12 +521,64 @@ def test_budget_refuses_submission(
     low = ks.model_copy(update={"kaggle_gpu_budget_hours": 0.0001})
     jid = _job(db, low, tmp_path)
     assert _run(db, low, jid) == JobStatus.FAILED
+    need = remote_tts.kernel_timeout_s(low, _audio_seconds(db, jid)) / 3600
     assert _job_row(db, jid).error_message == (
-        "Kaggle GPU budget (0.0001 h, D-107) would be exceeded: 0.00 h used. "
-        "Ask the owner before raising KAGGLE_GPU_BUDGET_HOURS."
-    )
+        "Kaggle GPU budget (0.0001 h, D-107) would be exceeded: 0.00 h used, "
+        f"and this run needs {need:.2f} h. Ask the owner before raising KAGGLE_GPU_BUDGET_HOURS."
+    )  # M6: the run's own reservation is named
     assert _count(fake_dir, "kernels", "push") == 0 and _count(fake_dir, "datasets", "create") == 0
     assert _batches(db, jid) == []
+
+
+def test_budget_message_asks_for_a_refresh_when_a_sweep_may_free_hours(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path
+) -> None:
+    """I3: a closed batch with no known finish is charged its full timeout until a sweep sees its kernel
+    stop; then the refusal says how to refresh, not only to ask the owner."""
+    other = _other_job(db)
+    with db() as s:
+        s.add(_batch_row(other, "CANCELLED", submitted_at=utcnow() - timedelta(hours=1), timeout_s=3600.0))
+        s.commit()
+    tight = ks.model_copy(update={"kaggle_gpu_budget_hours": 1.2})
+    jid = _job(db, tight, tmp_path)
+    assert _run(db, tight, jid) == JobStatus.FAILED
+    need = remote_tts.kernel_timeout_s(tight, _audio_seconds(db, jid)) / 3600
+    assert _job_row(db, jid).error_message == (
+        f"Kaggle GPU budget (1.2 h, D-107) would be exceeded: 1.00 h used, and this run needs {need:.2f} h. "
+        "Some of it is held by Kaggle runs that may have stopped since: run `dubber batch status` to "
+        "refresh, then retry. Otherwise ask the owner before raising KAGGLE_GPU_BUDGET_HOURS."
+    )
+    assert _count(fake_dir, "kernels", "push") == 0
+
+
+def test_batch_status_sweeps_and_frees_a_cancelled_runs_hours(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """I3 end to end: `dubber batch status` sweeps first, so a cancelled job's stopped kernel is closed,
+    its copies deleted and its hours charged at the real span before the totals are printed."""
+    from dubber.cli import main
+
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "rate_limited")
+    monkeypatch.setattr(remote_tts, "GIVE_UP_S", 0.3)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    _requeue(db, jid)
+    _cancel(db, jid)
+    with db() as s:
+        assert gpu_hours_used(s) > 0.5
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "ok")
+    capsys.readouterr()
+    assert main(["batch", "status", "--job", jid]) == 0
+    out = capsys.readouterr().out
+    assert "GPU hours used: 0.00 of 10 h" in out and "cleanup pending" not in out
+    (batch,) = _batches(db, jid)
+    assert batch.status == "CANCELLED"
+    assert {c.cleanup_status for c in _copies(db, batch.batch_id)} == {"DELETED"}
 
 
 def _batch_row(job_id: str, status: str, **kw: Any) -> RemoteBatch:
@@ -579,8 +656,9 @@ def test_budget_counts_other_jobs_runs(
     assert _run(db, ks, jid) == JobStatus.FAILED
     message = _job_row(db, jid).error_message
     assert message is not None and message.startswith(
-        "Kaggle GPU budget (10 h, D-107) would be exceeded: 9.90 h used."
+        "Kaggle GPU budget (10 h, D-107) would be exceeded: 9.90 h used, and this run needs 0.50 h."
     )
+    assert "`dubber batch status`" in message  # the other job is COMPLETED: a sweep may free its hours
     assert _count(fake_dir, "kernels", "push") == 0
 
 
@@ -936,6 +1014,224 @@ def test_no_delete_leaves_urls_for_a_failed_run(
         "notebook": f"https://www.kaggle.com/code/tester/vs-run-{b12}",
         "output_version": f"https://www.kaggle.com/code/tester/vs-run-{b12}",
     }
+
+
+def _cancel(db: sessionmaker[Session], jid: str) -> None:
+    """What the API's Cancel does: it closes no batch."""
+    with db() as s:
+        s.execute(update(Job).where(Job.id == jid).values(status="CANCELLED"))
+        s.commit()
+
+
+def _urls(b12: str) -> list[str]:
+    return [
+        f"https://www.kaggle.com/datasets/tester/vs-in-{b12}",
+        f"https://www.kaggle.com/code/tester/vs-run-{b12}",
+    ]
+
+
+def _listed(db: sessionmaker[Session], jid: str | None = None) -> list[str]:
+    with db() as s:
+        return kaggle_batches.pending_cleanup_urls(s, job_id=jid)
+
+
+def test_a_run_given_up_after_a_day_is_listed_and_a_cancel_cleans_it_up(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """I1 (final review probe): a job that stops outside the stage (here the 24 h give-up) leaves its open
+    batch on Kaggle. Its copies are listed with their URLs at once; a sweep keeps a FAILED job's batch
+    open for a Retry, and closes a CANCELLED job's batch, deleting its copies once the kernel stopped."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "rate_limited")
+    monkeypatch.setattr(remote_tts, "GIVE_UP_S", 0.3)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    (batch,) = _batches(db, jid)
+    assert batch.status == "SUBMITTED"
+    urls = _urls(batch.batch_id[:12])
+    assert _listed(db, jid) == urls and _listed(db) == urls
+
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "ok")  # the kernel has finished on Kaggle meanwhile
+    assert sweep_remote_cleanup(db, ks) == []  # FAILED: kept open, so a Retry adopts the kernel
+    (batch,) = _batches(db, jid)
+    assert batch.status == "SUBMITTED"
+    assert all(c.cleanup_status == "PENDING" and c.retention_note for c in _copies(db, batch.batch_id))
+    assert _count(fake_dir, "kernels", "delete") == 0 and _listed(db, jid) == urls
+
+    _requeue(db, jid)  # Retry: the next run adopts the batch, so its copies are in use
+    assert _listed(db, jid) == []
+    _cancel(db, jid)  # ... then Cancel before any worker picked the job up
+    assert _listed(db, jid) == urls
+    assert sweep_remote_cleanup(db, ks) == [batch.batch_id]
+    (batch,) = _batches(db, jid)
+    assert batch.status == "CANCELLED" and batch.remote_finished_at is not None and batch.timeout_s
+    assert {c.cleanup_status for c in _copies(db, batch.batch_id)} == {"DELETED"}
+    assert _count(fake_dir, "kernels", "delete") == 1 and _count(fake_dir, "datasets", "delete") == 1
+    assert _listed(db) == []
+    with db() as s:
+        assert gpu_hours_used(s) < batch.timeout_s / 3600  # the real span now, not the full timeout
+
+
+def test_a_cancelled_jobs_open_batch_waits_for_its_kernel_to_stop(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """I1/S20: the sweep closes a CANCELLED job's open batch, but deletes nothing while the kernel runs."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "rate_limited")
+    monkeypatch.setattr(remote_tts, "GIVE_UP_S", 0.3)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    _requeue(db, jid)
+    _cancel(db, jid)
+    monkeypatch.setattr(KaggleClient, "status", lambda *_a, **_k: KernelState.RUNNING)
+    assert sweep_remote_cleanup(db, ks) == []
+    (batch,) = _batches(db, jid)
+    assert batch.status == "CANCELLED" and batch.remote_finished_at is None
+    copies = _copies(db, batch.batch_id)
+    assert all(c.cleanup_status == "PENDING" and c.retention_note for c in copies)
+    assert _count(fake_dir, "kernels", "delete") == 0
+    assert _listed(db, jid) == _urls(batch.batch_id[:12])
+    with db() as s:
+        assert gpu_hours_used(s) == pytest.approx(batch.timeout_s / 3600)
+
+
+def test_retryable_failures_in_a_row_leave_the_upload_listed_for_a_retry(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """I1: three Retryable failures in a row fail the job with its batch still open (EXPORTED): the
+    uploaded dataset is listed at once, and a Retry adopts the batch and deletes it after the import."""
+    real = KaggleClient.wait_dataset_ready
+
+    def unreachable(self: KaggleClient, ref: str, **_kw: Any) -> None:
+        raise KaggleTransient("Kaggle is unreachable right now; will retry.")
+
+    monkeypatch.setattr(KaggleClient, "wait_dataset_ready", unreachable)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    assert [r.status for r in _tts_runs(db, jid)] == ["FAILED"] * ks.stage_max_attempts
+    (batch,) = _batches(db, jid)
+    assert batch.status == "EXPORTED"
+    url = f"https://www.kaggle.com/datasets/tester/vs-in-{batch.batch_id[:12]}"
+    assert _listed(db, jid) == [url]
+
+    monkeypatch.setattr(KaggleClient, "wait_dataset_ready", real)
+    _requeue(db, jid)
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    (again,) = _batches(db, jid)
+    assert again.batch_id == batch.batch_id and again.status == "IMPORTED"
+    assert {c.cleanup_status for c in _copies(db, batch.batch_id)} == {"DELETED"}
+    assert _listed(db, jid) == []
+
+
+def test_pending_cleanup_is_derived_from_batch_and_job_state(db: sessionmaker[Session]) -> None:
+    """I1(a): the listing never depends on `retention_note`. A copy is listed when its batch is closed or
+    its job is not RUNNING/QUEUED; an open batch of a running or queued job is in use. Each URL once."""
+    with db() as s:
+        jobs: dict[str, str] = {}
+        for status in ("RUNNING", "QUEUED", "FAILED", "CANCELLED", "COMPLETED"):
+            job = Job(
+                status=status, source_type="upload", original_filename="a.mp4", source_language="tr",
+                target_language="en", idempotency_key=f"k-{status}",
+            )  # fmt: skip
+            s.add(job)
+            s.flush()
+            jobs[status] = job.id
+        expected: list[str] = []
+        for job_status, batch_status in [
+            ("RUNNING", "SUBMITTED"),
+            ("QUEUED", "EXPORTED"),
+            ("RUNNING", "FAILED"),
+            ("QUEUED", "IMPORTED"),
+            ("FAILED", "SUBMITTED"),
+            ("CANCELLED", "EXPORTED"),
+            ("COMPLETED", "SUBMITTED"),
+        ]:
+            b = _batch_row(jobs[job_status], batch_status)
+            s.add(b)
+            s.flush()
+            name = f"{job_status.lower()}-{batch_status.lower()}"
+            for kind, ref in (
+                ("input_dataset", f"tester/vs-in-{name}"),
+                ("notebook", f"tester/vs-run-{name}"),
+                ("output_version", f"tester/vs-run-{name}"),
+            ):
+                s.add(RemoteCopy(batch_id=b.batch_id, platform="kaggle", remote_object_id=ref, kind=kind,
+                                 cleanup_status="PENDING"))  # fmt: skip
+            s.add(RemoteCopy(batch_id=b.batch_id, platform="kaggle", remote_object_id=f"tester/gone-{name}",
+                             kind="input_dataset", cleanup_status="DELETED"))  # fmt: skip
+            s.flush()
+            if batch_status not in ("SUBMITTED", "EXPORTED") or job_status not in ("RUNNING", "QUEUED"):
+                expected += _urls(name)
+        s.commit()
+        assert kaggle_batches.pending_cleanup_urls(s) == expected
+        assert kaggle_batches.pending_cleanup_urls(s, job_id=jobs["FAILED"]) == _urls("failed-submitted")
+        assert kaggle_batches.pending_cleanup_urls(s, job_id=jobs["RUNNING"]) == _urls("running-failed")
+
+
+def test_a_completed_jobs_orphaned_open_batch_is_superseded(
+    db: sessionmaker[Session], ks: Settings, fake_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """I1: a job that failed with its batch open and then completed on another input (a code change in
+    between) never adopts that batch again: the sweep closes it as SUPERSEDED and cleans it up (S20)."""
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "rate_limited")
+    monkeypatch.setattr(remote_tts, "GIVE_UP_S", 0.3)
+    jid = _job(db, ks, tmp_path)
+    assert _run(db, ks, jid) == JobStatus.FAILED
+    (old,) = _batches(db, jid)
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "ok")
+    _requeue(db, jid)
+    monkeypatch.setattr(RemoteTtsStage, "version", 2)  # another input hash: a new batch
+    assert _run(db, ks, jid) == JobStatus.COMPLETED
+    assert _count(fake_dir, "kernels", "push") == 2
+    assert {b.batch_id: b.status for b in _batches(db, jid)}[old.batch_id] == "SUBMITTED"
+    assert _listed(db, jid) == _urls(old.batch_id[:12])
+    assert sweep_remote_cleanup(db, ks) == [old.batch_id]
+    gone = {b.batch_id: b for b in _batches(db, jid)}[old.batch_id]
+    assert gone.status == "SUPERSEDED" and gone.remote_finished_at is not None
+    assert {c.cleanup_status for c in _copies(db, old.batch_id)} == {"DELETED"}
+    assert _listed(db) == []
+
+
+def test_an_interrupted_dubber_run_lists_its_batch_and_resumes_it(
+    db: sessionmaker[Session],
+    ks: Settings,
+    fake_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """I1: Ctrl-C of `dubber run` while Kaggle runs must not leave the job RUNNING forever with its batch
+    unlisted. The job fails as interrupted (its batch stays open and listed); running the same command
+    again adopts the kernel instead of pushing a second one."""
+    import dubber.cli as cli
+
+    monkeypatch.setattr(cli, "build_stage_registry", lambda _s: _stages())
+    monkeypatch.setattr(cli, "job_pipeline", lambda _j, _s: PIPE)
+    monkeypatch.setenv("KAGGLE_USERNAME", "tester")
+    monkeypatch.setenv("KAGGLE_POLL_S", "0.01")
+    monkeypatch.setenv("FAKE_KAGGLE_MODE", "queued_then_complete")
+    real = KaggleClient.status
+
+    def stop_after_first_poll(self: KaggleClient, ref: str, *, log_path: Path | None = None) -> Any:
+        real(self, ref, log_path=log_path)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(KaggleClient, "status", stop_after_first_poll)
+    video = make_video(tmp_path / "v.mp4", seconds=4.0)
+    assert cli.main(["run", "--input", str(video), "--confirm-consent"]) == 130
+    with db() as s:
+        (job,) = s.scalars(select(Job)).all()
+    assert (job.status, job.error_type) == ("FAILED", "Interrupted")
+    assert [(r.status, r.error_type) for r in _tts_runs(db, job.id)] == [("FAILED", "Interrupted")]
+    (batch,) = _batches(db, job.id)
+    assert batch.status == "SUBMITTED"
+    assert _listed(db, job.id) == _urls(batch.batch_id[:12])
+
+    monkeypatch.setattr(KaggleClient, "status", real)
+    capsys.readouterr()
+    cli.main(["run", "--input", str(video), "--confirm-consent"])  # 1: these three stages render nothing
+    assert _job_row(db, job.id).status == "COMPLETED"
+    assert _count(fake_dir, "kernels", "push") == 1
+    (batch,) = _batches(db, job.id)
+    assert batch.status == "IMPORTED" and _listed(db) == []
 
 
 def _crash_before_submitted(

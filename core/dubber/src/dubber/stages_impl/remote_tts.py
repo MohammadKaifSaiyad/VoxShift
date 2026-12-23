@@ -77,7 +77,10 @@ STAGE = Stage.GENERATING_TTS
 SOURCE = "source_16k_mono"
 PACKAGE_PATH = Path(__file__).resolve().parents[5] / "providers" / "kaggle_slice" / "package.py"
 
-GIVE_UP_S = 24 * 3600.0  # stop waiting after this long without one successful status call
+# Stop waiting after this long without one successful status call, and (M5) when the kernel is still
+# QUEUED or UNKNOWN this long into one wait; a Retry waits again.
+GIVE_UP_S = 24 * 3600.0
+_NOT_STARTED = (KernelState.QUEUED, KernelState.UNKNOWN)
 LOG_GIVE_UP_S = 600.0  # a failed run's log: retried this long, then left for the sweep (S23)
 _BACKOFF_S = (30.0, 60.0, 120.0, 240.0, 300.0)  # scaled by kaggle_poll_s / 30
 _POLLED_EVERY_S = 30.0  # queue_metrics.polled_at at most this often (scaled by kaggle_poll_s / 30)
@@ -91,6 +94,9 @@ CANCELLED_MESSAGE = "Cancelled while waiting for Kaggle."
 LOST_MESSAGE = "This run no longer owns the job; the next run picks up the Kaggle batch."
 NO_ANSWER_MESSAGE = (
     "Kaggle has not answered for 24 hours; the run may still finish there. Retry the job to check again."
+)
+NOT_STARTED_MESSAGE = (
+    "The Kaggle run has not started in 24 hours; it may still run there. Retry the job to wait again."
 )
 NOT_ATTACHED_MESSAGE = "Kaggle could not attach the uploaded audio to the run; retry the job later."
 GONE_MESSAGE = "The Kaggle run is no longer on Kaggle; retry the job to run it again."
@@ -210,10 +216,9 @@ class _Remote:
 class RemoteTtsStage:
     stage = STAGE
     version = 1
+    # Numbers the runner reads; the models are pinned in the runner's pins.json, part of its identity (I4).
     config_keys: tuple[str, ...] = (
-        "slice_asr_model",
         "slice_asr_beam_size",
-        "slice_mt_model",
         "slice_tts_cfg",
         "slice_tts_exaggeration",
         "slice_tts_seed",
@@ -263,7 +268,7 @@ class RemoteTtsStage:
         ih = stage_input_hash(self, ctx)
         _check_recorded_hash(sf, job_id, ctx.attempt, ih)
         try:
-            kb.sweep_remote_cleanup(sf, settings, job_id=job_id)  # other jobs: the worker-start sweep
+            kb.sweep_remote_cleanup(sf, settings, job_id=job_id)  # other jobs: worker, run, batch status
         except Exception as exc:  # noqa: BLE001 - cleanup of earlier runs must not block this one
             _log.warning("job %s: remote cleanup sweep failed with %s", job_id, type(exc).__name__)
         username = remote.client.username(log_path=remote.klog)
@@ -487,6 +492,10 @@ def _wait(
         if state == KernelState.CANCELLED:
             _stopped_with_log(remote, BatchStatus.CANCELLED, ref, tmp_dir, stderr, stderr_rel)
             raise Fatal(KAGGLE_CANCELLED_MESSAGE)
+        if state in _NOT_STARTED and time.monotonic() - started >= GIVE_UP_S:
+            # M5: like the no-answer path, the batch stays open for a Retry, its copies listed (I1)
+            _log.info("job %s: batch %s kernel still %s; giving up", remote.job_id, batch_id, state.value)
+            raise Fatal(NOT_STARTED_MESSAGE)
         remote.sleep(remote.poll)  # QUEUED, RUNNING and UNKNOWN keep polling
 
 

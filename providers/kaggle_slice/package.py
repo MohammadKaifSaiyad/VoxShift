@@ -68,11 +68,6 @@ def runner_code_identity() -> str:
     return code_identity_of(runner_files(), IDENTITY_VERSION)
 
 
-def _pins() -> dict[str, Any]:
-    pins: dict[str, Any] = json.loads((PROVIDER_DIR / "pins.json").read_text(encoding="utf-8"))
-    return pins
-
-
 def _check_config(config: dict[str, Any]) -> str:
     for key in CONFIG_KEYS:
         value = config.get(key)
@@ -82,13 +77,8 @@ def _check_config(config: dict[str, Any]) -> str:
         deadline = config["deadline_s"]
         if isinstance(deadline, bool) or not isinstance(deadline, int | float) or not 0 < deadline < math.inf:
             raise ValueError("deadline_s must be a positive, finite number of seconds.")
-    models = _pins()["models"]
-    mt = config.get("slice_mt_model")
-    if mt is not None and mt != models["mt"]["repo"]:
-        raise ValueError("slice_mt_model does not match the model pinned in pins.json.")
-    asr = config.get("slice_asr_model")
-    if asr is not None and not str(models["asr"]["repo"]).endswith(f"-{asr}"):
-        raise ValueError("slice_asr_model does not match the model pinned in pins.json.")
+    if any(key.endswith("_model") for key in config):  # I4: pins.json is the only source of models
+        raise ValueError("The slice config must not name a model; pins.json pins them.")
     try:
         return json.dumps(config, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     except (TypeError, ValueError):

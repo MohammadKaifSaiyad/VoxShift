@@ -215,11 +215,23 @@ class _Spy(FitPlaceStage):
 
 
 def test_clip_files_removed_and_estimate_covers_clips(
-    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    """M3: every clip is rendered before the timeline sweep starts deleting them, so the disk estimate
+    counts the sum of all clips (not the largest one) next to the timeline."""
+    import dubber.stages_impl.fit_place as fit_mod
+
     job_id = _make_job(db, settings, tmp_path, [(0.5, 2.5, 1.5), (3.0, 5.0, 1.8)])
     spy = _Spy()
     stages = {**_stages(), FIT: spy}
+    peak: list[int] = []
+    real_open = fit_mod.open_wav_memmap
+
+    def open_timeline(out: Path, *args: object) -> object:  # every clip exists at this point
+        peak.append(sum(p.stat().st_size for p in out.parent.glob("clip_*.f32")))
+        return real_open(out, *args)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(fit_mod, "open_wav_memmap", open_timeline)
     assert (
         run_job(db, job_id, settings, worker_id="w1", stages=stages, pipeline=PIPE, sleep=lambda _s: None)
         == JobStatus.COMPLETED
@@ -227,8 +239,9 @@ def test_clip_files_removed_and_estimate_covers_clips(
     assert spy.leftovers == [[]]
     frames = wav_frames(artifact_path(db, settings, job_id, "source_48k"))[0]
     margin = 64 * 1024 * 1024
-    assert spy.estimates
-    assert spy.estimates[0] == frames * 4 + round(1.8 * SR) * 4 + margin
+    assert spy.estimates and peak
+    assert spy.estimates[0] == frames * 4 + (round(1.5 * SR) + round(1.8 * SR)) * 4 + margin
+    assert spy.estimates[0] - margin >= frames * 4 + peak[0]
 
 
 def test_zero_duration_clip_not_counted(

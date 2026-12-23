@@ -7,13 +7,20 @@ export interface JobSummary {
   created_at: string;
 }
 
+/** The last polled Kaggle kernel state, as the API names it (upper case). */
+export type KernelState = "QUEUED" | "RUNNING" | "COMPLETE" | "ERROR" | "CANCELLED" | "UNKNOWN";
+
 export interface RemoteOut {
   batch_id: string;
+  /** EXPORTED (uploading), SUBMITTED, IMPORTED, FAILED, CANCELLED or SUPERSEDED. */
   status: string;
-  kernel_state: string | null;
+  kernel_state: KernelState | null;
   submitted_at: string | null;
   remote_finished_at: string | null;
+  /** While SUBMITTED: seconds since the submit. */
   queued_or_running_s: number | null;
+  /** While SUBMITTED: seconds since the kernel was first seen running. */
+  running_s: number | null;
   session_s: number | null;
   cleanup_pending: string[];
 }

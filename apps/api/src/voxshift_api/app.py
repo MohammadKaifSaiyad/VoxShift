@@ -4,8 +4,9 @@ import errno
 import os
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
+from dubber.batch.manifest import BatchStatus
 from dubber.config import Settings, get_settings
 from dubber.db.models import Artifact, Job, JobStatus, StageRun, utcnow
 from dubber.db.session import open_db
@@ -18,7 +19,8 @@ from dubber.jobs import (
     requeue_for_rerun,
     staged_upload_path,
 )
-from dubber.remote.kaggle_batches import latest_batch, pending_cleanup_urls
+from dubber.remote.kaggle import KernelState
+from dubber.remote.kaggle_batches import latest_batch, parse_iso, pending_cleanup_urls
 from dubber.stages import Stage, job_pipeline
 from dubber.storage import JobPaths
 from dubber.url_ingest import UrlRejected, validate_url
@@ -35,7 +37,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from voxshift_api.schemas import ArtifactOut, JobOut, JobSummary, RemoteOut, StageRunOut
+from voxshift_api.schemas import ArtifactOut, JobOut, JobSummary, KernelStateOut, RemoteOut, StageRunOut
 
 _FIELD_MAX_BYTES = 64 * 1024
 _MAX_PARTS = 32
@@ -233,21 +235,35 @@ def _aware(dt: datetime | None) -> datetime | None:
     return dt if dt is None or dt.tzinfo is not None else dt.replace(tzinfo=UTC)
 
 
+def _kernel_state(value: object) -> KernelStateOut | None:
+    """I2: the stored KernelState value ("running") as the API's upper-case name ("RUNNING")."""
+    if value is None:
+        return None
+    if not isinstance(value, str) or value not in {s.value for s in KernelState}:
+        return "UNKNOWN"
+    return cast(KernelStateOut, KernelState(value).name)
+
+
+def _since(start: datetime | None, now: datetime) -> float | None:
+    return max(0.0, (now - start).total_seconds()) if start is not None else None
+
+
 def _remote_out(s: Session, job_id: str) -> RemoteOut | None:
     batch = latest_batch(s, job_id)
     if batch is None:
         return None
+    now = utcnow()
     submitted = _aware(batch.submitted_at)
-    waiting = (utcnow() - submitted).total_seconds() if submitted and batch.status == "SUBMITTED" else None
-    state = batch.queue_metrics.get("kernel_state")
+    waiting = batch.status == BatchStatus.SUBMITTED.value
     session_s = batch.transfer_metrics.get("session_s")
     return RemoteOut(
         batch_id=batch.batch_id,
         status=batch.status,
-        kernel_state=state if isinstance(state, str) else None,
+        kernel_state=_kernel_state(batch.queue_metrics.get("kernel_state")),
         submitted_at=submitted,
         remote_finished_at=_aware(batch.remote_finished_at),
-        queued_or_running_s=max(0.0, waiting) if waiting is not None else None,
+        queued_or_running_s=_since(submitted, now) if waiting else None,
+        running_s=_since(parse_iso(batch.queue_metrics.get("first_running_at")), now) if waiting else None,
         session_s=float(session_s) if isinstance(session_s, int | float) else None,
         cleanup_pending=pending_cleanup_urls(s, job_id=job_id),
     )

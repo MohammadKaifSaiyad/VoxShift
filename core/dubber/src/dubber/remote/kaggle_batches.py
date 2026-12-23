@@ -16,7 +16,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import and_, func, or_, select, text, update
+from sqlalchemy import and_, exists, func, or_, select, text, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from dubber.batch.manifest import OPEN_STATUSES, BatchStatus, read_request
@@ -54,8 +54,13 @@ _JSON_CAP = 64 * 1024 * 1024
 _LOG_CAP = 10 * 1024 * 1024
 
 BUDGET_MESSAGE = (
-    "Kaggle GPU budget ({budget:g} h, D-107) would be exceeded: {used:.2f} h used. "
-    "Ask the owner before raising KAGGLE_GPU_BUDGET_HOURS."
+    "Kaggle GPU budget ({budget:g} h, D-107) would be exceeded: {used:.2f} h used, "
+    "and this run needs {need:.2f} h. "
+)
+BUDGET_ASK_OWNER = "Ask the owner before raising KAGGLE_GPU_BUDGET_HOURS."
+BUDGET_REFRESH = (
+    "Some of it is held by Kaggle runs that may have stopped since: run `dubber batch status` to "
+    "refresh, then retry. Otherwise ask the owner before raising KAGGLE_GPU_BUDGET_HOURS."
 )
 
 
@@ -153,27 +158,72 @@ def latest_batch(session: Session, job_id: str) -> RemoteBatch | None:
     ).first()
 
 
+_IN_USE_JOB_STATUSES = (JobStatus.RUNNING.value, JobStatus.QUEUED.value)  # their open batch is in use
+# An open batch whose job stopped outside the stage like this is adopted by no run (I1): it is closed.
+_ORPHAN_CLOSE = {
+    JobStatus.CANCELLED.value: (JobStatus.CANCELLED, BatchStatus.CANCELLED),
+    JobStatus.COMPLETED.value: (JobStatus.COMPLETED, BatchStatus.SUPERSEDED),
+}
+
+
 def pending_cleanup_urls(session: Session, *, job_id: str | None = None) -> list[str]:
-    """Kaggle URLs of copies still waiting to be deleted (`retention_note`), oldest first."""
-    q = select(RemoteCopy.retention_note).where(
-        RemoteCopy.cleanup_status == CleanupStatus.PENDING.value, RemoteCopy.retention_note.is_not(None)
+    """Kaggle URLs of copies left on Kaggle that no run is using, oldest first, each once (D-106, S20).
+
+    Derived from the batch and job state at query time, so no way of stopping can leave a copy unlisted
+    (I1): a PENDING copy is listed when its batch is no longer open (imported, failed, cancelled or
+    superseded), or when its job is not RUNNING or QUEUED (a give-up, a crash, a Cancel, an interrupted
+    `dubber run`). An open batch of a running or queued job is in use: that run adopts it.
+    `retention_note` is not consulted.
+    """
+    q = (
+        select(RemoteCopy.kind, RemoteCopy.remote_object_id)
+        .join(RemoteBatch, RemoteBatch.batch_id == RemoteCopy.batch_id)
+        .join(Job, Job.id == RemoteBatch.job_id)
+        .where(
+            RemoteCopy.platform == PLATFORM,
+            RemoteCopy.cleanup_status == CleanupStatus.PENDING.value,
+            or_(RemoteBatch.status.not_in(OPEN_STATUSES), Job.status.not_in(_IN_USE_JOB_STATUSES)),
+        )
     )
     if job_id is not None:
-        q = q.join(RemoteBatch, RemoteBatch.batch_id == RemoteCopy.batch_id).where(
-            RemoteBatch.job_id == job_id
-        )
-    return [u for u in session.scalars(q.order_by(text("remote_copies.rowid"))) if u]
+        q = q.where(RemoteBatch.job_id == job_id)
+    urls: dict[str, None] = {}
+    for kind, ref in session.execute(q.order_by(text("remote_copies.rowid"))):
+        target = _target(kind)
+        if target is not None:
+            urls.setdefault(kaggle_url(target, ref), None)
+    return list(urls)
+
+
+def sweep_may_free_hours(session: Session) -> bool:
+    """Whether a cleanup sweep could lower `gpu_hours_used` (I3): a pushed batch with no known finish that
+    no run is waiting on (closed, or open for a CANCELLED or COMPLETED job) is charged its full timeout
+    until a sweep sees its kernel stop."""
+    unfinished = and_(
+        RemoteBatch.remote_finished_at.is_(None),
+        or_(RemoteBatch.submitted_at.is_not(None), RemoteBatch.status == BatchStatus.EXPORTED.value),
+    )
+    orphaned = and_(
+        RemoteBatch.status.in_(OPEN_STATUSES),
+        exists().where(Job.id == RemoteBatch.job_id, Job.status.in_(list(_ORPHAN_CLOSE))),
+    )
+    q = select(RemoteBatch.batch_id).where(unfinished, or_(RemoteBatch.status.in_(CLOSED_STATUSES), orphaned))
+    return session.scalars(q.limit(1)).first() is not None
 
 
 def check_budget(
     sf: sessionmaker[Session], settings: Settings, timeout_s: int, *, batch_id: str | None = None
 ) -> None:
-    """Refuse a push that could exceed the budget; `batch_id` (about to be pushed) is not counted twice."""
+    """Refuse a push that could exceed the budget; `batch_id` (about to be pushed) is not counted twice.
+    The message names this run's reservation (M6) and, when a sweep could free hours, how to refresh."""
     with sf() as s:
         used = gpu_hours_used(s, exclude_batch_id=batch_id)
+        refresh = sweep_may_free_hours(s)
     budget = settings.kaggle_gpu_budget_hours
-    if used + timeout_s / 3600 > budget:
-        raise Fatal(BUDGET_MESSAGE.format(budget=budget, used=used))
+    need = timeout_s / 3600
+    if used + need > budget:
+        advice = BUDGET_REFRESH if refresh else BUDGET_ASK_OWNER
+        raise Fatal(BUDGET_MESSAGE.format(budget=budget, used=used, need=need) + advice)
 
 
 # --- batch bookkeeping (short sessions) ----------------------------------------------------------------
@@ -200,8 +250,17 @@ class OpenBatch:
         )
 
 
-def close_batch(sf: sessionmaker[Session], batch_id: str, status: BatchStatus, *, finished: bool) -> None:
+def close_batch(
+    sf: sessionmaker[Session],
+    batch_id: str,
+    status: BatchStatus,
+    *,
+    finished: bool,
+    job_status: JobStatus | None = None,
+) -> bool:
     """Move an open batch to `status`; `finished` records that the kernel is known to have stopped.
+    With `job_status`, only while the batch's job still has that status (one conditional UPDATE, so a
+    Retry that requeued the job meanwhile wins). Returns whether this call closed the batch.
 
     A batch that never became SUBMITTED but whose push started (`kernel_ref` and `push_started_at` are
     recorded first) may have a kernel version on Kaggle: it is charged from the push like any other
@@ -213,16 +272,18 @@ def close_batch(sf: sessionmaker[Session], batch_id: str, status: BatchStatus, *
     with sf() as s:
         batch = s.get(RemoteBatch, batch_id)
         if batch is None or batch.status not in OPEN_STATUSES:
-            return
+            return False
         pushed = parse_iso(batch.setup_metrics.get("push_started_at"))
         if batch.submitted_at is None and isinstance(batch.setup_metrics.get("kernel_ref"), str) and pushed:
             values.update(submitted_at=pushed, execution_host=PLATFORM)
-        s.execute(
-            update(RemoteBatch)
-            .where(RemoteBatch.batch_id == batch_id, RemoteBatch.status.in_(OPEN_STATUSES))
-            .values(**values)
+        stmt = update(RemoteBatch).where(
+            RemoteBatch.batch_id == batch_id, RemoteBatch.status.in_(OPEN_STATUSES)
         )
+        if job_status is not None:
+            stmt = stmt.where(exists().where(Job.id == RemoteBatch.job_id, Job.status == job_status.value))
+        res = s.execute(stmt.values(**values).execution_options(synchronize_session=False))
         s.commit()
+    return bool(res.rowcount == 1)  # type: ignore[attr-defined]
 
 
 @contextmanager
@@ -696,6 +757,10 @@ def sweep_remote_cleanup(
     - EXPORTED/SUBMITTED GENERATING_TTS batches whose input already has a SUCCEEDED run that finished
       after the batch was submitted (and no run of that stage in progress): IMPORTED, copies deleted
       (a crash between the success commit and `after_success`).
+    - Other open batches of a job that stopped outside the stage (I1), with no run of that stage in
+      progress: a CANCELLED job's batch is closed as CANCELLED and a COMPLETED job's (it finished on
+      another input) as SUPERSEDED, then cleaned like any closed batch; a FAILED job's batch stays open
+      for a Retry to adopt, its copies listed with their URLs.
     - IMPORTED batches with pending copies: deletes retried (at most hourly per copy).
     - FAILED/CANCELLED/SUPERSEDED batches with pending copies: `clean_closed_batch` (S20).
     Returns the batch ids where it marked a batch IMPORTED or tried a delete.
@@ -756,15 +821,37 @@ def _sweep_one(
     )
     if b.status in OPEN_STATUSES:
         if run is None or not _produced_by(b, run):
-            return False
+            return _sweep_stopped_job(sf, settings, b, log_path)
         mark_imported(sf, paths, b.batch_id, run)
         delete_copies(sf, settings, b.batch_id, log_path)
         return True
     return delete_copies(sf, settings, b.batch_id, log_path) > 0
 
 
+def _sweep_stopped_job(sf: sessionmaker[Session], settings: Settings, b: RemoteBatch, log_path: Path) -> bool:
+    """An open batch with no result to import, and no run of the stage in progress (I1).
+
+    CANCELLED or COMPLETED job: nothing will adopt the batch, so it is closed (its kernel may still run)
+    and cleaned under S20: deleted once the kernel is seen stopped, else listed. FAILED job: kept open so
+    a Retry adopts the kernel; its copies are listed with their URLs. Running or queued: left alone.
+    """
+    with sf() as s:
+        status = s.scalar(select(Job.status).where(Job.id == b.job_id))
+    if status in _ORPHAN_CLOSE:
+        job_status, batch_status = _ORPHAN_CLOSE[status]
+        if not close_batch(sf, b.batch_id, batch_status, finished=False, job_status=job_status):
+            return False  # retried or claimed meanwhile
+        _log.info("batch %s: job %s is %s; batch closed as %s", b.batch_id, b.job_id, status, batch_status)
+        return clean_closed_batch(sf, settings, b.batch_id, log_path)
+    if status == JobStatus.FAILED.value:
+        defer_copies(sf, b.batch_id)
+    return False
+
+
 __all__ = [
+    "BUDGET_ASK_OWNER",
     "BUDGET_MESSAGE",
+    "BUDGET_REFRESH",
     "CLOSED_STATUSES",
     "DATASET_KIND",
     "KERNEL_KINDS",
@@ -789,6 +876,7 @@ __all__ = [
     "read_batch_request",
     "record_poll",
     "settle",
+    "sweep_may_free_hours",
     "sweep_remote_cleanup",
     "touch_job",
     "track_copy",

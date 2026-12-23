@@ -430,7 +430,7 @@ def test_job_out_includes_remote_state(client: TestClient, db: sessionmaker[Sess
             jid,
             "SUBMITTED",
             submitted_at=now - timedelta(minutes=12),
-            queue_metrics={"kernel_state": "QUEUED"},
+            queue_metrics={"kernel_state": "queued"},
             transfer_metrics={"session_s": 33.5},
         )
         s.add_all([old, new])
@@ -440,34 +440,37 @@ def test_job_out_includes_remote_state(client: TestClient, db: sessionmaker[Sess
                 RemoteCopy(
                     batch_id=old.batch_id,
                     platform="kaggle",
-                    remote_object_id="o",
+                    remote_object_id="tester/vs-in-old",
                     kind="input_dataset",
                     cleanup_status="PENDING",
-                    retention_note=url_old,
                 ),
                 RemoteCopy(
                     batch_id=new.batch_id,
                     platform="kaggle",
-                    remote_object_id="a",
+                    remote_object_id="tester/vs-in-aaa",
                     kind="input_dataset",
                     cleanup_status="PENDING",
-                    retention_note=url_a,
                 ),
                 RemoteCopy(
                     batch_id=new.batch_id,
                     platform="kaggle",
-                    remote_object_id="b",
+                    remote_object_id="tester/vs-run-aaa",
                     kind="notebook",
                     cleanup_status="PENDING",
-                    retention_note=url_b,
                 ),
                 RemoteCopy(
                     batch_id=new.batch_id,
                     platform="kaggle",
-                    remote_object_id="c",
+                    remote_object_id="tester/vs-run-aaa",
+                    kind="output_version",
+                    cleanup_status="PENDING",
+                ),
+                RemoteCopy(
+                    batch_id=new.batch_id,
+                    platform="kaggle",
+                    remote_object_id="tester/gone",
                     kind="output_version",
                     cleanup_status="DELETED",
-                    retention_note="https://www.kaggle.com/code/tester/gone",
                 ),
             ]
         )
@@ -475,18 +478,21 @@ def test_job_out_includes_remote_state(client: TestClient, db: sessionmaker[Sess
         new_id = new.batch_id
     remote = client.get(f"/api/jobs/{jid}").json()["remote"]
     assert remote["batch_id"] == new_id and remote["status"] == "SUBMITTED"
-    assert remote["kernel_state"] == "QUEUED"
     assert 11 * 60 < remote["queued_or_running_s"] < 14 * 60
     assert remote["session_s"] == 33.5
     assert remote["remote_finished_at"] is None
-    assert sorted(remote["cleanup_pending"]) == sorted([url_old, url_a, url_b])
+    assert remote["cleanup_pending"] == [url_old]  # the open batch of a queued job is in use (I1)
+    with db() as s:
+        s.execute(update(Job).where(Job.id == jid).values(status="FAILED"))
+        s.commit()
+    assert client.get(f"/api/jobs/{jid}").json()["remote"]["cleanup_pending"] == [url_old, url_a, url_b]
     with db() as s:
         b = s.get(RemoteBatch, new_id)
         assert b is not None
-        b.status = "COMPLETE"
+        b.status = "IMPORTED"
         s.commit()
     done = client.get(f"/api/jobs/{jid}").json()["remote"]
-    assert done["status"] == "COMPLETE" and done["queued_or_running_s"] is None
+    assert done["status"] == "IMPORTED" and done["queued_or_running_s"] is None
 
 
 def test_latest_batch_is_the_newest_even_when_unsubmitted(
@@ -506,3 +512,51 @@ def test_latest_batch_is_the_newest_even_when_unsubmitted(
         got = latest_batch(s, jid)
         assert got is not None and got.batch_id == newer_id
     assert client.get(f"/api/jobs/{jid}").json()["remote"]["status"] == "EXPORTED"
+
+
+def test_job_out_reports_the_kernel_state_the_stage_records(
+    client: TestClient, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    """I2: the stage stores KernelState values through `record_poll` (lower case); the API normalises
+    them once to upper-case names. "running N min" counts from first_running_at (`running_s`), while
+    `queued_or_running_s` still counts from the submit. No invented fixtures: the real record_poll."""
+    from dubber.remote import kaggle_batches as kb
+    from dubber.remote.kaggle import KernelState
+
+    jid = _post_file(client, make_video(tmp_path / "v.mp4")).json()["id"]
+    now = utcnow()
+    with db() as s:
+        batch = _batch(jid, "SUBMITTED", submitted_at=now - timedelta(minutes=30))
+        s.add(batch)
+        s.commit()
+        bid = batch.batch_id
+
+    def remote() -> dict[str, Any]:
+        out: dict[str, Any] = client.get(f"/api/jobs/{jid}").json()["remote"]
+        return out
+
+    kb.record_poll(db, bid, KernelState.QUEUED, None, changed=True)
+    r = remote()
+    assert r["kernel_state"] == "QUEUED" and r["running_s"] is None
+    assert 29 * 60 < r["queued_or_running_s"] < 32 * 60
+    started = kb.iso(now - timedelta(minutes=4))
+    kb.record_poll(db, bid, KernelState.RUNNING, started, changed=True)
+    r = remote()
+    assert r["kernel_state"] == "RUNNING" and 3 * 60 < r["running_s"] < 6 * 60
+    assert 29 * 60 < r["queued_or_running_s"] < 32 * 60
+    for state in KernelState:
+        kb.record_poll(db, bid, state, started, changed=True)
+        assert remote()["kernel_state"] == state.name
+    with db() as s:
+        b = s.get(RemoteBatch, bid)
+        assert b is not None
+        b.queue_metrics = {**b.queue_metrics, "kernel_state": "something new"}
+        s.commit()
+    assert remote()["kernel_state"] == "UNKNOWN"
+    with db() as s:
+        b = s.get(RemoteBatch, bid)
+        assert b is not None
+        b.status = "IMPORTED"
+        s.commit()
+    r = remote()
+    assert r["running_s"] is None and r["queued_or_running_s"] is None

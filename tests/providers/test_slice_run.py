@@ -32,10 +32,8 @@ from sqlalchemy.orm import Session, sessionmaker
 
 PROVIDER = Path(runner.__file__).resolve().parent
 PINS: dict[str, Any] = json.loads((PROVIDER / "pins.json").read_text(encoding="utf-8"))
-CONFIG: dict[str, Any] = {
-    "slice_asr_model": "large-v3",
+CONFIG: dict[str, Any] = {  # what the Mac sends: RemoteTtsStage.config_keys; models come from pins.json
     "slice_asr_beam_size": 5,
-    "slice_mt_model": "Helsinki-NLP/opus-mt-tr-en",
     "slice_tts_cfg": 0.5,
     "slice_tts_exaggeration": 0.5,
     "slice_tts_seed": 1234,
@@ -629,6 +627,29 @@ def test_install_envs_stops_at_the_deadline(tmp_path: Path) -> None:
     assert calls == []
 
 
+@pytest.mark.parametrize("timed_out", [True, False])
+def test_install_failure_or_timeout_logs_the_install_logs_tail(tmp_path: Path, timed_out: bool) -> None:
+    """M7: an install command that times out leaves a diagnosis in the runner log like a failed one does:
+    the tail of its install log (package names and versions only: no transcript exists yet), the last 20
+    lines on a timeout. The per-command limit itself is unchanged (the owner's call, S33)."""
+    assert runner.INSTALL_TIMEOUT_S == 1800.0
+    log_file = tmp_path / "logs" / "install_tts.log"
+    end = "time.sleep(30)" if timed_out else "sys.exit(3)"
+    lines_out = "for i in range(50): print(f'pkg-{i}==1.0', file=sys.stderr, flush=True)"
+    script = f"import sys, time\n{lines_out}\n{end}"
+    lines: list[str] = []
+    with pytest.raises(runner.RunnerError, match="timed out" if timed_out else "exit code 3"):
+        runner._execute(
+            [sys.executable, "-c", script],
+            env=dict(os.environ),
+            log_file=log_file,
+            timeout_s=2.0 if timed_out else 30.0,
+            log=lines.append,
+        )
+    shown = 20 if timed_out else 40
+    assert lines == [f"  | pkg-{i}==1.0" for i in range(50 - shown, 50)]
+
+
 def test_pins_are_pinned_and_old_enough() -> None:
     cutoff = time.strptime(PINS["exclude_newer"], "%Y-%m-%d")
     assert time.mktime(cutoff) <= time.time() - 14 * 86400
@@ -731,8 +752,10 @@ def test_bundle_entry_fails_fast_without_dataset(tmp_path: Path) -> None:
         {"username": "some one"},
         {"dataset_ref": "no-owner"},
         {"config": {k: v for k, v in CONFIG.items() if k != "slice_tts_seed"}},
-        {"config": {**CONFIG, "slice_mt_model": "Helsinki-NLP/opus-mt-tr-de"}},
-        {"config": {**CONFIG, "slice_asr_model": "medium"}},
+        # I4: a model is never named in the config, not even the pinned one (pins.json only)
+        {"config": {**CONFIG, "slice_mt_model": PINS["models"]["mt"]["repo"]}},
+        {"config": {**CONFIG, "slice_asr_model": "large-v3"}},
+        {"config": {**CONFIG, "slice_tts_model": PINS["models"]["tts"]["repo"]}},
         {"config": {**CONFIG, "slice_tts_cfg": float("nan")}},
         {"config": {**CONFIG, "deadline_s": 0}},
         {"config": {**CONFIG, "deadline_s": float("inf")}},

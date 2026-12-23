@@ -54,9 +54,8 @@ class Settings(BaseSettings):
     kaggle_timeout_floor_s: float = 1800
     kaggle_timeout_per_audio_s: float = 3.0
     kaggle_timeout_cap_s: float = 43200
-    slice_asr_model: str = "large-v3"
+    # The slice's models are pinned in providers/kaggle_slice/pins.json only (I4, CLAUDE.md rule 4).
     slice_asr_beam_size: int = 5
-    slice_mt_model: str = "Helsinki-NLP/opus-mt-tr-en"
     slice_tts_cfg: float = 0.5
     slice_tts_exaggeration: float = 0.5
     slice_tts_seed: int = 1234

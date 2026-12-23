@@ -41,6 +41,8 @@ TTS_SAMPLE_RATE = 24000
 TTS_TRIM_PAD_S = 0.1
 DEFAULT_DEADLINE_S = 3600.0  # used when the config carries no deadline_s
 INSTALL_TIMEOUT_S = 1800.0  # one install command at most, within the run deadline
+INSTALL_TAIL_ON_FAILURE = 40  # install-log lines shown in the runner log when a command fails
+INSTALL_TAIL_ON_TIMEOUT = 20  # ... and when it times out (M7)
 MAX_ITEM_ERRORS_LOGGED = 5
 
 Log = Callable[[str], None]
@@ -497,19 +499,26 @@ def _execute(
     capture: bool = False,
     log: Log = log,
 ) -> str:
-    """Run one install command, output appended to `log_file`; on failure print its tail and raise.
+    """Run one install command, output appended to `log_file`; on failure or timeout print its tail and
+    raise.
 
     Install output holds package names and versions only: it runs before any transcription exists."""
     log_file.parent.mkdir(parents=True, exist_ok=True)
+    returncode: int | None = None
+    stdout: bytes | None = None
     with log_file.open("ab") as out:
         try:
             returncode, stdout = _run_group(
                 argv, stdout=subprocess.PIPE if capture else out, stderr=out, env=env, timeout_s=timeout_s
             )
         except subprocess.TimeoutExpired:
-            raise RunnerError("An install command timed out.") from None
+            pass  # returncode stays None
+    if returncode is None:  # M7: timed out; show what it was doing when the limit hit
+        for line in _tail(log_file, INSTALL_TAIL_ON_TIMEOUT):
+            log(f"  | {line}")
+        raise RunnerError("An install command timed out.")
     if returncode != 0:
-        for line in _tail(log_file):
+        for line in _tail(log_file, INSTALL_TAIL_ON_FAILURE):
             log(f"  | {line}")
         raise RunnerError(f"An install command failed with exit code {returncode}.")
     return (stdout or b"").decode("utf-8", errors="replace") if capture else ""

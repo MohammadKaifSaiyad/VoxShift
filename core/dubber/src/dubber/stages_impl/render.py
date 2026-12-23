@@ -72,7 +72,7 @@ def _artifacts(ctx: StageContext) -> dict[str, Artifact]:
 class RenderStage:
     stage = Stage.RENDERING_VIDEO
     version = 1
-    config_keys: tuple[str, ...] = ("mp4_copy_codecs", "pipeline")
+    config_keys: tuple[str, ...] = ("mp4_copy_codecs",)  # the mode is the job's own: db_state (S27/S29)
 
     def inputs(self, ctx: StageContext) -> dict[str, str]:
         return {name: art.sha256 for name, art in _artifacts(ctx).items()}

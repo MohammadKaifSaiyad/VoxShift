@@ -158,3 +158,32 @@ def test_job_without_pipeline_key_runs_three_stages_even_when_settings_say_slice
         assert s.get(Job, jid).status == "COMPLETED"  # type: ignore[union-attr]
         stages = {r.stage for r in s.scalars(select(StageRun).where(StageRun.job_id == jid))}
     assert stages == {st.value for st in PIPELINE_PHASE1}
+
+
+def test_render_hash_follows_the_jobs_mode_not_the_pipeline_setting(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path
+) -> None:
+    """M1 (S27/S29): the render mode is the job's own (`job_mode`, in db_state), so the PIPELINE setting
+    is not a render config key: changing it must not re-render a finished job."""
+    from dubber.engine.base import StageContext
+    from dubber.engine.runner import stage_input_hash
+    from dubber.stages_impl.render import RenderStage
+    from dubber.storage import JobPaths
+
+    assert "pipeline" not in RenderStage.config_keys
+    jid = upload_job(db, settings, make_video(tmp_path / "v.mp4", seconds=4.0))
+    run_worker(settings, once=True)
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job is not None and job.status == "COMPLETED"
+        paths = JobPaths(settings.data_dir, jid)
+        hashes = {
+            mode: stage_input_hash(
+                RenderStage(),
+                StageContext(
+                    s, job, paths, settings.model_copy(update={"pipeline": mode}), 1, paths.root / "t"
+                ),
+            )
+            for mode in ("passthrough", "slice")
+        }
+    assert hashes["passthrough"] == hashes["slice"]

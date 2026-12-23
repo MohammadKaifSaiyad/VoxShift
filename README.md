@@ -62,7 +62,10 @@ capped by its timeout, when it fails. That includes Kaggle's queue and any time 
 before it notices, so keep the Mac awake while a run is pending (for example
 `caffeinate -i uv run dubber run ...`; closing the lid still sleeps). VoxShift refuses to
 start a run that could exceed what is left (it reserves the run's full timeout: 45 minutes
-for a 5-minute video, 3.5 hours for 60 minutes), with a message naming the budget. Raise
+for a 5-minute video, 3.5 hours for 60 minutes), with a message naming the budget, the hours
+used and what this run needs. A run that stopped without VoxShift seeing its end (a cancelled
+job, for example) is charged its full timeout until a cleanup sweep sees it stopped; the
+message then says to run `dubber batch status`, which sweeps first. Raise
 `KAGGLE_GPU_BUDGET_HOURS` only with the owner's approval.
 
 ```
@@ -75,14 +78,21 @@ queue, a 10-minute Kaggle session (6 of them installing the pinned environment) 
 minute on the Mac.
 
 The uploaded audio is a private Kaggle dataset, and the run is a private kernel. Both are
-deleted after the result is imported (D-106). Sometimes they stay on Kaggle for now:
-- Kaggle cannot delete them at that point.
-- A set-up problem (the account or token) stops the job after the upload. Its batch is then
-  kept for the retry, which reuses the upload.
+deleted after the result is imported (D-106). Otherwise they stay on Kaggle for a while:
+- **The job failed** (a set-up problem, Kaggle not answering or the run not starting for
+  24 hours, repeated network errors, or Ctrl-C of `dubber run`) while its Kaggle run may still
+  be going. The run is kept, with its full timeout reserved: Retry, or the same `dubber run`
+  command, picks it up again and reuses the upload.
+- **The job was cancelled, or its Kaggle run failed or was replaced.** A local Cancel cannot
+  stop the kernel, so its copies are deleted only once Kaggle shows it stopped (or no longer
+  knows it, 10 minutes after the push), and a failed run's log is saved first (given up after
+  three hourly tries or a day). Until it is seen stopped the run is charged its full timeout.
+- **Kaggle cannot delete them.** The delete is tried again at most once an hour.
 
-In both cases `batch status` and the job page list their URLs under "cleanup pending".
-`dubber worker` tries again when it starts, and so does the job's next Kaggle run. You can
-also delete them by hand on kaggle.com.
+Whenever no run is using them, `batch status` and the job page list their URLs under
+"cleanup pending". The cleanup sweep runs when `dubber worker` starts and then hourly
+between jobs, at the start of every `dubber run`, in `dubber batch status`, and when a job's
+Kaggle step starts (for that job). You can also delete them by hand on kaggle.com.
 
 ## What "rough dub" means
 

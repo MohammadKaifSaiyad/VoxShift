@@ -1,8 +1,9 @@
 """Fake Kaggle CLI for tests, accepting the real kaggle 2.2.5 argument shapes.
 
 State lives under FAKE_KAGGLE_DIR (state.json, calls.jsonl). FAKE_KAGGLE_MODE is one of:
-ok, queued_then_complete, error, flaky, no_delete, unauthorized (auth help on stdout), error_exit,
-weird_status, rate_limited, server_error, denied, push_error (exit-0 "Kernel push error"),
+ok, queued_then_complete, queued_forever (QUEUED on every poll), error, flaky, no_delete, unauthorized
+(auth help on stdout), error_exit, weird_status, rate_limited, server_error, denied, push_error (exit-0
+"Kernel push error"),
 dataset_slow (status not ready for two polls), dataset_never, dataset_race (push says invalid source
 while the dataset is ready), dataset_failed, usage_error, title_conflict, slug_phantom, hang,
 dataset_forbidden_first (the real 403 for the first two status polls of a new dataset, then ready),
@@ -30,6 +31,7 @@ _SEQUENCES = {
     "flaky": ["COMPLETE"],
     "no_delete": ["COMPLETE"],
     "queued_then_complete": ["QUEUED", "RUNNING", "COMPLETE"],
+    "queued_forever": ["QUEUED"],
     "error": ["ERROR"],
     "weird_status": ["SOMETHING_NEW"],
 }

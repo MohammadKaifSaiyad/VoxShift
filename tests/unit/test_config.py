@@ -66,3 +66,28 @@ def test_pipeline_for(settings: Settings) -> None:
     )  # fmt: skip
     assert pipeline_for("slice") == PIPELINE_SLICE
     assert pipeline_for("passthrough") == PIPELINE_PHASE1
+
+
+def test_no_model_names_outside_the_provider_package() -> None:
+    """I4 (CLAUDE.md rule 4): the slice's models are pinned in providers/kaggle_slice/pins.json, part of
+    the runner's code identity, and nowhere else: no setting, stage config key or Mac-side source names
+    one."""
+    import json
+
+    from dubber.stages_impl.remote_tts import RemoteTtsStage
+
+    root = Path(__file__).resolve().parents[2]
+    pins = json.loads((root / "providers" / "kaggle_slice" / "pins.json").read_text(encoding="utf-8"))
+    repos = {m["repo"] for m in pins["models"].values()}
+    names = {n.lower() for n in repos | {r.rsplit("/", 1)[-1] for r in repos} | {"large-v3"}}
+    assert [f for f in Settings.model_fields if "model" in f] == []
+    assert [k for k in RemoteTtsStage.config_keys if "model" in k] == []
+    sources = [
+        p
+        for d in ("core/dubber/src", "apps/api/src", "apps/frontend/src")
+        for p in (root / d).rglob("*")
+        if p.suffix in (".py", ".ts", ".tsx") and "__pycache__" not in p.parts
+    ]
+    assert sources
+    found = {str(p.relative_to(root)): n for p in sources for n in names if n in p.read_text("utf-8").lower()}
+    assert found == {}

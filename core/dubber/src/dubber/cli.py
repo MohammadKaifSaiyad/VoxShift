@@ -9,7 +9,7 @@ import socket
 import sys
 from pathlib import Path
 
-from sqlalchemy import select, text
+from sqlalchemy import select, text, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from dubber.batch import ImportRejected, export_batch, import_result, record_remote_run
@@ -18,12 +18,12 @@ from dubber.config import Settings
 from dubber.db.models import Artifact, Job, JobStatus, RemoteBatch, StageRun, utcnow
 from dubber.db.session import open_db
 from dubber.doctor import run_doctor
-from dubber.engine.runner import requeue_stale_jobs, run_job
+from dubber.engine.runner import abandon_job, requeue_stale_jobs, run_job
 from dubber.errors import DubberError
 from dubber.hashing import sha256_file
 from dubber.jobs import JobRequest, create_job, requeue_for_rerun
 from dubber.pipeline import build_stage_registry
-from dubber.remote.kaggle_batches import gpu_hours_used, pending_cleanup_urls
+from dubber.remote.kaggle_batches import gpu_hours_used, pending_cleanup_urls, sweep_remote_cleanup
 from dubber.remote_doctor import remote_preflight
 from dubber.stages import Stage, job_pipeline
 from dubber.storage import JobPaths
@@ -34,6 +34,11 @@ CONSENT_MESSAGE = (
     "Consent is required: pass --confirm-consent to confirm you have the rights and "
     "consent to process this video."
 )
+CLI_WORKER_ID = "cli"
+RUN_INTERRUPTED_MESSAGE = (
+    "Interrupted (Ctrl-C). Run the same command again to continue; a Kaggle run still going is picked up."
+)
+_log = logging.getLogger("dubber.cli")
 
 
 def _err(msg: str) -> None:
@@ -91,6 +96,18 @@ def _build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _sweep(sf: sessionmaker[Session], settings: Settings) -> None:
+    """The cross-job Kaggle cleanup sweep (I3): `dubber run` users may never start a worker. Best effort:
+    errors are logged by type only, and deletes are throttled to one try an hour per copy."""
+    try:
+        handled = sweep_remote_cleanup(sf, settings)
+    except Exception as e:  # noqa: BLE001 - never keeps the command from running
+        _log.error("remote cleanup sweep failed with %s", type(e).__name__)
+        return
+    if handled:
+        _log.info("remote cleanup handled %d batches", len(handled))
+
+
 def _output_path(sf: sessionmaker[Session], settings: Settings, job_id: str) -> Path | None:
     with sf() as s:
         art = s.scalar(select(Artifact).where(Artifact.job_id == job_id, Artifact.name == "dubbed"))
@@ -146,6 +163,7 @@ def _cmd_run(args: argparse.Namespace, settings: Settings) -> int:
         )
         sha = None
     sf = open_db(settings)
+    _sweep(sf, settings)
     try:
         with sf() as s:
             job, created = create_job(s, settings, req, source_sha256=sha)
@@ -165,15 +183,41 @@ def _cmd_run(args: argparse.Namespace, settings: Settings) -> int:
         row = s.get(Job, job_id)
         assert row is not None
         pipeline = job_pipeline(row, settings)
-    status = run_job(
-        sf,
-        job_id,
-        settings,
-        worker_id="cli",
-        stages=build_stage_registry(settings),
-        pipeline=pipeline,
-    )
+    try:
+        status = run_job(
+            sf,
+            job_id,
+            settings,
+            worker_id=CLI_WORKER_ID,
+            stages=build_stage_registry(settings),
+            pipeline=pipeline,
+        )
+    except KeyboardInterrupt:
+        _release_interrupted(sf, settings, job_id)
+        raise
     return _report(sf, settings, job_id, status)
+
+
+def _release_interrupted(sf: sessionmaker[Session], settings: Settings, job_id: str) -> None:
+    """Ctrl-C of `dubber run`: fail the job as interrupted instead of leaving it RUNNING with no process
+    behind it (I1). An open Kaggle batch stays open, listed under cleanup pending meanwhile, and the next
+    `dubber run` of the same input (or Retry) adopts its kernel instead of pushing another."""
+    try:
+        abandon_job(sf, settings, job_id, CLI_WORKER_ID, requeue=False, message=RUN_INTERRUPTED_MESSAGE)
+        with sf() as s:
+            s.execute(
+                update(Job)
+                .where(Job.id == job_id, Job.status == JobStatus.RUNNING.value)
+                .values(
+                    status=JobStatus.FAILED.value,
+                    error_type="Interrupted",
+                    error_message=RUN_INTERRUPTED_MESSAGE,
+                    updated_at=utcnow(),
+                )
+            )
+            s.commit()
+    except Exception as e:  # noqa: BLE001 - best effort; the lease check recovers the job later
+        _log.error("could not release job %s: %s", job_id, type(e).__name__)
 
 
 def _resume_existing(
@@ -289,6 +333,7 @@ def _cmd_batch(args: argparse.Namespace, settings: Settings) -> int:
             return 1
         print(f"{outcome.status}: {', '.join(outcome.artifacts) or '-'}")
         return 0
+    _sweep(sf, settings)  # I3: the totals and the cleanup list below are fresh
     with sf() as s:
         rows = s.scalars(
             select(RemoteBatch).where(RemoteBatch.job_id == args.job).order_by(text("rowid"))

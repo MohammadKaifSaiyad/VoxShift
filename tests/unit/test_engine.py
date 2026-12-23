@@ -316,6 +316,31 @@ def test_stage_sees_fresh_warnings_merge(settings: Settings, db: sessionmaker[Se
         assert job and job.warnings == ["api", "stage"]
 
 
+def test_rerun_keeps_the_warnings_of_reused_stages_without_piling_up(
+    settings: Settings, db: sessionmaker[Session]
+) -> None:
+    """M2: "Run again" resets the job's warnings; a stage that is REUSED (it does not run, so it cannot
+    warn again) brings back the warnings its SUCCEEDED run recorded, and a stage that runs again warns
+    afresh, so the lines neither vanish nor pile up."""
+    from dubber.jobs import requeue_for_rerun
+
+    jid = make_job(db)
+    a = Fake(S1, behaviour=lambda ctx, n: ctx.warnings.append("quiet_audio"))
+    b = Fake(S2, behaviour=lambda ctx, n: ctx.warnings.append(f"{n} lines sped up"))
+    assert go(db, settings, jid, [a, b]) == JobStatus.COMPLETED
+    with db() as s:
+        assert requeue_for_rerun(s, jid)
+        job = s.get(Job, jid)
+        assert job and job.warnings == []
+    b.state = {"v": 2}  # S2's input changed: it runs again; S1 is reused
+    assert go(db, settings, jid, [a, b]) == JobStatus.COMPLETED
+    assert (a.calls, b.calls) == (1, 2)
+    assert [r.status for r in runs(db, jid, S1)] == ["SUCCEEDED", "REUSED"]
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.warnings == ["quiet_audio", "2 lines sped up"]
+
+
 class TwoOutputs(Fake):
     def run(self, ctx: StageContext) -> list[StageOutput]:
         good = ctx.tmp_dir / "good.bin"

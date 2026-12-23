@@ -96,7 +96,8 @@ describe("JobPage", () => {
     const slice = ["INGESTING", "EXTRACTING_AUDIO", "GENERATING_TTS", "FIT_AND_PLACE", "MIXING_AUDIO", "RENDERING_VIDEO"];
     const remote = (over: Record<string, unknown>) => ({
       batch_id: "b1", status: "SUBMITTED", kernel_state: null, submitted_at: "2026-11-30T10:00:00Z",
-      remote_finished_at: null, queued_or_running_s: null, session_s: null, cleanup_pending: [], ...over,
+      remote_finished_at: null, queued_or_running_s: null, running_s: null, session_s: null, cleanup_pending: [],
+      ...over,
     });
     let body: Record<string, unknown> = {};
     let posts: string[] = [];
@@ -109,8 +110,10 @@ describe("JobPage", () => {
           calls.push(url);
           if (init?.method === "POST") {
             posts.push(url);
-            status = "QUEUED";
-            return new Response(JSON.stringify({ ...job(status), pipeline: slice, remote: null }), { status: 200 });
+            const cancel = url.endsWith("/cancel");
+            status = cancel ? "CANCELLED" : "QUEUED";
+            const out = { ...job(status), pipeline: slice, ...(cancel ? body : { remote: null }) };
+            return new Response(JSON.stringify(out), { status: 200 });
           }
           let out: unknown;
           if (url.endsWith("/stages")) out = [];
@@ -130,14 +133,20 @@ describe("JobPage", () => {
       });
     }
 
+    // The API's real values (I2): batch statuses EXPORTED/SUBMITTED/IMPORTED/FAILED/CANCELLED/SUPERSEDED,
+    // kernel_state QUEUED/RUNNING/COMPLETE/ERROR/CANCELLED/UNKNOWN or null.
     it("renders the Kaggle line for queued, running, fetching and cleanup pending", async () => {
       await show({ remote: remote({ kernel_state: "QUEUED", queued_or_running_s: 12 * 60 + 5 }) });
       expect(screen.getByText("Kaggle: queued 12 min")).toBeInTheDocument();
       cleanup();
-      await show({ remote: remote({ kernel_state: "RUNNING", queued_or_running_s: 4 * 60 }) });
+      await show({ remote: remote({ kernel_state: "UNKNOWN", queued_or_running_s: 3 * 60 }) });
+      expect(screen.getByText("Kaggle: queued 3 min")).toBeInTheDocument();
+      cleanup();
+      // running counts from the kernel's start (running_s), not from the submit
+      await show({ remote: remote({ kernel_state: "RUNNING", queued_or_running_s: 40 * 60, running_s: 4 * 60 }) });
       expect(screen.getByText("Kaggle: running 4 min")).toBeInTheDocument();
       cleanup();
-      await show({ remote: remote({ status: "COMPLETE", kernel_state: "COMPLETE" }) });
+      await show({ remote: remote({ status: "SUBMITTED", kernel_state: "COMPLETE" }) });
       expect(screen.getByText("Kaggle: fetching results")).toBeInTheDocument();
       cleanup();
       const url = "https://www.kaggle.com/datasets/tester/vs-in-aaa";
@@ -146,6 +155,14 @@ describe("JobPage", () => {
       const link = screen.getByRole("link", { name: url });
       expect(link).toHaveAttribute("href", url);
       expect(link).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
+    });
+
+    it("says fetching results only while the batch is still SUBMITTED", async () => {
+      for (const st of ["IMPORTED", "FAILED", "CANCELLED", "SUPERSEDED"]) {
+        await show({ remote: remote({ status: st, kernel_state: "COMPLETE" }) });
+        expect(screen.queryByText(/fetching results/)).toBeNull();
+        cleanup();
+      }
     });
 
     it("renders uploading for an EXPORTED batch", async () => {
@@ -180,6 +197,37 @@ describe("JobPage", () => {
       await show({ remote: remote({ status: "IMPORTED" }) }, "COMPLETED");
       expect(screen.queryByText(/Kaggle:/)).toBeNull();
       expect(screen.queryByText(/cleanup pending/)).toBeNull();
+    });
+
+    const CANCEL_NOTE = "The Kaggle run may continue until it finishes; its copies are deleted afterwards.";
+
+    it("notes after Cancel that a queued or running Kaggle run may continue (M9)", async () => {
+      await show({ remote: remote({ kernel_state: "RUNNING", running_s: 60 }) }, "RUNNING");
+      expect(screen.queryByText(CANCEL_NOTE)).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(posts).toEqual(["/api/jobs/j1/cancel"]);
+      expect(screen.getByText(CANCEL_NOTE)).toBeInTheDocument();
+      cleanup();
+      // later, once the worker closed the batch: still not known to have stopped
+      await show({ remote: remote({ status: "CANCELLED", kernel_state: "QUEUED" }) }, "CANCELLED");
+      expect(screen.getByText(CANCEL_NOTE)).toBeInTheDocument();
+    });
+
+    it("has no cancel note once the kernel stopped, before any push, or for other end states", async () => {
+      const cases: [Record<string, unknown>, string][] = [
+        [remote({ status: "CANCELLED", remote_finished_at: "2026-11-30T11:00:00Z" }), "CANCELLED"],
+        [remote({ status: "EXPORTED", submitted_at: null }), "CANCELLED"],
+        [remote({ kernel_state: "RUNNING" }), "FAILED"],
+        [remote({ status: "IMPORTED" }), "CANCELLED"],
+      ];
+      for (const [r, st] of cases) {
+        await show({ remote: r }, st);
+        expect(screen.queryByText(CANCEL_NOTE)).toBeNull();
+        cleanup();
+      }
     });
 
     it("shows Run again only for COMPLETED jobs, and it calls retry and restarts polling", async () => {

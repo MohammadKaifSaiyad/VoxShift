@@ -103,11 +103,12 @@ class FitPlaceStage:
         }
 
     def estimate_bytes(self, ctx: StageContext) -> int:
-        """Timeline file, the largest single raw clip (clips are deleted once swept) and a margin."""
+        """Timeline file, every raw clip and a margin: all clips are rendered before the sweep deletes
+        them one by one (M3)."""
         total = wav_frames(_source(ctx))[0]
         plans = plan_fit(_tuples(_dubbed(ctx)), total / SR, ctx.settings)
-        largest = max((p.out_dur for p in plans), default=0.0)
-        return total * 4 + round(largest * SR) * 4 + _MARGIN_BYTES
+        clips = sum(round(p.out_dur * SR) for p in plans if p.out_dur > 0)
+        return total * 4 + clips * 4 + _MARGIN_BYTES
 
     def run(self, ctx: StageContext) -> list[StageOutput]:
         s = ctx.settings

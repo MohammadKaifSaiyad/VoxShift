@@ -253,8 +253,10 @@ def test_cli_output_goes_to_log_not_exception(
     assert "SECRETLINE" in log.read_text()
 
 
-def test_session_seconds_is_none(client: KaggleClient) -> None:
-    assert client.session_seconds("fakeuser/kernel-one") is None
+def test_no_session_seconds_stub() -> None:
+    """M8: the CLI reports no session duration; GPU time comes from the runner's report (S6), so the
+    client has no stub that always answers None."""
+    assert not hasattr(KaggleClient, "session_seconds")
 
 
 # ---- fix round 1 -----------------------------------------------------------------------------
