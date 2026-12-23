@@ -15,8 +15,13 @@ from dubber.db.session import open_db
 from dubber.engine.runner import INTERRUPTED_MESSAGE, abandon_job, requeue_stale_jobs, run_job
 from dubber.ffmpeg import require_ffmpeg
 from dubber.pipeline import build_stage_registry
+from dubber.remote.kaggle_batches import sweep_remote_cleanup
+from dubber.stages import job_pipeline
 
 log = logging.getLogger("dubber.worker")
+# I3: a closed Kaggle batch is charged its full timeout until a sweep sees its kernel stop, so the worker
+# sweeps when it starts and then at most this often (between jobs).
+SWEEP_EVERY_S = 3600.0
 INTERNAL_MESSAGE = "Internal error while running the job; see the worker log."
 CRASHED_STAGE_MESSAGE = "Interrupted (internal error in the worker; see the worker log)"
 
@@ -80,6 +85,18 @@ def _abandon(
         log.error("could not release job %s: %s", job_id, type(e).__name__)
 
 
+def _sweep_remote(sf: sessionmaker[Session], settings: Settings) -> None:
+    """Finish remote cleanup the runs could not: Kaggle copies (D-106, S20), open batches of stopped jobs
+    (I1)."""
+    try:
+        handled = sweep_remote_cleanup(sf, settings)
+    except Exception as e:  # noqa: BLE001 - best effort; never keeps the worker from starting
+        log.error("remote cleanup sweep failed with %s", type(e).__name__)
+        return
+    if handled:
+        log.info("remote cleanup handled %d batches", len(handled))
+
+
 def run_worker(settings: Settings, *, once: bool = False, stop: threading.Event | None = None) -> None:
     require_ffmpeg(settings)
     sf = open_db(settings)
@@ -88,7 +105,11 @@ def run_worker(settings: Settings, *, once: bool = False, stop: threading.Event 
     # otherwise never requeue the job the previous process was killed in (I1).
     requeue_every = settings.lease_timeout_s / 3
     next_requeue = 0.0
+    next_sweep = 0.0
     while stop is None or not stop.is_set():
+        if time.monotonic() >= next_sweep:
+            _sweep_remote(sf, settings)
+            next_sweep = time.monotonic() + SWEEP_EVERY_S
         if time.monotonic() >= next_requeue:
             _requeue_stale(sf, settings)
             next_requeue = time.monotonic() + requeue_every
@@ -103,7 +124,18 @@ def run_worker(settings: Settings, *, once: bool = False, stop: threading.Event 
                 time.sleep(settings.worker_poll_s)
             continue
         try:
-            status = run_job(sf, job_id, settings, worker_id=worker_id, stages=build_stage_registry())
+            with sf() as session:
+                job = session.get(Job, job_id)
+                assert job is not None
+                pipeline = job_pipeline(job, settings)
+            status = run_job(
+                sf,
+                job_id,
+                settings,
+                worker_id=worker_id,
+                stages=build_stage_registry(settings),
+                pipeline=pipeline,
+            )
         except (KeyboardInterrupt, SystemExit):
             log.info("worker stopped during job %s; releasing it", job_id)
             _abandon(sf, settings, job_id, worker_id, requeue=True, message=INTERRUPTED_MESSAGE)

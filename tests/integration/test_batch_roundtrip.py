@@ -16,6 +16,7 @@ from dubber.batch import (
     import_result,
     record_remote_run,
     snapshot_hash,
+    validate_and_stage,
 )
 from dubber.cli import main
 from dubber.config import Settings
@@ -689,6 +690,78 @@ def test_rejects_identity_mismatch(
     db: sessionmaker[Session], settings: Settings, job_id: str, tmp_path: Path, mutate: str
 ) -> None:
     _reject(db, settings, job_id, tmp_path, mutate, "identity_mismatch")
+
+
+# --- engine identity and validate-and-stage -----------------------------------------------------
+
+
+def test_export_uses_given_identity(db: sessionmaker[Session], settings: Settings, job_id: str) -> None:
+    batch = export_batch(db, settings, job_id, STAGE, list(INPUTS), input_hash="ab" * 32, attempt=7)
+    request = json.loads(
+        (_paths(settings, job_id).batches_dir / batch.batch_id / "request.json").read_text(encoding="utf-8")
+    )
+    assert request["input_hash"] == "ab" * 32 and request["attempt"] == 7
+
+
+@pytest.mark.parametrize(
+    ("ih", "attempt"), [("ab" * 32, 0), ("AB" * 32, 1), ("ab" * 31, 1), ("zz" * 32, 1), ("ab" * 32, None)]
+)
+def test_export_rejects_bad_identity(
+    db: sessionmaker[Session], settings: Settings, job_id: str, ih: str, attempt: int | None
+) -> None:
+    with pytest.raises(Fatal):
+        export_batch(db, settings, job_id, STAGE, list(INPUTS), input_hash=ih, attempt=attempt)
+
+
+def _counts(db: sessionmaker[Session]) -> tuple[int, int, int]:
+    with db() as s:
+        return tuple(  # type: ignore[return-value]
+            s.scalar(select(func.count()).select_from(m)) or 0 for m in (StageRun, Artifact, RemoteBatch)
+        )
+
+
+def test_validate_and_stage_writes_no_rows(
+    db: sessionmaker[Session], settings: Settings, job_id: str, tmp_path: Path
+) -> None:
+    batch, bdir = _export(db, settings, job_id)
+    result_zip = make_result(bdir, tmp_path / "result.zip")
+    before = _counts(db)
+    staging = tmp_path / "stage"
+    staged = validate_and_stage(settings, bdir, result_zip, staging)
+    assert _counts(db) == before
+    assert _batch_row(db, batch.batch_id).status == "EXPORTED"
+    assert sorted(o.name for o in staged.outputs) == sorted(f"echo_{n}" for n in INPUTS)
+    for o in staged.outputs:
+        assert o.kind == "analysis" and o.path.is_file() and o.path.is_relative_to(staging)
+        assert o.path.read_bytes() == INPUTS[o.name.removeprefix("echo_")]
+    assert staged.result["job_id"] == job_id and staged.result["batch_id"] == batch.batch_id
+    with zipfile.ZipFile(result_zip) as zf:
+        assert staged.manifest_sha256 == _sha(zf.read("result-manifest.json"))
+
+
+@pytest.mark.parametrize(
+    ("mutate", "code"),
+    [
+        ("traversal", "unsafe_entry"),
+        ("bad_hash", "hash_mismatch"),
+        ("wrong_job_id", "identity_mismatch"),
+    ],
+)
+def test_validate_and_stage_rejects_like_import(
+    db: sessionmaker[Session], settings: Settings, job_id: str, tmp_path: Path, mutate: str, code: str
+) -> None:
+    batch, bdir = _export(db, settings, job_id)
+    result_zip = make_result(bdir, tmp_path / "result.zip", mutate=mutate)
+    staging = tmp_path / "stage"
+    before = _counts(db)
+    with pytest.raises(ImportRejected) as ei:
+        validate_and_stage(settings, bdir, result_zip, staging)
+    assert ei.value.code == code
+    assert not staging.exists() or not any(staging.iterdir())
+    assert _counts(db) == before
+    with pytest.raises(ImportRejected) as ei2:  # the importer agrees
+        import_result(db, settings, job_id, batch.batch_id, result_zip)
+    assert ei2.value.code == code
 
 
 # --- CLI -----------------------------------------------------------------------------------------

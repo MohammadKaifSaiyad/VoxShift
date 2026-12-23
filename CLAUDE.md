@@ -53,7 +53,7 @@ Phase 0.
 
 ## Working rules
 
-1. One phase at a time (SPEC §17). Do not start a phase until the previous one has passing automated tests and a runnable app. Phase 0 must finish (and be approved) before any provider code, except that **D-104** lets the owner's personal-use demo start Phase 1 now, defers the licence/legal exit items and builds a minimal UI alongside; D-84, D-85 and D-90 still apply.
+1. One phase at a time (SPEC §17). Do not start a phase until the previous one has passing automated tests and a runnable app. Phase 0 must finish (and be approved) before any provider code, except that **D-104** lets the owner's personal-use demo start Phase 1 now, defers the licence/legal exit items and builds a minimal UI alongside; D-84, D-85 and D-90 still apply; **D-105** sets aside the one-phase-at-a-time order for that demo: a thin end-to-end dubbing slice comes first, then each stage is deepened to SPEC quality.
 2. Write the failing test first, then the code.
 3. Mocks live only under `tests/`. The shipped pipeline always uses real providers.
 4. Never add a model without entries in `models.lock.json` and `MODEL_LICENSES.md`, and never add a package without passing the license audit (SPEC §4). Never hardcode a model name outside its provider package.

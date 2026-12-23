@@ -955,3 +955,132 @@ episode (3600.04 s, 771 MB; no title). Job `a28aecdef82a41ffabc016e296f7733e`.
 - **Surprises:** none in the pipeline. `dubber doctor` warns yt-dlp is not installed
   (optional). The owner's browser click-through and player track-switching were not done
   here (R33); the UI was only checked to serve `index.html` at `/`.
+
+## Kaggle CLI capability probe (2026-12-07)
+
+`uvx --python 3.12 --from kaggle==2.2.5 kaggle <group> --help` only; no command that talks to
+Kaggle was run, and no `~/.kaggle` file was read.
+
+- **Surprise: the pinned CLI does not start as published.** Plain
+  `uvx --from kaggle==2.2.5 kaggle ...` fails with `ModuleNotFoundError: No module named 'six'`
+  (`kaggle/models/upload_file.py` imports it; it is not a declared dependency). Adding
+  `--with six` made every `--help` below work. `Settings.kaggle_cli` is unchanged; the owner or
+  controller must decide how to supply it before Task 11 (the wrapper's `check()` reports
+  `cli_ok=False` while it is broken).
+- **Exist (flags):**
+  - `datasets create [-p FOLDER] [-u/--public] [-q] [-t] [-r skip|zip|tar] [--ignore-patterns]`
+    (private by default; metadata file is `dataset-metadata.json`).
+  - `datasets version -m MSG [-p FOLDER] [-q] [-t] [-r] [-d] [--ignore-patterns]`.
+  - `datasets delete [-y] <owner>/<slug>`.
+  - `datasets status [--format FORMAT] [dataset]` (plain text status, or json).
+  - `kernels push [-p FOLDER] [-t TIMEOUT] [--accelerator ACC] [--no-run]` (alias `update`).
+  - `kernels status <owner>/<slug>[/<version>]`.
+  - `kernels output <kernel> [-p PATH] [-w] [-o/--force] [-q] [--file-pattern] [--page-size] [--page-token]`:
+    downloads the kernel's output files into the directory PATH and also writes `<slug>.log`
+    there. It does not produce a zip itself.
+  - `kernels delete [-y] <kernel>` (whole kernel only; versions are refused).
+  - `config view` (also `set`, `unset`): prints `Configuration values from <dir>` then
+    `- username: <name or None>` and other keys.
+- **`kernels status` output (from source):** `<ref> has status "<enum>"`, where the enum prints as
+  `KernelWorkerStatus.<NAME>`; names are QUEUED, RUNNING, COMPLETE, ERROR, CANCEL_REQUESTED,
+  CANCEL_ACKNOWLEDGED, NEW_SCRIPT. Errors add `Failure message: "..."`. The wrapper takes the text
+  after the last `.`, maps cancel-* to CANCELLED and NEW_SCRIPT to QUEUED, and anything else to UNKNOWN.
+- **Session duration:** no command reports it; `session_seconds()` returns None.
+- **Stdout errors:** `push` and `create` print `Kernel push error: ...` / `Dataset creation error: ...`
+  on stdout; the wrapper treats those as failures even at exit 0.
+- **Dataset creation is asynchronous** on Kaggle; `datasets status` exists for polling readiness
+  (wrapper: `dataset_status`).
+
+## Demo slice: first real Kaggle dubs (D-105–D-108) (2026-12-22)
+
+The slice pipeline (INGESTING, EXTRACTING_AUDIO, GENERATING_TTS on one private Kaggle T4 run,
+FIT_AND_PLACE, MIXING_AUDIO, RENDERING_VIDEO) on the owner's episode cuts, through
+`uv run dubber run --input ... --confirm-consent` on the default `data/`. Only the 16 kHz mono
+audio was uploaded, as a private dataset (D-106). Remote pins as in `providers/kaggle_slice/pins.json`
+(exclude-newer 2026-11-23): faster-whisper large-v3, opus-mt-tr-en and Chatterbox Multilingual 0.1.7
+with its built-in voice. All numbers below come from timestamps, counts, the runner's text-free
+report and its kernel log; no transcript or translation text was read.
+
+### Runs and GPU budget (D-107: 10 h)
+
+| Run | Input | Outcome | GPU time charged |
+|---|---|---|---|
+| 1 | 5 min | Kernel failed 3 s after start: input verification (see fix 1) | 0.75 h (FAILED: submit to noticed finish, capped by the 45 min timeout) |
+| 2 | 5 min | COMPLETED (job retried) | 0.168 h (`runner_elapsed_s` 606.1) |
+| 3 | 60 min | Failed before any push: `datasets status` answered 403 (see fix 2) | 0 |
+| 4 | 60 min | Kernel failed 30.7 min into its session: the TTS environment install hit the 1800 s per-command limit (see below) | 1.15 h (FAILED: submit to error, including 37.9 min of queue) |
+
+**Total: 2.07 of 10 GPU-hours used**; 0.17 h of it produced the one dub. Every run's Kaggle dataset
+and kernel were deleted (all RemoteCopy rows DELETED). Run 3 left its dataset in place (a set-up
+failure keeps the batch open), and run 4 adopted and reused it, with no second upload, then
+deleted it. Run 4 was the third failed real run, so the 60-minute chunk was not tried again (stop
+rule for this task).
+
+### Fixes found by the real runs
+
+1. **Kaggle unpacks an uploaded `input.zip` into `input/`.** It keeps no zip, so the audio was at
+   `input/inputs/source_16k_mono`, where the runner did not look. kaggle 2.2.5 round-trips folders
+   the same way (`make_archive` of the folder's contents). The runner now also looks one folder
+   down, still checking bytes and sha256. A failed verification now logs the dataset layout
+   (file names and sizes only).
+2. **A new private dataset answers 403 for a while.** Right after `datasets create` of the
+   60-minute audio (about 115 MB), `datasets status` answered "403 Forbidden ... You don't have
+   access to this resource". It was "ready" minutes later. The readiness wait now polls through a
+   bare 403 as it did a 404; elsewhere a 403 is still a set-up failure.
+3. **The pinned CLI prints an upgrade warning on stdout.** Once kaggle 2.2.6 was out, 2.2.5 printed
+   "Warning: Looks like you're using an outdated `kaggle` version ..." before every answer, so the
+   dataset status was never read as "ready". It is now read from the last non-warning line. The
+   pin stays (D-108).
+
+### 5-minute clip (300.08 s; job `135b3659148647319804b9dcddcb3b3e`, batch `70558f6f…`)
+
+- **Queue wait (submit to first RUNNING):** 35 min 17 s.
+- **Remote (one T4 session, report.json):** install 376.3 s (uv 2.9 s; ASR venv, 27 packages,
+  262.1 s including the Python 3.11 download; TTS venv, 127 packages, 111.3 s); ASR 35.5 s
+  (including the model download and load); MT 26.5 s; TTS 165.8 s; `runner_elapsed_s` 606.1.
+  Install is 62% of the session.
+- **Mac:** export and upload 22.3 s; download and import 6.3 s (download 6.2 s, result.zip 4.1 MB);
+  Kaggle cleanup 5.4 s; FIT_AND_PLACE 1.2 s; MIXING_AUDIO 0.8 s; RENDERING_VIDEO 13.1 s.
+- **Total wall time** (retry start to COMPLETED): 46 min 39 s, of which 35 min was queue.
+- **Segments:** 23 raw ASR segments, 19 after filter and merge; 19 dubbed, 0 kept original
+  (no `skip_reason`).
+- **Fit:** 19 placed, 8 sped up by more than 1.10×, 7 truncated. **Mix:** `dub_gain_db` 3.89
+  (source −19.6 LUFS).
+- **Output:** `dubbed.7a898d08f9c5.mp4`, 300.100 s (source 300.080 s); audio track 0
+  "English (rough dub)", default, AAC 48 kHz, `eng`; track 1 "Original", `tur`.
+- **Text-leak check:** none of the 38 segment texts (8+ characters) appears in any log (kernel log,
+  `stderr.log`, `kaggle.log`, the `dubber run` output): 0 matches.
+- **Quality, from numbers only:**
+  - ASR coverage is thin: 644 source characters over 264 s of segment spans. Two segments span
+    101.7 s and 70.0 s with 40 and 12 characters.
+  - One 4-word line got a 94-word translation (469 characters, an opus-mt repetition loop) and a
+    35 s TTS clip, which fit then cut to its slot. `valid_translation` has no length-ratio check.
+  - Two 2–3-word lines gave about 5 s of speech each (Chatterbox runs on after short texts, as in S3).
+
+### 60-minute chunk (3600.04 s; job `07e040637ced49bb9ca436bf7363d511`, batch `c219796d…`)
+
+- **Mac:** INGESTING 0.5 s, EXTRACTING_AUDIO 9.2 s; input.zip 115.2 MB (16 kHz mono); job folder
+  3.6 GB.
+- **Queue wait (run 4):** 37 min 52 s.
+- **Remote:** inputs verified at 3.8 s (fix 1 works on the real mount); uv 2.6 s; ASR venv 33.4 s.
+  The TTS venv's `uv pip install` (chatterbox-tts and torch 2.6.0 with its CUDA wheels, 127
+  packages) then ran for the full 1800 s `INSTALL_TIMEOUT_S` and was killed. The runner stopped at
+  1840 s with "An install command timed out" and wrote nothing to `/kaggle/working`. The same pins
+  installed in 111 s in run 2, so this looks like a download stall on that machine. The runner
+  prints the install log's tail only when a command exits non-zero, not when it times out, so the
+  stalled package is not known.
+- **No ASR, MT or TTS ran**, so there are no 60-minute speed numbers and no transcript existed. The
+  kernel log holds only `[vs]` lines plus the generic traceback and nbconvert lines (identical to
+  run 1's except nbconvert's byte count).
+- **Projection kept for the next try:** 12 × the 5-minute session (606 s) is 2.0 h. Install is
+  fixed (about 6 min), so steps-only scaling gives about 52 min.
+
+### Next steps (not done here)
+
+- Print the install log tail on an install timeout too (package names and versions only; installs
+  run before any transcript exists). Bound stalls with a shorter per-command limit and one retry of
+  the install, so a stalled download costs minutes, not 30.
+- A failed run is charged its queue time, and here also the time the Mac slept (run 1: 0.75 h for
+  a 3 s kernel). Keep the Mac awake during runs (`caffeinate -i`); the lid still sleeps it.
+- Quality: a length-ratio check in `valid_translation` against opus-mt repetition loops; a review
+  of ASR coverage (long, nearly empty segments) and of the short-line TTS overrun.

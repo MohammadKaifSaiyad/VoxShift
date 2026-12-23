@@ -12,6 +12,7 @@ from dubber.jobs import (
     UploadTooLarge,
     create_job,
     normalize_url,
+    requeue_for_rerun,
     staged_upload_path,
     stream_to_file,
 )
@@ -210,3 +211,32 @@ def test_staged_upload_path(settings: Settings) -> None:
 )
 def test_youtube_url_normalization(raw: str, expected: str) -> None:
     assert normalize_url(raw) == expected
+
+
+def test_config_snapshot_includes_pipeline(
+    db: sessionmaker[Session], settings: Settings, tmp_path: Path
+) -> None:
+    req = JobRequest(source_path=_src(tmp_path), consent_confirmed=True)
+    other = settings.model_copy(update={"pipeline": "slice"})
+    with db() as s:
+        a, _ = create_job(s, settings, req, source_sha256="c" * 64)
+        b, _ = create_job(s, other, req, source_sha256="c" * 64)
+        assert a.config_snapshot["pipeline"] == "passthrough" and b.config_snapshot["pipeline"] == "slice"
+        assert a.idempotency_key != b.idempotency_key
+
+
+@pytest.mark.parametrize("status", ["COMPLETED", "FAILED", "CANCELLED"])
+def test_requeue_for_rerun_resets_warnings(db: sessionmaker[Session], status: str) -> None:
+    """M2: "Run again" and Retry start with no warnings, so lines from an earlier run (for example
+    "no_speech_dubbed" next to a later "2 lines sped up") never pile up or contradict each other."""
+    with db() as s:
+        job = Job(
+            status=status, source_type="upload", original_filename="a.mp4", source_language="tr",
+            target_language="en", idempotency_key=f"rerun-{status}",
+            warnings=["no_speech_dubbed", "quiet_audio"],
+        )  # fmt: skip
+        s.add(job)
+        s.commit()
+        assert requeue_for_rerun(s, job.id)
+        s.refresh(job)
+        assert (job.status, job.warnings) == ("QUEUED", [])

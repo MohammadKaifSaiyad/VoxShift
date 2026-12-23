@@ -1,0 +1,19 @@
+# Whisper hallucinations on silence/music in Turkish: one phrase per line.
+# Matched after turkish_casefold (case and punctuation ignored). '#' starts a comment.
+altyazı m.k.
+altyazı m.k
+türkçe altyazı m.k.
+abone olmayı unutmayın
+abone olmayı unutmayınız
+abone olun
+kanalıma abone olun
+videoyu beğenmeyi unutmayın
+izlediğiniz için teşekkürler
+izlediğiniz için teşekkür ederim
+izlediğiniz için teşekkür ederiz
+bir sonraki videoda görüşmek üzere
+görüşmek üzere
+iyi seyirler
+altyazı: m.k.
+sesli betimleme
+müzik

@@ -1,4 +1,5 @@
 import json
+import logging
 import threading
 import time
 from collections.abc import Callable
@@ -6,6 +7,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import pytest
+from dubber import hashing
 from dubber.config import Settings
 from dubber.db.models import Artifact, Job, JobStatus, StageRun, utcnow
 from dubber.engine.base import StageContext, StageOutput
@@ -312,6 +314,31 @@ def test_stage_sees_fresh_warnings_merge(settings: Settings, db: sessionmaker[Se
     with db() as s:
         job = s.get(Job, jid)
         assert job and job.warnings == ["api", "stage"]
+
+
+def test_rerun_keeps_the_warnings_of_reused_stages_without_piling_up(
+    settings: Settings, db: sessionmaker[Session]
+) -> None:
+    """M2: "Run again" resets the job's warnings; a stage that is REUSED (it does not run, so it cannot
+    warn again) brings back the warnings its SUCCEEDED run recorded, and a stage that runs again warns
+    afresh, so the lines neither vanish nor pile up."""
+    from dubber.jobs import requeue_for_rerun
+
+    jid = make_job(db)
+    a = Fake(S1, behaviour=lambda ctx, n: ctx.warnings.append("quiet_audio"))
+    b = Fake(S2, behaviour=lambda ctx, n: ctx.warnings.append(f"{n} lines sped up"))
+    assert go(db, settings, jid, [a, b]) == JobStatus.COMPLETED
+    with db() as s:
+        assert requeue_for_rerun(s, jid)
+        job = s.get(Job, jid)
+        assert job and job.warnings == []
+    b.state = {"v": 2}  # S2's input changed: it runs again; S1 is reused
+    assert go(db, settings, jid, [a, b]) == JobStatus.COMPLETED
+    assert (a.calls, b.calls) == (1, 2)
+    assert [r.status for r in runs(db, jid, S1)] == ["SUCCEEDED", "REUSED"]
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.warnings == ["quiet_audio", "2 lines sped up"]
 
 
 class TwoOutputs(Fake):
@@ -709,3 +736,105 @@ def test_ec32_failed_attempt_removes_tmp_but_keeps_stderr_log(
     for n in attempts:
         assert not paths.tmp_dir(S1, n).exists()
         assert (paths.attempt_dir(S1, n) / "stderr.log").read_text().startswith(f"tool output {n}\n")
+
+
+class _Own(Fake):
+    def code_identity(self) -> str:
+        return "x"
+
+
+def test_stage_code_identity_hook_replaces_package_identity(
+    settings: Settings, db: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def hashes(stage_cls: type[Fake], ident: str) -> str:
+        monkeypatch.setattr(hashing, "code_identity", lambda: ident)
+        jid = make_job(db)
+        assert go(db, settings, jid, [stage_cls(S1), stage_cls(S2)]) == JobStatus.COMPLETED
+        h = runs(db, jid, S1)[0].input_hash
+        assert h
+        return h
+
+    assert hashes(_Own, "pkg-a") == hashes(_Own, "pkg-b")
+    assert hashes(Fake, "pkg-a") != hashes(Fake, "pkg-b")
+
+
+# --- stage_input_hash and the after_success hook (Task 6) ------------------------------------------
+
+
+@pytest.mark.parametrize("base", [Fake, _Own])
+def test_stage_input_hash_matches_the_engine_hash(
+    settings: Settings, db: sessionmaker[Session], base: type[Fake]
+) -> None:
+    from dubber.engine.runner import stage_input_hash
+
+    seen: list[str] = []
+
+    class _Probe(base):  # type: ignore[valid-type,misc]
+        def run(self, ctx: StageContext) -> list[StageOutput]:
+            seen.append(stage_input_hash(self, ctx))
+            return super().run(ctx)
+
+    probe = _Probe(S1)
+    probe.state = {"edited": 1}
+    jid = make_job(db)
+    assert go(db, settings, jid, [probe, Fake(S2)]) == JobStatus.COMPLETED
+    assert seen == [runs(db, jid, S1)[0].input_hash]
+
+
+class _Hooked(Fake):
+    """Records each after_success call with the status its StageRun had when the hook ran."""
+
+    def __init__(self, stage: Stage, *, fail: bool = False, **kw: object) -> None:
+        super().__init__(stage, **kw)  # type: ignore[arg-type]
+        self.fail = fail
+        self.hook_calls: list[tuple[str, str, str]] = []
+
+    def after_success(
+        self, sf: sessionmaker[Session], job_id: str, stage_run_id: str, settings: Settings
+    ) -> None:
+        with sf() as s:
+            run = s.get(StageRun, stage_run_id)
+            assert run is not None
+            self.hook_calls.append((job_id, run.stage, run.status))
+        if self.fail:
+            raise RuntimeError("secret transcript text")
+
+
+def test_after_success_runs_after_the_commit_and_after_reuse(
+    settings: Settings, db: sessionmaker[Session]
+) -> None:
+    jid = make_job(db)
+    hooked = _Hooked(S1)
+    assert go(db, settings, jid, [hooked, Fake(S2)]) == JobStatus.COMPLETED
+    assert hooked.hook_calls == [(jid, S1.value, "SUCCEEDED")]  # already committed when the hook ran
+    set_queued(db, jid)
+    assert go(db, settings, jid, [hooked, Fake(S2)]) == JobStatus.COMPLETED
+    assert hooked.calls == 1
+    assert hooked.hook_calls == [(jid, S1.value, "SUCCEEDED"), (jid, S1.value, "REUSED")]
+
+
+def test_after_success_is_not_called_for_a_failed_stage(
+    settings: Settings, db: sessionmaker[Session]
+) -> None:
+    def boom(ctx: StageContext, n: int) -> None:
+        raise Fatal("nope")
+
+    jid = make_job(db)
+    hooked = _Hooked(S1, behaviour=boom)
+    assert go(db, settings, jid, [hooked, Fake(S2)]) == JobStatus.FAILED
+    assert hooked.hook_calls == []
+
+
+def test_a_failing_after_success_hook_never_fails_the_job(
+    settings: Settings, db: sessionmaker[Session], caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    jid = make_job(db)
+    hooked = _Hooked(S1, fail=True)
+    assert go(db, settings, jid, [hooked, Fake(S2)]) == JobStatus.COMPLETED
+    assert [r.status for r in runs(db, jid)] == ["SUCCEEDED", "SUCCEEDED"]
+    with db() as s:
+        job = s.get(Job, jid)
+        assert job and job.error_type is None and job.error_message is None
+    assert "RuntimeError" in caplog.text  # logged by type only
+    assert "secret transcript text" not in caplog.text

@@ -48,6 +48,7 @@ def test_status_enums_match_spec() -> None:
     assert [e.value for e in SkipReason] == [
         "hallucination", "low_confidence", "ignored_speaker", "singing", "foreign_language",
         "translation_failed", "tts_failed", "fit_terminal", "user_skip",
+        "too_short",  # ruling S21, the slice runner's filter (SPEC list extension recorded in Q-55)
     ]  # fmt: skip
 
 

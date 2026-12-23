@@ -2,7 +2,8 @@
 
 import hashlib
 import json
-from collections.abc import Mapping
+import os
+from collections.abc import Mapping, Sequence
 from functools import cache
 from importlib.metadata import version
 from pathlib import Path
@@ -55,15 +56,24 @@ def short(h: str) -> str:
     return h[:12]
 
 
+def code_identity_of(paths: Sequence[Path], version: str) -> str:
+    """sha256 over sorted relative names and bytes of the given files plus a version string.
+
+    Names are relative to the files' common parent directory.
+    """
+    files = sorted({Path(p).resolve() for p in paths})
+    root = Path(os.path.commonpath([str(p.parent) for p in files])) if files else Path()
+    h = hashlib.sha256()
+    h.update(version.encode("utf-8"))
+    for p in sorted(files, key=lambda q: q.relative_to(root).as_posix()):
+        h.update(b"\0" + p.relative_to(root).as_posix().encode("utf-8") + b"\0")
+        h.update(p.read_bytes())
+    return h.hexdigest()
+
+
 @cache
 def code_identity() -> str:
     """sha256 over sorted relative paths and bytes of the dubber package plus its version."""
     root = Path(__file__).resolve().parent
-    h = hashlib.sha256()
-    h.update(version("dubber").encode("utf-8"))
-    for p in sorted(root.rglob("*.py"), key=lambda q: q.relative_to(root).as_posix()):
-        if "__pycache__" in p.parts:
-            continue
-        h.update(b"\0" + p.relative_to(root).as_posix().encode("utf-8") + b"\0")
-        h.update(p.read_bytes())
-    return h.hexdigest()
+    files = [p for p in root.rglob("*.py") if "__pycache__" not in p.parts]
+    return code_identity_of(files, version("dubber"))

@@ -72,6 +72,9 @@ _GAINS: dict[str, tuple[str | None, str | None]] = {
 }  # fmt: skip
 # Bytes per second written: 48 kHz stereo f32 master, 16 kHz mono s16, and the possible quiet-audio copy.
 _BYTES_PER_S = 48000 * 2 * 4 + 16000 * 2 + 16000 * 2
+# M4: no LIST/INFO chunk naming the FFmpeg build (ISFT), so an FFmpeg upgrade leaves the WAV bytes, and
+# with them the GENERATING_TTS input hash (a Kaggle run), unchanged.
+_BITEXACT = ["-fflags", "+bitexact", "-flags:a", "+bitexact"]
 
 
 def offset_filter(offset_s: float) -> str | None:
@@ -172,12 +175,12 @@ class ExtractAudioStage:
         args = ["-i", str(source), "-map", f"0:{job.audio_stream_index}"]
         if chain:
             args += ["-af", ",".join(chain)]
-        args += ["-ac", "2", "-ar", "48000", "-c:a", "pcm_f32le", str(full)]
+        args += ["-ac", "2", "-ar", "48000", "-c:a", "pcm_f32le", *_BITEXACT, str(full)]
         run_ffmpeg(args, ctx.settings, log)
 
         mono = ctx.tmp_dir / "source_16k_mono.wav"
         run_ffmpeg(
-            ["-i", str(full), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(mono)],
+            ["-i", str(full), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", *_BITEXACT, str(mono)],
             ctx.settings,
             log,
         )
@@ -191,7 +194,7 @@ class ExtractAudioStage:
             asr = ctx.tmp_dir / "source_16k_mono_asr.wav"
             run_ffmpeg(
                 ["-i", str(mono), "-af", f"loudnorm=I={ctx.settings.asr_norm_lufs:g}",
-                 "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(asr)],
+                 "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", *_BITEXACT, str(asr)],
                 ctx.settings,
                 log,
             )  # fmt: skip

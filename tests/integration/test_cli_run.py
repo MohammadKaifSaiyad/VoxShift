@@ -6,6 +6,7 @@ import pytest
 from dubber.cli import main
 from dubber.config import Settings
 from dubber.db.models import Job, StageRun
+from dubber.db.session import open_db
 from dubber.ffmpeg import probe
 from dubber.jobs import JobRequest, create_job
 from dubber.worker import claim_next_job, run_worker
@@ -198,7 +199,10 @@ def test_cli_run_fresh_running_job_is_not_stolen(
 
 
 def test_cli_run_reports_lost_claim(
-    settings: Settings, db: sessionmaker[Session], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    settings: Settings,
+    db: sessionmaker[Session],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     import dubber.cli as cli_mod
@@ -209,3 +213,147 @@ def test_cli_run_reports_lost_claim(
     assert "being processed by the worker" in capsys.readouterr().out
     with db() as s:
         assert s.scalar(select(func.count()).select_from(StageRun)) == 0
+
+
+def test_run_again_requeues_completed(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    video = make_video(tmp_path / "v.mp4")
+    assert main(["run", "--input", str(video), "--confirm-consent"]) == 0
+    first = capsys.readouterr().out.strip().splitlines()[-1]
+    with db() as s:
+        job = s.scalars(select(Job)).one()
+        job_id = job.id
+        attempts = s.scalar(select(func.count()).select_from(StageRun).where(StageRun.stage == "INGESTING"))
+    assert main(["run", "--input", str(video), "--confirm-consent", "--again"]) == 0
+    second = capsys.readouterr().out.strip().splitlines()[-1]
+    assert first == second
+    with db() as s:
+        assert s.scalars(select(Job)).one().id == job_id and s.get(Job, job_id).status == "COMPLETED"  # type: ignore[union-attr]
+        assert (
+            s.scalar(select(func.count()).select_from(StageRun).where(StageRun.stage == "INGESTING"))
+            > attempts
+        )
+
+
+def test_jobs_rerun_requeues_completed_only(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    video = make_video(tmp_path / "v.mp4")
+    assert main(["run", "--input", str(video), "--confirm-consent"]) == 0
+    with db() as s:
+        job_id = s.scalars(select(Job)).one().id
+    capsys.readouterr()
+    assert main(["jobs", "rerun", job_id]) == 0
+    with db() as s:
+        assert s.get(Job, job_id).status == "QUEUED"  # type: ignore[union-attr]
+    assert main(["jobs", "rerun", job_id]) == 1  # queued: nothing to rerun
+    assert main(["jobs", "rerun", "nope"]) == 1
+
+
+def test_doctor_kaggle_checks_never_print_token(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "KGAT_supersecret_token_value")
+    cfg = tmp_path / "kcfg"
+    cfg.mkdir()
+    (cfg / "access_token").write_text("FILE_SECRET_TOKEN_CONTENT")
+    monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(cfg))
+    monkeypatch.setenv("KAGGLE_USERNAME", "tester")
+    monkeypatch.setenv("PIPELINE", "slice")
+    code = main(["doctor"])
+    out = capsys.readouterr()
+    text = out.out + out.err
+    assert code == 0, text
+    assert "supersecret" not in text and "FILE_SECRET" not in text and str(cfg) not in text
+    assert "[ok] kaggle cli" in text
+    assert "[ok] kaggle token present: present" in text
+    assert "[ok] kaggle username: tester" in text
+    assert "[ok] gpu budget left: 10.0 of 10 h left" in text
+
+
+def test_doctor_kaggle_required_only_in_slice_mode(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from dubber.doctor import run_doctor
+
+    monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(tmp_path / "empty"))
+    monkeypatch.delenv("KAGGLE_API_TOKEN", raising=False)
+    names = ("kaggle cli", "kaggle token present", "kaggle username", "gpu budget left")
+    plain = {c.name: c for c in run_doctor(settings)}
+    assert all(n in plain and not plain[n].required for n in names)
+    assert plain["kaggle token present"].ok is False
+    sliced = {c.name: c for c in run_doctor(settings.model_copy(update={"pipeline": "slice"}))}
+    assert all(sliced[n].required for n in names)
+
+
+def test_batch_status_shows_budget_and_pending_cleanup(
+    settings: Settings, db: sessionmaker[Session], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from dubber.db.models import RemoteBatch, RemoteCopy
+
+    job_id = _make_job(db, settings, make_video(tmp_path / "v.mp4"))
+    with db() as s:
+        b = RemoteBatch(
+            job_id=job_id,
+            snapshot_hash="0" * 64,
+            input_manifest_sha256="0" * 64,
+            execution_host="kaggle",
+            status="FAILED",
+        )
+        s.add(b)
+        s.flush()
+        s.add(
+            RemoteCopy(
+                batch_id=b.batch_id,
+                platform="kaggle",
+                remote_object_id="tester/vs-in-zzz",
+                kind="input_dataset",
+                cleanup_status="PENDING",
+            )
+        )
+        s.commit()
+    assert main(["batch", "status", "--job", job_id]) == 0
+    out = capsys.readouterr().out
+    assert "GPU hours used: 0.00 of 10 h" in out
+    assert "cleanup pending" in out and "https://www.kaggle.com/datasets/tester/vs-in-zzz" in out
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_cli_run_sweeps_remote_cleanup_first_and_never_fails_on_it(
+    settings: Settings,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    fails: bool,
+) -> None:
+    """I3: `dubber run` users never start a worker, so the cross-job sweep runs at its start; best effort."""
+    import dubber.cli as cli
+
+    seen: list[str] = []
+
+    def sweep(_sf: object, _s: object) -> list[str]:
+        with open_db(settings)() as s:
+            seen.append(str(s.scalar(select(func.count()).select_from(Job))))  # before the job exists
+        if fails:
+            raise RuntimeError("boom")
+        return []
+
+    monkeypatch.setattr(cli, "sweep_remote_cleanup", sweep)
+    assert main(["run", "--input", str(make_video(tmp_path / "v.mp4")), "--confirm-consent"]) == 0
+    assert seen == ["0"]
+    assert "boom" not in capsys.readouterr().err
+
+
+def test_batch_status_sweeps_before_it_reports(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """I3: `dubber batch status` refreshes the budget and the cleanup list by sweeping first (best effort)."""
+    import dubber.cli as cli
+
+    calls: list[int] = []
+    monkeypatch.setattr(cli, "sweep_remote_cleanup", lambda _sf, _s: calls.append(1) or [])
+    assert main(["batch", "status", "--job", "nope"]) == 0
+    assert calls == [1]
+    monkeypatch.setattr(cli, "sweep_remote_cleanup", lambda _sf, _s: (_ for _ in ()).throw(RuntimeError()))
+    assert main(["batch", "status", "--job", "nope"]) == 0

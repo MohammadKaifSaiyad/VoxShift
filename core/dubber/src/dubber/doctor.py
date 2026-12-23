@@ -13,6 +13,8 @@ from sqlalchemy import text
 
 from dubber.config import GIB, Settings
 from dubber.db.session import MIGRATIONS_DIR, open_db
+from dubber.remote.kaggle import KaggleClient
+from dubber.remote.kaggle_batches import gpu_hours_used
 from dubber.url_ingest import ytdlp_version_age_days
 
 STALE_YTDLP_DAYS = 60
@@ -114,6 +116,42 @@ def _check_deno(_s: Settings) -> Check:
     return Check(name="deno", ok=path is not None, required=False, detail=path or "deno not found")
 
 
+def _kaggle_checks(s: Settings) -> list[Check]:
+    """Kaggle CLI, token (present or absent only), username and GPU budget. Required in slice mode."""
+    required = s.pipeline == "slice"
+    res = KaggleClient(s).check()
+    out = [
+        Check(
+            name="kaggle cli", ok=res.cli_ok, required=required, detail="runs" if res.cli_ok else res.detail
+        ),
+        Check(
+            name="kaggle token present",
+            ok=res.token_present,
+            required=required,
+            detail="present" if res.token_present else "absent (see the Kaggle setup notes)",
+        ),
+        Check(
+            name="kaggle username",
+            ok=res.username is not None,
+            required=required,
+            detail=res.username or "not found; set KAGGLE_USERNAME",
+        ),
+    ]
+    try:
+        with open_db(s)() as session:
+            used = gpu_hours_used(session)
+        left = max(0.0, s.kaggle_gpu_budget_hours - used)
+        detail = f"{left:.1f} of {s.kaggle_gpu_budget_hours:g} h left"
+        out.append(Check(name="gpu budget left", ok=left > 0, required=required, detail=detail))
+    except Exception:  # noqa: BLE001 - doctor must never raise
+        out.append(
+            Check(
+                name="gpu budget left", ok=False, required=required, detail="could not read the batch records"
+            )
+        )
+    return out
+
+
 def run_doctor(settings: Settings) -> list[Check]:
     checks: list[tuple[str, bool, Callable[[Settings], Check]]] = [
         ("ffmpeg", True, _check_ffmpeg),
@@ -131,4 +169,15 @@ def run_doctor(settings: Settings) -> list[Check]:
             results.append(fn(settings))
         except Exception:  # noqa: BLE001 - doctor must never raise
             results.append(Check(name=name, ok=False, required=required, detail="check failed unexpectedly"))
+    try:
+        results.extend(_kaggle_checks(settings))
+    except Exception:  # noqa: BLE001 - doctor must never raise
+        results.append(
+            Check(
+                name="kaggle cli",
+                ok=False,
+                required=settings.pipeline == "slice",
+                detail="check failed unexpectedly",
+            )
+        )
     return results

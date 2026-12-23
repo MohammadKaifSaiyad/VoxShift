@@ -22,9 +22,11 @@ filterwarnings = [
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]
 testpaths = ["tests"]
+pythonpath = ["providers/kaggle_slice"]
 markers = [
     "models: tests that need real ML models (never run in Phase 1)",
     "long: long-running tests",
+    "slice: tests that run with the demo-slice pipeline (the settings fixture defaults to passthrough)",
 ]
 
 [tool.ruff]

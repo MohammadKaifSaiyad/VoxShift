@@ -38,6 +38,7 @@ class BatchStatus(StrEnum):
     IMPORTED = "IMPORTED"
     CANCELLED = "CANCELLED"
     SUPERSEDED = "SUPERSEDED"
+    FAILED = "FAILED"
 
 
 OPEN_STATUSES = (BatchStatus.EXPORTED.value, BatchStatus.SUBMITTED.value)
